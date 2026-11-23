@@ -317,6 +317,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Masculinity & Action](./masculinity_n_action/)
+**From Performance to Praxis: The Dialectic of Act Like a Man, Be a Man, and Act to Be** — why three imperatives that sound interchangeable encode three competing theories of identity and action: mimetic performance (the Man Box, Pleck's strain paradigm, precarious manhood), ontological character (Marcus Aurelius, Epictetus, Sartre, classical moral agency), and generative praxis (Aristotelian habituation, William James, Bem's self-perception theory, Behavioral Activation, Oyserman's identity-based motivation).
+
+- 📝 [The Full Report](./masculinity_n_action/readme.md) — the long-form essay with 85 cited sources. (`readme.md`)
+- 🎭 [Interactive Infographic](./masculinity_n_action/index.html) — the warm alabaster & terracotta dialectic dashboard: three-stage causal-flow explorer, cross-national Man Box and well-being-paradox charts, seven-pillar and theory-tab inspectors, philosopher switcher, TRAP vs. Behavioral Activation loop simulator, and a dilemma reframer with filterable synthesis matrix. (`index.html`)
+
+---
+
 ### 📁 [Neuroplasticity & Procrastination](./neuroplasticity_n_procrastination/)
 **The Neuroscience of Action and Avoidance** — deconstructs the high-stakes productivity rhetoric ("skip one day and you wire your brain for avoidance," "only a karmic reckoning of willpower works") against empirical neuroscience: habit formation is asymptotic (median 66 days, Lally 2010), procrastination is an amygdala-driven emotional-regulation failure rather than a character flaw, and sleep is a mechanical prerequisite for prefrontal control. Synthesizes experience-dependent neuroplasticity, Schlüter et al.'s 2018 amygdala/dACC imaging, Schultz's reward prediction error, Loewenstein's hot-cold empathy gap, and Inzlicht's process model of self-control.
 
