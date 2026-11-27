@@ -397,6 +397,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Sustaining Effort on Uncertain Paths](./sustaining_effort_on_uncertain_paths/)
+**Walking the Route When the End Is Uncertain** — seeing the path clearly while doubting whether you will ever reach the finish line is a predictable signature of long-horizon effort, not a lack of discipline. Traces the midpoint motivational sag, temporal discounting, convex cognitive-effort costs, affective forecasting, intolerance of uncertainty and the action-crisis "window of realism," then maps the remedies: process simulation, proximal subgoals and progress framing, action-identity step-down, MCII, habit architecture, protected recovery, and a five-step next-stretch protocol anchored in Stoic, Gita, Taoist and Camusian traditions.
+
+- 📝 [The Full Report](./sustaining_effort_on_uncertain_paths/readme.md) — the long-form essay with 53 cited sources. (`readme.md`)
+- 🧭 [Interactive Infographic](./sustaining_effort_on_uncertain_paths/index.html) — the complete warm alabaster & sage interactive page: four-stage lab with a doubt-diagnostic engine and depleted/rested state toggle, U-curve & convex-effort trajectory chart with a journey-progress slider, meta-analytic evidence switcher (MCII, process simulation, goal reengagement, micro-breaks), action-identity step-down simulator, four-tradition philosophical compass, and a copyable five-step next-stretch commitment charter. (`index.html`)
+
+---
+
 ### 📁 [Time & Employment Dynamics](./time_n_employment_dynamics/)
 **The Market for Time** — why unequal valuation is the engine of employment, and why the same differential decides who sells labor directly to primary capital and who is relegated to precarious, secondhand subcontracting. Synthesizes Becker's 1965 household production model and Ricardo's comparative advantage with DMP search frictions, Shapiro-Stiglitz efficiency wages, dual labor market theory, Weil's fissured workplace, and Dube et al.'s measurement of monopsony power on Amazon Mechanical Turk.
 

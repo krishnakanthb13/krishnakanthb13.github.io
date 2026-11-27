@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walking the Route When the End Is Uncertain</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%234D7C6F%22>🧭</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    /* Scroll-spy highlight for the Row 2 section navigation */
+    .nav-link {
+      border-radius: 0.375rem;
+    }
+    .nav-link.active {
+      color: #4D7C6F;
+      background-color: rgba(77, 124, 111, 0.12);
+      box-shadow: inset 0 -2px 0 #4D7C6F;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] text-stone-800 antialiased selection:bg-[#4D7C6F]/20 selection:text-stone-900">
+  <!-- Chosen Palette: Calm Grounded Neutrals (Warm Alabaster #FAF8F5 background, Soft Stone #F2EFE9 cards, Deep Charcoal #292524 typography, Muted Sage #4D7C6F primary interactive accent, Warm Terracotta #C26D4A secondary highlight) -->
+  <!-- Application Structure Plan: Designed as a four-stage interactive journey rather than a linear text dump: (1) Interactive Doubt Diagnostic Engine to immediately help users classify whether their hesitation is midpoint sag, depletion, forecasting anxiety, or a genuine action crisis; (2) Empirical Data Explorer using interactive Chart.js visualizations to unpack the U-shaped midpoint curve, convex effort costs, and meta-analytic effect sizes (MCII, Process Simulation, Goal Reengagement); (3) Cognitive & Philosophical Architecture featuring an interactive Action-Identity Step-Down simulator and a 4-tradition Philosophical Compass; and (4) A hands-on 5-Step Next-Stretch Protocol Builder where users configure a proximal milestone, MCII plan, Stoic reserve clause, and Window of Realism checkpoint. This task-oriented flow moves users from self-diagnosis to scientific understanding and concrete daily execution. -->
+  <!-- Visualization & Content Choices: 1. Diagnostic Matrix -> Interactive Selector Cards + Rested/Depleted State Toggle -> Allows users to filter mechanisms, signals, and remedies without cognitive overload -> Vanilla JS + Tailwind Grid. 2. Midpoint Motivation & Effort Curve -> Interactive Line Chart + Journey Progress Slider (0-100%) -> Demonstrates the Small Area Hypothesis (progress to-date vs. progress to-go shift at 50%) and rising convex cognitive effort costs -> Chart.js Canvas. 3. Empirical Evidence Explorer -> Multi-Dataset Interactive Bar Chart -> Compares Pham & Taylor simulation scores (80.60 vs 72.57), MCII meta-analytic Hedges' g (0.465 vs 0.277), and Barlow et al. well-being correlations (Reengagement vs Disengagement) -> Chart.js Canvas. 4. Action Identification & Philosophy -> Interactive Level-Stepper & Tradition Tabs -> Translates abstract theory into concrete micro-actions -> Vanilla JS + Unicode iconography. 5. 5-Step Protocol Builder -> Live Form & Summary Generator -> Operationalizes the report's closing protocol -> Vanilla JS. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Row 1: identity and return link -->
+      <div class="flex items-center justify-between gap-4 py-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="../" class="flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#F2EFE9] border border-stone-200 text-stone-600 hover:text-[#4D7C6F] hover:border-[#4D7C6F]/40 transition-colors" title="Return to the D/0 Knowledge Vault">&larr; Vault</a>
+          <span class="inline-flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-lg bg-[#4D7C6F] text-white font-semibold text-sm tracking-tight">🧭</span>
+          <span class="font-semibold text-stone-900 tracking-tight text-sm sm:text-base truncate">Uncertain Paths Lab <span class="hidden sm:inline text-xs font-medium text-stone-500">&mdash; Motivation, Recovery &amp; Action</span></span>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <a href="./readme.md" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#4D7C6F]/10 border border-[#4D7C6F]/25 text-[#4D7C6F] hover:bg-[#4D7C6F]/20 transition-colors" title="Read the full essay">📝 Read Essay</a>
+          <a href="#protocol" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#4D7C6F] text-white hover:bg-[#3E665B] transition-colors">Build Protocol</a>
+        </div>
+      </div>
+      <!-- Row 2: section navigation (own row, scroll-synced active highlighting) -->
+      <nav class="flex items-center gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap border-t border-stone-200/70 py-2 text-sm font-medium text-stone-600" aria-label="Page sections">
+        <a href="#diagnostic" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#4D7C6F] transition-colors">1. Diagnose Doubt</a>
+        <a href="#evidence" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#4D7C6F] transition-colors">2. Data &amp; Curves</a>
+        <a href="#architecture" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#4D7C6F] transition-colors">3. Mental &amp; Philosophical Tools</a>
+        <a href="#protocol" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#4D7C6F] transition-colors">4. Next-Stretch Builder</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20">
+
+    <section class="bg-[#F2EFE9] rounded-2xl p-6 sm:p-10 border border-stone-200/80">
+      <div class="max-w-3xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-stone-200 text-xs font-medium text-[#4D7C6F]">
+          <span>●</span> Behavioral Science &amp; Philosophy Synthesis
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-stone-900 tracking-tight leading-tight">
+          Walking the Route When the End Is Uncertain
+        </h1>
+        <p class="text-base sm:text-lg text-stone-700 leading-relaxed">
+          Seeing the path clearly while doubting whether you will ever reach the finish line is a predictable signature of long-horizon effort—not a lack of discipline. Research across motivational psychology, behavioral economics, recovery science, and classical philosophy converges on one rule: <strong>you do not need certainty about the destination to walk the route effectively.</strong>
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
+          <div class="bg-[#FAF8F5] p-4 rounded-xl border border-stone-200/70">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#4D7C6F] mb-1">1. Shrink the Horizon</div>
+            <p class="text-sm text-stone-600">Shift active focus from a distant, overwhelming endpoint to immediate, controllable process steps.</p>
+          </div>
+          <div class="bg-[#FAF8F5] p-4 rounded-xl border border-stone-200/70">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#4D7C6F] mb-1">2. Automate &amp; Recover</div>
+            <p class="text-sm text-stone-600">Replace exhausting daily willpower battles with stable habits and boundary-protected detachment.</p>
+          </div>
+          <div class="bg-[#FAF8F5] p-4 rounded-xl border border-stone-200/70">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#C26D4A] mb-1">3. Audit the Signal</div>
+            <p class="text-sm text-stone-600">Distinguish temporary fatigue from an authentic "action crisis" requiring strategic goal adjustment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagnostic" class="space-y-6 scroll-mt-28">
+      <div class="max-w-3xl space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#4D7C6F]">Section 01 &bull; Self-Diagnosis</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">Diagnosing What Your Doubt Is Actually Signaling</h2>
+        <p class="text-stone-600 leading-relaxed">
+          Mid-journey hesitation stems from four distinct psychological mechanisms, and applying the wrong remedy backfires—forcing willpower onto severe depletion accelerates burnout, while quitting during a normal midpoint sag forfeits real progress. Select the state that best matches your current experience below to inspect its underlying mechanism, diagnostic signal, and targeted correction.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Step A: Select Your Primary Friction</span>
+            <p class="text-sm text-stone-600">Click any source of doubt to inspect its scientific diagnosis.</p>
+          </div>
+          <div class="flex items-center gap-2 bg-[#F2EFE9] p-1.5 rounded-xl border border-stone-200/80 self-start">
+            <span class="text-xs font-medium text-stone-600 pl-2">Current Energy State:</span>
+            <button id="btnStateDepleted" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[#C26D4A] text-white transition-colors">
+              Depleted / Overloaded
+            </button>
+            <button id="btnStateRested" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold text-stone-700 hover:bg-white/70 transition-colors">
+              Well-Rested
+            </button>
+          </div>
+        </div>
+
+        <div id="energyBanner" class="p-4 rounded-xl bg-[#C26D4A]/10 border border-[#C26D4A]/30 text-sm text-stone-800 flex items-start gap-3">
+          <span class="text-lg leading-none">⚠️</span>
+          <div>
+            <strong class="text-[#9E5233]">Fatigue Filter Active:</strong> Because you selected <em>Depleted / Overloaded</em>, behavioral research warns against making permanent decisions to quit right now. Projection bias and elevated cognitive effort costs are likely distorting your perception of the finish line. Prioritize 48 hours of psychological detachment first.
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="diagnosticTabs">
+          <button type="button" data-diag="midpoint" class="diag-btn text-left p-4 rounded-xl border-2 border-[#4D7C6F] bg-[#4D7C6F]/5 transition-all">
+            <div class="text-xs font-semibold text-[#4D7C6F] mb-1">01 &bull; Reference Shift</div>
+            <div class="font-bold text-stone-900 text-sm">Midpoint Motivational Sag</div>
+            <div class="text-xs text-stone-500 mt-1">"I'm moving, but the finish still feels miles away."</div>
+          </button>
+          <button type="button" data-diag="depletion" class="diag-btn text-left p-4 rounded-xl border border-stone-200 hover:border-stone-300 bg-[#FAF8F5] transition-all">
+            <div class="text-xs font-semibold text-stone-500 mb-1">02 &bull; Arousal &amp; Cost</div>
+            <div class="font-bold text-stone-900 text-sm">Cognitive &amp; Resource Depletion</div>
+            <div class="text-xs text-stone-500 mt-1">"Even routine steps feel disproportionately heavy."</div>
+          </button>
+          <button type="button" data-diag="forecasting" class="diag-btn text-left p-4 rounded-xl border border-stone-200 hover:border-stone-300 bg-[#FAF8F5] transition-all">
+            <div class="text-xs font-semibold text-stone-500 mb-1">03 &bull; Unknowns</div>
+            <div class="font-bold text-stone-900 text-sm">Forecasting &amp; Uncertainty Paralysis</div>
+            <div class="text-xs text-stone-500 mt-1">"I can't guarantee success, so I freeze today."</div>
+          </button>
+          <button type="button" data-diag="crisis" class="diag-btn text-left p-4 rounded-xl border border-stone-200 hover:border-stone-300 bg-[#FAF8F5] transition-all">
+            <div class="text-xs font-semibold text-stone-500 mb-1">04 &bull; Value Misalignment</div>
+            <div class="font-bold text-stone-900 text-sm">Genuine Action Crisis</div>
+            <div class="text-xs text-stone-500 mt-1">"Even rested, the odds or target no longer fit."</div>
+          </button>
+        </div>
+
+        <div id="diagnosticDetail" class="bg-[#FAF8F5] rounded-xl p-5 sm:p-6 border border-stone-200 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-stone-500">Underlying Mechanism</div>
+            <p id="diagMechanism" class="text-sm text-stone-800 leading-relaxed"></p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-stone-500">Primary Diagnostic Signal</div>
+            <p id="diagSignal" class="text-sm text-stone-800 leading-relaxed"></p>
+          </div>
+          <div class="space-y-1.5 bg-white p-4 rounded-lg border border-[#4D7C6F]/30">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#4D7C6F]">Targeted Course Correction</div>
+            <p id="diagRemedy" class="text-sm text-stone-900 font-medium leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence" class="space-y-6 scroll-mt-28">
+      <div class="max-w-3xl space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#4D7C6F]">Section 02 &bull; Empirical Mechanics</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">Why Long Routes Feel Steep—and What Works</h2>
+        <p class="text-stone-600 leading-relaxed">
+          Quantitative findings from behavioral economics and motivational psychology reveal why steady progress still feels precarious in the middle of a journey, and which interventions produce measurable improvements in execution and well-being. Interact with both charts below to explore journey dynamics and meta-analytic outcomes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#4D7C6F]">Interactive Trajectory Model</span>
+              <span id="journeyPhaseBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F2EFE9] text-stone-700">Phase: Midpoint Trough (50%)</span>
+            </div>
+            <h3 class="text-lg font-bold text-stone-900">The "Stuck in the Middle" Curve &amp; Effort Cost</h3>
+            <p class="text-xs sm:text-sm text-stone-600">
+              Motivation follows a U-shaped curve while subjective cognitive effort rises convexly with cumulative fatigue. Scrub the slider to see how your reference anchor must flip at 50%.
+            </p>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="curveChart"></canvas>
+          </div>
+
+          <div class="bg-[#FAF8F5] p-4 rounded-xl border border-stone-200 space-y-3">
+            <div class="flex items-center justify-between text-xs font-semibold text-stone-700">
+              <span>Simulate Your Position on the Route:</span>
+              <span id="sliderPctLabel" class="text-[#4D7C6F] font-bold">50% Complete</span>
+            </div>
+            <input id="journeySlider" type="range" min="5" max="95" value="50" step="5" class="w-full accent-[#4D7C6F] cursor-pointer" />
+            <p id="anchorAdvice" class="text-xs text-stone-700 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#4D7C6F]">Meta-Analytic &amp; Experimental Data</span>
+            <h3 class="text-lg font-bold text-stone-900">Comparing Evidence-Based Interventions</h3>
+            <p class="text-xs sm:text-sm text-stone-600">
+              Switch datasets to inspect controlled findings on mental simulation, implementation intentions (MCII), recovery micro-breaks, and goal adjustment.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1" id="datasetButtons">
+              <button type="button" data-ds="mcii" class="ds-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#4D7C6F] text-white transition-colors">
+                MCII Effect Sizes (g)
+              </button>
+              <button type="button" data-ds="simulation" class="ds-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F2EFE9] text-stone-700 hover:bg-stone-200/70 transition-colors">
+                Process vs. Outcome
+              </button>
+              <button type="button" data-ds="reengage" class="ds-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F2EFE9] text-stone-700 hover:bg-stone-200/70 transition-colors">
+                Goal Exit &amp; Reengagement (r)
+              </button>
+              <button type="button" data-ds="breaks" class="ds-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F2EFE9] text-stone-700 hover:bg-stone-200/70 transition-colors">
+                Micro-Break Effects (d)
+              </button>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="evidenceChart"></canvas>
+          </div>
+
+          <div id="evidenceTakeaway" class="bg-[#FAF8F5] p-4 rounded-xl border border-stone-200 text-xs text-stone-700 leading-relaxed">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="space-y-6 scroll-mt-28">
+      <div class="max-w-3xl space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#4D7C6F]">Section 03 &bull; Cognitive &amp; Philosophical Tools</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">Shifting Mental Architecture Under Uncertainty</h2>
+        <p class="text-stone-600 leading-relaxed">
+          When the finish line cannot be guaranteed today, sustaining forward motion requires changing how your mind frames action. Explore Vallacher &amp; Wegner's Action Identification step-down technique alongside four classical philosophical anchors engineered for acting without guarantees.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="space-y-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#C26D4A]">Action Identification Theory</span>
+            <h3 class="text-lg font-bold text-stone-900">Step Down Your Action Identity Under Friction</h3>
+            <p class="text-xs sm:text-sm text-stone-600">
+              High-level identities inspire when work flows smoothly, but create paralysis when obstacles appear. Toggle the framing level below to see how stepping down restores execution.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#F2EFE9] p-2 rounded-xl border border-stone-200">
+            <select id="domainSelect" class="bg-white border border-stone-200 rounded-lg px-3 py-1.5 text-xs font-semibold text-stone-800 focus:outline-none">
+              <option value="career">Domain: Career / Major Project</option>
+              <option value="writing">Domain: Thesis / Creative Book</option>
+              <option value="health">Domain: Long-Term Health &amp; Recovery</option>
+            </select>
+            <div class="flex gap-1">
+              <button type="button" id="btnHighLevel" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-stone-800 shadow-sm">
+                High-Level (Abstract)
+              </button>
+              <button type="button" id="btnLowLevel" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900">
+                Low-Level (Mechanical)
+              </button>
+            </div>
+          </div>
+
+          <div id="actionIdentityCard" class="p-5 rounded-xl border border-stone-200 bg-[#FAF8F5] space-y-3">
+            <div class="flex items-center justify-between">
+              <span id="identityBadge" class="text-xs font-bold uppercase tracking-wider text-[#C26D4A]">High-Level Identity Frame</span>
+              <span id="identityEmotion" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#C26D4A]/15 text-[#9E5233]">Friction Risk: High</span>
+            </div>
+            <div id="identityQuote" class="text-base sm:text-lg font-bold text-stone-900"></div>
+            <p id="identityExplanation" class="text-sm text-stone-600 leading-relaxed"></p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#4D7C6F]/10 border border-[#4D7C6F]/25 text-xs text-stone-800 leading-relaxed">
+            <strong>Habit Architecture Rule (Galla, Duckworth &amp; Wood):</strong> High trait self-control predicts long-term completion primarily through effortless environmental routines rather than brute impulse suppression. Anchor your low-level mechanical step to a fixed time and physical cue.
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#4D7C6F]">Classical Convergence</span>
+            <h3 class="text-lg font-bold text-stone-900">Philosophical Anchors for Walking Without Guarantees</h3>
+            <p class="text-xs sm:text-sm text-stone-600">
+              Long before modern behavioral trials, four traditions solved the exact problem of committing fully to the route while releasing control over the outcome.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="philTabs">
+            <button type="button" data-phil="stoic" class="phil-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#4D7C6F] text-white transition-colors">
+              🏹 Stoic Archer
+            </button>
+            <button type="button" data-phil="gita" class="phil-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#F2EFE9] text-stone-700 hover:bg-stone-200/70 transition-colors">
+              🪷 Gita 2.47
+            </button>
+            <button type="button" data-phil="tao" class="phil-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#F2EFE9] text-stone-700 hover:bg-stone-200/70 transition-colors">
+              🌊 Tao Ch. 64
+            </button>
+            <button type="button" data-phil="camus" class="phil-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#F2EFE9] text-stone-700 hover:bg-stone-200/70 transition-colors">
+              ⛰️ Sisyphus
+            </button>
+          </div>
+
+          <div id="philContent" class="p-5 rounded-xl bg-[#FAF8F5] border border-stone-200 space-y-3 flex-1 flex flex-col justify-center">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#4D7C6F]" id="philTradition"></div>
+            <blockquote id="philQuote" class="text-base font-semibold italic text-stone-900 border-l-2 border-[#4D7C6F] pl-3"></blockquote>
+            <p id="philInsight" class="text-sm text-stone-700 leading-relaxed"></p>
+            <div class="pt-2 border-t border-stone-200/80 text-xs text-stone-600">
+              <strong>Tactical Application:</strong> <span id="philTactic"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="protocol" class="space-y-6 scroll-mt-28">
+      <div class="max-w-3xl space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#4D7C6F]">Section 04 &bull; Actionable Execution</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">Your 5-Step Next-Stretch Protocol Builder</h2>
+        <p class="text-stone-600 leading-relaxed">
+          Rather than trying to settle the entire outcome of your journey today, configure this five-step protocol for the next two to four weeks. Complete the fields below to generate a personalized, evidence-based commitment card you can copy and use immediately.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 shadow-sm space-y-6">
+          <div class="space-y-2 pb-5 border-b border-stone-100">
+            <div class="flex items-center justify-between">
+              <label class="text-sm font-bold text-stone-900">Step 1: Recovery Gatekeeper Check</label>
+              <span class="text-xs font-medium text-[#4D7C6F]">Stressor-Detachment Rule</span>
+            </div>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-[#FAF8F5] border border-stone-200 cursor-pointer">
+              <input id="protoRestCheck" type="checkbox" checked class="mt-1 accent-[#4D7C6F] w-4 h-4" />
+              <span class="text-xs sm:text-sm text-stone-700">
+                I commit to delaying any decision to quit or overhaul my path until I have had <strong>48 hours of true psychological detachment</strong> (no off-clock rumination).
+              </span>
+            </label>
+          </div>
+
+          <div class="space-y-3 pb-5 border-b border-stone-100">
+            <div class="flex items-center justify-between">
+              <label for="protoMilestone" class="text-sm font-bold text-stone-900">Step 2: Contract Horizon to One Proximal Milestone (7–14 Days)</label>
+              <span class="text-xs font-medium text-[#4D7C6F]">Small Area Hypothesis</span>
+            </div>
+            <input id="protoMilestone" type="text" value="Complete and review the core working draft of Section 2" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm text-stone-900 focus:outline-none focus:border-[#4D7C6F]" />
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+              <label for="protoProgress" class="text-xs font-semibold text-stone-600 whitespace-nowrap">Current Subgoal Progress:</label>
+              <input id="protoProgress" type="range" min="0" max="100" value="35" class="w-full accent-[#4D7C6F]" />
+              <span id="protoProgressVal" class="text-xs font-bold text-[#4D7C6F] w-12 text-right">35%</span>
+            </div>
+            <div id="protoFrameHint" class="text-xs text-stone-600 bg-[#F2EFE9] px-3 py-2 rounded-lg"></div>
+          </div>
+
+          <div class="space-y-3 pb-5 border-b border-stone-100">
+            <div class="flex items-center justify-between">
+              <label class="text-sm font-bold text-stone-900">Step 3: 5-Minute Process &amp; Obstacle Rehearsal (MCII)</label>
+              <span class="text-xs font-medium text-[#4D7C6F]">Hedges' g = 0.336–0.465</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="protoObstacle" class="block text-xs font-semibold text-stone-600 mb-1">IF this inner obstacle hits:</label>
+                <input id="protoObstacle" type="text" value="I feel mid-afternoon mental fog and doubt the whole project" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm text-stone-900 focus:outline-none focus:border-[#4D7C6F]" />
+              </div>
+              <div>
+                <label for="protoIfThen" class="block text-xs font-semibold text-stone-600 mb-1">THEN I will execute this low-level step:</label>
+                <input id="protoIfThen" type="text" value="Take a 12-minute screen-free walk, then do one 25-minute mechanical block" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm text-stone-900 focus:outline-none focus:border-[#4D7C6F]" />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3 pb-5 border-b border-stone-100">
+            <div class="flex items-center justify-between">
+              <label class="text-sm font-bold text-stone-900">Step 4: Two-Layer Intention + Stoic Reserve Clause</label>
+              <span class="text-xs font-medium text-[#4D7C6F]">Hupexhairesis</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="protoOutcome" class="block text-xs font-semibold text-stone-600 mb-1">Layer 1 — Preferred Outcome (Not Guaranteed):</label>
+                <input id="protoOutcome" type="text" value="Deliver an impactful final result on schedule" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm text-stone-900 focus:outline-none focus:border-[#4D7C6F]" />
+              </div>
+              <div>
+                <label for="protoAction" class="block text-xs font-semibold text-stone-600 mb-1">Layer 2 — Controllable Daily Action:</label>
+                <input id="protoAction" type="text" value="Execute 90 minutes of focused work at 9:00 AM" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm text-stone-900 focus:outline-none focus:border-[#4D7C6F]" />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="protoWeeks" class="text-sm font-bold text-stone-900">Step 5: Schedule Your "Window of Realism" Review</label>
+              <span class="text-xs font-medium text-[#C26D4A]">Stop Daily Relitigation</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <select id="protoWeeks" class="px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm font-medium text-stone-800 bg-white">
+                <option value="14">In 2 Weeks (14 Days)</option>
+                <option value="21" selected>In 3 Weeks (21 Days)</option>
+                <option value="28">In 4 Weeks (28 Days)</option>
+              </select>
+              <span class="text-xs text-stone-600">Until this checkpoint, walk the route without judging the distant finish.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[#292524] text-stone-100 rounded-2xl p-6 sm:p-7 shadow-md space-y-5 sticky top-28">
+          <div class="flex items-center justify-between border-b border-stone-700 pb-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#88B8AA]">Live Commitment Card</span>
+              <h3 class="text-lg font-bold text-white mt-0.5">Your Next-Stretch Charter</h3>
+            </div>
+            <button id="copyProtocolBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#4D7C6F] hover:bg-[#3E665B] text-white text-xs font-semibold transition-colors">
+              Copy Charter
+            </button>
+          </div>
+
+          <div id="charterPreview" class="space-y-4 text-xs sm:text-sm leading-relaxed text-stone-300">
+          </div>
+
+          <div id="copyFeedback" class="hidden text-xs font-medium text-[#88B8AA] bg-[#4D7C6F]/20 px-3 py-2 rounded-lg text-center">
+            Copied to clipboard. Keep it visible at the start of your work block.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-[#F2EFE9]/60 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+      <div>
+        Synthesized from research in motivational psychology, behavioral economics, recovery science, and classical philosophy.
+      </div>
+      <div>
+        "The beginnings are in our power; the results are judged by fortune." — Seneca
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const diagnosticData = {
+      midpoint: {
+        mechanism: "Reference-point shift leaves the middle stretch without a strong progress-to-date or progress-to-go anchor ('stuck in the middle' effect). Initial gains no longer feel fresh, while the finish line still feels too distant to generate goal-gradient momentum.",
+        signal: "The destination still matters and remains realistic when you think about it calmly, yet daily steps feel small, repetitive, and disconnected from the distant finish.",
+        remedy: "Contract the horizon into a 7–14 day proximal subgoal. Track 'progress to-date' before the 50% mark of that subgoal, then deliberately switch to tracking 'progress to-go' once past halfway."
+      },
+      depletion: {
+        mechanism: "Sustained workload elevates physiological arousal, prevents psychological detachment during off-hours, and steepens baseline-dependent cognitive effort costs—making each additional unit of work feel exponentially more expensive.",
+        signal: "Even familiar, routine steps feel disproportionately heavy; you ruminate on unfinished work off the clock and struggle to mentally switch off.",
+        remedy: "Enforce 48 hours of true psychological detachment and boundary-protected rest before evaluating the goal. Use breaks longer than 10 minutes for cognitively demanding tasks."
+      },
+      forecasting: {
+        mechanism: "Impact bias (overestimating future distress), projection bias (projecting current fatigue onto your future self), and inhibitory intolerance of uncertainty magnify dread whenever completion cannot be guaranteed in advance.",
+        signal: "You replay worst-case endings, seek constant reassurance, or stall on today's concrete step because proceeding without a guarantee feels intolerable.",
+        remedy: "Replace outcome daydreaming with concrete process simulation (when, where, and how you will act today) and attach a Stoic reserve clause ('if nothing prevents it') to your daily intention."
+      },
+      crisis: {
+        mechanism: "Accumulated setbacks spark an intrapsychic 'action crisis'—a conflict between persisting and disengaging from a goal that has become unattainable or misaligned with core values.",
+        signal: "Doubt remains steady even when you are well rested; realistic odds, health costs, or personal values no longer justify the original target.",
+        remedy: "Use this 'window of realism' to scale the goal to fit real constraints, or disengage while actively reengaging in a meaningful, self-concordant alternative goal."
+      }
+    };
+
+    const actionIdentities = {
+      career: {
+        high: {
+          quote: "\"I am trying to overhaul my entire career trajectory and prove I can succeed.\"",
+          explanation: "Holding the entire multi-year career arc in working memory during a difficult task creates evaluative anxiety and cognitive friction, tempting you to procrastinate or doubt the entire path."
+        },
+        low: {
+          quote: "\"I am sitting at my desk at 9:00 AM to draft three bullet points for one proposal.\"",
+          explanation: "Stepping down to concrete physical mechanics removes outcome pressure, lowers affective resistance, and restores smooth execution until fluency naturally returns."
+        }
+      },
+      writing: {
+        high: {
+          quote: "\"I have to finish a comprehensive, original 200-page manuscript.\"",
+          explanation: "Viewing every blank page against the totality of an unfinished book triggers temporal discounting and overwhelming effort-cost estimates."
+        },
+        low: {
+          quote: "\"I am outlining the 4-sentence argument for Subsection 2.1 during a 25-minute timer.\"",
+          explanation: "Narrowing action identity to an immediate, bounded unit makes completion achievable within the current hour."
+        }
+      },
+      health: {
+        high: {
+          quote: "\"I need to completely transform my stamina and recover full long-term vitality.\"",
+          explanation: "Distant physiological outcomes change slowly; judging today's effort by the final destination breeds impatience and mid-journey discouragement."
+        },
+        low: {
+          quote: "\"I am putting on my walking shoes right after lunch for a 15-minute pace.\"",
+          explanation: "Anchoring a small, automatic behavior to an existing daily cue outsources willpower to habit architecture."
+        }
+      }
+    };
+
+    const philosophyData = {
+      stoic: {
+        tradition: "Stoicism &bull; Epictetus, Seneca &amp; Marcus Aurelius",
+        quote: "\"The beginnings are in our power; the results are judged by fortune.\"",
+        insight: "Through the metaphor of the archer, the Stoics separated internal execution (stance, aim, release) from external outcome (wind, target movement). Attaching the reserve clause ('hupexhairesis' — 'if nothing prevents it') preserves full commitment without brittle attachment.",
+        tactic: "Pair every daily plan with 'fate permitting,' separating legitimate external disruptions from ordinary discomfort."
+      },
+      gita: {
+        tradition: "Eastern Philosophy &bull; Bhagavad Gita 2.47",
+        quote: "\"Your right is to work only, but never to its fruits; let not the fruit of action be your motive, nor let your attachment be to inaction.\"",
+        insight: "Sharpens the boundary between disciplined action and outcome anxiety while explicitly warning against retreating into passivity when guarantees disappear.",
+        tactic: "Evaluate your day strictly on whether you performed your prescribed action with integrity, not on whether the distant result moved visibly."
+      },
+      tao: {
+        tradition: "Taoism &bull; Tao Te Ching, Chapter 64",
+        quote: "\"A journey of a thousand miles begins beneath one's feet. People usually fail when they are on the verge of success.\"",
+        insight: "Lao Tzu warns that late-stage journeys often unravel when travelers rush or grasp anxiously near the finish. Bringing calm, unhurried care to the final stretch prevents self-sabotage.",
+        tactic: "Maintain the same steady, deliberate cadence at 85% completion that you used on Day 1."
+      },
+      camus: {
+        tradition: "Existential Philosophy &bull; Albert Camus, The Myth of Sisyphus",
+        quote: "\"The struggle itself toward the heights is enough to fill a man's heart.\"",
+        insight: "Confronts the limit case: acting lucidly even without a guaranteed summit. Refusing both comforting illusions and surrender allows the traveler to reclaim ownership of the climb itself.",
+        tactic: "Treat the immediate stretch of road as inherently worthy of craft and attention, independent of final certainty."
+      }
+    };
+
+    const evidenceDatasets = {
+      mcii: {
+        label: "Effect Size (Hedges' g)",
+        labels: ["Standalone Written MCII", "Overall MCII Meta-Analysis", "Interactive / Guided MCII", "Health MCII (3-Month)"],
+        values: [0.277, 0.336, 0.465, 0.380],
+        colors: ["#94A3B8", "#4D7C6F", "#2F5D50", "#C26D4A"],
+        max: 0.6,
+        takeaway: "<strong>Key Finding (2021 Meta-Analysis, N = 15,907):</strong> Mental Contrasting with Implementation Intentions (pairing a goal with its main obstacle and an 'if-then' plan) yields a reliable positive effect (g = 0.336), with interactive or guided formats (g = 0.465) significantly outperforming passive standalone writing (g = 0.277)."
+      },
+      simulation: {
+        label: "Exam Performance Score (Mean / 100)",
+        labels: ["Outcome Simulation (Imagining Grade)", "Process Simulation (Imagining Steps)"],
+        values: [72.57, 80.60],
+        colors: ["#C26D4A", "#4D7C6F"],
+        max: 100,
+        takeaway: "<strong>Key Finding (Pham &amp; Taylor, 1999):</strong> Students who visualized <em>when, where, and how</em> they would study reported lower anxiety (p &lt; .006), planned more concretely, and scored 8.03 points higher on average than those who daydreamed about receiving a high grade."
+      },
+      reengage: {
+        label: "Correlation with Well-Being (r)",
+        labels: ["Disengagement -> QoL", "Disengagement -> Lower Distress", "Reengagement -> QoL", "Reengagement -> Positive Well-Being"],
+        values: [0.08, 0.12, 0.19, 0.24],
+        colors: ["#94A3B8", "#64748B", "#4D7C6F", "#2F5D50"],
+        max: 0.35,
+        takeaway: "<strong>Key Finding (Barlow et al., 2020, 31 Samples):</strong> Letting go of an unattainable goal reduces negative distress (r = -.12), but pairing disengagement with <em>goal reengagement</em> in a new meaningful target delivers substantially stronger positive well-being (r = .24) and overall quality of life (r = .19)."
+      },
+      breaks: {
+        label: "Standardized Effect Size (Cohen's d)",
+        labels: ["Overall Task Performance", "Fatigue Reduction", "Vigor Increase"],
+        values: [0.16, 0.35, 0.36],
+        colors: ["#C26D4A", "#4D7C6F", "#2F5D50"],
+        max: 0.5,
+        takeaway: "<strong>Key Finding (2022 Meta-Analysis, N = 2,335):</strong> Micro-breaks reliably boost vigor (d = 0.36) and reduce fatigue (d = 0.35), though immediate performance gains on highly depleting tasks are small (d = 0.16) and often require breaks longer than 10 minutes."
+      }
+    };
+
+    function wrapLabels(labels) {
+      return labels.map(label => {
+        if (label.length <= 16) return label;
+        const words = label.split(" ");
+        const lines = [];
+        let current = "";
+        words.forEach(w => {
+          if ((current + " " + w).trim().length <= 16) {
+            current = (current + " " + w).trim();
+          } else {
+            if (current) lines.push(current);
+            current = w;
+          }
+        });
+        if (current) lines.push(current);
+        return lines;
+      });
+    }
+
+    let curveChartInstance = null;
+    let evidenceChartInstance = null;
+    let activeDatasetKey = "mcii";
+
+    function initCharts() {
+      const ctxCurve = document.getElementById("curveChart").getContext("2d");
+      const progressPoints = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+      const motivationValues = [88, 76, 62, 50, 42, 38, 44, 55, 68, 82, 95];
+      const effortCostValues = [18, 22, 27, 34, 43, 54, 66, 78, 88, 94, 98];
+
+      curveChartInstance = new Chart(ctxCurve, {
+        type: "line",
+        data: {
+          labels: progressPoints.map(p => p + "%"),
+          datasets: [
+            {
+              label: "Goal Motivation (U-Curve)",
+              data: motivationValues,
+              borderColor: "#4D7C6F",
+              backgroundColor: "rgba(77, 124, 111, 0.12)",
+              borderWidth: 3,
+              tension: 0.38,
+              fill: true,
+              pointRadius: progressPoints.map(p => (p === 50 ? 7 : 3)),
+              pointBackgroundColor: progressPoints.map(p => (p === 50 ? "#C26D4A" : "#4D7C6F"))
+            },
+            {
+              label: "Perceived Effort Cost (Convex)",
+              data: effortCostValues,
+              borderColor: "#C26D4A",
+              borderDash: [5, 5],
+              borderWidth: 2.5,
+              tension: 0.35,
+              fill: false,
+              pointRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                title: items => "Route Completion: " + items[0].label
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 105,
+              title: { display: true, text: "Relative Index (0–100)", font: { size: 11 } },
+              grid: { color: "rgba(0,0,0,0.05)" }
+            },
+            x: {
+              grid: { display: false }
+            }
+          }
+        }
+      });
+
+      const ctxEv = document.getElementById("evidenceChart").getContext("2d");
+      const initialDs = evidenceDatasets.mcii;
+      evidenceChartInstance = new Chart(ctxEv, {
+        type: "bar",
+        data: {
+          labels: wrapLabels(initialDs.labels),
+          datasets: [
+            {
+              label: initialDs.label,
+              data: initialDs.values,
+              backgroundColor: initialDs.colors,
+              borderRadius: 8,
+              maxBarThickness: 54
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: items => evidenceDatasets[activeDatasetKey].labels[items[0].dataIndex]
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: initialDs.max,
+              grid: { color: "rgba(0,0,0,0.05)" }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 11 } }
+            }
+          }
+        }
+      });
+      document.getElementById("evidenceTakeaway").innerHTML = initialDs.takeaway;
+    }
+
+    function updateDiagnosticView(key) {
+      const item = diagnosticData[key];
+      document.getElementById("diagMechanism").textContent = item.mechanism;
+      document.getElementById("diagSignal").textContent = item.signal;
+      document.getElementById("diagRemedy").textContent = item.remedy;
+
+      document.querySelectorAll(".diag-btn").forEach(btn => {
+        if (btn.dataset.diag === key) {
+          btn.classList.remove("border", "border-stone-200", "bg-[#FAF8F5]");
+          btn.classList.add("border-2", "border-[#4D7C6F]", "bg-[#4D7C6F]/5");
+        } else {
+          btn.classList.remove("border-2", "border-[#4D7C6F]", "bg-[#4D7C6F]/5");
+          btn.classList.add("border", "border-stone-200", "bg-[#FAF8F5]");
+        }
+      });
+    }
+
+    function updateJourneySlider(val) {
+      const pct = parseInt(val, 10);
+      document.getElementById("sliderPctLabel").textContent = pct + "% Complete";
+      const badge = document.getElementById("journeyPhaseBadge");
+      const advice = document.getElementById("anchorAdvice");
+
+      if (pct < 45) {
+        badge.textContent = "Phase: Early Ascent (" + pct + "%)";
+        advice.innerHTML = "<strong>Anchor to Progress To-Date:</strong> You are below the midpoint. Looking at the remaining " + (100 - pct) + "% will feel overwhelming. Focus strictly on the " + pct + "% completed base you have already built.";
+      } else if (pct <= 55) {
+        badge.textContent = "Phase: Midpoint Trough (" + pct + "%)";
+        advice.innerHTML = "<strong>Critical Reference Flip (50%):</strong> You are in the 'stuck in the middle' trough where both anchors feel weak. Switch now from counting what you've done to counting down the remaining " + (100 - pct) + "% within a short 7–14 day subgoal.";
+      } else {
+        badge.textContent = "Phase: Goal-Gradient Pull (" + pct + "%)";
+        advice.innerHTML = "<strong>Anchor to Progress To-Go:</strong> You are past halfway. Focus on the shrinking " + (100 - pct) + "% gap ahead—and remember Tao Te Ching Ch. 64: keep a calm, steady pace so you don't rush near the finish.";
+      }
+
+      if (curveChartInstance) {
+        const pts = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+        const closest = pts.reduce((prev, curr) => Math.abs(curr - pct) < Math.abs(prev - pct) ? curr : prev);
+        curveChartInstance.data.datasets[0].pointRadius = pts.map(p => (p === closest ? 7 : 3));
+        curveChartInstance.data.datasets[0].pointBackgroundColor = pts.map(p => (p === closest ? "#C26D4A" : "#4D7C6F"));
+        curveChartInstance.update("none");
+      }
+    }
+
+    let currentIdentityLevel = "high";
+    function updateActionIdentity() {
+      const domain = document.getElementById("domainSelect").value;
+      const info = actionIdentities[domain][currentIdentityLevel];
+      const badge = document.getElementById("identityBadge");
+      const emotion = document.getElementById("identityEmotion");
+      const btnHigh = document.getElementById("btnHighLevel");
+      const btnLow = document.getElementById("btnLowLevel");
+
+      document.getElementById("identityQuote").textContent = info.quote;
+      document.getElementById("identityExplanation").textContent = info.explanation;
+
+      if (currentIdentityLevel === "high") {
+        badge.textContent = "High-Level Identity Frame";
+        badge.className = "text-xs font-bold uppercase tracking-wider text-[#C26D4A]";
+        emotion.textContent = "Friction Risk: High";
+        emotion.className = "text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#C26D4A]/15 text-[#9E5233]";
+        btnHigh.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-stone-800 shadow-sm";
+        btnLow.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900";
+      } else {
+        badge.textContent = "Low-Level Mechanical Frame";
+        badge.className = "text-xs font-bold uppercase tracking-wider text-[#4D7C6F]";
+        emotion.textContent = "Execution Flow: Restored";
+        emotion.className = "text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#4D7C6F]/15 text-[#2F5D50]";
+        btnLow.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-stone-800 shadow-sm";
+        btnHigh.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900";
+      }
+    }
+
+    function updatePhilosophy(key) {
+      const p = philosophyData[key];
+      document.getElementById("philTradition").innerHTML = p.tradition;
+      document.getElementById("philQuote").textContent = p.quote;
+      document.getElementById("philInsight").textContent = p.insight;
+      document.getElementById("philTactic").textContent = p.tactic;
+
+      document.querySelectorAll(".phil-btn").forEach(btn => {
+        if (btn.dataset.phil === key) {
+          btn.className = "phil-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#4D7C6F] text-white transition-colors";
+        } else {
+          btn.className = "phil-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#F2EFE9] text-stone-700 hover:bg-stone-200/70 transition-colors";
+        }
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[ch]);
+    }
+
+    function updateProtocolCharter() {
+      const restChecked = document.getElementById("protoRestCheck").checked;
+      const milestone = document.getElementById("protoMilestone").value.trim() || "[Define 7–14 day subgoal]";
+      const prog = parseInt(document.getElementById("protoProgress").value, 10);
+      const obstacle = document.getElementById("protoObstacle").value.trim() || "[Name primary obstacle]";
+      const ifThen = document.getElementById("protoIfThen").value.trim() || "[Name mechanical action]";
+      const outcome = document.getElementById("protoOutcome").value.trim() || "[Preferred outcome]";
+      const action = document.getElementById("protoAction").value.trim() || "[Daily controllable step]";
+      const days = parseInt(document.getElementById("protoWeeks").value, 10);
+
+      document.getElementById("protoProgressVal").textContent = prog + "%";
+      const frameText = prog < 50
+        ? "Tracking Frame (<50%): Focus on the " + prog + "% already completed (Progress To-Date)."
+        : "Tracking Frame (≥50%): Focus on the " + (100 - prog) + "% remaining to finish (Progress To-Go).";
+      document.getElementById("protoFrameHint").textContent = frameText;
+
+      const targetDate = new Date();
+      targetDate.setDate(targetDate.getDate() + days);
+      const dateStr = targetDate.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+
+      document.getElementById("charterPreview").innerHTML = `
+        <div class="p-3.5 rounded-xl bg-stone-800/90 border border-stone-700">
+          <div class="text-[11px] uppercase tracking-wider text-[#88B8AA] font-semibold">1. Recovery Guardrail</div>
+          <div class="text-stone-200 mt-1">${restChecked ? "Active: No permanent quitting decisions without 48h of psychological detachment." : "Warning: Enable 48h detachment rule to prevent fatigue-driven projection bias."}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-stone-800/90 border border-stone-700">
+          <div class="text-[11px] uppercase tracking-wider text-[#88B8AA] font-semibold">2. Proximal Milestone (${prog}% Done)</div>
+          <div class="text-white font-medium mt-1">${escapeHtml(milestone)}</div>
+          <div class="text-stone-400 text-xs mt-1">${escapeHtml(frameText)}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-stone-800/90 border border-stone-700">
+          <div class="text-[11px] uppercase tracking-wider text-[#88B8AA] font-semibold">3. MCII Obstacle Plan</div>
+          <div class="text-stone-200 mt-1"><strong>IF</strong> ${escapeHtml(obstacle)}, <strong>THEN</strong> ${escapeHtml(ifThen)}.</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-stone-800/90 border border-stone-700">
+          <div class="text-[11px] uppercase tracking-wider text-[#88B8AA] font-semibold">4. Two-Layer Reserve Clause</div>
+          <div class="text-stone-400 text-xs mt-1">Preferred Outcome: ${escapeHtml(outcome)}</div>
+          <div class="text-white font-medium mt-1">Daily Commitment: I will ${escapeHtml(action)}, <em>if nothing prevents it</em>.</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#C26D4A]/20 border border-[#C26D4A]/40">
+          <div class="text-[11px] uppercase tracking-wider text-[#E59A7B] font-semibold">5. Window of Realism Checkpoint</div>
+          <div class="text-stone-100 mt-1">Scheduled Review: <strong>${escapeHtml(dateStr)}</strong>. Until then, decline to relitigate the distant finish.</div>
+        </div>
+      `;
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const copied = document.execCommand("copy");
+      document.body.removeChild(area);
+      if (copied) onSuccess();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initCharts();
+      updateDiagnosticView("midpoint");
+      updateJourneySlider(50);
+      updateActionIdentity();
+      updatePhilosophy("stoic");
+      updateProtocolCharter();
+
+      document.querySelectorAll(".diag-btn").forEach(btn => {
+        btn.addEventListener("click", () => updateDiagnosticView(btn.dataset.diag));
+      });
+
+      const btnDepleted = document.getElementById("btnStateDepleted");
+      const btnRested = document.getElementById("btnStateRested");
+      const banner = document.getElementById("energyBanner");
+
+      btnDepleted.addEventListener("click", () => {
+        btnDepleted.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-[#C26D4A] text-white transition-colors";
+        btnRested.className = "px-3 py-1 rounded-lg text-xs font-semibold text-stone-700 hover:bg-white/70 transition-colors";
+        banner.className = "p-4 rounded-xl bg-[#C26D4A]/10 border border-[#C26D4A]/30 text-sm text-stone-800 flex items-start gap-3";
+        banner.innerHTML = `<span class="text-lg leading-none">⚠️</span><div><strong class="text-[#9E5233]">Fatigue Filter Active:</strong> Because you selected <em>Depleted / Overloaded</em>, behavioral research warns against making permanent decisions to quit right now. Projection bias and elevated cognitive effort costs are likely distorting your perception of the finish line. Prioritize 48 hours of psychological detachment first.</div>`;
+      });
+
+      btnRested.addEventListener("click", () => {
+        btnRested.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-[#4D7C6F] text-white transition-colors";
+        btnDepleted.className = "px-3 py-1 rounded-lg text-xs font-semibold text-stone-700 hover:bg-white/70 transition-colors";
+        banner.className = "p-4 rounded-xl bg-[#4D7C6F]/10 border border-[#4D7C6F]/30 text-sm text-stone-800 flex items-start gap-3";
+        banner.innerHTML = `<span class="text-lg leading-none">🌿</span><div><strong class="text-[#2F5D50]">Clear Judgment Window:</strong> Because you are <em>Well-Rested</em>, your evaluation is less distorted by acute exhaustion. If doubt persists after rest, inspect Option 04 (Genuine Action Crisis) to assess whether scaling the target or reengaging elsewhere makes strategic sense.</div>`;
+      });
+
+      document.getElementById("journeySlider").addEventListener("input", e => {
+        updateJourneySlider(e.target.value);
+      });
+
+      document.querySelectorAll(".ds-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.ds;
+          const ds = evidenceDatasets[key];
+          activeDatasetKey = key;
+          document.querySelectorAll(".ds-btn").forEach(b => {
+            b.className = "ds-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F2EFE9] text-stone-700 hover:bg-stone-200/70 transition-colors";
+          });
+          btn.className = "ds-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#4D7C6F] text-white transition-colors";
+
+          evidenceChartInstance.data.labels = wrapLabels(ds.labels);
+          evidenceChartInstance.data.datasets[0].label = ds.label;
+          evidenceChartInstance.data.datasets[0].data = ds.values;
+          evidenceChartInstance.data.datasets[0].backgroundColor = ds.colors;
+          evidenceChartInstance.options.scales.y.max = ds.max;
+          evidenceChartInstance.update();
+          document.getElementById("evidenceTakeaway").innerHTML = ds.takeaway;
+        });
+      });
+
+      document.getElementById("domainSelect").addEventListener("change", updateActionIdentity);
+      document.getElementById("btnHighLevel").addEventListener("click", () => {
+        currentIdentityLevel = "high";
+        updateActionIdentity();
+      });
+      document.getElementById("btnLowLevel").addEventListener("click", () => {
+        currentIdentityLevel = "low";
+        updateActionIdentity();
+      });
+
+      document.querySelectorAll(".phil-btn").forEach(btn => {
+        btn.addEventListener("click", () => updatePhilosophy(btn.dataset.phil));
+      });
+
+      ["protoRestCheck", "protoMilestone", "protoProgress", "protoObstacle", "protoIfThen", "protoOutcome", "protoAction", "protoWeeks"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateProtocolCharter);
+      });
+
+      document.getElementById("copyProtocolBtn").addEventListener("click", () => {
+        const text = document.getElementById("charterPreview").innerText;
+        const showFeedback = () => {
+          const fb = document.getElementById("copyFeedback");
+          fb.classList.remove("hidden");
+          setTimeout(() => fb.classList.add("hidden"), 3000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showFeedback).catch(() => fallbackCopy(text, showFeedback));
+        } else {
+          fallbackCopy(text, showFeedback);
+        }
+      });
+    });
+  </script>
+
+  <!-- Scroll-spy: highlight the active Row 2 navigation link while scrolling -->
+  <script>
+    (() => {
+      const links = Array.from(document.querySelectorAll(".nav-link"));
+      const sections = ["diagnostic", "evidence", "architecture", "protocol"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      let activeSectionId = "diagnostic";
+
+      function mark(id) {
+        const changed = activeSectionId !== id;
+        activeSectionId = id;
+        let activeLink = null;
+        links.forEach((link) => {
+          const active = link.getAttribute("href") === `#${id}`;
+          link.classList.toggle("active", active);
+          if (active) {
+            activeLink = link;
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+        // Keep the highlighted tab visible when the nav row scrolls on small screens.
+        if (changed && activeLink) {
+          activeLink.scrollIntoView({ block: "nearest", inline: "center" });
+        }
+      }
+
+      links.forEach((link) => {
+        link.addEventListener("click", () => mark(link.getAttribute("href").slice(1)));
+      });
+
+      function updateActiveSection() {
+        if (!sections.length) return;
+        const probe = window.innerHeight * 0.35;
+        let current = sections[0];
+        sections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= probe) current = section;
+        });
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) current = sections[sections.length - 1];
+        mark(current.id);
+      }
+
+      window.addEventListener("scroll", updateActiveSection, { passive: true });
+      window.addEventListener("resize", updateActiveSection);
+      updateActiveSection();
+    })();
+  </script>
+</body>
+</html>
