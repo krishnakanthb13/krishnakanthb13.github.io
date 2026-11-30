@@ -333,6 +333,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Paradox of Divided Focus](./paradox_of_divided_focus/)
+**The Dual-Task Paradox: Gridlock or Breakthrough** — why dividing attention often produces nothing through switch costs, attention residue, coordination overhead and emotional avoidance, yet performance follows an inverted-U curve: 2–3 projects can smooth bursty work, deliberate alternation breaks cognitive fixation, and low-load incubation can lift creative output. Weighs the lab-versus-everyday media-multitasking gap, the misquoted "23-minute" refocus myth, and the structural conditions that separate failure from leverage.
+
+- 📝 [The Full Report](./paradox_of_divided_focus/readme.md) — the long-form essay with 60 cited sources. (`readme.md`)
+- 🧠 [Interactive Infographic](./paradox_of_divided_focus/index.html) — the complete warm alabaster & deep teal research explorer: four-regime selector, project-concurrency slider with inverted-U and value-adding-time charts, disruption/incubation/media-gap chart switcher, negative-vs-beneficial mechanism tabs with a ready-to-resume offloader, and a four-factor failure-vs-breakthrough diagnostic with five guardrails. (`index.html`)
+
+---
+
 ### 📁 [Receiving Paradox](./receiving_paradox/)
 **The Caregiver's Dilemma** — why those who dedicate their lives to caring for others experience profound distress, guilt, and counter-dependent resistance when care is reciprocated—a pattern spanning personal intimacy and professional leadership, driving chronic over-functioning, micromanagement, and systemic burnout. Synthesizes attachment theory (Bowlby), Bowen family systems theory, and Schema Therapy (Young).
 

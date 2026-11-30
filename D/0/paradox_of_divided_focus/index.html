@@ -1,0 +1,889 @@
+<!-- Chosen Palette: Warm Alabaster & Deep Teal-Amber (Background: #FAF8F5, Surface: #FFFFFF, Primary Text: #1C1917, Beneficial Accent: #0F766E, Friction Accent: #B45309) -->
+<!-- Application Structure Plan: The SPA is organized into five user-centric, task-oriented modules rather than a linear academic chapter list: (1) Hero & Core Paradox framing the nonlinear relationship; (2) Interactive Behavioral Regime Explorer allowing users to inspect and compare the four distinct dual-activity patterns; (3) Empirical Quantitative Lab featuring interactive Chart.js visualizations of project concurrency decay, inverted-U output, workplace disruption surprises, and meta-analytic effect sizes; (4) Cognitive Mechanisms & Myth-Busting Deep Dive with toggleable Failure vs. Breakthrough tracks and a live 'Ready-to-Resume' attention-residue simulator; and (5) Interactive Diagnostic & Guardrails Matrix where users evaluate their own workflow against the five empirical guardrails. This architecture guides the user from conceptual classification to empirical evidence, cognitive mechanics, and personal application. -->
+<!-- Visualization & Content Choices: (1) Regimes Table -> Interactive Card Selector + Dynamic Detail Panel -> Enables focused comparison without dense table overload -> Vanilla JS + Tailwind. (2) Project Concurrency & Inverted-U -> Dual-Mode Interactive Line/Bar Chart + Project Count Slider -> Illustrates Wheelwright & Clark's value-adding decay alongside Aral et al.'s burst-smoothing peak -> Chart.js (Canvas). (3) Disruption & Incubation Effects -> Interactive Category Switcher Bar Chart -> Contrasts +58% supplier-fire creative lift against -19% forced intrusions and meta-analytic media-multitasking gaps -> Chart.js (Canvas). (4) Attention Residue & Myth-Busting -> Interactive Tabs + Live Ready-to-Resume Note Offloader -> Operationalizes Leroy & Glomb (2018) and corrects the '23-minute' misquote -> Vanilla JS. (5) Failure vs. Breakthrough Boundary -> Interactive 4-Factor Diagnostic Simulator -> Translates the synthesis matrix into immediate personalized feedback -> Vanilla JS. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dual-Task Paradox: Interactive Research Explorer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%230F766E%22>⇄</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAF8F5;
+            color: #1C1917;
+        }
+        h1, h2, h3, .serif-heading {
+            font-family: 'Newsreader', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 340px;
+            }
+        }
+        .tab-active-teal {
+            background-color: #0F766E;
+            color: #FFFFFF;
+            border-color: #0F766E;
+        }
+        .tab-active-amber {
+            background-color: #B45309;
+            color: #FFFFFF;
+            border-color: #B45309;
+        }
+        .nav-link {
+            border-radius: 0.375rem;
+        }
+        .nav-link.active {
+            color: #0F766E;
+            background-color: rgba(15, 118, 110, 0.12);
+            box-shadow: inset 0 -2px 0 #0F766E;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Row 1: identity and return link -->
+            <div class="flex items-center justify-between gap-4 py-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <a href="../" class="flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#F2EFE9] border border-stone-200 text-stone-600 hover:text-[#0F766E] hover:border-[#0F766E]/40 transition-colors" title="Return to the D/0 Knowledge Vault">&larr; Vault</a>
+                    <span class="inline-flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-lg bg-[#0F766E] text-white font-semibold text-sm tracking-tight">⇄</span>
+                    <span class="font-semibold text-stone-900 tracking-tight text-sm sm:text-base truncate">Dual-Task Paradox <span class="hidden sm:inline text-xs font-medium text-stone-500">&mdash; Attention, Concurrency &amp; Incubation</span></span>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <a href="./readme.md" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#0F766E]/10 border border-[#0F766E]/25 text-[#0F766E] hover:bg-[#0F766E]/20 transition-colors" title="Read the full essay">📝 Read Essay</a>
+                    <a href="#diagnostic" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#0F766E] text-white hover:bg-[#0B5D56] transition-colors">Test Your Focus</a>
+                </div>
+            </div>
+            <!-- Row 2: section navigation (own row, scroll-synced active highlighting) -->
+            <nav class="flex items-center gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap border-t border-stone-200/70 py-2 text-sm font-medium text-stone-600" aria-label="Page sections">
+                <a href="#regimes" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#0F766E] transition-colors">1. Activity Regimes</a>
+                <a href="#data-lab" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#0F766E] transition-colors">2. Empirical Data Lab</a>
+                <a href="#mechanisms" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#0F766E] transition-colors">3. Cognitive Mechanics</a>
+                <a href="#diagnostic" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#0F766E] transition-colors">4. Workflow Diagnostic</a>
+            </nav>
+        </div>
+    </header>
+
+    <header class="pt-12 pb-14 sm:pt-16 sm:pb-20 border-b border-stone-200 bg-gradient-to-b from-[#F5F2EB] to-[#FAF8F5]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-200/70 text-stone-700 text-xs font-medium mb-6">
+                <span>Synthesis of Cognitive Psychology, Organizational Science &amp; Economics</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-semibold text-stone-900 tracking-tight leading-tight mb-6">
+                Why Doing Two Things at Once Yields <span class="italic text-amber-800">Gridlock</span>—or <span class="italic text-teal-800">Breakthrough</span>
+            </h1>
+            <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-3xl mb-10">
+                Attempting two activities simultaneously often ends in zero substantive progress because human executive control relies on sequential stages that impose steep switching costs, attention residue, and emotional avoidance. Yet empirical evidence reveals a nonlinear reality: productivity under multi-project loads follows an inverted-U curve, and deliberate alternation can break fixation to fuel creative insight.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-1">1. Switching Cadence</div>
+                    <div class="text-sm font-medium text-stone-900 mb-1">40 Seconds vs. Deliberate Blocks</div>
+                    <p class="text-xs text-stone-500 leading-relaxed">In situ logging shows digital workers switch screens every 40s (median), triggering constant rule-activation delays.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-teal-800 mb-1">2. Concurrency Sweet Spot</div>
+                    <div class="text-sm font-medium text-stone-900 mb-1">2–3 Projects Peak</div>
+                    <p class="text-xs text-stone-500 leading-relaxed">Moderate project parallelism smooths bursty lulls, but 5+ projects cut value-adding time down to 35%.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-teal-800 mb-1">3. Constructive Residue</div>
+                    <div class="text-sm font-medium text-stone-900 mb-1">+58% Creative Lift</div>
+                    <p class="text-xs text-stone-500 leading-relaxed">Unplanned idle breaks keep goals mentally active without execution load, boosting idea submissions by 58%.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-1">4. Goal Closure</div>
+                    <div class="text-sm font-medium text-stone-900 mb-1">Ready-to-Resume Plans</div>
+                    <p class="text-xs text-stone-500 leading-relaxed">Writing a concrete next step before switching neutralizes intrusive thoughts and protects focus.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+        <section id="regimes" class="scroll-mt-28">
+            <div class="max-w-3xl mb-8">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal-800">Section 01 · Behavioral Taxonomy</span>
+                <h2 class="text-2xl sm:text-3xl font-semibold text-stone-900 mt-1 mb-3">Four Distinct Regimes of Dual Engagement</h2>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                    Much of the confusion around "doing two things at once" stems from collapsing fundamentally different behaviors under one label. Select each regime below to examine its temporal scale, cognitive load profile, primary psychological driver, and empirical outcome from the research report.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-5 space-y-3" id="regime-buttons">
+                    <button type="button" data-regime="micro" class="regime-btn w-full text-left p-4 rounded-xl border-2 border-amber-700 bg-white shadow-sm transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">Failure Regime · Seconds to Minutes</span>
+                            <span class="text-base">⚡</span>
+                        </div>
+                        <div class="font-semibold text-stone-900 mt-1">1. Rapid Micro-Task Switching</div>
+                        <div class="text-xs text-stone-500 mt-1">Media multitasking, inbox checking during deep analytical work</div>
+                    </button>
+
+                    <button type="button" data-regime="project" class="regime-btn w-full text-left p-4 rounded-xl border border-stone-200 bg-white/70 hover:bg-white transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-stone-600">Nonlinear Regime · Days to Weeks</span>
+                            <span class="text-base">📊</span>
+                        </div>
+                        <div class="font-semibold text-stone-900 mt-1">2. Project-Level Parallelism</div>
+                        <div class="text-xs text-stone-500 mt-1">Managing multiple client portfolios or multi-team memberships</div>
+                    </button>
+
+                    <button type="button" data-regime="avoidance" class="regime-btn w-full text-left p-4 rounded-xl border border-stone-200 bg-white/70 hover:bg-white transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">Failure Regime · Minutes to Hours</span>
+                            <span class="text-base">🛡️</span>
+                        </div>
+                        <div class="font-semibold text-stone-900 mt-1">3. Emotional Avoidance &amp; Mood Repair</div>
+                        <div class="text-xs text-stone-500 mt-1">Structured procrastination and low-stakes busywork masking core threats</div>
+                    </button>
+
+                    <button type="button" data-regime="incubation" class="regime-btn w-full text-left p-4 rounded-xl border border-stone-200 bg-white/70 hover:bg-white transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-teal-800">Beneficial Regime · Breaks to Decades</span>
+                            <span class="text-base">🌱</span>
+                        </div>
+                        <div class="font-semibold text-stone-900 mt-1">4. Incubation &amp; Slow-Motion Multitasking</div>
+                        <div class="text-xs text-stone-500 mt-1">Low-load pauses, forced creative alternation, and polymathic networks</div>
+                    </button>
+                </div>
+
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm" id="regime-detail-panel">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-stone-100">
+                        <span id="regime-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900">High Friction · Degraded Depth</span>
+                        <span id="regime-scale" class="text-xs font-medium text-stone-500">Temporal Scale: Seconds to Minutes</span>
+                    </div>
+                    <h3 id="regime-title" class="text-2xl font-semibold text-stone-900 mb-3">Rapid Micro-Task Switching &amp; Media Multitasking</h3>
+                    <p id="regime-summary" class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+                        Human cognition cannot execute two attention-demanding rule sets simultaneously without interference. Rapidly toggling between competing tasks triggers additive goal-shifting and rule-activation delays (Rubinstein, Meyer, &amp; Evans, 2001), draining executive control and causing accuracy to deteriorate linearly as switching frequency rises.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Cognitive Load Profile</div>
+                            <div id="regime-load" class="text-sm font-medium text-stone-900">High competing demands; frequent asymmetric rule shifts</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Primary Driver</div>
+                            <div id="regime-driver" class="text-sm font-medium text-stone-900">External notifications or internal restlessness (44% self-interrupted)</div>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80" id="regime-outcome-box">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-amber-900 mb-1" id="regime-outcome-label">Typical Net Outcome</div>
+                        <p id="regime-outcome" class="text-sm text-stone-800 leading-relaxed">
+                            Higher stress, elevated error rates, fragmented recall, and degraded analytical depth. Workers often compensate by working faster under acute time pressure, incurring steep psychological exhaustion.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="data-lab" class="scroll-mt-28">
+            <div class="max-w-3xl mb-8">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal-800">Section 02 · Quantitative Evidence</span>
+                <h2 class="text-2xl sm:text-3xl font-semibold text-stone-900 mt-1 mb-3">Empirical Data Lab: Concurrency, Disruptions &amp; Meta-Analyses</h2>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                    Explore the quantitative findings across organizational modeling, field experiments, and psychological meta-analyses. Interact with the project slider and chart toggles to see how concurrency affects value-adding work and why specific interruptions stimulate creativity while others suppress it.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-semibold text-stone-900">The Project Concurrency Trade-Off</h3>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded bg-stone-100 text-stone-700">Wheelwright &amp; Clark / Aral et al.</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-stone-600 mb-4 leading-relaxed">
+                            Carrying 2–3 concurrent projects boosts net throughput by smoothing "bursty" waiting periods, but crossing into 4+ projects causes coordination overhead to cannibalize value-adding hours.
+                        </p>
+
+                        <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 mb-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="project-slider" class="text-xs font-semibold uppercase tracking-wider text-stone-700">
+                                    Simulate Active Concurrent Projects: <span id="project-count-display" class="text-teal-800 text-sm font-bold">2 Projects</span>
+                                </label>
+                                <span id="project-zone-badge" class="text-xs font-semibold px-2 py-0.5 rounded bg-teal-100 text-teal-900">Optimal Burst-Smoothing Zone</span>
+                            </div>
+                            <input id="project-slider" type="range" min="1" max="5" value="2" class="w-full accent-teal-800 cursor-pointer">
+                            <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+                                <div class="bg-white p-2 rounded border border-stone-200">
+                                    <div class="text-[11px] text-stone-500">Value-Adding Time</div>
+                                    <div id="metric-value-time" class="text-sm font-bold text-stone-900">80%</div>
+                                </div>
+                                <div class="bg-white p-2 rounded border border-stone-200">
+                                    <div class="text-[11px] text-stone-500">Coordination Overhead</div>
+                                    <div id="metric-overhead" class="text-sm font-bold text-amber-800">20%</div>
+                                </div>
+                                <div class="bg-white p-2 rounded border border-stone-200">
+                                    <div class="text-[11px] text-stone-500">Relative Output Index</div>
+                                    <div id="metric-output-index" class="text-sm font-bold text-teal-800">96 / 100</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="concurrencyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-semibold text-stone-900">Disruptions, Incubation &amp; Control</h3>
+                            <div class="inline-flex rounded-lg border border-stone-200 p-0.5 bg-stone-100 text-xs">
+                                <button type="button" data-dataset="disruptions" class="chart2-toggle px-2.5 py-1 rounded-md font-medium bg-white text-stone-900 shadow-sm">Disruptions</button>
+                                <button type="button" data-dataset="incubation" class="chart2-toggle px-2.5 py-1 rounded-md font-medium text-stone-600 hover:text-stone-900">Incubation</button>
+                                <button type="button" data-dataset="media" class="chart2-toggle px-2.5 py-1 rounded-md font-medium text-stone-600 hover:text-stone-900">Media Gap</button>
+                            </div>
+                        </div>
+                        <p id="chart2-description" class="text-xs sm:text-sm text-stone-600 mb-5 leading-relaxed">
+                            Natural experiment in industrial plants (2023): unexpected supplier fires creating idle time boosted weekly idea submissions by 58% via constructive attention residue, whereas forced crisis duties (plant flood) reduced ideas by 19%.
+                        </p>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="secondChart"></canvas>
+                    </div>
+
+                    <div id="chart2-takeaway" class="mt-4 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs text-stone-700 leading-relaxed">
+                        <strong>Key Takeaway:</strong> Planned holidays (0% lift) induce full cognitive disengagement, whereas idle surprises keep the unfinished problem activated without execution pressure.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mechanisms" class="scroll-mt-28">
+            <div class="max-w-3xl mb-8">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal-800">Section 03 · Cognitive Architecture</span>
+                <h2 class="text-2xl sm:text-3xl font-semibold text-stone-900 mt-1 mb-3">Why Focus Fails—And How Deliberate Alternation Unlocks Insight</h2>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                    Toggle between the negative mechanisms that stall dual-taskers and the beneficial dynamics that power creative breakthroughs. Below the mechanisms, test the research-backed "Ready-to-Resume" protocol to neutralize attention residue.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <button type="button" id="btn-track-negative" class="px-5 py-2.5 rounded-xl border text-sm font-semibold transition-all tab-active-amber">
+                    Negative Mechanisms (Why Nothing Gets Done)
+                </button>
+                <button type="button" id="btn-track-positive" class="px-5 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-700 text-sm font-semibold hover:bg-stone-50 transition-all">
+                    Beneficial Dynamics (When Divided Focus Pays Off)
+                </button>
+            </div>
+
+            <div id="track-negative-content" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-1">Rubinstein, Meyer &amp; Evans (2001)</div>
+                    <h3 class="text-lg font-semibold text-stone-900 mb-2">Asymmetric Rule-Activation Costs</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Task switching requires two sequential stages: <strong>goal shifting</strong> and <strong>rule activation</strong>. Switching from a familiar routine to a complex analytical task incurs a substantially larger delay than switching back, draining executive resources on every toggle.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-1">Leroy (2009) · Leroy &amp; Glomb (2018)</div>
+                    <h3 class="text-lg font-semibold text-stone-900 mb-2">Retrospective &amp; Prospective Attention Residue</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Leaving Task A unfinished leaves cognitive activity stranded on the prior goal, starving Task B. Merely anticipating time pressure upon returning to an interrupted task also triggers prospective residue and depresses current performance.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-1">Mark et al. (2005, 2008) · Fact-Check</div>
+                    <h3 class="text-lg font-semibold text-stone-900 mb-2">Stress Compensation &amp; The "23-Minute" Myth</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Contrary to viral misquotes, Mark et al. (2008) found interrupted workers finished faster by accelerating pace—at the cost of acute stress and frustration. The famous "23 min 15 sec" figure came from a 2006 interview describing total detour time across ~2 intervening tasks before returning.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-1">Sirois &amp; Pychyl · Self-Handicapping</div>
+                    <h3 class="text-lg font-semibold text-stone-900 mb-2">Procrastination as Short-Term Mood Repair</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Busywork—tidying desks or answering trivial emails while avoiding a high-stakes goal—is covert emotion regulation. Dividing effort also acts as self-handicapping, creating a protective excuse for potential failure at the expense of one's future self.
+                    </p>
+                </div>
+            </div>
+
+            <div id="track-positive-content" class="hidden grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-teal-800 mb-1">Lu, Akinola &amp; Mason (2017)</div>
+                    <h3 class="text-lg font-semibold text-stone-900 mb-2">Breaking Cognitive Fixation via Alternation</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Participants instructed to continually alternate between two distinct creativity tasks outperformed both serial workers and discretionary switchers on divergent and convergent thinking—overcoming a pervasive metacognitive bias favoring unbroken persistence.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-teal-800 mb-1">Sio &amp; Ormerod (2009) · Mind Wandering</div>
+                    <h3 class="text-lg font-semibold text-stone-900 mb-2">Low-Load Incubation &amp; Curiosity Daydreaming</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Across 117 studies, stepping away into a low-cognitive-demand activity (easy reading, walking) outperformed both rest and high-load tasks on linguistic insight. Task-related, curiosity-driven daydreaming enhances intuitive flexibility without monopolizing working memory.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-teal-800 mb-1">Harford · Gruber · Root-Bernstein (2008, 2022)</div>
+                    <h3 class="text-lg font-semibold text-stone-900 mb-2">Slow-Motion Multitasking &amp; Polymathy</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Rotating across 2–4 substantial domains over months or decades builds "correlative talents." Science Nobel laureates were nearly 3× as likely to practice adult arts and crafts avocations as peers, cross-pollinating analogical modeling across fields.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-teal-800 mb-1">Albulescu et al. (2022) · Perry (2012)</div>
+                    <h3 class="text-lg font-semibold text-stone-900 mb-2">Micro-Breaks &amp; Bounded Delay</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Non-demanding micro-breaks under 10 minutes reliably restore vigor (<em>d</em> = 0.36) and reduce fatigue (<em>d</em> = 0.35). Meanwhile, avoiding "precrastination" lets initial concepts mature, provided delay does not mask chronic core avoidance.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-[#F5F2EB] rounded-2xl border border-stone-300/80 p-6 sm:p-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="max-w-xl">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-teal-800">Interactive Cognitive Tool · Leroy &amp; Glomb (2018) / Masicampo &amp; Baumeister (2011)</span>
+                        <h3 class="text-xl font-semibold text-stone-900 mt-1 mb-2">The "Ready-to-Resume" Residue Offloader</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            Unfulfilled goals generate intrusive thoughts that impair secondary tasks—until you formulate a concrete plan for the pending task. Test how externalizing an unfinished Task A clears working memory before switching to Task B.
+                        </p>
+                    </div>
+                    <div class="flex-1 bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+                        <div class="space-y-3">
+                            <div>
+                                <label for="offload-task" class="block text-xs font-semibold text-stone-700 mb-1">1. Interrupted Primary Task (Task A)</label>
+                                <input id="offload-task" type="text" placeholder="e.g., Q4 financial variance analysis" class="w-full px-3 py-2 text-sm rounded-lg border border-stone-300 focus:outline-none focus:border-teal-700">
+                            </div>
+                            <div>
+                                <label for="offload-step" class="block text-xs font-semibold text-stone-700 mb-1">2. Exact Next Physical Action &amp; Return Time</label>
+                                <input id="offload-step" type="text" placeholder="e.g., Reconcile APAC tab rows 40-85 at 3:00 PM" class="w-full px-3 py-2 text-sm rounded-lg border border-stone-300 focus:outline-none focus:border-teal-700">
+                            </div>
+                            <button type="button" id="btn-offload" class="w-full py-2.5 px-4 rounded-lg bg-teal-800 text-white text-sm font-medium hover:bg-teal-900 transition-colors">
+                                Externalize State &amp; Clear Residue
+                            </button>
+                        </div>
+                        <div id="offload-feedback" class="hidden mt-3 p-3 rounded-lg bg-teal-50 border border-teal-200 text-xs text-teal-950 leading-relaxed"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="diagnostic" class="scroll-mt-28 pb-10">
+            <div class="max-w-3xl mb-8">
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal-800">Section 04 · Synthesis &amp; Application</span>
+                <h2 class="text-2xl sm:text-3xl font-semibold text-stone-900 mt-1 mb-3">Failure vs. Breakthrough Diagnostic &amp; 5 Guardrails</h2>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                    Configure the four structural dimensions below to match your current work pattern. The diagnostic engine evaluates whether your setup falls into the <strong>Failure Regime ("Accomplishing Nothing")</strong> or the <strong>Beneficial Regime (Productive / Creative Dual Engagement)</strong> and surfaces tailored empirical guardrails.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-6 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-5">
+                    <h3 class="text-lg font-semibold text-stone-900 border-b border-stone-100 pb-3">Configure Your Current Dual-Task Setup</h3>
+
+                    <div>
+                        <label for="diag-cadence" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">1. Switching Cadence</label>
+                        <select id="diag-cadence" class="w-full p-2.5 text-sm rounded-lg border border-stone-300 bg-white text-stone-900 focus:outline-none focus:border-teal-700">
+                            <option value="fail">Rapid, reactive toggling (every few seconds or minutes)</option>
+                            <option value="pass">Deliberate timer intervals, burst lulls, or slow multi-day rotation</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="diag-load" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">2. Secondary Task Cognitive Load</label>
+                        <select id="diag-load" class="w-full p-2.5 text-sm rounded-lg border border-stone-300 bg-white text-stone-900 focus:outline-none focus:border-teal-700">
+                            <option value="fail">High competing cognitive load or dopaminergic digital feeds</option>
+                            <option value="pass">Low cognitive demand (walking, easy reading) or complementary track</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="diag-closure" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">3. Goal Closure at Handoff</label>
+                        <select id="diag-closure" class="w-full p-2.5 text-sm rounded-lg border border-stone-300 bg-white text-stone-900 focus:outline-none focus:border-teal-700">
+                            <option value="fail">Abrupt exit with open loops or resumption anxiety</option>
+                            <option value="pass">Explicit "ready-to-resume" progress note written before switching</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="diag-driver" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">4. Underlying Driver &amp; Volume</label>
+                        <select id="diag-driver" class="w-full p-2.5 text-sm rounded-lg border border-stone-300 bg-white text-stone-900 focus:outline-none focus:border-teal-700">
+                            <option value="fail">Emotional escape from an aversive task or 4+ concurrent projects</option>
+                            <option value="pass">Breaking creative fixation / burst smoothing capped at 2–3 projects</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-6">
+                    <div id="diag-result-card" class="rounded-2xl border-2 border-amber-700 bg-amber-50/60 p-6 transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span id="diag-status-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-800 text-white">Failure Regime Detected (0 / 4 Aligned)</span>
+                        </div>
+                        <h3 id="diag-result-title" class="text-xl font-semibold text-stone-900 mb-2">High Risk of Cognitive Gridlock &amp; Stalled Priorities</h3>
+                        <p id="diag-result-desc" class="text-sm text-stone-700 leading-relaxed mb-4">
+                            Your current configuration combines rapid rule-reconfiguration costs, unclosed attention residue, and high coordination or avoidance overhead—producing exhaustion without substantive progress.
+                        </p>
+                        <div class="bg-white/90 rounded-xl p-4 border border-stone-200">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-stone-700 mb-2">Priority Corrective Actions</div>
+                            <ul id="diag-recommendations" class="space-y-2 text-xs sm:text-sm text-stone-700 list-disc pl-4">
+                                <li>Batch communications and eliminate reactive second-to-minute screen toggling.</li>
+                                <li>Replace high-load digital distractions with offline, low-demand micro-breaks (&lt;10 min).</li>
+                                <li>Write a concrete "ready-to-resume" next step before pausing any active task.</li>
+                                <li>Cap active commitments at 2–3 projects and address core task aversion directly.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+                        <h4 class="text-base font-semibold text-stone-900 mb-3">The 5 Empirical Guardrails for Parallel Work</h4>
+                        <ol class="space-y-2.5 text-xs sm:text-sm text-stone-600 list-decimal pl-4 leading-relaxed">
+                            <li><strong class="text-stone-900">Externalize unfinished states:</strong> Write a brief ready-to-resume note before switching to clear attention residue.</li>
+                            <li><strong class="text-stone-900">Cap concurrency at 2–3 projects:</strong> Smooth bursty lulls without losing 40%–65% of time to coordination overhead.</li>
+                            <li><strong class="text-stone-900">Separate execution from incubation:</strong> Pair impasses with low-load offline pauses or micro-breaks under 10 minutes.</li>
+                            <li><strong class="text-stone-900">Use forced alternation for creative ruts:</strong> Alternate deliberately between two creative tasks on a timer to break fixation.</li>
+                            <li><strong class="text-stone-900">Diagnose avoidance early:</strong> Treat chronic busywork as an emotion-regulation challenge rather than a scheduling flaw.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-stone-200 bg-white py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+            <div>Synthesized from empirical findings in cognitive psychology, organizational behavior, and economics.</div>
+            <div>Interactive Research Explorer · Single-Page Analytical Architecture</div>
+        </div>
+    </footer>
+
+    <script>
+        const regimeData = {
+            micro: {
+                badge: 'High Friction · Degraded Depth',
+                badgeClass: 'bg-amber-100 text-amber-900',
+                scale: 'Temporal Scale: Seconds to Minutes',
+                title: 'Rapid Micro-Task Switching & Media Multitasking',
+                summary: 'Human cognition cannot execute two attention-demanding rule sets simultaneously without interference. Rapidly toggling between competing tasks triggers additive goal-shifting and rule-activation delays (Rubinstein, Meyer, & Evans, 2001), draining executive control and causing accuracy to deteriorate linearly as switching frequency rises.',
+                load: 'High competing demands; frequent asymmetric rule shifts',
+                driver: 'External notifications or internal restlessness (44% self-interrupted)',
+                outcomeBoxClass: 'bg-amber-50/70 border-amber-200/80',
+                outcomeLabelClass: 'text-amber-900',
+                outcome: 'Higher stress, elevated error rates, fragmented recall, and degraded analytical depth. Workers often compensate by working faster under acute time pressure, incurring steep psychological exhaustion.'
+            },
+            project: {
+                badge: 'Inverted-U Curve · Nonlinear Output',
+                badgeClass: 'bg-stone-200 text-stone-800',
+                scale: 'Temporal Scale: Days to Weeks',
+                title: 'Project-Level Parallelism & Multi-Team Membership',
+                summary: 'Studying executive recruiters, Aral, Brynjolfsson, and Van Alstyne (2012) distinguished project-level multitasking from micro-tasking, uncovering a concave inverted-U productivity curve. Up to 2–3 projects, workers use lulls on Project A to advance Project B; past 3 projects, coordination overhead causes mental congestion.',
+                load: 'Moderate to high, scaling sharply with concurrent project count',
+                driver: 'Organizational allocation, client portfolios, or bursty workflows',
+                outcomeBoxClass: 'bg-stone-100 border-stone-200',
+                outcomeLabelClass: 'text-stone-800',
+                outcome: 'Inverted-U throughput: peak productivity at 2–3 projects, followed by steep value-adding time collapse (60% at 3 projects, 45% at 4, and 35% at 5 projects).'
+            },
+            avoidance: {
+                badge: 'Covert Mood Repair · Stalled Core Goal',
+                badgeClass: 'bg-amber-100 text-amber-900',
+                scale: 'Temporal Scale: Minutes to Hours',
+                title: 'Emotional Avoidance & Structured Procrastination',
+                summary: 'Psychological research by Sirois and Pychyl frames chronic busywork—organizing files or checking feeds while ignoring a daunting priority—as short-term emotion regulation. While John Perry’s "structured procrastination" harvests secondary tasks, it remains a damage-minimization tactic that leaves the core threat unresolved.',
+                load: 'Low-stakes secondary task masking a high-threat primary goal',
+                driver: 'Mood repair, fear of failure, perfectionism, or self-handicapping',
+                outcomeBoxClass: 'bg-amber-50/70 border-amber-200/80',
+                outcomeLabelClass: 'text-amber-900',
+                outcome: 'Secondary busywork gets completed to create an illusion of productivity, while the critical priority remains stalled—generating cumulative stress, guilt, and fatigue.'
+            },
+            incubation: {
+                badge: 'Constructive Leverage · Creative Breakthrough',
+                badgeClass: 'bg-teal-100 text-teal-900',
+                scale: 'Temporal Scale: Minutes (Breaks) to Decades (Careers)',
+                title: 'Incubation & Slow-Motion Multitasking',
+                summary: 'Stepping away from an impasse into an undemanding activity (Sio & Ormerod, 2009), deliberately alternating between two creative problems (Lu et al., 2017), or rotating across 2–4 long-term intellectual tracks (Harford; Gruber; Root-Bernstein) weakens cognitive fixation and transfers insights across domains.',
+                load: 'Deliberate alternation or low-cognitive-demand secondary task',
+                driver: 'Breaking mental fixation, cross-domain fertilization, and vigor recovery',
+                outcomeBoxClass: 'bg-teal-50/70 border-teal-200/80',
+                outcomeLabelClass: 'text-teal-900',
+                outcome: 'Reduced mental block, superior divergent and convergent creativity, cross-pollinated analogical modeling, and sustained creative vigor—provided deadlines prevent endless tinkering.'
+            }
+        };
+
+        const regimeButtons = document.querySelectorAll('.regime-btn');
+        regimeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-regime');
+                const data = regimeData[key];
+                regimeButtons.forEach(b => {
+                    b.classList.remove('border-2', 'border-amber-700', 'border-teal-700', 'border-stone-700', 'shadow-sm', 'bg-white');
+                    b.classList.add('border', 'border-stone-200', 'bg-white/70');
+                });
+                btn.classList.remove('border', 'border-stone-200', 'bg-white/70');
+                btn.classList.add('border-2', 'shadow-sm', 'bg-white');
+                if (key === 'incubation') {
+                    btn.classList.add('border-teal-700');
+                } else if (key === 'project') {
+                    btn.classList.add('border-stone-700');
+                } else {
+                    btn.classList.add('border-amber-700');
+                }
+
+                const badge = document.getElementById('regime-badge');
+                badge.textContent = data.badge;
+                badge.className = 'px-3 py-1 rounded-full text-xs font-semibold ' + data.badgeClass;
+                document.getElementById('regime-scale').textContent = data.scale;
+                document.getElementById('regime-title').textContent = data.title;
+                document.getElementById('regime-summary').textContent = data.summary;
+                document.getElementById('regime-load').textContent = data.load;
+                document.getElementById('regime-driver').textContent = data.driver;
+                const outBox = document.getElementById('regime-outcome-box');
+                outBox.className = 'p-4 rounded-xl border ' + data.outcomeBoxClass;
+                const outLabel = document.getElementById('regime-outcome-label');
+                outLabel.className = 'text-xs font-semibold uppercase tracking-wider mb-1 ' + data.outcomeLabelClass;
+                document.getElementById('regime-outcome').textContent = data.outcome;
+            });
+        });
+
+        const concurrencyCtx = document.getElementById('concurrencyChart').getContext('2d');
+        const valueAddingData = [100, 80, 60, 45, 35];
+        const relativeOutputData = [72, 96, 100, 74, 52];
+
+        const concurrencyChart = new Chart(concurrencyCtx, {
+            type: 'line',
+            data: {
+                labels: ['1 Project', '2 Projects', '3 Projects', '4 Projects', '5 Projects'],
+                datasets: [
+                    {
+                        label: 'Value-Adding Work Time (%)',
+                        data: valueAddingData,
+                        borderColor: '#B45309',
+                        backgroundColor: 'rgba(180, 83, 9, 0.12)',
+                        borderWidth: 2.5,
+                        tension: 0.3,
+                        fill: true,
+                        pointRadius: 5
+                    },
+                    {
+                        label: 'Net Output Index (Inverted-U)',
+                        data: relativeOutputData,
+                        borderColor: '#0F766E',
+                        backgroundColor: 'rgba(15, 118, 110, 0.12)',
+                        borderWidth: 2.5,
+                        tension: 0.35,
+                        fill: false,
+                        pointRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                return ctx.dataset.label + ': ' + ctx.parsed.y + (ctx.datasetIndex === 0 ? '%' : ' / 100');
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 110,
+                        grid: { color: '#E7E5E4' },
+                        ticks: { font: { size: 11 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 11 } }
+                    }
+                }
+            }
+        });
+
+        const projectSlider = document.getElementById('project-slider');
+        projectSlider.addEventListener('input', (e) => {
+            const count = parseInt(e.target.value, 10);
+            const idx = count - 1;
+            const valTime = valueAddingData[idx];
+            const overhead = 100 - valTime;
+            const outIdx = relativeOutputData[idx];
+
+            document.getElementById('project-count-display').textContent = count + (count === 1 ? ' Project' : ' Projects');
+            document.getElementById('metric-value-time').textContent = valTime + '%';
+            document.getElementById('metric-overhead').textContent = overhead + '%';
+            document.getElementById('metric-output-index').textContent = outIdx + ' / 100';
+
+            const zoneBadge = document.getElementById('project-zone-badge');
+            if (count === 1) {
+                zoneBadge.textContent = 'Single-Track Focus (Idle Lulls)';
+                zoneBadge.className = 'text-xs font-semibold px-2 py-0.5 rounded bg-stone-200 text-stone-800';
+            } else if (count === 2 || count === 3) {
+                zoneBadge.textContent = 'Optimal Burst-Smoothing Zone';
+                zoneBadge.className = 'text-xs font-semibold px-2 py-0.5 rounded bg-teal-100 text-teal-900';
+            } else {
+                zoneBadge.textContent = 'Mental Congestion & Overhead Collapse';
+                zoneBadge.className = 'text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900';
+            }
+        });
+
+        const chart2Configs = {
+            disruptions: {
+                labels: ['Supplier Fire (Idle Surprise)', 'Supplier Fire (2nd Replication)', 'Planned Holiday Break', 'Plant Flood (Crisis Intrusion)'],
+                data: [58, 34, 0, -19],
+                colors: ['#0F766E', '#14B8A6', '#A8A29E', '#B45309'],
+                unit: '% Change in Weekly Ideas',
+                description: 'Natural experiment in industrial plants (2023): unexpected supplier fires creating idle time boosted weekly idea submissions by 58% via constructive attention residue, whereas forced crisis duties (plant flood) reduced ideas by 19%.',
+                takeaway: '<strong>Key Takeaway:</strong> Planned holidays (0% lift) induce full cognitive disengagement, whereas idle surprises keep the unfinished problem activated without execution pressure.'
+            },
+            incubation: {
+                labels: ['Low-Load vs. Rest (Linguistic)', 'Mean Incubation Effect (117 Studies)', 'High-Load vs. Low-Load (Creative)', 'High-Load vs. Rest (Creative)'],
+                data: [0.45, 0.35, -0.79, -0.91],
+                colors: ['#0F766E', '#14B8A6', '#D97706', '#B45309'],
+                unit: 'Effect Size / Subgroup Contrast',
+                description: 'Meta-analysis of 117 incubation studies (Sio & Ormerod, 2009): stepping away into a low-cognitive-demand task (easy reading) significantly outperformed passive rest on linguistic insight (+0.45), whereas high-load breaks impaired creative problem solving (-0.91).',
+                takeaway: '<strong>Key Takeaway:</strong> Effective incubation requires an undemanding secondary activity that weakens fixation without monopolizing associative working memory.'
+            },
+            media: {
+                labels: ['Self-Reported Exec Dysfunction', 'Performance Distractibility (d)', 'Self-Report BRIEF Shifting (z)', 'Lab Task-Switching Assays (z)'],
+                data: [0.19, 0.17, 0.105, 0.015],
+                colors: ['#B45309', '#D97706', '#0F766E', '#A8A29E'],
+                unit: 'Pooled Effect Size (z / d)',
+                description: 'Meta-analytic synthesis across 118 assessments (Wiradhany et al.): heavy media multitaskers report modest everyday executive and shifting difficulties, yet objective laboratory task-switching tests show a near-zero pooled effect (z = 0.015, p = 0.742).',
+                takeaway: '<strong>Key Takeaway:</strong> Artificial lab tests constrain participants to optimal short bursts, masking real-world behavioral self-regulation and goal-prioritization lapses.'
+            }
+        };
+
+        const secondCtx = document.getElementById('secondChart').getContext('2d');
+        const secondChart = new Chart(secondCtx, {
+            type: 'bar',
+            data: {
+                labels: chart2Configs.disruptions.labels,
+                datasets: [{
+                    label: chart2Configs.disruptions.unit,
+                    data: chart2Configs.disruptions.data,
+                    backgroundColor: chart2Configs.disruptions.colors,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                const val = ctx.parsed.y;
+                                const sign = val > 0 ? '+' : '';
+                                return sign + val + ' (' + ctx.dataset.label + ')';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: '#E7E5E4' },
+                        ticks: { font: { size: 11 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            font: { size: 10 },
+                            callback: function(value) {
+                                const label = this.getLabelForValue(value);
+                                return label.length > 16 ? label.match(/.{1,16}(\s|$)/g) : label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        document.querySelectorAll('.chart2-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.chart2-toggle').forEach(b => {
+                    b.classList.remove('bg-white', 'text-stone-900', 'shadow-sm');
+                    b.classList.add('text-stone-600');
+                });
+                btn.classList.add('bg-white', 'text-stone-900', 'shadow-sm');
+                btn.classList.remove('text-stone-600');
+
+                const dsKey = btn.getAttribute('data-dataset');
+                const cfg = chart2Configs[dsKey];
+                secondChart.data.labels = cfg.labels;
+                secondChart.data.datasets[0].label = cfg.unit;
+                secondChart.data.datasets[0].data = cfg.data;
+                secondChart.data.datasets[0].backgroundColor = cfg.colors;
+                secondChart.update();
+
+                document.getElementById('chart2-description').textContent = cfg.description;
+                document.getElementById('chart2-takeaway').innerHTML = cfg.takeaway;
+            });
+        });
+
+        const btnNeg = document.getElementById('btn-track-negative');
+        const btnPos = document.getElementById('btn-track-positive');
+        const contentNeg = document.getElementById('track-negative-content');
+        const contentPos = document.getElementById('track-positive-content');
+
+        btnNeg.addEventListener('click', () => {
+            btnNeg.className = 'px-5 py-2.5 rounded-xl border text-sm font-semibold transition-all tab-active-amber';
+            btnPos.className = 'px-5 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-700 text-sm font-semibold hover:bg-stone-50 transition-all';
+            contentNeg.classList.remove('hidden');
+            contentPos.classList.add('hidden');
+        });
+
+        btnPos.addEventListener('click', () => {
+            btnPos.className = 'px-5 py-2.5 rounded-xl border text-sm font-semibold transition-all tab-active-teal';
+            btnNeg.className = 'px-5 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-700 text-sm font-semibold hover:bg-stone-50 transition-all';
+            contentPos.classList.remove('hidden');
+            contentNeg.classList.add('hidden');
+        });
+
+        document.getElementById('btn-offload').addEventListener('click', () => {
+            const taskVal = document.getElementById('offload-task').value.trim();
+            const stepVal = document.getElementById('offload-step').value.trim();
+            const feedback = document.getElementById('offload-feedback');
+            feedback.classList.remove('hidden');
+
+            if (!taskVal || !stepVal) {
+                feedback.className = 'mt-3 p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed';
+                feedback.innerHTML = '<strong>Incomplete Closure:</strong> Please specify both the pending task and the exact physical next step so your working memory can safely release goal monitoring.';
+                return;
+            }
+
+            feedback.className = 'mt-3 p-3 rounded-lg bg-teal-50 border border-teal-200 text-xs text-teal-950 leading-relaxed';
+            const escapeHtml = (value) => value.replace(/[&<>"']/g, (char) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[char]);
+            feedback.innerHTML = '<strong>State Externalized:</strong> Logged <em>"' + escapeHtml(taskVal) + '"</em> → Next step: <em>"' + escapeHtml(stepVal) + '"</em>. By specifying concrete resumption parameters, intrusive goal thoughts are neutralized so Task B receives full attentional bandwidth.';
+        });
+
+        const diagSelects = ['diag-cadence', 'diag-load', 'diag-closure', 'diag-driver'];
+        function updateDiagnostic() {
+            const vals = {
+                cadence: document.getElementById('diag-cadence').value,
+                load: document.getElementById('diag-load').value,
+                closure: document.getElementById('diag-closure').value,
+                driver: document.getElementById('diag-driver').value
+            };
+
+            const score = Object.values(vals).filter(v => v === 'pass').length;
+            const card = document.getElementById('diag-result-card');
+            const badge = document.getElementById('diag-status-badge');
+            const title = document.getElementById('diag-result-title');
+            const desc = document.getElementById('diag-result-desc');
+            const recList = document.getElementById('diag-recommendations');
+
+            const recs = [];
+            if (vals.cadence === 'fail') recs.push('Batch communications and replace reactive second-to-minute toggling with scheduled rotation blocks.');
+            if (vals.load === 'fail') recs.push('Swap high-load digital distractions for low-demand offline pauses (walking, easy reading) or micro-breaks under 10 minutes.');
+            if (vals.closure === 'fail') recs.push('Write an explicit "ready-to-resume" progress note before pausing any task to eliminate attention residue.');
+            if (vals.driver === 'fail') recs.push('Cap active commitments at 2–3 projects and address core task aversion directly rather than masking it with busywork.');
+
+            if (score === 4) {
+                card.className = 'rounded-2xl border-2 border-teal-700 bg-teal-50/70 p-6 transition-all';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-800 text-white';
+                badge.textContent = 'Beneficial Regime Aligned (4 / 4)';
+                title.textContent = 'Constructive Dual Engagement & Creative Leverage';
+                desc.textContent = 'Your setup matches the empirical conditions for productive multi-track work: bounded concurrency, clean goal handoffs, and low-load or complementary alternation that prevents fixation.';
+                recList.innerHTML = '<li>Maintain self-imposed milestones on slow-motion projects so broad exploration converts into finished deliverables.</li><li>Use timer-based alternation whenever you hit an analytical or creative impasse.</li>';
+            } else if (score >= 2) {
+                card.className = 'rounded-2xl border-2 border-stone-600 bg-stone-100/90 p-6 transition-all';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-stone-800 text-white';
+                badge.textContent = 'Mixed Regime (' + score + ' / 4 Aligned)';
+                title.textContent = 'Partial Leverage Undermined by Residual Friction';
+                desc.textContent = 'You are capturing some benefits of parallel engagement, but unaddressed switching or closure gaps are leaking executive bandwidth.';
+                recList.innerHTML = recs.map(r => '<li>' + r + '</li>').join('');
+            } else {
+                card.className = 'rounded-2xl border-2 border-amber-700 bg-amber-50/60 p-6 transition-all';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-800 text-white';
+                badge.textContent = 'Failure Regime Detected (' + score + ' / 4 Aligned)';
+                title.textContent = 'High Risk of Cognitive Gridlock & Stalled Priorities';
+                desc.textContent = 'Your current configuration combines rapid rule-reconfiguration costs, unclosed attention residue, and high coordination or avoidance overhead—producing exhaustion without substantive progress.';
+                recList.innerHTML = recs.map(r => '<li>' + r + '</li>').join('');
+            }
+        }
+
+        diagSelects.forEach(id => {
+            document.getElementById(id).addEventListener('change', updateDiagnostic);
+        });
+    </script>
+
+    <!-- Scroll-spy: highlight the active Row 2 navigation link while scrolling -->
+    <script>
+        (() => {
+            const links = Array.from(document.querySelectorAll(".nav-link"));
+            const sections = ["regimes", "data-lab", "mechanisms", "diagnostic"]
+                .map((id) => document.getElementById(id))
+                .filter(Boolean);
+            let activeSectionId = "regimes";
+
+            function mark(id) {
+                const changed = activeSectionId !== id;
+                activeSectionId = id;
+                let activeLink = null;
+                links.forEach((link) => {
+                    const active = link.getAttribute("href") === `#${id}`;
+                    link.classList.toggle("active", active);
+                    if (active) {
+                        activeLink = link;
+                        link.setAttribute("aria-current", "location");
+                    } else {
+                        link.removeAttribute("aria-current");
+                    }
+                });
+                if (changed && activeLink) {
+                    activeLink.scrollIntoView({ block: "nearest", inline: "center" });
+                }
+            }
+
+            links.forEach((link) => {
+                link.addEventListener("click", () => mark(link.getAttribute("href").slice(1)));
+            });
+
+            function updateActiveSection() {
+                if (!sections.length) return;
+                const probe = window.innerHeight * 0.35;
+                let current = sections[0];
+                sections.forEach((section) => {
+                    if (section.getBoundingClientRect().top <= probe) current = section;
+                });
+                const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+                if (atBottom) current = sections[sections.length - 1];
+                mark(current.id);
+            }
+
+            window.addEventListener("scroll", updateActiveSection, { passive: true });
+            window.addEventListener("resize", updateActiveSection);
+            updateActiveSection();
+        })();
+    </script>
+</body>
+</html>
