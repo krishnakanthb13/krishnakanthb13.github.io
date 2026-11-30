@@ -421,6 +421,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Timeboxed Thinking & Decision Making](./timeboxed_thinking_n_decision_making/)
+**The Cognitive Architecture of a Thinking Limit** — why a 10-to-15-minute timebox, one written conclusion, one next action, and a "revisit only when new facts appear" rule contain everyday over-analysis, and where the evidence stops: irreversible Type 1 choices, close multi-attribute trade-offs, creative incubation, need-for-closure freezing, and bedtime. Synthesizes Simon's bounded rationality and satisficing, Payne, Bettman & Johnson's adaptive heuristics, Masicampo & Baumeister's written-plan effect, Gollwitzer's implementation intentions, Kruglanski's need for closure, and Scullin's bedtime-offloading trial.
+
+- 📝 [The Full Report](./timeboxed_thinking_n_decision_making/readme.md) — the long-form essay with 87 cited sources. (`readme.md`)
+- ⏱️ [Interactive Infographic](./timeboxed_thinking_n_decision_making/index.html) — the warm alabaster & botanical sage interactive page: five-module portal with a six-scenario protocol calibrator and live timer, four-step mechanism explorer, decision-rule accuracy and meta-analytic effect-size charts, clinical use-case and circadian sleep-offloading timeline, filterable framework comparison matrix, and a five-point calibration checklist. (`index.html`)
+
+---
+
 ### 📁 [Time & Employment Dynamics](./time_n_employment_dynamics/)
 **The Market for Time** — why unequal valuation is the engine of employment, and why the same differential decides who sells labor directly to primary capital and who is relegated to precarious, secondhand subcontracting. Synthesizes Becker's 1965 household production model and Ricardo's comparative advantage with DMP search frictions, Shapiro-Stiglitz efficiency wages, dual labor market theory, Weil's fissured workplace, and Dube et al.'s measurement of monopsony power on Amazon Mechanical Turk.
 

@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognitive Architecture &amp; Empirical Limits: Set a Thinking Limit</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏱️</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FAF8F5;
+      color: #1E242B;
+      overflow-x: hidden;
+    }
+    .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    .nav-link {
+      border-radius: 0.375rem;
+    }
+    .nav-link.active {
+      color: #2E5A4C;
+      background-color: rgba(46, 90, 76, 0.12);
+      box-shadow: inset 0 -2px 0 #C86D51;
+    }
+    .tab-btn.active {
+      border-color: #2E5A4C;
+      background-color: #F1F6F4;
+      color: #1E242B;
+    }
+    .domain-card.active {
+      border-color: #2E5A4C;
+      box-shadow: 0 4px 14px rgba(46, 90, 76, 0.12);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#2E5A4C] selection:text-white">
+<!-- Chosen Palette: Warm Alabaster & Botanical Sage (#FAF8F5 warm neutral canvas, #FFFFFF elevated cards, #1E242B slate charcoal ink, #2E5A4C botanical sage primary accent, #3B6E8C empirical slate blue, #C86D51 muted terracotta risk indicator) -->
+<!-- Application Structure Plan: The SPA reorganizes the research report into five functional, user-driven sections rather than linear academic prose: (1) Hero & Interactive Decision Triage & Protocol Calibrator (allowing immediate practical application of Type 1/Type 2 triage, timing rules, and if-then planning); (2) Three-Step Protocol & Epistemic Lock Explorer (interactive deep-dive into the mechanisms behind Timeboxing, Written Conclusions, Next Actions, and Need for Closure); (3) Quantitative Evidence & Meta-Analytic Dashboard (two interactive Chart.js visualizations comparing heuristic accuracy under pressure/trade-offs and meta-analytic effect sizes across clinical and behavioral studies); (4) Clinical & Applied Use-Case Explorer (covering Over-Analysis, Workplace Governance, and a Circadian Bedtime Offloading Timeline); and (5) Cross-Framework Matrix & 5-Point Calibration Checklist. This structure prioritizes active synthesis—letting users both test the framework on a real problem and inspect the empirical boundaries behind every rule. -->
+<!-- Visualization & Content Choices: (1) Interactive Protocol Calibrator (HTML/JS state machine) -> Goal: Apply boundary conditions -> dynamically adapts duration, output format, and reversal triggers across 6 problem domains; (2) Strategy Accuracy Bar Chart (Chart.js Canvas) -> Goal: Compare Payne, Bettman & Johnson (1988) simulation data -> toggles between Severe Time Pressure and Close Trade-Off environments to show where heuristics succeed vs. fail; (3) Meta-Analytic Effect Size Chart (Chart.js Canvas) -> Goal: Inform & compare Cohen's d across Implementation Intentions (d=0.65), Bedtime To-Do Lists (d=0.63), Worry Postponement (d=0.313), and Ego Depletion replications (d=0.04-0.06) -> filterable by domain with wrapped 16-char labels and sample-size tooltips; (4) Circadian Sleep Offloading Timeline & Framework Comparison Table (HTML/CSS/Tailwind + JS filtering) -> Goal: Organize clinical timing constraints and compare GTD, OODA, MCT, and Type 1/2 rules without SVG or Mermaid. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E5DFD5]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Row 1: identity and return link -->
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="../" class="flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#F3EFEA] border border-[#E5DFD5] text-[#5A6470] hover:text-[#2E5A4C] hover:border-[#2E5A4C]/40 transition-colors" title="Return to the D/0 Knowledge Vault">&larr; Vault</a>
+          <span class="inline-flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-lg bg-[#2E5A4C] text-white font-editorial text-lg font-semibold">T</span>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-[#1E242B] leading-tight truncate">Cognitive Architecture &amp; Empirical Limits</h1>
+            <p class="text-[11px] text-[#5A6470]">Set a Thinking Limit — Decision Science &amp; Clinical Boundaries</p>
+          </div>
+        </div>
+        <a href="./readme.md" class="flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#2E5A4C]/10 border border-[#2E5A4C]/25 text-[#2E5A4C] hover:bg-[#2E5A4C]/20 transition-colors" title="Read the full essay">📝 Read Essay</a>
+      </div>
+      <!-- Row 2: section navigation (own row, scroll-synced active highlighting) -->
+      <nav class="flex items-center gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap border-t border-[#E5DFD5]/70 py-2 text-sm font-medium text-[#5A6470]" aria-label="Page sections">
+        <a href="#calibrator-section" class="nav-link active flex-shrink-0 px-2.5 py-1 hover:text-[#2E5A4C] transition-colors">Protocol Calibrator</a>
+        <a href="#mechanisms-section" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#2E5A4C] transition-colors">3-Step Mechanisms</a>
+        <a href="#evidence-section" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#2E5A4C] transition-colors">Empirical Data</a>
+        <a href="#clinical-section" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#2E5A4C] transition-colors">Use Cases &amp; Sleep</a>
+        <a href="#frameworks-section" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#2E5A4C] transition-colors">Frameworks &amp; Rules</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <section class="bg-white rounded-2xl border border-[#E5DFD5] p-6 sm:p-10 shadow-sm">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F1F6F4] text-[#2E5A4C] text-xs font-semibold tracking-wide uppercase mb-4">
+          <span>Evidence Synthesis</span>
+          <span>&bull;</span>
+          <span>87 Cited Works</span>
+        </div>
+        <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-[#1E242B] leading-tight mb-4">
+          Cognitive Architecture &amp; Empirical Limits of &ldquo;Set a Thinking Limit&rdquo;
+        </h2>
+        <p class="text-base sm:text-lg text-[#4A535E] leading-relaxed mb-6">
+          The popular heuristic&mdash;<strong>10&ndash;15 minutes to think, write one conclusion, choose one next action, and revisit only when new facts appear</strong>&mdash;bundles four established self-regulation mechanisms. While highly effective at curbing everyday over-analysis and unfulfilled-goal intrusions, behavioral and clinical research reveals strict boundary conditions around irreversibility, close trade-offs, creativity, premature closure, and sleep timing.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-[#EFECE6]">
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC]">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#2E5A4C] mb-1">Process Load vs. Depletion</div>
+          <div class="font-editorial text-2xl font-semibold text-[#1E242B]">d = 0.04&ndash;0.06</div>
+          <p class="text-xs text-[#5A6470] mt-1">Preregistered multi-lab replications refute biological &ldquo;ego depletion&rdquo;; limits work by capping low-return motivational drag.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC]">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#3B6E8C] mb-1">Execution Lift (If-Then)</div>
+          <div class="font-editorial text-2xl font-semibold text-[#1E242B]">d = 0.65</div>
+          <p class="text-xs text-[#5A6470] mt-1">Meta-analytic gain (94 tests) when pairing a decision with a cue-anchored implementation intention over goal intent alone.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC]">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#2E5A4C] mb-1">Worry Duration Reduction</div>
+          <div class="font-editorial text-2xl font-semibold text-[#1E242B]">d = 0.313</div>
+          <p class="text-xs text-[#5A6470] mt-1">2024 meta-analytic reduction in daily worry duration via structured worry postponement vs. passive worry tracking.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC]">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#C86D51] mb-1">Close Trade-Off Ceiling</div>
+          <div class="font-editorial text-2xl font-semibold text-[#1E242B]">0.67 Accuracy</div>
+          <p class="text-xs text-[#5A6470] mt-1">Fast heuristics trail expected-value rules by 0.22 when alternatives lack dominance and require multi-attribute trade-offs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="calibrator-section" class="scroll-mt-28 space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#2E5A4C]">Interactive Triage &amp; Protocol Builder</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1E242B] mt-1">Calibrate the Thinking Limit to Your Problem Structure</h2>
+        <p class="text-sm sm:text-base text-[#4A535E] mt-2 leading-relaxed">
+          Applying a rigid 10-minute cap and &ldquo;no revisit&rdquo; rule indiscriminately can induce premature cognitive freezing on high-stakes choices or disrupt sleep if used in bed. Select a problem scenario below to dynamically generate an empirically calibrated protocol, execution cue, and reversal safeguard based on the report&rsquo;s findings.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 sm:p-8 shadow-sm space-y-6">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#5A6470] mb-3">1. Select Your Current Cognitive or Decision Scenario</label>
+          <div id="scenario-buttons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            <button data-scenario="type2" class="scenario-btn text-left p-3.5 rounded-xl border-2 border-[#2E5A4C] bg-[#F1F6F4] transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-[#1E242B]">Reversible Work Choice</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#2E5A4C] text-white">High Fit</span>
+              </div>
+              <p class="text-xs text-[#5A6470] mt-1">Type 2 &ldquo;two-way door&rdquo; task, email, workflow, or tactical prioritization.</p>
+            </button>
+            <button data-scenario="type1" class="scenario-btn text-left p-3.5 rounded-xl border border-[#E5DFD5] hover:border-[#2E5A4C] bg-[#FAF8F5] transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-[#1E242B]">Irreversible High-Stakes</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#C86D51]/15 text-[#9E472D]">Adapt Scope</span>
+              </div>
+              <p class="text-xs text-[#5A6470] mt-1">Type 1 &ldquo;one-way door&rdquo; contract, hiring, or major financial commitment.</p>
+            </button>
+            <button data-scenario="tradeoff" class="scenario-btn text-left p-3.5 rounded-xl border border-[#E5DFD5] hover:border-[#2E5A4C] bg-[#FAF8F5] transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-[#1E242B]">Close Multi-Attribute Trade-Off</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#C86D51]/15 text-[#9E472D]">Low-Mod Fit</span>
+              </div>
+              <p class="text-xs text-[#5A6470] mt-1">Competing options where no single choice dominates across weighted values.</p>
+            </button>
+            <button data-scenario="creative" class="scenario-btn text-left p-3.5 rounded-xl border border-[#E5DFD5] hover:border-[#2E5A4C] bg-[#FAF8F5] transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-[#1E242B]">Creative / Insight Problem</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#C86D51]/15 text-[#9E472D]">Incubate</span>
+              </div>
+              <p class="text-xs text-[#5A6470] mt-1">Divergent ideation, framing puzzles, or overcoming mental fixation.</p>
+            </button>
+            <button data-scenario="worry" class="scenario-btn text-left p-3.5 rounded-xl border border-[#E5DFD5] hover:border-[#2E5A4C] bg-[#FAF8F5] transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-[#1E242B]">Daytime Future Worry</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#2E5A4C]/15 text-[#2E5A4C]">Mod-High Fit</span>
+              </div>
+              <p class="text-xs text-[#5A6470] mt-1">Recurring &ldquo;what-if&rdquo; loops and chronic daytime over-analysis.</p>
+            </button>
+            <button data-scenario="night" class="scenario-btn text-left p-3.5 rounded-xl border border-[#E5DFD5] hover:border-[#2E5A4C] bg-[#FAF8F5] transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-[#1E242B]">Night Anxiety / Pre-Sleep</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#3B6E8C]/15 text-[#3B6E8C]">Timing-Strict</span>
+              </div>
+              <p class="text-xs text-[#5A6470] mt-1">Racing thoughts before bed or difficulty initiating sleep.</p>
+            </button>
+          </div>
+        </div>
+
+        <div id="calibrator-output" class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-[#EFECE6]">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="cal-badge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[#2E5A4C] text-white">Standard 10&ndash;15 Min Protocol</span>
+              <span id="cal-lineage" class="text-xs text-[#5A6470] font-medium">Basis: Bezos Type 2 Triage &amp; Simon Satisficing</span>
+            </div>
+            <h3 id="cal-title" class="font-editorial text-2xl font-semibold text-[#1E242B]">Reversible Work Decision: Full Speed Execution</h3>
+            <p id="cal-summary" class="text-sm text-[#4A535E] leading-relaxed">
+              Because the choice is reversible, prolonged deliberation creates pure process drag without proportional accuracy gains. Use a strict 10-minute box to scan key attributes across viable options (&ldquo;breadth-not-depth&rdquo;), commit to a satisficing threshold, and execute immediately.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC]">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#2E5A4C]">1. Calibrated Time Window</div>
+                <div id="cal-time" class="text-sm font-semibold text-[#1E242B] mt-1">10&ndash;15 minutes hard cap</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC]">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#2E5A4C]">2. Written Output Rule</div>
+                <div id="cal-conclusion" class="text-sm font-semibold text-[#1E242B] mt-1">1 satisficing conclusion + minimum criteria</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC]">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#3B6E8C]">3. Cue-Anchored Next Action</div>
+                <div id="cal-action" class="text-sm font-semibold text-[#1E242B] mt-1">&ldquo;If [clock hits :15], then I will [send/ship step 1].&rdquo;</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC]">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#C86D51]">4. Objective Reversal Trigger</div>
+                <div id="cal-revisit" class="text-sm font-semibold text-[#1E242B] mt-1">Pre-define 1 metric/deadline that reopens the call</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-[#FAF8F5] rounded-xl border border-[#E5DFD5] p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-[#C86D51] mb-1.5">Primary Failure Mode &amp; Safeguard</div>
+              <p id="cal-risk" class="text-xs sm:text-sm text-[#3D4650] leading-relaxed">
+                <strong>Failure Mode:</strong> Perfectionistic maximizing keeps the option mentally open, causing post-decision regret. <strong>Safeguard:</strong> Write down what &ldquo;good enough&rdquo; looks like before starting the timer so you recognize the stopping rule.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#E5DFD5]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-[#1E242B]">Interactive Practice Timer</span>
+                <span id="timer-display" class="font-mono text-lg font-bold text-[#2E5A4C]">10:00</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="timer-start" class="flex-1 py-2 px-3 rounded-lg bg-[#2E5A4C] hover:bg-[#24473C] text-white text-xs font-semibold transition-colors">Start Box</button>
+                <button id="timer-reset" class="py-2 px-3 rounded-lg border border-[#D6CFC3] hover:bg-[#EAE5DC] text-[#1E242B] text-xs font-semibold transition-colors">Reset</button>
+              </div>
+              <p id="timer-note" class="text-[11px] text-[#5A6470] mt-2">Timer presets automatically to the recommended duration for your selected scenario.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mechanisms-section" class="scroll-mt-28 space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#2E5A4C]">Cognitive &amp; Behavioral Mechanics</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1E242B] mt-1">How Each Rule Alters Information Search &amp; Self-Regulation</h2>
+        <p class="text-sm sm:text-base text-[#4A535E] mt-2 leading-relaxed">
+          Every component of the framework recruits distinct psychological processes documented across decision science, experimental cognitive psychology, and behavioral economics. Inspect each step below to see what actually drives its benefits&mdash;and why the fourth rule (&ldquo;revisit only if new facts appear&rdquo;) creates a structural tension with Need for Cognitive Closure.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <button data-step="step1" class="tab-btn active text-left p-4 rounded-xl border-2 border-[#2E5A4C] bg-[#F1F6F4] transition-all">
+          <div class="text-xs font-bold text-[#2E5A4C]">STEP 01</div>
+          <div class="font-semibold text-sm sm:text-base text-[#1E242B] mt-0.5">10&ndash;15 Min Timebox</div>
+          <div class="text-xs text-[#5A6470] mt-1">Breadth-not-depth search</div>
+        </button>
+        <button data-step="step2" class="tab-btn text-left p-4 rounded-xl border-2 border-transparent bg-white hover:border-[#D6CFC3] transition-all">
+          <div class="text-xs font-bold text-[#3B6E8C]">STEP 02</div>
+          <div class="font-semibold text-sm sm:text-base text-[#1E242B] mt-0.5">Write One Conclusion</div>
+          <div class="text-xs text-[#5A6470] mt-1">Offloading &amp; soft commitment</div>
+        </button>
+        <button data-step="step3" class="tab-btn text-left p-4 rounded-xl border-2 border-transparent bg-white hover:border-[#D6CFC3] transition-all">
+          <div class="text-xs font-bold text-[#2E5A4C]">STEP 03</div>
+          <div class="font-semibold text-sm sm:text-base text-[#1E242B] mt-0.5">Choose One Next Action</div>
+          <div class="text-xs text-[#5A6470] mt-1">If-then cue automation</div>
+        </button>
+        <button data-step="step4" class="tab-btn text-left p-4 rounded-xl border-2 border-transparent bg-white hover:border-[#D6CFC3] transition-all">
+          <div class="text-xs font-bold text-[#C86D51]">RULE 04</div>
+          <div class="font-semibold text-sm sm:text-base text-[#1E242B] mt-0.5">The Epistemic Lock</div>
+          <div class="text-xs text-[#5A6470] mt-1">Closure vs. freezing risk</div>
+        </button>
+      </div>
+
+      <div id="step-detail-panel" class="bg-white rounded-2xl border border-[#E5DFD5] p-6 sm:p-8 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="inline-block px-2.5 py-1 rounded bg-[#F1F6F4] text-[#2E5A4C] text-xs font-semibold" id="step-tag">Bounded Rationality &amp; Adaptive Heuristics</div>
+            <h3 id="step-heading" class="font-editorial text-2xl font-semibold text-[#1E242B]">Why Capping Deliberation Shifts Strategy from Exhaustive to Selective</h3>
+            <p id="step-body-1" class="text-sm text-[#3D4650] leading-relaxed">
+              Process-tracing experiments by Payne, Bettman, and Johnson (1988, 1990) demonstrate that external deadlines force an adaptive shift in information search. Exhaustive compensatory rules (like Weighted Additive models) degrade sharply when interrupted mid-calculation. Selective, attribute-based rules like Elimination-by-Aspects (EBA) scan key attributes across all options quickly (&ldquo;breadth-not-depth&rdquo;), maintaining 0.56 normalized accuracy under severe time pressure compared to 0.69 with unlimited time.
+            </p>
+            <p id="step-body-2" class="text-sm text-[#3D4650] leading-relaxed">
+              Crucially, decision science separates an objective <em>time constraint</em> (an external clock that filters noise and dampens framing and endowment biases) from subjective <em>time pressure</em> (frantic urgency that increases post-choice regret and gain-domain risk-seeking). Meanwhile, the 10&ndash;15 minute duration comes not from decision labs (which test seconds), but from clinical protocols like Adrian Wells&rsquo;s Metacognitive Therapy (10 min) and Constructive Worry (15 min).
+            </p>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl border border-[#EAE5DC] p-5 space-y-4">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-[#2E5A4C] mb-1">Key Empirical Proof</div>
+              <p id="step-proof" class="text-xs text-[#3D4650] leading-relaxed">
+                <strong>Inzlicht &amp; Schmeichel (2012) / Replications:</strong> Large multi-lab replications (2016, 23 labs, d = 0.04; 2021, 36 labs, d = 0.06) overturned biological ego depletion. Time limits work by capping low-return motivational drag before avoidance sets in.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#E5DFD5]">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[#C86D51] mb-1">Documented Failure Mode</div>
+              <p id="step-failure" class="text-xs text-[#3D4650] leading-relaxed">
+                When an imposed clock triggers intense psychological time pressure rather than calm structure, people feel rushed and experience elevated post-decision regret regardless of option count.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence-section" class="scroll-mt-28 space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#3B6E8C]">Quantitative Evidence &amp; Benchmarks</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1E242B] mt-1">Empirical Performance &amp; Meta-Analytic Effect Sizes</h2>
+        <p class="text-sm sm:text-base text-[#4A535E] mt-2 leading-relaxed">
+          Explore the quantitative data underlying the report. The left visualization models how decision heuristics perform under time constraints versus close multi-attribute trade-offs (Payne, Bettman &amp; Johnson, 1988). The right visualization compares standardized effect sizes (Cohen&rsquo;s <em>d</em>) across meta-analyses and randomized trials supporting&mdash;or refuting&mdash;each mechanism.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#2E5A4C]">Simulation Benchmark (Payne et al., 1988)</span>
+              <div class="inline-flex rounded-lg bg-[#FAF8F5] p-1 border border-[#E5DFD5] text-xs">
+                <button id="btn-pressure" class="px-2.5 py-1 rounded-md bg-[#2E5A4C] text-white font-medium transition-colors">Time Pressure</button>
+                <button id="btn-tradeoff" class="px-2.5 py-1 rounded-md text-[#4A535E] font-medium transition-colors">Close Trade-Offs</button>
+              </div>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold text-[#1E242B]">Decision Rule Accuracy by Task Structure</h3>
+            <p id="chart1-caption" class="text-xs text-[#5A6470] mt-1 leading-relaxed">
+              Comparing normalized accuracy under no time pressure vs. severe time pressure. Selective Elimination-by-Aspects (EBA) preserves 81% of its baseline accuracy when rushed.
+            </p>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="strategyChart"></canvas>
+          </div>
+
+          <div class="pt-3 border-t border-[#EFECE6] text-xs text-[#4A535E]">
+            <strong>Takeaway:</strong> Simple heuristics excel under deadline pressure, but drop to <strong>0.67 accuracy</strong> (trailing Expected Value by 0.22) when no option dominates and trade-offs are close.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#3B6E8C]">Meta-Analytic &amp; RCT Effect Sizes</span>
+              <div class="inline-flex rounded-lg bg-[#FAF8F5] p-1 border border-[#E5DFD5] text-xs">
+                <button data-filter="all" class="effect-filter px-2.5 py-1 rounded-md bg-[#3B6E8C] text-white font-medium transition-colors">All Studies</button>
+                <button data-filter="action" class="effect-filter px-2.5 py-1 rounded-md text-[#4A535E] font-medium transition-colors">Action &amp; Sleep</button>
+                <button data-filter="null" class="effect-filter px-2.5 py-1 rounded-md text-[#4A535E] font-medium transition-colors">Null / Limits</button>
+              </div>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold text-[#1E242B]">Standardized Effect Sizes (Cohen&rsquo;s d)</h3>
+            <p class="text-xs text-[#5A6470] mt-1 leading-relaxed">
+              Hover over any bar to inspect sample sizes, study design, and boundary conditions. Notice how cue-based plans outperform goal intent alone, while ego-depletion replications approach zero.
+            </p>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="effectChart"></canvas>
+          </div>
+
+          <div class="pt-3 border-t border-[#EFECE6] text-xs text-[#4A535E]">
+            <strong>Takeaway:</strong> Behavioral gains come from <strong>concrete cue-action links (d = 0.65)</strong> and <strong>pre-sleep task offloading (d = 0.63)</strong>, not from conserving a finite willpower tank.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="clinical-section" class="scroll-mt-28 space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#2E5A4C]">Target Use Cases &amp; Clinical Boundaries</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1E242B] mt-1">Over-Analysis, Workplace Governance &amp; The Night-Anxiety Timing Rule</h2>
+        <p class="text-sm sm:text-base text-[#4A535E] mt-2 leading-relaxed">
+          The original framework highlights three target applications: over-analysis, work decisions, and night anxiety. While clinical and organizational studies validate the first two, sleep science imposes a strict circadian separation between problem solving and the bed.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-[#F1F6F4] text-[#2E5A4C] text-xs font-semibold">Use Case 01</span>
+            <span class="text-xs font-medium text-[#5A6470]">Borkovec (1983) &bull; Wells (2009)</span>
+          </div>
+          <h3 class="font-editorial text-xl font-semibold text-[#1E242B]">Over-Analysis &amp; Chronic Worry</h3>
+          <p class="text-xs sm:text-sm text-[#4A535E] leading-relaxed">
+            Parallels clinical <em>worry postponement</em>. Rather than suppressing thoughts (which backfires via constant monitoring), worries are deferred to a 10&ndash;15 min daily slot and sorted into <strong>solvable real-event problems</strong> (1 concrete next step) versus <strong>unactionable hypotheticals</strong> (deliberately left unresolved).
+          </p>
+          <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC] text-xs text-[#3D4650]">
+            <strong>Evidence:</strong> 2024 meta-analysis confirms d = 0.313 reduction in worry duration; 2024 RCT shows 2 MCT sessions reduce metacognitive uncontrollability beliefs.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-[#F1F6F4] text-[#2E5A4C] text-xs font-semibold">Use Case 02</span>
+            <span class="text-xs font-medium text-[#5A6470]">Organizational Governance</span>
+          </div>
+          <h3 class="font-editorial text-xl font-semibold text-[#1E242B]">Workplace Decisions</h3>
+          <p class="text-xs sm:text-sm text-[#4A535E] leading-relaxed">
+            Organizational reviews show workplace &ldquo;decision fatigue&rdquo; stems from excessive process load&mdash;too many trivial choices and multi-meeting reviews&mdash;rather than glucose or willpower depletion. A 10&ndash;15 min cap enforces upfront criteria and aligns effort with reversibility.
+          </p>
+          <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC] text-xs text-[#3D4650]">
+            <strong>Best Practice:</strong> Match demanding Type 1 choices to personal chronotype peaks rather than rigid 9:00 a.m. myths; automate or timebox recurring Type 2 work.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-[#C86D51]/15 text-[#9E472D] text-xs font-semibold">Clinical Contraindications</span>
+            <span class="text-xs font-medium text-[#5A6470]">Scope Boundaries</span>
+          </div>
+          <h3 class="font-editorial text-xl font-semibold text-[#1E242B]">When Not to Use This Tool</h3>
+          <p class="text-xs sm:text-sm text-[#4A535E] leading-relaxed">
+            Worry postponement and next-action sorting target <em>future-oriented</em> worry. They are ill-suited for past-focused depressive rumination, OCD-spectrum compulsive checking or somatic monitoring, and chronic clinical insomnia.
+          </p>
+          <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC] text-xs text-[#3D4650]">
+            <strong>Clinical Standard:</strong> Persistent exhaustion, low mood, or chronic insomnia require multi-component CBT-I or professional clinical care rather than self-help timeboxes.
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#EFECE6] pb-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#3B6E8C]">Use Case 03 &bull; Circadian &amp; Sleep Science Protocol</span>
+            <h3 class="font-editorial text-xl sm:text-2xl font-semibold text-[#1E242B] mt-1">Resolving the &ldquo;Night Anxiety&rdquo; Paradox</h3>
+            <p class="text-xs sm:text-sm text-[#4A535E] mt-1">
+              Doing 15 minutes of active problem-solving in bed increases cognitive arousal. Clinical sleep protocols separate <strong>early-evening Constructive Worry</strong> from a <strong>5-minute pre-sleep paper to-do list</strong>.
+            </p>
+          </div>
+          <div class="shrink-0 bg-[#FAF8F5] border border-[#E5DFD5] rounded-xl px-4 py-2.5 text-right">
+            <div class="text-[11px] uppercase tracking-wider text-[#5A6470] font-semibold">Scullin et al. (2018) PSG Lab</div>
+            <div class="font-editorial text-lg font-bold text-[#2E5A4C]">~16 min vs. ~25 min</div>
+            <div class="text-[11px] text-[#5A6470]">Sleep onset: To-Do List vs. Completed List</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="relative p-5 rounded-xl bg-[#F1F6F4] border border-[#CBE0D8] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#2E5A4C]">Stage 1: &ge;2 Hours Pre-Bed</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#2E5A4C] text-white">15 Minutes</span>
+            </div>
+            <h4 class="font-semibold text-sm text-[#1E242B]">Constructive Worry Window</h4>
+            <p class="text-xs text-[#3D4650] leading-relaxed">
+              Carney &amp; Waters (2006) &amp; CBT-I place the 15-minute &ldquo;Concerns and Solutions&rdquo; worksheet in the early evening&mdash;at least two hours before sleep&mdash;to process worries before entering the bedroom.
+            </p>
+          </div>
+
+          <div class="relative p-5 rounded-xl bg-[#F2F6F9] border border-[#CBDCE6] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#3B6E8C]">Stage 2: Lights Out</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#3B6E8C] text-white">5 Minutes Max</span>
+            </div>
+            <h4 class="font-semibold text-sm text-[#1E242B]">Paper Upcoming To-Do Offload</h4>
+            <p class="text-xs text-[#3D4650] leading-relaxed">
+              Scullin et al. (2018, N=57) showed writing upcoming tasks on paper for 5 minutes right before sleep accelerated sleep onset (d = 0.63; r = &minus;.39 with item count), though total sleep time did not change.
+            </p>
+          </div>
+
+          <div class="relative p-5 rounded-xl bg-[#FDF6F4] border border-[#EED3CA] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#C86D51]">Stage 3: In Bed</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#C86D51] text-white">Avoid Deliberation</span>
+            </div>
+            <h4 class="font-semibold text-sm text-[#1E242B]">No Standalone Postponement</h4>
+            <p class="text-xs text-[#3D4650] leading-relaxed">
+              McCarrick et al. (2025 RCT) found worry postponement plus if-then plans reduced daytime worry but produced <strong>no significant sleep improvement</strong>. Keep active problem-solving strictly out of bed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="frameworks-section" class="scroll-mt-28 space-y-8">
+      <div class="space-y-4">
+        <div class="max-w-3xl">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#2E5A4C]">Comparative Architecture</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1E242B] mt-1">How &ldquo;Set a Thinking Limit&rdquo; Compares to Mature Systems</h2>
+          <p class="text-sm sm:text-base text-[#4A535E] mt-2 leading-relaxed">
+            The framework operates as a minimalist hybrid&mdash;borrowing fixed caps from agile timeboxing, next actions from GTD, and containment from CBT/MCT&mdash;while omitting safeguards against cognitive freezing and irreversible errors. Filter the comparison matrix below by primary focus.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button data-fw="all" class="fw-filter px-3 py-1.5 rounded-lg bg-[#2E5A4C] text-white text-xs font-semibold transition-colors">All Frameworks (6)</button>
+          <button data-fw="execution" class="fw-filter px-3 py-1.5 rounded-lg bg-white border border-[#E5DFD5] text-[#4A535E] text-xs font-semibold hover:border-[#2E5A4C] transition-colors">Productivity &amp; Execution</button>
+          <button data-fw="clinical" class="fw-filter px-3 py-1.5 rounded-lg bg-white border border-[#E5DFD5] text-[#4A535E] text-xs font-semibold hover:border-[#2E5A4C] transition-colors">Clinical &amp; Sleep</button>
+          <button data-fw="strategy" class="fw-filter px-3 py-1.5 rounded-lg bg-white border border-[#E5DFD5] text-[#4A535E] text-xs font-semibold hover:border-[#2E5A4C] transition-colors">Strategic &amp; High-Stakes</button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E5DFD5] overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-[#FAF8F5] border-b border-[#E5DFD5] text-[#1E242B] font-semibold">
+                  <th class="py-3.5 px-4">Framework</th>
+                  <th class="py-3.5 px-4">Time Boundary</th>
+                  <th class="py-3.5 px-4">Output / Rule</th>
+                  <th class="py-3.5 px-4">Reassessment Trigger</th>
+                  <th class="py-3.5 px-4">Key Strength / Gap vs. Thinking Limit</th>
+                </tr>
+              </thead>
+              <tbody id="framework-tbody" class="divide-y divide-[#EFECE6] text-[#3D4650]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E5DFD5] p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EFECE6] pb-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#2E5A4C]">Actionable Synthesis</span>
+            <h3 class="font-editorial text-2xl font-semibold text-[#1E242B] mt-1">Five Evidence-Based Calibrations</h3>
+            <p class="text-xs sm:text-sm text-[#4A535E] mt-1">
+              Check off each calibration below to build a safer, scientifically grounded version of the Thinking Limit habit.
+            </p>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-xs font-semibold text-[#1E242B]">
+            Readiness Score: <span id="checklist-score" class="text-[#2E5A4C] font-bold">0 / 5</span>
+          </div>
+        </div>
+
+        <div id="calibration-list" class="space-y-3">
+          <label class="flex items-start gap-3.5 p-4 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC] hover:border-[#2E5A4C] cursor-pointer transition-colors">
+            <input type="checkbox" class="cal-check mt-1 w-4 h-4 accent-[#2E5A4C] rounded" />
+            <div>
+              <div class="font-semibold text-sm text-[#1E242B]">1. Triage reversibility before starting the clock</div>
+              <p class="text-xs text-[#5A6470] mt-0.5 leading-relaxed">Verify whether the choice is a reversible Type 2 door or an irreversible Type 1 commitment. On Type 1 problems, restrict the 10-minute goal to choosing a reversible first test rather than a final verdict.</p>
+            </div>
+          </label>
+          <label class="flex items-start gap-3.5 p-4 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC] hover:border-[#2E5A4C] cursor-pointer transition-colors">
+            <input type="checkbox" class="cal-check mt-1 w-4 h-4 accent-[#2E5A4C] rounded" />
+            <div>
+              <div class="font-semibold text-sm text-[#1E242B]">2. Match duration and timing to cognitive mode</div>
+              <p class="text-xs text-[#5A6470] mt-0.5 leading-relaxed">Use a 5-minute paper errand list at bedtime, schedule 15 minutes of Constructive Worry &ge;2 hours pre-bed, reserve 10&ndash;15 min boxes for Type 2 choices or daytime worry, and use preparation + low-demand incubation for creative insight.</p>
+            </div>
+          </label>
+          <label class="flex items-start gap-3.5 p-4 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC] hover:border-[#2E5A4C] cursor-pointer transition-colors">
+            <input type="checkbox" class="cal-check mt-1 w-4 h-4 accent-[#2E5A4C] rounded" />
+            <div>
+              <div class="font-semibold text-sm text-[#1E242B]">3. Permit an &ldquo;unactionable / park&rdquo; conclusion for anxiety</div>
+              <p class="text-xs text-[#5A6470] mt-0.5 leading-relaxed">Ask whether you can act on the thought right now. Explicitly acknowledge hypothetical worries and leave them unanswered rather than forcing artificial fixes.</p>
+            </div>
+          </label>
+          <label class="flex items-start gap-3.5 p-4 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC] hover:border-[#2E5A4C] cursor-pointer transition-colors">
+            <input type="checkbox" class="cal-check mt-1 w-4 h-4 accent-[#2E5A4C] rounded" />
+            <div>
+              <div class="font-semibold text-sm text-[#1E242B]">4. Format the next action as an if-then implementation intention</div>
+              <p class="text-xs text-[#5A6470] mt-0.5 leading-relaxed">Anchor the action to a detectable cue (&ldquo;If [time, place, or event], then I will [specific behavior]&rdquo;) rather than an unanchored reminder to capture the d = 0.65 execution lift.</p>
+            </div>
+          </label>
+          <label class="flex items-start gap-3.5 p-4 rounded-xl bg-[#FAF8F5] border border-[#EAE5DC] hover:border-[#2E5A4C] cursor-pointer transition-colors">
+            <input type="checkbox" class="cal-check mt-1 w-4 h-4 accent-[#2E5A4C] rounded" />
+            <div>
+              <div class="font-semibold text-sm text-[#1E242B]">5. Pre-define one objective falsification trigger for &ldquo;new facts&rdquo;</div>
+              <p class="text-xs text-[#5A6470] mt-0.5 leading-relaxed">Record a specific metric, deadline, or independent reviewer at the moment you write your conclusion so you relieve maximizer regret without falling into Need-for-Closure freezing or escalation of commitment.</p>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#E5DFD5] bg-white py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5A6470]">
+      <div>
+        <span class="font-semibold text-[#1E242B]">Cognitive Architecture &amp; Empirical Limits of &ldquo;Set a Thinking Limit&rdquo;</span>
+        <span class="block sm:inline sm:ml-2">&bull; Interactive Research Synthesis</span>
+      </div>
+      <div>Grounded in Bounded Rationality, Action Control Theory, Implementation Intentions, MCT &amp; Sleep Polysomnography</div>
+    </div>
+  </footer>
+
+  <script>
+    const scenarioData = {
+      type2: {
+        badge: "Standard 10–15 Min Protocol",
+        badgeColor: "#2E5A4C",
+        lineage: "Basis: Bezos Type 2 Triage & Simon Satisficing",
+        title: "Reversible Work Decision: Full Speed Execution",
+        summary: "Because the choice is reversible, prolonged deliberation creates pure process drag without proportional accuracy gains. Use a strict 10-minute box to scan key attributes across viable options (\"breadth-not-depth\"), commit to a satisficing threshold, and execute immediately.",
+        time: "10–15 minutes hard cap",
+        conclusion: "1 satisficing conclusion + minimum criteria",
+        action: "\"If [timer ends], then I will [send/ship step 1].\"",
+        revisit: "Pre-define 1 metric/deadline that reopens the call",
+        risk: "Failure Mode: Perfectionistic maximizing keeps the option mentally open, causing post-decision regret. Safeguard: Write down what \"good enough\" looks like before starting the timer so you recognize the stopping rule.",
+        seconds: 600
+      },
+      type1: {
+        badge: "Scope-Restricted Probe (Type 1)",
+        badgeColor: "#C86D51",
+        lineage: "Basis: Bezos One-Way Door & Payne Truncation Limits",
+        title: "Irreversible High-Stakes Choice: Scope a Reversible Test",
+        summary: "Never finalize an irreversible one-way door (major contract, key hire, architecture lock-in) in 10 minutes. Truncated exhaustive rules lose accuracy sharply on complex stakes. Instead, use the 10-minute box solely to pick one reversible information-gathering step.",
+        time: "10 minutes to scope a reversible probe",
+        conclusion: "1 hypothesis + 1 reversible validation test",
+        action: "\"If [9:00 AM tomorrow], then I will [run test / consult expert].\"",
+        revisit: "Mandatory review once validation probe data returns",
+        risk: "Failure Mode: Time pressure elevates Need for Cognitive Closure (Kruglanski), causing premature \"seizing and freezing\" on an early bias. Safeguard: Separate the 10-minute scoping sprint from the final commitment meeting.",
+        seconds: 600
+      },
+      tradeoff: {
+        badge: "Weighted Criteria First",
+        badgeColor: "#C86D51",
+        lineage: "Basis: Payne, Bettman & Johnson (1988) Low-Dominance Data",
+        title: "Close Multi-Attribute Trade-Off: Weight Values Before Timing",
+        summary: "When alternatives lack dominance and require balancing competing values, fast heuristics drop to 0.67 accuracy (trailing Expected Value by 0.22). Spend 10 minutes explicitly weighting your top 3 criteria first, then allow structured comparison across options.",
+        time: "10 min to weight criteria + 20 min structured matrix",
+        conclusion: "Ranked attribute weights + highest-scoring option",
+        action: "\"If [matrix totals are computed], then I will [commit to top score].\"",
+        revisit: "Reopen only if a core constraint weight changes by >20%",
+        risk: "Failure Mode: Forcing a single intuitive pick in 10 minutes produces arbitrary selection and post-choice regret. Safeguard: Externalize attribute weights on paper before comparing options.",
+        seconds: 600
+      },
+      creative: {
+        badge: "Prepare + Incubate (Do Not Freeze)",
+        badgeColor: "#3B6E8C",
+        lineage: "Basis: Amabile (2002) & Sio & Ormerod (2009) Meta-Analysis",
+        title: "Divergent Creative / Insight Work: Sprint Then Incubate",
+        summary: "High time pressure suppresses exploratory creativity, and meta-analysis of 117 studies shows insight problems benefit significantly from longer preparation followed by low-cognitive-demand incubation. Use a timebox to immerse in the problem, then step away without locking a verdict.",
+        time: "15 min focused prep sprint + low-demand break",
+        conclusion: "Open problem framing (no premature verdict)",
+        action: "\"If [15 min prep ends], then I will [take a walk / do routine task].\"",
+        revisit: "Capture emerging associations after incubation break",
+        risk: "Failure Mode: Locking one conclusion at minute 10 short-circuits incubation and reinforces misleading fixations. Safeguard: Keep the conclusion explicitly open until after a low-demand break.",
+        seconds: 900
+      },
+      worry: {
+        badge: "Clinical Worry Postponement",
+        badgeColor: "#2E5A4C",
+        lineage: "Basis: Borkovec (1983), Wells MCT (2009) & Dippel (2024)",
+        title: "Daytime Future Worry: Sort Solvable vs. Hypothetical",
+        summary: "Defer intrusive daytime worries to a scheduled 10–15 minute slot. Inside the window, sort worries into actionable real-event problems (1 concrete next step) versus unactionable hypothetical \"what-ifs\" that must be deliberately parked unanswered.",
+        time: "10–15 minutes in scheduled daytime slot",
+        conclusion: "Classification: [Actionable Problem] OR [Hypothetical Park]",
+        action: "\"If [solvable], then I will [do 1 step at X time]; if [hypothetical], park it.\"",
+        revisit: "Next day's scheduled 10-minute worry slot only",
+        risk: "Failure Mode: Trying to solve hypothetical worries generates endless rumination; suppressing thoughts increases monitoring. Safeguard: Explicitly write \"Unactionable—leave unanswered\" for hypothetical fears.",
+        seconds: 600
+      },
+      night: {
+        badge: "Circadian Timing Rule",
+        badgeColor: "#3B6E8C",
+        lineage: "Basis: Scullin et al. (2018) PSG & Carney & Waters (2006)",
+        title: "Night Anxiety / Pre-Sleep: 5-Min Paper Offload Only",
+        summary: "Never run a 15-minute problem-solving session in bed. Schedule 15 minutes of Constructive Worry at least 2 hours before bedtime. Right before lights out, spend at most 5 minutes writing a simple paper to-do list of upcoming tasks to offload working memory.",
+        time: "5 minutes right before lights out (or 15 min ≥2h pre-bed)",
+        conclusion: "Bullet list of upcoming tasks on paper (no problem solving)",
+        action: "\"If [lying awake >20 min], then I will [leave bed briefly, dim light].\"",
+        revisit: "Tomorrow's daytime or early-evening Constructive Worry slot",
+        risk: "Failure Mode: Deliberating in bed raises cognitive arousal, and standalone worry postponement fails to improve sleep in RCTs (McCarrick 2025). Safeguard: Keep phones off and restrict bedtime writing to a 5-min paper errand list.",
+        seconds: 300
+      }
+    };
+
+    const stepData = {
+      step1: {
+        tag: "Bounded Rationality & Adaptive Heuristics",
+        heading: "Why Capping Deliberation Shifts Strategy from Exhaustive to Selective",
+        body1: "Process-tracing experiments by Payne, Bettman, and Johnson (1988, 1990) demonstrate that external deadlines force an adaptive shift in information search. Exhaustive compensatory rules (like Weighted Additive models) degrade sharply when interrupted mid-calculation. Selective, attribute-based rules like Elimination-by-Aspects (EBA) scan key attributes across all options quickly (\"breadth-not-depth\"), maintaining 0.56 normalized accuracy under severe time pressure compared to 0.69 with unlimited time.",
+        body2: "Crucially, decision science separates an objective time constraint (an external clock that filters noise and dampens framing and endowment biases) from subjective time pressure (frantic urgency that increases post-choice regret and gain-domain risk-seeking). Meanwhile, the 10–15 minute duration comes not from decision labs (which test seconds), but from clinical protocols like Adrian Wells's Metacognitive Therapy (10 min) and Constructive Worry (15 min).",
+        proof: "Inzlicht & Schmeichel (2012) / Replications: Large multi-lab replications (2016, 23 labs, d = 0.04; 2021, 36 labs, d = 0.06) overturned biological ego depletion. Time limits work by capping low-return motivational drag before avoidance sets in.",
+        failure: "When an imposed clock triggers intense psychological time pressure rather than calm structure, people feel rushed and experience elevated post-decision regret regardless of option count."
+      },
+      step2: {
+        tag: "Cognitive Offloading & Soft Commitment Devices",
+        heading: "How Writing One Conclusion Closes Unfulfilled-Goal Interference",
+        body1: "While a 2025 meta-analysis by Ghibellini and Meier across 38 publications found no recall advantage for interrupted tasks (weighted recall ratio = 0.99, refuting the classic Zeigarnik memory claim), unfulfilled goals still cause severe executive-function interference and mind-wandering (the Ovsiankina resumption urge).",
+        body2: "Masicampo and Baumeister (2011) proved that formulating a concrete written plan specifying how, when, and where to act eliminates executive interference and cuts reading mind-wandering by half (from ~2/3 to ~1/3 of participants), even before the task is finished. In behavioral economics, writing a private conclusion acts as a soft commitment device that quiets internal loops, though Exley and Naecker showed private commitments lack external enforcement without social visibility.",
+        proof: "Masicampo & Baumeister (2011): Specific written plans completely eliminated unfulfilled-goal interference on logic and comprehension tasks, mediated by plan earnestness rather than emotional mood shifts.",
+        failure: "Vague deferral (\"deal with it later\") fails to close the executive loop, and a purely private written rule carries zero material penalty if abandoned without accountability."
+      },
+      step3: {
+        tag: "Implementation Intentions & Action Control Theory",
+        heading: "Bridging the Intention–Behavior Gap via Cue-Driven Initiation",
+        body1: "Paschal Sheeran's synthesis of 422 studies (N = 82,107) showed that goal intentions explain only 28% of behavioral variance, with a median 47% of motivated individuals failing to act. Peter Gollwitzer's implementation intentions (\"If situation Y occurs, then I will initiate behavior X\") link a detectable environmental cue to an automated action.",
+        body2: "This step also counters what Julius Kuhl's Action Control Theory calls state-oriented hesitation (SO-H)—a ruminative \"locking effect\" under demand. Externalizing one immediate physical next action shifts regulation from state-oriented fixation to action-oriented execution, generating invigoration rather than depletion (Kazén & Kuhl, 2020).",
+        proof: "Gollwitzer & Sheeran (2006) & Sheeran et al. (642 tests): Meta-analyses confirm medium-to-large attainment gains (d = 0.65; range d = 0.27–0.66) over goal intentions alone, especially when rehearsed once in an if-then format.",
+        failure: "Unanchored reminders without a conditional if-then cue yield weak automaticity, and cue detection breaks down under severe fatigue or when competing plans share the same trigger."
+      },
+      step4: {
+        tag: "Epistemic Lock vs. Need for Cognitive Closure",
+        heading: "The Structural Hazard of \"Revisit Only If New Facts Appear\"",
+        body1: "Requiring external new facts to reopen a choice acts as a second-order stopping rule against maximizer regret and organizational \"revolving doors.\" However, Arie Kruglanski's Need for Cognitive Closure (NFC) research demonstrates that time pressure experimentally heightens urgency—causing people to \"seize\" on initial cues and \"freeze\" on early judgments while shutting out contradictory evidence.",
+        body2: "Furthermore, Dustin Sleesman's (2012) meta-analysis of 35+ years of escalation-of-commitment studies shows that once actors own a decision, self-justification and reputational incentives (observers send 29% more money in trust games to steadfast escalators) lead people to dismiss setbacks as falling short of \"new facts.\"",
+        proof: "Webster & Kruglanski (1994, 1996) & Sleesman et al. (2012): Time pressure amplifies situational NFC, reducing openness to dissent and increasing discounting of delayed consequences.",
+        failure: "Combining a 10-minute deadline with a rigid bar on review locks in confirmation bias unless objective, falsifiable reversal triggers or an independent reviewer are specified upfront."
+      }
+    };
+
+    const frameworksList = [
+      {
+        name: "Set a Thinking Limit",
+        category: "execution",
+        time: "10–15 min hard cap",
+        rule: "Write 1 conclusion; choose 1 next action",
+        trigger: "Revisit only if new facts appear",
+        tradeoff: "Ultra-lightweight friction reducer; lacks Type 1/2 triage, unsolvable-worry sorting, and cue specificity."
+      },
+      {
+        name: "Getting Things Done (GTD)",
+        category: "execution",
+        time: "None (open-ended)",
+        rule: "Capture all open loops; define physical next action",
+        trigger: "Weekly trusted-system review",
+        tradeoff: "Strong cognitive offloading; lacks a deliberation time cap to curb chronic over-analysis."
+      },
+      {
+        name: "OODA Loop (Boyd)",
+        category: "strategy",
+        time: "Rapid iterative tempo",
+        rule: "Observe, Orient, Decide, Act in dynamic context",
+        trigger: "Continuous re-observation feedback loop",
+        tradeoff: "Prevents cognitive freezing via rapid re-orientation; unsuited to stopping personal rumination."
+      },
+      {
+        name: "CBT / MCT Worry Postponement",
+        category: "clinical",
+        time: "10 min (MCT) to 30 min (CBT) daily",
+        rule: "Defer triggers; sort solvable vs. unsolvable",
+        trigger: "Daily scheduled slot / weekly belief check",
+        tradeoff: "Contains all-day triggering and parks hypothetical worries; not built for complex work trade-offs."
+      },
+      {
+        name: "Constructive Worry & Bedtime List",
+        category: "clinical",
+        time: "15 min (≥2h pre-bed) or 5 min pre-sleep",
+        rule: "Concerns + Next-Step Solutions (or upcoming tasks)",
+        trigger: "Next evening's 15-minute review",
+        tradeoff: "Protects sleep onset (d = 0.63) by keeping active deliberation out of the bedroom."
+      },
+      {
+        name: "Type 1 / Type 2 + Stopping Rule",
+        category: "strategy",
+        time: "Fast for Type 2; methodical for Type 1",
+        rule: "Explicit criteria + named reversal condition",
+        trigger: "Pre-written metric, milestone, or independent reviewer",
+        tradeoff: "Prevents both revolving-door paralysis and blind escalation of commitment."
+      }
+    ];
+
+    function wrapLabel(str) {
+      if (str.length <= 16) return str;
+      const words = str.split(" ");
+      const lines = [];
+      let current = "";
+      words.forEach(w => {
+        if ((current + " " + w).trim().length <= 16) {
+          current = (current + " " + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const strategyCtx = document.getElementById("strategyChart").getContext("2d");
+    const strategyChart = new Chart(strategyCtx, {
+      type: "bar",
+      data: {
+        labels: [
+          wrapLabel("Weighted Additive (WADD)"),
+          wrapLabel("Elimination by Aspects (EBA)"),
+          wrapLabel("Lexicographic Rule (LEX)")
+        ],
+        datasets: [
+          {
+            label: "No Time Pressure",
+            data: [1.0, 0.69, 0.65],
+            backgroundColor: "#3B6E8C",
+            borderRadius: 6
+          },
+          {
+            label: "Severe Time Pressure",
+            data: [0.42, 0.56, 0.53],
+            backgroundColor: "#2E5A4C",
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 1.05,
+            title: { display: true, text: "Normalized Decision Accuracy", font: { size: 11 } },
+            grid: { color: "#EFECE6" }
+          },
+          x: {
+            grid: { display: false }
+          }
+        },
+        plugins: {
+          legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} accuracy`
+            }
+          }
+        }
+      }
+    });
+
+    document.getElementById("btn-pressure").addEventListener("click", function () {
+      this.classList.add("bg-[#2E5A4C]", "text-white");
+      this.classList.remove("text-[#4A535E]");
+      const other = document.getElementById("btn-tradeoff");
+      other.classList.remove("bg-[#2E5A4C]", "text-white");
+      other.classList.add("text-[#4A535E]");
+      document.getElementById("chart1-caption").textContent =
+        "Comparing normalized accuracy under no time pressure vs. severe time pressure. Selective Elimination-by-Aspects (EBA) preserves 81% of its baseline accuracy when rushed.";
+      strategyChart.data.labels = [
+        wrapLabel("Weighted Additive (WADD)"),
+        wrapLabel("Elimination by Aspects (EBA)"),
+        wrapLabel("Lexicographic Rule (LEX)")
+      ];
+      strategyChart.data.datasets = [
+        { label: "No Time Pressure", data: [1.0, 0.69, 0.65], backgroundColor: "#3B6E8C", borderRadius: 6 },
+        { label: "Severe Time Pressure", data: [0.42, 0.56, 0.53], backgroundColor: "#2E5A4C", borderRadius: 6 }
+      ];
+      strategyChart.update();
+    });
+
+    document.getElementById("btn-tradeoff").addEventListener("click", function () {
+      this.classList.add("bg-[#2E5A4C]", "text-white");
+      this.classList.remove("text-[#4A535E]");
+      const other = document.getElementById("btn-pressure");
+      other.classList.remove("bg-[#2E5A4C]", "text-white");
+      other.classList.add("text-[#4A535E]");
+      document.getElementById("chart1-caption").textContent =
+        "Low-dominance, low-dispersion trade-off environments: simple heuristics (LEX at 0.67) trail Expected Value rules (0.89) by a 0.22 accuracy gap.";
+      strategyChart.data.labels = [
+        wrapLabel("Expected Value Benchmark"),
+        wrapLabel("Lexicographic Rule (LEX)"),
+        wrapLabel("Accuracy Deficit Gap")
+      ];
+      strategyChart.data.datasets = [
+        {
+          label: "Close Trade-Off Accuracy",
+          data: [0.89, 0.67, 0.22],
+          backgroundColor: ["#3B6E8C", "#2E5A4C", "#C86D51"],
+          borderRadius: 6
+        }
+      ];
+      strategyChart.update();
+    });
+
+    const allEffectStudies = [
+      { label: "Implementation Intentions (94 tests)", d: 0.65, cat: "action", color: "#2E5A4C", note: "Gollwitzer & Sheeran (2006): If-then cue plans over goal intent alone." },
+      { label: "Bedtime To-Do List Sleep Onset (N=57)", d: 0.63, cat: "action", color: "#3B6E8C", note: "Scullin et al. (2018): 5-min upcoming task list vs. completed list (16m vs 25m)." },
+      { label: "Goal Intention Alone (47 RCTs)", d: 0.36, cat: "action", color: "#7B9E93", note: "Webb & Sheeran: Strengthening goal intent alone leaves ~47% failing to act." },
+      { label: "Worry Postponement Duration (2024)", d: 0.313, cat: "action", color: "#2E5A4C", note: "Dippel et al. (2024) meta-analysis vs. mere worry registration." },
+      { label: "Ego Depletion 2021 Replication (36 labs)", d: 0.06, cat: "null", color: "#C86D51", note: "Preregistered multi-lab replication refuting biological willpower depletion." },
+      { label: "Ego Depletion 2016 Replication (23 labs)", d: 0.04, cat: "null", color: "#C86D51", note: "Hagger et al. (2016) multi-lab replication showing near-zero effect." }
+    ];
+
+    const effectCtx = document.getElementById("effectChart").getContext("2d");
+    const effectChart = new Chart(effectCtx, {
+      type: "bar",
+      data: {
+        labels: allEffectStudies.map(s => wrapLabel(s.label)),
+        datasets: [
+          {
+            label: "Cohen's d Effect Size",
+            data: allEffectStudies.map(s => s.d),
+            backgroundColor: allEffectStudies.map(s => s.color),
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            beginAtZero: true,
+            max: 0.8,
+            title: { display: true, text: "Standardized Effect Size (Cohen's d)", font: { size: 11 } },
+            grid: { color: "#EFECE6" }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: 11 } }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                const filterVal = document.querySelector(".effect-filter.bg-\\[\\#3B6E8C\\]")?.dataset.filter || "all";
+                const list = filterVal === "all" ? allEffectStudies : allEffectStudies.filter(s => s.cat === filterVal);
+                const item = list[ctx.dataIndex];
+                return [`d = ${item.d}`, item.note];
+              }
+            }
+          }
+        }
+      }
+    });
+
+    document.querySelectorAll(".effect-filter").forEach(btn => {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".effect-filter").forEach(b => {
+          b.classList.remove("bg-[#3B6E8C]", "text-white");
+          b.classList.add("text-[#4A535E]");
+        });
+        this.classList.add("bg-[#3B6E8C]", "text-white");
+        this.classList.remove("text-[#4A535E]");
+        const f = this.dataset.filter;
+        const filtered = f === "all" ? allEffectStudies : allEffectStudies.filter(s => s.cat === f);
+        effectChart.data.labels = filtered.map(s => wrapLabel(s.label));
+        effectChart.data.datasets[0].data = filtered.map(s => s.d);
+        effectChart.data.datasets[0].backgroundColor = filtered.map(s => s.color);
+        effectChart.update();
+      });
+    });
+
+    let timerSeconds = 600;
+    let defaultSeconds = 600;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, "0");
+      const s = (sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      document.getElementById("timer-start").textContent = "Start Box";
+    }
+
+    document.getElementById("timer-start").addEventListener("click", function () {
+      if (timerInterval) {
+        stopTimer();
+        return;
+      }
+      this.textContent = "Pause";
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          document.getElementById("timer-display").textContent = formatTime(timerSeconds);
+        } else {
+          stopTimer();
+          document.getElementById("timer-note").textContent = "Timebox complete! Write your one conclusion and choose one cue-anchored next action now.";
+        }
+      }, 1000);
+    });
+
+    document.getElementById("timer-reset").addEventListener("click", function () {
+      stopTimer();
+      timerSeconds = defaultSeconds;
+      document.getElementById("timer-display").textContent = formatTime(timerSeconds);
+      document.getElementById("timer-note").textContent = "Timer presets automatically to the recommended duration for your selected scenario.";
+    });
+
+    document.querySelectorAll(".scenario-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".scenario-btn").forEach(b => {
+          b.classList.remove("border-2", "border-[#2E5A4C]", "bg-[#F1F6F4]");
+          b.classList.add("border", "border-[#E5DFD5]", "bg-[#FAF8F5]");
+        });
+        this.classList.remove("border", "border-[#E5DFD5]", "bg-[#FAF8F5]");
+        this.classList.add("border-2", "border-[#2E5A4C]", "bg-[#F1F6F4]");
+
+        const data = scenarioData[this.dataset.scenario];
+        const badgeEl = document.getElementById("cal-badge");
+        badgeEl.textContent = data.badge;
+        badgeEl.style.backgroundColor = data.badgeColor;
+        document.getElementById("cal-lineage").textContent = data.lineage;
+        document.getElementById("cal-title").textContent = data.title;
+        document.getElementById("cal-summary").textContent = data.summary;
+        document.getElementById("cal-time").textContent = data.time;
+        document.getElementById("cal-conclusion").textContent = data.conclusion;
+        document.getElementById("cal-action").textContent = data.action;
+        document.getElementById("cal-revisit").textContent = data.revisit;
+        document.getElementById("cal-risk").textContent = data.risk;
+
+        stopTimer();
+        defaultSeconds = data.seconds;
+        timerSeconds = data.seconds;
+        document.getElementById("timer-display").textContent = formatTime(timerSeconds);
+      });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.remove("active", "border-[#2E5A4C]", "bg-[#F1F6F4]");
+          b.classList.add("border-transparent", "bg-white");
+        });
+        this.classList.add("active", "border-[#2E5A4C]", "bg-[#F1F6F4]");
+        this.classList.remove("border-transparent", "bg-white");
+
+        const d = stepData[this.dataset.step];
+        document.getElementById("step-tag").textContent = d.tag;
+        document.getElementById("step-heading").textContent = d.heading;
+        document.getElementById("step-body-1").textContent = d.body1;
+        document.getElementById("step-body-2").textContent = d.body2;
+        document.getElementById("step-proof").textContent = d.proof;
+        document.getElementById("step-failure").textContent = d.failure;
+      });
+    });
+
+    function renderFrameworks(filter) {
+      const tbody = document.getElementById("framework-tbody");
+      const rows = filter === "all" ? frameworksList : frameworksList.filter(f => f.category === filter);
+      tbody.innerHTML = rows
+        .map(
+          r => `
+        <tr class="hover:bg-[#FAF8F5] transition-colors">
+          <td class="py-3.5 px-4 font-semibold text-[#1E242B]">${r.name}</td>
+          <td class="py-3.5 px-4">${r.time}</td>
+          <td class="py-3.5 px-4">${r.rule}</td>
+          <td class="py-3.5 px-4">${r.trigger}</td>
+          <td class="py-3.5 px-4 text-xs text-[#5A6470]">${r.tradeoff}</td>
+        </tr>`
+        )
+        .join("");
+    }
+    renderFrameworks("all");
+
+    document.querySelectorAll(".fw-filter").forEach(btn => {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".fw-filter").forEach(b => {
+          b.classList.remove("bg-[#2E5A4C]", "text-white");
+          b.classList.add("bg-white", "border", "border-[#E5DFD5]", "text-[#4A535E]");
+        });
+        this.classList.add("bg-[#2E5A4C]", "text-white");
+        this.classList.remove("bg-white", "border", "border-[#E5DFD5]", "text-[#4A535E]");
+        renderFrameworks(this.dataset.fw);
+      });
+    });
+
+    document.querySelectorAll(".cal-check").forEach(cb => {
+      cb.addEventListener("change", () => {
+        const checked = document.querySelectorAll(".cal-check:checked").length;
+        document.getElementById("checklist-score").textContent = `${checked} / 5`;
+      });
+    });
+
+    // Scroll-spy: highlight the active Row 2 navigation link while scrolling
+    (() => {
+      const links = Array.from(document.querySelectorAll(".nav-link"));
+      const sections = ["calibrator-section", "mechanisms-section", "evidence-section", "clinical-section", "frameworks-section"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      let activeSectionId = "calibrator-section";
+
+      function mark(id) {
+        const changed = activeSectionId !== id;
+        activeSectionId = id;
+        let activeLink = null;
+        links.forEach((link) => {
+          const active = link.getAttribute("href") === `#${id}`;
+          link.classList.toggle("active", active);
+          if (active) {
+            activeLink = link;
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+        if (changed && activeLink) {
+          activeLink.scrollIntoView({ block: "nearest", inline: "center" });
+        }
+      }
+
+      links.forEach((link) => {
+        link.addEventListener("click", () => mark(link.getAttribute("href").slice(1)));
+      });
+
+      function updateActiveSection() {
+        if (!sections.length) return;
+        const probe = window.innerHeight * 0.35;
+        let current = sections[0];
+        sections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= probe) current = section;
+        });
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) current = sections[sections.length - 1];
+        mark(current.id);
+      }
+
+      window.addEventListener("scroll", updateActiveSection, { passive: true });
+      window.addEventListener("resize", updateActiveSection);
+      updateActiveSection();
+    })();
+  </script>
+</body>
+</html>
