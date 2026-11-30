@@ -50,6 +50,7 @@ All about me: [krishnakanthb13](https://krishnakanthb13.github.io/)
 		- [Neuroplasticity & Procrastination](https://krishnakanthb13.github.io/D/0/neuroplasticity_n_procrastination/) — The Neuroscience of Action and Avoidance
 		- [Nice Ego vs. Good Character](https://krishnakanthb13.github.io/D/0/nice_ego_vs_good_character/) — The Psychology of Moral Motivation
 		- [Paradox of Divided Focus](https://krishnakanthb13.github.io/D/0/paradox_of_divided_focus/) — The Dual-Task Paradox: Gridlock or Breakthrough
+		- [Post-Breakup Emotional Boundary Shift](https://krishnakanthb13.github.io/D/0/post_breakup_emotional_boundary_shift/) — From Protecting Her Peace to Protecting Yours
 		- [Receiving Paradox](https://krishnakanthb13.github.io/D/0/receiving_paradox/) — The Caregiver's Dilemma
 		- [Rejection Dynamics](https://krishnakanthb13.github.io/D/0/rejection_dynamics/) — The Architecture of Rejection
 		- [Relationship Seesaw](https://krishnakanthb13.github.io/D/0/relationship_seesaw/) — The Architecture of Adversarial Courtship
@@ -327,6 +328,9 @@ All about me: [krishnakanthb13](https://krishnakanthb13.github.io/)
 	- [Paradox of Divided Focus](https://krishnakanthb13.github.io/D/0/paradox_of_divided_focus/): The Dual-Task Paradox: Gridlock or Breakthrough — why dividing attention often yields no progress through switch costs, attention residue and avoidance, yet an inverted-U curve makes 2–3 projects, deliberate alternation and low-load incubation productive under the right conditions.
 		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/paradox_of_divided_focus/): Four-regime selector, project-concurrency slider with inverted-U and value-adding-time charts, disruption/incubation/media-gap switcher, mechanism tabs with a ready-to-resume offloader, and a four-factor failure-vs-breakthrough diagnostic with five guardrails.
 		- [The Full Report](https://krishnakanthb13.github.io/D/0/paradox_of_divided_focus/readme.md): Long-form research essay with 60 cited sources.
+	- [Post-Breakup Emotional Boundary Shift](https://krishnakanthb13.github.io/D/0/post_breakup_emotional_boundary_shift/): From Protecting Her Peace to Protecting Yours — why shifting from "I don't want to disturb her" to "I don't want her to disturb me anymore" marks the point where the emotional center of gravity rotates back to your own nervous system, focus and peace.
+		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/post_breakup_emotional_boundary_shift/): Attachment-decay chart with milestone and anxiety-profile toggles, three-stage center-of-gravity switcher with a Bowen matrix, fading-affect-bias visualizer with four mechanism cards, and an ACT defusion lab with a five-step peace checklist.
+		- [The Full Report](https://krishnakanthb13.github.io/D/0/post_breakup_emotional_boundary_shift/readme.md): Long-form research essay with 37 cited sources.
 	- [Receiving Paradox](https://krishnakanthb13.github.io/D/0/receiving_paradox/): The Caregiver's Dilemma — why compulsive caregivers collapse into guilt and counter-dependence the moment care is finally received.
 		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/receiving_paradox/): Theoretical triad explorer, reciprocity-crisis sequence tracker, relational radar, burnout-vs-autonomy trajectory chart, schema mode switcher & therapeutic pathways.
 		- [The Full Report](https://krishnakanthb13.github.io/D/0/receiving_paradox/readme.md): Long-form research essay with 69 cited sources.

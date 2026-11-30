@@ -349,6 +349,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Post-Breakup Emotional Boundary Shift](./post_breakup_emotional_boundary_shift/)
+**From Protecting Her Peace to Protecting Yours** — why shifting from *"I don't want to disturb her"* to *"I don't want her to disturb me anymore"* marks a genuine psychological turning point: the emotional center of gravity rotates back to your own nervous system, daily focus, and right to live unbothered. Traces the decade-long attachment decay curve (4.18-year half-life), Bowen differentiation versus emotional cutoff, fading affect bias, ambiguous loss, digital cue reactivation, and an ACT-based peace-consolidation toolkit.
+
+- 📝 [The Full Report](./post_breakup_emotional_boundary_shift/readme.md) — the long-form essay with 37 cited sources. (`readme.md`)
+- 🌿 [Interactive Infographic](./post_breakup_emotional_boundary_shift/index.html) — the complete warm-neutral & sage interactive page: attachment-decay chart with milestone and anxiety-profile toggles, three-stage center-of-gravity stance switcher with a full Bowen matrix, fading-affect-bias visualizer with four mechanism cards, and an ACT cognitive-defusion lab with a five-step peace checklist. (`index.html`)
+
+---
+
 ### 📁 [Receiving Paradox](./receiving_paradox/)
 **The Caregiver's Dilemma** — why those who dedicate their lives to caring for others experience profound distress, guilt, and counter-dependent resistance when care is reciprocated—a pattern spanning personal intimacy and professional leadership, driving chronic over-functioning, micromanagement, and systemic burnout. Synthesizes attachment theory (Bowlby), Bowen family systems theory, and Schema Therapy (Young).
 
