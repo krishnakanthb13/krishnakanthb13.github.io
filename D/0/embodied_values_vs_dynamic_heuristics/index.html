@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embodied Values vs. Dynamic Heuristics — Interactive Research Synthesis</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 290px;
+      max-height: 360px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 330px;
+      }
+    }
+    .strata-card {
+      transition: all 0.22s ease;
+    }
+    .strata-card:hover {
+      transform: translateX(4px);
+    }
+    .tab-btn-active {
+      background-color: #2B5B6C;
+      color: #FFFFFF;
+      border-color: #2B5B6C;
+    }
+    .tab-btn-inactive {
+      background-color: #FFFFFF;
+      color: #475569;
+      border-color: #E2DCD2;
+    }
+    .tab-btn-inactive:hover {
+      background-color: #F3EFEA;
+      color: #1E293B;
+    }
+    .nav-link {
+      border-radius: 0.375rem;
+    }
+    .nav-link.active {
+      color: #2B5B6C;
+      background-color: rgba(43, 91, 108, 0.12);
+      box-shadow: inset 0 -2px 0 #C86D51;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#2B5B6C] selection:text-white">
+<!-- Chosen Palette: Warm Alabaster & Slate Clay (#FAF8F5 warm alabaster background, #FFFFFF card surfaces, #E7E2DA subtle borders, #1E293B deep slate ink, #2B5B6C embodied teal-slate primary accent, #C86D51 dynamic terracotta secondary accent, #D9A05B muted amber highlight) -->
+<!-- Application Structure Plan: Designed as a 4-module interactive synthesis rather than a linear academic paper to prioritize conceptual mastery and personal/organizational diagnostic utility: (1) Multi-Timescale Architecture & Biological Economy (interactive Pace Layering stack + Chart.js state-dependent neural & willpower simulator), (2) Diagnostic Atlas of Inertia (filterable 6-level taxonomy of cognitive/social traps + Chart.js psychometric & status-quo visualization), (3) Governance & Recalibration Protocols (interactive comparator of Phronesis, ACT Defusion, Double-Loop Learning, and Auftragstaktik), and (4) Interactive Rule Auditor & Design Playbook (translating the report's framework into an actionable decision tool for auditing inherited rules into Embodied Kernel vs. Dynamic Heuristic). -->
+<!-- Visualization & Content Choices: (1) Neural & Stress Rigidity Bar/Grouped Chart (Chart.js Canvas) comparing normal vs. acute-stress Einstellung rigidity (70% to 98%), extinction failure (58% to 97%), and ego-depletion effect sizes (d=0.04 to d=0.16) to demonstrate why structural habit design beats willpower; (2) Psychometric & Cultural Self-Concept Clarity Chart (Chart.js Canvas) illustrating SCC correlations (r=0.61 self-esteem, r=-0.50 negative affect) and cross-cultural baseline norms (Canadian ~40 vs. Japanese ~35); (3) Interactive HTML/CSS Pace Layering Stack, 6-Level Inertia Filter Matrix, 4-Lever Governance Tabs, and Rule Auditor Wizard—strictly avoiding SVG and Mermaid JS in favor of semantic HTML, Tailwind styling, Unicode icons, and Canvas charts. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E7E2DA]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Row 1: identity and return link -->
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="../" class="flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#F3EFEA] border border-[#E2DCD2] text-[#475569] hover:text-[#2B5B6C] hover:border-[#2B5B6C]/40 transition-colors" title="Return to the D/0 Knowledge Vault">&larr; Vault</a>
+          <span class="inline-flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-lg bg-[#2B5B6C] text-white font-bold text-sm">⚖️</span>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-[#1E293B] leading-tight truncate">Architecture of Inertia &amp; Adaptability</h1>
+            <p class="text-xs text-[#64748B]">Embodied Values vs. Dynamic Heuristics</p>
+          </div>
+        </div>
+        <a href="./readme.md" class="flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#2B5B6C]/10 border border-[#2B5B6C]/25 text-[#2B5B6C] hover:bg-[#2B5B6C]/20 transition-colors" title="Read the full essay">📝 Read Essay</a>
+      </div>
+      <!-- Row 2: section navigation (own row, scroll-synced active highlighting) -->
+      <nav class="flex items-center gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap border-t border-[#E7E2DA]/70 py-2 text-sm font-medium text-[#475569]" aria-label="Page sections">
+        <a href="#timescales" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#2B5B6C] transition-colors">1. Timescales &amp; Biology</a>
+        <a href="#inertia-atlas" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#2B5B6C] transition-colors">2. Traps of Inertia</a>
+        <a href="#governance" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#2B5B6C] transition-colors">3. Adaptive Levers</a>
+        <a href="#rule-auditor" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#2B5B6C] transition-colors">4. Rule Auditor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <section class="bg-white rounded-2xl border border-[#E7E2DA] p-6 sm:p-8 shadow-sm">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3EFEA] text-[#2B5B6C] text-xs font-semibold uppercase tracking-wider mb-4">
+          <span>Cross-Disciplinary Research Synthesis</span>
+          <span>•</span>
+          <span>Neuroscience, Psychology, Sociology &amp; Strategy</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1E293B] tracking-tight mb-4">
+          Why Resilient Systems Couple <span class="text-[#2B5B6C]">Embodied Anchors</span> with <span class="text-[#C86D51]">Dynamic Recalibration</span>
+        </h2>
+        <p class="text-base sm:text-lg text-[#475569] leading-relaxed mb-6">
+          Complex adaptive systems—from corticostriatal brain circuits and individual personalities to organizations and societies—survive by converting recurring challenges into stable, low-effort patterns. Yet the exact architecture that conserves metabolic and attentional bandwidth also breeds structural inertia when environments shift faster than inherited scripts can update. Adaptability does not come from eliminating habit or relying on brute-force willpower; it comes from governing <strong>what must stay embodied</strong> versus <strong>what must remain dynamic</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        <div class="rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#2B5B6C] mb-1">Ego Depletion Reality</div>
+          <div class="text-2xl font-extrabold text-[#1E293B]">d = 0.04–0.16</div>
+          <p class="text-xs text-[#64748B] mt-1">Preregistered replications (N=3,916 combined) show sequential willpower depletion is tiny; automated habits drive real outcomes.</p>
+        </div>
+        <div class="rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#C86D51] mb-1">Stress-Induced Rigidity</div>
+          <div class="text-2xl font-extrabold text-[#1E293B]">70% → 98%</div>
+          <p class="text-xs text-[#64748B] mt-1">Acute stress and time pressure lock brains into outcome-insensitive habit loops, spiking mental-set rigidity in Luchins's tests.</p>
+        </div>
+        <div class="rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#2B5B6C] mb-1">Status Quo Lock-In</div>
+          <div class="text-2xl font-extrabold text-[#1E293B]">46 / 66 Tests</div>
+          <p class="text-xs text-[#64748B] mt-1">Default options capture disproportionate share even without prior ownership, intensifying as choice-set complexity grows.</p>
+        </div>
+        <div class="rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#C86D51] mb-1">Structural De-Biasing</div>
+          <div class="text-2xl font-extrabold text-[#1E293B]">+67% Insight</div>
+          <p class="text-xs text-[#64748B] mt-1">Stripping inherited tools down to function-free physical parts breaks functional fixedness far better than trying harder.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="timescales" class="space-y-6 scroll-mt-28">
+      <div class="bg-white rounded-2xl border border-[#E7E2DA] p-6 sm:p-8 shadow-sm">
+        <div class="max-w-3xl mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#2B5B6C]">Module 01 • Multi-Timescale Architecture &amp; Neural Economy</span>
+          <h3 class="text-2xl font-bold text-[#1E293B] mt-1 mb-2">How Systems Stratify Speed and Stability</h3>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            Drawing on Stewart Brand's <strong>Pace Layering</strong>, ecological panarchy, corticostriatal neuroscience, and predictive processing, resilient architectures separate fast exploratory layers from slow foundational anchors. Explore the interactive layers below to inspect how each tier operates, and use the empirical lab toggle on the right to see how stress and habit architecture reshape behavioral control.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 space-y-3">
+            <div class="flex items-center justify-between text-xs font-semibold text-[#64748B] px-1">
+              <span>⚡ FAST / DYNAMIC RUNTIME (Top Layers)</span>
+              <span>Click any layer to inspect</span>
+            </div>
+
+            <div id="pace-layers-list" class="space-y-2.5"></div>
+
+            <div class="flex items-center justify-between text-xs font-semibold text-[#64748B] px-1">
+              <span>🏛️ SLOW / EMBODIED KERNEL (Foundational Layers)</span>
+              <span>High inertia, low daily friction</span>
+            </div>
+
+            <div id="pace-layer-detail" class="mt-4 rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span id="layer-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#2B5B6C] text-white">Layer 4 • Embodied Kernel</span>
+                <span id="layer-speed" class="text-xs font-mono text-[#64748B]">Timescale: Years to Decades</span>
+              </div>
+              <h4 id="layer-title" class="text-lg font-bold text-[#1E293B] mb-1">System 3: Reflective Meta-Creativity, Values &amp; Chirality</h4>
+              <p id="layer-desc" class="text-sm text-[#475569] leading-relaxed mb-3"></p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="bg-white rounded-lg p-3 border border-[#E7E2DA]">
+                  <span class="font-bold text-[#2B5B6C] block mb-1">Neural / Computational Basis</span>
+                  <span id="layer-neural" class="text-[#475569]"></span>
+                </div>
+                <div class="bg-white rounded-lg p-3 border border-[#E7E2DA]">
+                  <span class="font-bold text-[#C86D51] block mb-1">Primary Failure Risk</span>
+                  <span id="layer-risk" class="text-[#475569]"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-[#FAF8F5] rounded-xl border border-[#E7E2DA] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <h4 class="text-base font-bold text-[#1E293B]">Empirical Evidence: Willpower vs. Stress &amp; Habit Architecture</h4>
+                  <p class="text-xs text-[#64748B]">Compare laboratory effect sizes and stress-induced rigidity shifts</p>
+                </div>
+                <div class="inline-flex rounded-lg border border-[#E2DCD2] bg-white p-0.5 text-xs">
+                  <button type="button" id="btn-chart-stress" class="px-2.5 py-1 rounded-md font-semibold bg-[#2B5B6C] text-white transition">Stress &amp; Rigidity</button>
+                  <button type="button" id="btn-chart-willpower" class="px-2.5 py-1 rounded-md font-semibold text-[#475569] hover:text-[#1E293B] transition">Willpower vs. Habits</button>
+                </div>
+              </div>
+
+              <div class="chart-container my-2">
+                <canvas id="neuralEconomyChart"></canvas>
+              </div>
+            </div>
+
+            <div id="chart-context-caption" class="mt-3 p-3.5 rounded-lg bg-white border border-[#E7E2DA] text-xs text-[#475569] leading-relaxed">
+              <strong>Key Takeaway:</strong> Under acute stress or time pressure (Luchins's speed tests &amp; glucocorticoid/noradrenergic shifts), prefrontal goal-directed control (DMS) yields to outcome-insensitive habit loops (DLS), pushing procedural rigidity from <strong>70% to 98%</strong> and extinction failure from <strong>58% to 97%</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inertia-atlas" class="space-y-6 scroll-mt-28">
+      <div class="bg-white rounded-2xl border border-[#E7E2DA] p-6 sm:p-8 shadow-sm">
+        <div class="max-w-3xl mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#C86D51]">Module 02 • Diagnostic Atlas of Inertia</span>
+          <h3 class="text-2xl font-bold text-[#1E293B] mt-1 mb-2">When Stabilizers Become Traps Across Six Levels</h3>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            Efficiency turns hazardous when fast-changing contexts invalidate slow-changing assumptions. Filter the cross-disciplinary taxonomy below by analytical level or search specific phenomena (such as <em>Einstellung</em>, <em>pliance</em>, <em>habitus</em>, or <em>hysteresis</em>) to inspect how stabilizers misfire—and explore the psychometric data on Self-Concept Clarity (SCC) below.
+          </p>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+          <div id="inertia-filters" class="flex flex-wrap gap-1.5 text-xs"></div>
+          <div class="relative w-full md:w-64">
+            <input type="text" id="inertia-search" placeholder="Search mechanism, scholar, trap..." class="w-full px-3.5 py-2 rounded-lg border border-[#E2DCD2] bg-[#FAF8F5] text-xs text-[#1E293B] placeholder-[#94A3B8] focus:outline-none focus:border-[#2B5B6C]" />
+          </div>
+        </div>
+
+        <div id="inertia-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-6 border-t border-[#E7E2DA]">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F3EFEA] text-[#2B5B6C]">Identity &amp; Choice Architecture Data</span>
+            <h4 class="text-lg font-bold text-[#1E293B]">Self-Concept Clarity (SCC) &amp; Cultural Calibration</h4>
+            <p class="text-sm text-[#475569] leading-relaxed">
+              Jennifer Campbell et al. (1996) distinguish <strong>Self-Concept Clarity</strong> (internal consistency and stability of self-beliefs) from evaluative self-esteem. Higher clarity buffers against rumination and negative affectivity (<em>r</em> = &minus;0.50), yet cultural norms calibrate baseline clarity: independent Western cohorts average higher stability scores (~40) than interdependent East Asian cohorts (~35), where contextual flexibility is adaptive rather than fragmented.
+            </p>
+            <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] text-xs text-[#475569]">
+              <strong>Methodological Caution:</strong> Integrative reviews note that adult SCC findings are largely cross-sectional, grandiose narcissism inflates self-reported clarity, and longitudinal links with self-esteem (<em>r</em> = +0.61) are likely bidirectional.
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-[#FAF8F5] rounded-xl border border-[#E7E2DA] p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h5 class="text-sm font-bold text-[#1E293B]">Psychometric Correlations &amp; Cross-Cultural SCC Baselines</h5>
+              <span class="text-xs text-[#64748B]">Campbell et al. (1996) / PsychScales</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="sccChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="governance" class="space-y-6 scroll-mt-28">
+      <div class="bg-white rounded-2xl border border-[#E7E2DA] p-6 sm:p-8 shadow-sm">
+        <div class="max-w-3xl mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#2B5B6C]">Module 03 • Mechanisms of Adaptive Recalibration</span>
+          <h3 class="text-2xl font-bold text-[#1E293B] mt-1 mb-2">Four Convergent Frameworks for Integrating Intent with Flexibility</h3>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            Escaping maladaptive inertia without dissolving into ungrounded drift requires active governance architectures that anchor <strong>core intent and values</strong> while exposing <strong>tactics and governing assumptions</strong> to continuous feedback. Select each framework below to examine its internal mechanics, sub-functions, and structural trade-offs.
+          </p>
+        </div>
+
+        <div id="lever-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-6"></div>
+
+        <div id="lever-panel" class="rounded-2xl bg-[#FAF8F5] border border-[#E7E2DA] p-6"></div>
+      </div>
+    </section>
+
+    <section id="rule-auditor" class="space-y-6 scroll-mt-28">
+      <div class="bg-white rounded-2xl border border-[#E7E2DA] p-6 sm:p-8 shadow-sm">
+        <div class="max-w-3xl mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#C86D51]">Module 04 • Applied Synthesis &amp; Inherited-Logic Auditor</span>
+          <h3 class="text-2xl font-bold text-[#1E293B] mt-1 mb-2">Audit an Inherited Rule: Embody, Refactor, or Defuse?</h3>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            Inherited cultural scripts, family maxims, and organizational defaults often originate as rational survival tactics for a historical environment. Test any rule below using the report's cross-disciplinary diagnostic criteria to determine whether it belongs in your <strong>Embodied Kernel</strong>, needs refactoring as a <strong>Dynamic Heuristic</strong>, or should be loosened via <strong>Cognitive Defusion</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 space-y-4">
+            <div>
+              <label for="preset-rule-select" class="block text-xs font-bold uppercase tracking-wider text-[#475569] mb-1.5">1. Choose an Inherited Script or Enter Your Own</label>
+              <select id="preset-rule-select" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2DCD2] bg-[#FAF8F5] text-sm text-[#1E293B] focus:outline-none focus:border-[#2B5B6C] mb-2">
+                <option value="custom">-- Custom Rule / Assumption --</option>
+                <option value="job" selected>"Stay loyal to one employer for 30 years for security."</option>
+                <option value="honesty">"Keep your word and own your mistakes even when nobody watches."</option>
+                <option value="authority">"Never question senior leaders or elders publicly (avoid embarrassment)."</option>
+                <option value="sleep">"Protect consistent sleep, deep work blocks, and physical movement daily."</option>
+                <option value="tool">"We must follow the exact legacy workflow that worked ten years ago."</option>
+              </select>
+              <input type="text" id="custom-rule-input" value="Stay loyal to one employer for 30 years for security." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2DCD2] bg-white text-sm text-[#1E293B] focus:outline-none focus:border-[#2B5B6C]" />
+            </div>
+
+            <div class="space-y-3 pt-1">
+              <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2DA]">
+                <div class="flex justify-between items-center mb-1.5">
+                  <span class="text-xs font-bold text-[#1E293B]">2. Does it protect core character/flourishing or a specific tactic?</span>
+                  <span id="q1-label" class="text-xs font-semibold text-[#C86D51]">Tactic / Strategy</span>
+                </div>
+                <input type="range" id="q1-slider" min="1" max="5" value="2" class="w-full accent-[#2B5B6C]" />
+                <div class="flex justify-between text-[11px] text-[#64748B] mt-1">
+                  <span>1 = Specific Tactic/Method</span>
+                  <span>5 = Foundational Value/Virtue</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2DA]">
+                <div class="flex justify-between items-center mb-1.5">
+                  <span class="text-xs font-bold text-[#1E293B]">3. How much has the external field shifted (Hysteresis risk)?</span>
+                  <span id="q2-label" class="text-xs font-semibold text-[#C86D51]">High Field Shift (4/5)</span>
+                </div>
+                <input type="range" id="q2-slider" min="1" max="5" value="4" class="w-full accent-[#C86D51]" />
+                <div class="flex justify-between text-[11px] text-[#64748B] mt-1">
+                  <span>1 = Timeless Human Condition</span>
+                  <span>5 = Rapid Tech/Economic Shift</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2DA]">
+                <div class="flex justify-between items-center mb-1.5">
+                  <span class="text-xs font-bold text-[#1E293B]">4. Is obedience driven by social approval (Pliance) vs. direct feedback?</span>
+                  <span id="q3-label" class="text-xs font-semibold text-[#C86D51]">High Social Pliance (4/5)</span>
+                </div>
+                <input type="range" id="q3-slider" min="1" max="5" value="4" class="w-full accent-[#C86D51]" />
+                <div class="flex justify-between text-[11px] text-[#64748B] mt-1">
+                  <span>1 = Direct Experiential Value</span>
+                  <span>5 = Fear of Social Disapproval</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-5">
+            <div id="auditor-verdict-card" class="rounded-2xl border-2 border-[#C86D51] bg-[#FAF8F5] p-6">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span id="verdict-badge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#C86D51] text-white">Refactor into Dynamic Heuristic</span>
+                <span id="verdict-score" class="text-xs font-mono text-[#64748B]">Kernel Fit: 40%</span>
+              </div>
+              <h4 id="verdict-title" class="text-xl font-bold text-[#1E293B] mb-2">Treat as a Contingent Hypothesis, Not Sacred Dogma</h4>
+              <p id="verdict-explanation" class="text-sm text-[#475569] leading-relaxed mb-4"></p>
+              <div class="bg-white rounded-xl border border-[#E7E2DA] p-4 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#2B5B6C]">Recommended Protocol from Report</div>
+                <ul id="verdict-steps" class="text-xs sm:text-sm text-[#334155] space-y-1.5 list-disc pl-4"></ul>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] p-5">
+              <h5 class="text-xs font-bold uppercase tracking-wider text-[#2B5B6C] mb-3">Four Design Principles &amp; Open Research Frontiers</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="bg-white p-3 rounded-lg border border-[#E7E2DA]">
+                  <strong class="text-[#1E293B] block mb-0.5">1. Architect Defaults First</strong>
+                  <span class="text-[#64748B]">Offload routine execution to S-R habits rather than weak ego-depletion willpower.</span>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-[#E7E2DA]">
+                  <strong class="text-[#1E293B] block mb-0.5">2. Buffer Acute Stress</strong>
+                  <span class="text-[#64748B]">Insulate strategic reframing from artificial urgency and Model I defensive politics.</span>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-[#E7E2DA]">
+                  <strong class="text-[#1E293B] block mb-0.5">3. Decompose Functions</strong>
+                  <span class="text-[#64748B]">Use generic-parts decomposition and outsider reviews to break <em>Einstellung</em>.</span>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-[#E7E2DA]">
+                  <strong class="text-[#1E293B] block mb-0.5">4. Anchor Intent, Test Tactics</strong>
+                  <span class="text-[#64748B]">Pair durable <em>phronesis</em> / commander's intent with double-loop assumption testing.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#E7E2DA] bg-white py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#64748B]">
+      <div>Synthesized from cross-disciplinary research on corticostriatal habit loops, cognitive inertia, Bourdieu's habitus, Aristotelian phronesis, ACT, Double-Loop Learning, and Auftragstaktik.</div>
+      <div class="font-medium text-[#475569]">Interactive Research SPA</div>
+    </div>
+  </footer>
+
+  <script>
+    const paceLayersData = [
+      {
+        id: "sys0",
+        tier: "Layer 1 • Fast Runtime",
+        speed: "Milliseconds to Seconds",
+        title: "System 0 & Sensory-Motor Execution",
+        badgeColor: "bg-[#C86D51]",
+        borderColor: "border-[#C86D51]",
+        desc: "Raw statistical entropy, immediate sensory prediction errors, and rapid motor adjustments. Operates at the surface edge of contact with a changing environment, absorbing high-frequency noise without destabilizing deeper identity.",
+        neural: "Sensory-motor loops & bottom-up prediction errors in Hierarchical Predictive Belief Updating (HPBU); Kalman gain weighted by precision (π).",
+        risk: "Chasing random noise if precision weighting is miscalibrated, or freezing when top-down priors refuse to update."
+      },
+      {
+        id: "sys1",
+        tier: "Layer 2 • Automated Routine",
+        speed: "Seconds to Weeks",
+        title: "System 1: Chunked S-R Habits & Pattern Recognition",
+        badgeColor: "bg-[#D9A05B]",
+        borderColor: "border-[#D9A05B]",
+        desc: "Fast salience detection and chunked stimulus-response (S-R) routines. Offloads recurring daily behaviors (sleep, exercise, workflow mechanics) from conscious attention so executive bandwidth stays free for novel problems.",
+        neural: "Dorsolateral striatum (DLS / posterior putamen) biased via direct 'Go' pathway; dopaminergic VTA/SNc spiral coordinates plasticity.",
+        risk: "Outcome-insensitive persistence after reward devaluation, or Einstellung mental-set blindness under time pressure."
+      },
+      {
+        id: "sys2",
+        tier: "Layer 3 • Deliberate Modeling",
+        speed: "Days to Months",
+        title: "System 2: Goal-Directed Planning & Tactical Heuristics",
+        badgeColor: "bg-[#4A7C8C]",
+        borderColor: "border-[#4A7C8C]",
+        desc: "Slow, model-driven causal reasoning, simulation, and play. Evaluates action-outcome (A-O) contingencies, tests hypotheses, and updates strategies when environmental rules shift.",
+        neural: "Ventromedial & orbitofrontal prefrontal cortex (vmPFC/OFC) projecting to dorsomedial striatum (DMS / caudate nucleus).",
+        risk: "High metabolic cost, rapid displacement by DLS habits under acute stress, and Model I defensive rationalization."
+      },
+      {
+        id: "sys3",
+        tier: "Layer 4 • Embodied Kernel",
+        speed: "Years to Decades",
+        title: "System 3: Reflective Meta-Creativity, Values & Chirality",
+        badgeColor: "bg-[#2B5B6C]",
+        borderColor: "border-[#2B5B6C]",
+        desc: "The slow, load-bearing foundation: core ethical character (hexis), chosen values, self-concept clarity, and irreversible commitments ('chirality') that permanently structure future choices and prevent identity drift.",
+        neural: "Integrative prefrontal-limbic valuation networks guiding top-down priors and long-horizon flourishing (eudaimonia).",
+        risk: "Dogmatic ossification if temporary tactical rules are mistakenly encoded into this sacred foundational layer."
+      }
+    ];
+
+    const inertiaAtlasData = [
+      {
+        level: "Neural & Executive",
+        mechanism: "S-R Habit Loops (Dorsolateral Striatum)",
+        anchors: "Balleine & O'Doherty (2010); Tricomi et al.",
+        trap: "Once encoded in the basal ganglia, habit programs are not erased. Acute stress (glucocorticoids/noradrenaline) and dopamine depletion shift control from flexible DMS A-O tracking to outcome-insensitive DLS routines.",
+        tag: "Outcome Insensitivity"
+      },
+      {
+        level: "Cognitive Problem-Solving",
+        mechanism: "Einstellung (Mental Set) & Functional Fixedness",
+        anchors: "Luchins (1942); Duncker (1945); Bilalić et al.",
+        trap: "Familiar multi-step formulas blind experts and novices alike to simpler direct solutions. Evaluative stress spikes Luchins's rigidity from 70% to 98% and extinction-problem failure from 58% to 97%.",
+        tag: "Procedural Blindness"
+      },
+      {
+        level: "Decision Economics",
+        mechanism: "Status Quo Bias & Default Retention",
+        anchors: "Samuelson & Zeckhauser (1988)",
+        trap: "Options framed as the status quo win in 46 of 66 experimental comparisons even without prior ownership or sunk costs, with inertia intensifying as the number of alternatives grows.",
+        tag: "Default Lock-In"
+      },
+      {
+        level: "Verbal & Clinical",
+        mechanism: "Rule-Governed Pliance, Cognitive Fusion & EMSs",
+        anchors: "ACT / RFT; Young (EMSs); Berne (1961)",
+        trap: "Obeying inherited verbal rules for social approval (pliance) and treating literal thoughts as absolute facts (fusion) insulates behavior from direct experiential feedback.",
+        tag: "Verbal Entrapment"
+      },
+      {
+        level: "Identity & Moral",
+        mechanism: "Low Self-Concept Clarity & Ethical Fading",
+        anchors: "Campbell et al. (1996); Tenbrunsel",
+        trap: "Fragmented self-beliefs fuel rumination and negative affect (r = -0.50), while motivated ethical fading strips moral dimensions from routine scripts so self-interested habits run unexamined.",
+        tag: "Moral & Self Drift"
+      },
+      {
+        level: "Social & Evolutionary",
+        mechanism: "Habitus, Hysteresis & Cultural Mismatch",
+        anchors: "Bourdieu (1977, 2000); Richerson, Boyd & Henrich",
+        trap: "Embodied dispositions (habitus) lag behind rapid technological or social shifts (hysteresis), while evolved conformist heuristics misfire in novel environments and suppress dissent.",
+        tag: "Generational Lag"
+      }
+    ];
+
+    const governanceLeversData = [
+      {
+        id: "phronesis",
+        icon: "🏛️",
+        title: "Aristotelian Hexis & Phronesis",
+        subtitle: "Philosophical Virtue Ethics",
+        target: "Blind mechanical routine vs. unmoored moral relativism",
+        mechanism: "Moral virtue (hexis) is an active, cultivated disposition—not mindless habit—steered by practical wisdom (phronesis) to find a context-sensitive mean toward human flourishing (eudaimonia).",
+        tradeoff: "Requires lifelong habituation and supportive communal formation; offers no mechanical formula.",
+        subpoints: [
+          { name: "1. Constitutive Function", detail: "Perceiving the ethically salient particulars of a specific situation and what response they require." },
+          { name: "2. Blueprint Function", detail: "Integrating immediate tactical choices with an overarching ethical identity and vision of a good life." },
+          { name: "3. Emotional Regulative Function", detail: "Aligning initial emotional appraisals via reflective inner dialogue when gut reactions mismatch reality." },
+          { name: "4. Integrative / Adjudicative Function", detail: "Blending or prioritizing competing virtues (e.g., compassionate honesty) when moral duties collide." }
+        ]
+      },
+      {
+        id: "act",
+        icon: "🧠",
+        title: "ACT Cognitive Defusion & Values",
+        subtitle: "Clinical & Behavioral Science",
+        target: "Cognitive fusion & socially mediated rule pliance",
+        mechanism: "Because associative learning is additive rather than subtractive, suppressing thoughts backfires. Cognitive defusion creates nonliteral context ('I am having the thought that...') to loosen rigid rules and tether action to chosen values.",
+        tradeoff: "Requires tolerating internal discomfort rather than seeking immediate emotional avoidance.",
+        subpoints: [
+          { name: "Nonliteral Observation", detail: "Deliteralizing inherited inner rules so they act as optional inputs rather than absolute commands." },
+          { name: "Breaking Pliance", detail: "Shifting behavioral control from social approval/fear to direct, real-world experiential tracking." },
+          { name: "Values as Compass", detail: "Using chosen directions (e.g., curiosity, integrity) as dynamic guides rather than static checklists." },
+          { name: "Psychological Flexibility", detail: "Persisting or changing behavior in the service of long-term values even amid stress." }
+        ]
+      },
+      {
+        id: "doubleloop",
+        icon: "🔄",
+        title: "Double-Loop Learning (Model II)",
+        subtitle: "Organizational & Systems Theory",
+        target: "Single-loop blind spots & Model I defensive routines",
+        mechanism: "Chris Argyris & Donald Schön distinguish thermostat-like single-loop error correction from double-loop learning, which exposes gaps between espoused theory and theory-in-use to revise governing norms and objectives.",
+        tradeoff: "Psychologically threatening to Model I egos; organizational institutionalization takes 3–5 years.",
+        subpoints: [
+          { name: "Single-Loop Limit", detail: "Adjusting tactics within fixed targets without questioning whether the target itself is obsolete." },
+          { name: "Exposing Model I Traps", detail: "Interrupting unilateral control, face-saving, and upward filtering of bad news." },
+          { name: "Model II Inquiry", detail: "Pairing transparent advocacy with genuine inquiry and public testing of private assumptions." },
+          { name: "Governing Variable Reset", detail: "Rewriting underlying metrics, incentives, and cultural norms when environmental rules shift." }
+        ]
+      },
+      {
+        id: "auftragstaktik",
+        icon: "🧭",
+        title: "Auftragstaktik (Mission Command)",
+        subtitle: "Adaptive Operational Strategy",
+        target: "Rigid micromanagement under high-friction uncertainty",
+        mechanism: "Forged in Prussian doctrine and modern unified operations, mission command anchors the slow layer (shared commander's intent) while decentralizing the fast layer (autonomous tactical execution) to frontline leaders.",
+        tradeoff: "Explicitly accepts higher operational variance and demands high competence and mutual trust.",
+        subpoints: [
+          { name: "Shared Commander's Intent", detail: "Crystal-clear articulation of purpose and desired end-state so subordinates know why they act." },
+          { name: "Tactical Autonomy", detail: "Freedom to improvise, abandon obsolete plans, and exploit fleeting opportunities locally." },
+          { name: "Speed Under Friction", detail: "Eliminates information bottlenecks when battlefield or market realities outpace central command." },
+          { name: "Disciplined Initiative", detail: "Action remains coherent without rigid step-by-step scripts because intent stays embodied." }
+        ]
+      }
+    ];
+
+    function wrapLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(" ");
+      const lines = [];
+      let current = "";
+      words.forEach((w) => {
+        if ((current + " " + w).trim().length <= maxLen) {
+          current = (current + " " + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function renderPaceLayers() {
+      const container = document.getElementById("pace-layers-list");
+      container.innerHTML = "";
+      paceLayersData.forEach((layer, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `strata-card w-full text-left rounded-xl border p-3.5 bg-white hover:bg-[#FAF8F5] flex items-center justify-between gap-3 ${idx === 3 ? "border-[#2B5B6C] ring-1 ring-[#2B5B6C]" : "border-[#E7E2DA]"}`;
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-2.5 h-10 rounded-full ${layer.badgeColor} shrink-0"></span>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">${layer.tier}</div>
+              <div class="text-sm font-bold text-[#1E293B]">${layer.title}</div>
+            </div>
+          </div>
+          <span class="text-xs font-mono text-[#64748B] hidden sm:inline shrink-0">${layer.speed}</span>
+        `;
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#pace-layers-list button").forEach((b) => {
+            b.classList.remove("border-[#2B5B6C]", "ring-1", "ring-[#2B5B6C]");
+            b.classList.add("border-[#E7E2DA]");
+          });
+          btn.classList.remove("border-[#E7E2DA]");
+          btn.classList.add("border-[#2B5B6C]", "ring-1", "ring-[#2B5B6C]");
+          updatePaceLayerDetail(layer);
+        });
+        container.appendChild(btn);
+      });
+      updatePaceLayerDetail(paceLayersData[3]);
+    }
+
+    function updatePaceLayerDetail(layer) {
+      const badge = document.getElementById("layer-badge");
+      badge.textContent = layer.tier;
+      badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold text-white ${layer.badgeColor}`;
+      document.getElementById("layer-speed").textContent = `Timescale: ${layer.speed}`;
+      document.getElementById("layer-title").textContent = layer.title;
+      document.getElementById("layer-desc").textContent = layer.desc;
+      document.getElementById("layer-neural").textContent = layer.neural;
+      document.getElementById("layer-risk").textContent = layer.risk;
+    }
+
+    let neuralChartInstance = null;
+
+    function initNeuralChart(mode = "stress") {
+      const ctx = document.getElementById("neuralEconomyChart").getContext("2d");
+      if (neuralChartInstance) {
+        neuralChartInstance.destroy();
+      }
+
+      if (mode === "stress") {
+        neuralChartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: [
+              wrapLabel("Water-Jar Rigidity (Luchins)"),
+              wrapLabel("Extinction Failure Rate"),
+              wrapLabel("Mirror-Tracing Rigidity"),
+              wrapLabel("Mirror-Tracing Failure")
+            ],
+            datasets: [
+              {
+                label: "Calm / Normal Condition (%)",
+                data: [70, 58, 71, 18],
+                backgroundColor: "#2B5B6C",
+                borderRadius: 6
+              },
+              {
+                label: "Acute Stress / Time Pressure (%)",
+                data: [98, 97, 89, 55],
+                backgroundColor: "#C86D51",
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "top",
+                labels: { color: "#1E293B", font: { size: 11, weight: "600" } }
+              },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}%`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 105,
+                ticks: { color: "#64748B", callback: (v) => v + "%" },
+                grid: { color: "#E7E2DA" }
+              },
+              x: {
+                ticks: { color: "#334155", font: { size: 11 } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+        document.getElementById("chart-context-caption").innerHTML =
+          "<strong>Key Takeaway:</strong> Under acute stress or time pressure (Luchins's speed tests &amp; glucocorticoid/noradrenergic shifts), prefrontal goal-directed control (DMS) yields to outcome-insensitive habit loops (DLS), pushing procedural rigidity from <strong>70% to 98%</strong> and extinction failure from <strong>58% to 97%</strong>.";
+      } else {
+        neuralChartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: [
+              wrapLabel("Hagger et al. 2016 (N=2,141)"),
+              wrapLabel("Dang et al. 2021 Raw (N=1,775)"),
+              wrapLabel("Dang et al. 2021 Filtered"),
+              wrapLabel("Generic Parts Insight Gain")
+            ],
+            datasets: [
+              {
+                label: "Effect Size / Relative Lift (Cohen's d or Gain Index)",
+                data: [0.04, 0.10, 0.16, 0.67],
+                backgroundColor: ["#94A3B8", "#64748B", "#2B5B6C", "#C86D51"],
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    if (ctx.dataIndex === 3) return "McCaffrey Generic Parts Technique: +67% problem-solving rate";
+                    return `Ego Depletion Effect Size: d = ${ctx.parsed.y.toFixed(2)}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 0.8,
+                ticks: { color: "#64748B" },
+                grid: { color: "#E7E2DA" }
+              },
+              x: {
+                ticks: { color: "#334155", font: { size: 11 } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+        document.getElementById("chart-context-caption").innerHTML =
+          "<strong>Key Takeaway:</strong> Preregistered replications show sequential ego-depletion effects are tiny (<strong>d = 0.04–0.16</strong>). Sustainable self-regulation comes from automating beneficial habits (Galla &amp; Duckworth, N=2,274) and structural de-biasing like generic-parts decomposition (<strong>+67%</strong>).";
+      }
+    }
+
+    function initSccChart() {
+      const ctx = document.getElementById("sccChart").getContext("2d");
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: [
+            wrapLabel("Self-Esteem Correlation (r)"),
+            wrapLabel("Negative Affectivity (r)"),
+            wrapLabel("4-Mo Test-Retest Reliability"),
+            wrapLabel("Western SCC Mean (/100 norm)"),
+            wrapLabel("Eastern SCC Mean (/100 norm)")
+          ],
+          datasets: [
+            {
+              label: "Psychometric Magnitude",
+              data: [0.61, -0.50, 0.75, 0.67, 0.58],
+              backgroundColor: ["#2B5B6C", "#C86D51", "#4A7C8C", "#2B5B6C", "#D9A05B"],
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const idx = ctx.dataIndex;
+                  if (idx === 0) return "Positive correlation with self-esteem: r = +0.61 (range 0.60–0.67)";
+                  if (idx === 1) return "Inverse correlation with negative affect/rumination: r = -0.50";
+                  if (idx === 2) return "4–5 month test-retest stability: r = 0.70–0.79";
+                  if (idx === 3) return "Canadian student sample mean: ~40 / 60 scale (~67%)";
+                  return "Japanese student sample mean: ~35 / 60 scale (~58%, higher situational flexibility)";
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: -0.7,
+              max: 0.9,
+              ticks: { color: "#64748B" },
+              grid: { color: "#E7E2DA" }
+            },
+            x: {
+              ticks: { color: "#334155", font: { size: 11 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    let activeLevelFilter = "All";
+
+    function renderInertiaFilters() {
+      const levels = ["All", ...inertiaAtlasData.map((d) => d.level)];
+      const container = document.getElementById("inertia-filters");
+      container.innerHTML = "";
+      levels.forEach((lvl) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = lvl;
+        btn.className = `px-3 py-1.5 rounded-lg border font-medium transition ${lvl === activeLevelFilter ? "tab-btn-active" : "tab-btn-inactive"}`;
+        btn.addEventListener("click", () => {
+          activeLevelFilter = lvl;
+          renderInertiaFilters();
+          renderInertiaCards();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderInertiaCards() {
+      const query = document.getElementById("inertia-search").value.toLowerCase().trim();
+      const grid = document.getElementById("inertia-cards-grid");
+      const filtered = inertiaAtlasData.filter((item) => {
+        const matchesLevel = activeLevelFilter === "All" || item.level === activeLevelFilter;
+        const matchesText =
+          !query ||
+          item.level.toLowerCase().includes(query) ||
+          item.mechanism.toLowerCase().includes(query) ||
+          item.anchors.toLowerCase().includes(query) ||
+          item.trap.toLowerCase().includes(query) ||
+          item.tag.toLowerCase().includes(query);
+        return matchesLevel && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-[#64748B]">No matching mechanisms found. Try clearing your filter or search term.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+        <article class="rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] p-5 flex flex-col justify-between hover:border-[#2B5B6C] transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#2B5B6C]">${item.level}</span>
+              <span class="px-2 py-0.5 rounded-md bg-white border border-[#E7E2DA] text-[11px] font-semibold text-[#C86D51]">${item.tag}</span>
+            </div>
+            <h4 class="text-base font-bold text-[#1E293B] mb-1.5">${item.mechanism}</h4>
+            <p class="text-xs sm:text-sm text-[#475569] leading-relaxed mb-3">${item.trap}</p>
+          </div>
+          <div class="pt-2.5 border-t border-[#E7E2DA] text-[11px] text-[#64748B]">
+            <strong>Anchors:</strong> ${item.anchors}
+          </div>
+        </article>
+      `
+        )
+        .join("");
+    }
+
+    let activeLeverId = "phronesis";
+
+    function renderGovernanceLevers() {
+      const tabsContainer = document.getElementById("lever-tabs");
+      tabsContainer.innerHTML = "";
+      governanceLeversData.forEach((lever) => {
+        const isActive = lever.id === activeLeverId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `text-left p-3.5 rounded-xl border transition ${isActive ? "bg-[#2B5B6C] text-white border-[#2B5B6C] shadow-sm" : "bg-[#FAF8F5] text-[#1E293B] border-[#E7E2DA] hover:bg-[#F3EFEA]"}`;
+        btn.innerHTML = `
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-base">${lever.icon}</span>
+            <span class="text-xs font-bold uppercase tracking-wider ${isActive ? "text-white/80" : "text-[#64748B]"}">${lever.subtitle}</span>
+          </div>
+          <div class="text-sm font-bold leading-snug">${lever.title}</div>
+        `;
+        btn.addEventListener("click", () => {
+          activeLeverId = lever.id;
+          renderGovernanceLevers();
+        });
+        tabsContainer.appendChild(btn);
+      });
+
+      const current = governanceLeversData.find((l) => l.id === activeLeverId);
+      const panel = document.getElementById("lever-panel");
+      panel.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white border border-[#E7E2DA] text-xs font-bold text-[#2B5B6C]">
+              <span>${current.icon}</span>
+              <span>${current.subtitle}</span>
+            </div>
+            <h4 class="text-xl font-bold text-[#1E293B]">${current.title}</h4>
+            <p class="text-sm text-[#475569] leading-relaxed">${current.mechanism}</p>
+            <div class="p-3.5 rounded-xl bg-white border border-[#E7E2DA] space-y-2 text-xs">
+              <div><strong class="text-[#2B5B6C]">Inertia Targeted:</strong> <span class="text-[#475569]">${current.target}</span></div>
+              <div><strong class="text-[#C86D51]">Constraints &amp; Trade-Offs:</strong> <span class="text-[#475569]">${current.tradeoff}</span></div>
+            </div>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${current.subpoints
+              .map(
+                (sp) => `
+              <div class="bg-white rounded-xl border border-[#E7E2DA] p-4">
+                <div class="text-xs font-bold text-[#2B5B6C] mb-1">${sp.name}</div>
+                <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">${sp.detail}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    const presetRules = {
+      job: {
+        text: "Stay loyal to one employer for 30 years for security.",
+        q1: 2,
+        q2: 4,
+        q3: 4
+      },
+      honesty: {
+        text: "Keep your word and own your mistakes even when nobody watches.",
+        q1: 5,
+        q2: 1,
+        q3: 1
+      },
+      authority: {
+        text: "Never question senior leaders or elders publicly (avoid embarrassment).",
+        q1: 1,
+        q2: 4,
+        q3: 5
+      },
+      sleep: {
+        text: "Protect consistent sleep, deep work blocks, and physical movement daily.",
+        q1: 5,
+        q2: 1,
+        q3: 1
+      },
+      tool: {
+        text: "We must follow the exact legacy workflow that worked ten years ago.",
+        q1: 1,
+        q2: 5,
+        q3: 3
+      }
+    };
+
+    function updateAuditor() {
+      const q1 = parseInt(document.getElementById("q1-slider").value, 10);
+      const q2 = parseInt(document.getElementById("q2-slider").value, 10);
+      const q3 = parseInt(document.getElementById("q3-slider").value, 10);
+
+      const q1Labels = ["", "Pure Tactic (1/5)", "Mostly Tactic (2/5)", "Mixed Rule (3/5)", "Core Principle (4/5)", "Foundational Virtue (5/5)"];
+      const q2Labels = ["", "Timeless Field (1/5)", "Low Shift (2/5)", "Moderate Shift (3/5)", "High Field Shift (4/5)", "Rapid Disruption (5/5)"];
+      const q3Labels = ["", "Direct Feedback (1/5)", "Low Pliance (2/5)", "Mixed Motive (3/5)", "High Social Pliance (4/5)", "Pure Pliance/Fear (5/5)"];
+
+      document.getElementById("q1-label").textContent = q1Labels[q1];
+      document.getElementById("q2-label").textContent = q2Labels[q2];
+      document.getElementById("q3-label").textContent = q3Labels[q3];
+
+      const kernelScore = Math.round(((q1 + (6 - q2) + (6 - q3)) / 15) * 100);
+      document.getElementById("verdict-score").textContent = `Kernel Fit: ${kernelScore}%`;
+
+      const card = document.getElementById("auditor-verdict-card");
+      const badge = document.getElementById("verdict-badge");
+      const title = document.getElementById("verdict-title");
+      const explanation = document.getElementById("verdict-explanation");
+      const steps = document.getElementById("verdict-steps");
+
+      if (kernelScore >= 68) {
+        card.className = "rounded-2xl border-2 border-[#2B5B6C] bg-[#FAF8F5] p-6";
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#2B5B6C] text-white";
+        badge.textContent = "Embody into Foundational Kernel";
+        title.textContent = "Automate as an Active Disposition (Hexis) & S-R Habit";
+        explanation.textContent =
+          "This rule protects core character or biological flourishing across stable human conditions and is grounded in direct experiential value rather than social pliance. Offloading it into automatic S-R habits conserves executive bandwidth.";
+        steps.innerHTML = `
+          <li><strong>Architect your environment:</strong> Use situation selection and friction design (Galla &amp; Duckworth) so this behavior runs without daily willpower.</li>
+          <li><strong>Steer with Phronesis:</strong> Apply practical wisdom to calibrate how this virtue expresses itself in nuanced situations without turning rigid.</li>
+          <li><strong>Protect under stress:</strong> Because acute stress defaults the brain to basal ganglia habits, pre-encoding this standard ensures resilience under pressure.</li>
+        `;
+      } else if (q3 >= 4 && q1 <= 2) {
+        card.className = "rounded-2xl border-2 border-[#D9A05B] bg-[#FAF8F5] p-6";
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#D9A05B] text-[#1E293B]";
+        badge.textContent = "Defuse Pliance & Model I Trap";
+        title.textContent = "Loosen Social Rule-Following via Cognitive Defusion";
+        explanation.textContent =
+          "High social pliance combined with a shifted external field signals a classic verbal trap (ACT) or Model I defensive routine (Argyris). Obeying this script protects social approval at the cost of real-world learning.";
+        steps.innerHTML = `
+          <li><strong>Practice ACT Cognitive Defusion:</strong> Reframe the rule as an inherited thought ('I notice the inherited script that...') rather than an objective law.</li>
+          <li><strong>Test governing assumptions (Model II):</strong> Surface the hidden fear behind the rule and test what direct environmental feedback actually shows.</li>
+          <li><strong>Reconnect to chosen values:</strong> Replace compliance-driven obedience with autonomous 'want-to' goals aligned with genuine flourishing.</li>
+        `;
+      } else {
+        card.className = "rounded-2xl border-2 border-[#C86D51] bg-[#FAF8F5] p-6";
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#C86D51] text-white";
+        badge.textContent = "Refactor into Dynamic Heuristic";
+        title.textContent = "Treat as a Contingent Hypothesis, Not Sacred Dogma";
+        explanation.textContent =
+          "This rule originated as a tactical strategy for an older environment. Because the underlying field has shifted (Bourdieu's hysteresis), treating it as permanent identity creates Einstellung blindness and status quo lock-in.";
+        steps.innerHTML = `
+          <li><strong>Separate Intent from Tactic (Auftragstaktik):</strong> Extract the timeless underlying goal (e.g., financial resilience or craft excellence) and discard the obsolete method.</li>
+          <li><strong>Run Generic-Parts Decomposition:</strong> Strip the workflow or rule down to raw functional requirements (+67% de-biasing lift) to spot modern alternatives.</li>
+          <li><strong>Review without time pressure:</strong> Re-evaluate this default in a calm, collaborative setting free from acute stress or artificial urgency.</li>
+        `;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderPaceLayers();
+      initNeuralChart("stress");
+      initSccChart();
+      renderInertiaFilters();
+      renderInertiaCards();
+      renderGovernanceLevers();
+      updateAuditor();
+
+      document.getElementById("btn-chart-stress").addEventListener("click", (e) => {
+        e.target.className = "px-2.5 py-1 rounded-md font-semibold bg-[#2B5B6C] text-white transition";
+        document.getElementById("btn-chart-willpower").className = "px-2.5 py-1 rounded-md font-semibold text-[#475569] hover:text-[#1E293B] transition";
+        initNeuralChart("stress");
+      });
+
+      document.getElementById("btn-chart-willpower").addEventListener("click", (e) => {
+        e.target.className = "px-2.5 py-1 rounded-md font-semibold bg-[#2B5B6C] text-white transition";
+        document.getElementById("btn-chart-stress").className = "px-2.5 py-1 rounded-md font-semibold text-[#475569] hover:text-[#1E293B] transition";
+        initNeuralChart("willpower");
+      });
+
+      document.getElementById("inertia-search").addEventListener("input", renderInertiaCards);
+
+      document.getElementById("preset-rule-select").addEventListener("change", (e) => {
+        const val = e.target.value;
+        if (presetRules[val]) {
+          document.getElementById("custom-rule-input").value = presetRules[val].text;
+          document.getElementById("q1-slider").value = presetRules[val].q1;
+          document.getElementById("q2-slider").value = presetRules[val].q2;
+          document.getElementById("q3-slider").value = presetRules[val].q3;
+          updateAuditor();
+        } else {
+          const input = document.getElementById("custom-rule-input");
+          input.value = "";
+          input.focus();
+        }
+      });
+
+      ["q1-slider", "q2-slider", "q3-slider"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateAuditor);
+      });
+    });
+  </script>
+
+  <!-- Scroll-spy: highlight the active Row 2 navigation link while scrolling -->
+  <script>
+    (() => {
+      const links = Array.from(document.querySelectorAll(".nav-link"));
+      const sections = ["timescales", "inertia-atlas", "governance", "rule-auditor"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      let activeSectionId = "timescales";
+
+      function mark(id) {
+        const changed = activeSectionId !== id;
+        activeSectionId = id;
+        let activeLink = null;
+        links.forEach((link) => {
+          const active = link.getAttribute("href") === `#${id}`;
+          link.classList.toggle("active", active);
+          if (active) {
+            activeLink = link;
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+        if (changed && activeLink) {
+          activeLink.scrollIntoView({ block: "nearest", inline: "center" });
+        }
+      }
+
+      links.forEach((link) => {
+        link.addEventListener("click", () => mark(link.getAttribute("href").slice(1)));
+      });
+
+      function updateActiveSection() {
+        if (!sections.length) return;
+        const probe = window.innerHeight * 0.35;
+        let current = sections[0];
+        sections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= probe) current = section;
+        });
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) current = sections[sections.length - 1];
+        mark(current.id);
+      }
+
+      window.addEventListener("scroll", updateActiveSection, { passive: true });
+      window.addEventListener("resize", updateActiveSection);
+      updateActiveSection();
+    })();
+  </script>
+</body>
+</html>

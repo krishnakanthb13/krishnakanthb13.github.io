@@ -172,6 +172,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Embodied Values vs. Dynamic Heuristics](./embodied_values_vs_dynamic_heuristics/)
+**The Architecture of Inertia and Adaptability** — why the habits, cognitive schemas, institutional defaults and slow cultural layers that conserve metabolic and attentional bandwidth turn into traps when environments shift faster than inherited scripts can update, and how resilient systems pair durable core anchors with fast, feedback-sensitive recalibration. Synthesizes corticostriatal S-R versus A-O control, Einstellung, status quo bias, rule-governed pliance, habitus and hysteresis, self-concept clarity and preregistered ego-depletion findings, then weighs Aristotelian phronesis, ACT defusion, double-loop learning and Auftragstaktik as governance mechanisms.
+
+- 📝 [The Full Report](./embodied_values_vs_dynamic_heuristics/readme.md) — the long-form essay with 76 cited sources. (`readme.md`)
+- ⚖️ [Interactive Infographic](./embodied_values_vs_dynamic_heuristics/index.html) — the warm alabaster & slate-clay interactive page: four-module dashboard with a clickable pace-layering stack and stress-vs-willpower Chart.js lab, a filterable six-level inertia atlas with SCC correlations, four adaptive-governance framework tabs, and a live inherited-rule auditor with kernel-fit verdict. (`index.html`)
+
+---
+
 ### 📁 [Emotional Memory](./emotional_memory/)
 **The Neurobiology of Emotional Bookmarks** — why emotion is a neurobiological bookmark—an arousal tag that makes salient experiences durable—and why keeping the feeling is not the same as keeping the lesson. Synthesizes amygdala–hippocampal consolidation and Damasio's somatic marker hypothesis, memory reconsolidation and prediction error, mood-congruent drift and allostatic load, Resick's CPT stuck points and fear extinction, Pennebaker's expressive writing, Feldman Barrett's emotional granularity, Gollwitzer's implementation intentions, and Hayes' ACT defusion.
 
