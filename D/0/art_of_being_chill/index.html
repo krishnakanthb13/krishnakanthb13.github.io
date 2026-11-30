@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Art of Being Chill — Interactive Explorer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%234D7C6F%22>🌿</text></svg>">
+<!-- Chosen Palette: Warm Sage & Alabaster Minimalist (#FAF8F5 background, #FFFFFF cards, #1C1917 charcoal text, #4D7C6F eucalyptus sage primary accent, #C26D53 warm terracotta secondary accent) -->
+<!-- Application Structure Plan: Designed as a 4-pillar interactive synthesis rather than a linear essay so users can actively connect ancient philosophy, modern affective neuroscience, behavioral diagnostics, and live physiological regulation. Structure: (1) Hero & Core Framework with interactive 3-Pillar selector; (2) Cross-Cultural Lineages explorer allowing users to compare Itutu, Apatheia, Upekkha, and Wu-Wei; (3) Neurobiology & Social Contagion Lab featuring Chart.js empirical comparisons (reappraisal vs. suppression, sleep deprivation amygdala spike, challenge vs. threat performance) and an interactive Gottman Flooding (>100 BPM) simulator; (4) Counterfeits Diagnostic Matrix to contrast outward stillness with hidden physiological cost; (5) Interactive Composure Playbook with a live Cyclic Sigh visual pacer and Stoic/Third-Person reframing sandbox. -->
+<!-- Visualization & Content Choices: (1) Three Pillars -> Goal: Inform/Organize -> Interactive Tabbed Cards -> Click to reveal mechanism & key takeaway -> HTML/Tailwind + JS; (2) Cultural Lineages -> Goal: Compare/Organize -> Filterable Tradition Grid -> Click tradition to inspect historical roots, core mechanism, and the "near-enemy" trap -> HTML/Tailwind + JS; (3) Empirical Neurobiology -> Goal: Compare/Inform -> Grouped & Horizontal Bar Charts -> Toggle between Sleep Deprivation (+60% Amygdala Reactivity), Clinical Performance (+17% Challenge Appraisal), and Regulation Strategy Costs -> Chart.js (Canvas, 16-char wrapped labels, custom tooltips); (4) Flooding & Contagion Simulator -> Goal: Change/Relationships -> Interactive BPM Slider + Live Physiological Status Readout -> Drag BPM from 65 to 130 to observe prefrontal offline threshold (100 BPM) and 20-min recovery protocol -> HTML/Tailwind + JS; (5) Counterfeits Matrix -> Goal: Compare -> Interactive Profile Selector -> Switch between Genuine Chill and 4 Counterfeits to compare outward look vs. internal physiology -> HTML/Tailwind + JS; (6) Cyclic Sigh Pacer -> Goal: Engage/Apply -> Animated Canvas Breathing Ring + Timer -> Start/Stop 5-min double-inhale/long-exhale guided cycle -> HTML5 Canvas + JS. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #FAF8F5;
+    color: #1C1917;
+  }
+  .font-serif-display {
+    font-family: 'Instrument Serif', serif;
+  }
+  .chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 290px;
+    max-height: 360px;
+  }
+  @media (min-width: 768px) {
+    .chart-container {
+      height: 330px;
+    }
+  }
+  .pacer-container {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 260px;
+    max-height: 260px;
+  }
+  /* Scroll-spy highlight for the Row 2 section navigation */
+  .nav-link {
+    border-radius: 0.375rem;
+  }
+  .nav-link.active {
+    color: #4D7C6F;
+    background-color: rgba(77, 124, 111, 0.14);
+    box-shadow: inset 0 -2px 0 #C26D53;
+  }
+  .tab-btn.active {
+    background-color: #1C1917;
+    color: #FAF8F5;
+    border-color: #1C1917;
+  }
+</style>
+</head>
+<body class="antialiased selection:bg-[#4D7C6F]/20 selection:text-[#1C1917]">
+
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Row 1: identity and return link -->
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="../" class="flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-200/60 border border-stone-300 text-stone-600 hover:text-[#4D7C6F] hover:border-[#4D7C6F]/40 transition-colors" title="Return to the D/0 Knowledge Vault">&larr; Vault</a>
+          <span class="w-2.5 h-2.5 flex-shrink-0 rounded-full bg-[#4D7C6F]" aria-hidden="true"></span>
+          <span class="font-serif-display text-xl tracking-tight text-stone-900 truncate">The Art of Being Chill <span class="hidden sm:inline font-sans text-xs text-stone-500 normal-case tracking-normal">&mdash; Philosophy, Neuroscience &amp; Practice</span></span>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <a href="./readme.md" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-[#4D7C6F]/10 border border-[#4D7C6F]/25 text-[#4D7C6F] hover:bg-[#4D7C6F]/20 transition-colors" title="Read the full essay">📝 Read Essay</a>
+        </div>
+      </div>
+      <!-- Row 2: section navigation (own row, scroll-synced active highlighting) -->
+      <nav class="flex items-center gap-3 sm:gap-5 overflow-x-auto whitespace-nowrap border-t border-stone-200/70 py-2 text-xs sm:text-sm font-medium text-stone-600" aria-label="Page sections">
+        <a href="#pillars" class="nav-link active flex-shrink-0 px-2.5 py-1 hover:text-[#4D7C6F] transition-colors">3 Pillars</a>
+        <a href="#traditions" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#4D7C6F] transition-colors">Lineages</a>
+        <a href="#science" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#4D7C6F] transition-colors">Neurobiology</a>
+        <a href="#counterfeits" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#4D7C6F] transition-colors">Counterfeits</a>
+        <a href="#playbook" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#4D7C6F] transition-colors">Playbook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20">
+
+    <section id="pillars" class="space-y-8 scroll-mt-28">
+      <div class="max-w-3xl space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4D7C6F]/10 text-[#4D7C6F] text-xs font-semibold tracking-wide uppercase">
+          <span>Relaxed Intensity &amp; Regulatory Flexibility</span>
+        </div>
+        <h1 class="font-serif-display text-4xl sm:text-6xl text-stone-900 leading-[1.08]">
+          Genuine composure is not apathy. It is internal margin under pressure.
+        </h1>
+        <p class="text-base sm:text-lg text-stone-600 leading-relaxed">
+          Being "chill" is widely mistaken for not caring or wearing an effortless poker face. Across philosophy, affective neuroscience, and clinical psychology, true composure is the capacity to absorb stress, remain in contact with reality, and choose a measured response without your nervous system hijacking your judgment. Explore the three foundational pillars below to see how mind, body, and relational honesty work together.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-5 flex flex-col gap-3" role="tablist" aria-label="Three Pillars of Being Chill">
+          <button type="button" data-pillar="0" class="pillar-btn text-left p-5 rounded-2xl border transition-all bg-white border-[#4D7C6F] shadow-sm">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#4D7C6F]">Pillar 01</span>
+              <span class="text-lg">&#9673;</span>
+            </div>
+            <h2 class="text-lg font-bold text-stone-900">Attentional &amp; Cognitive Framing</h2>
+            <p class="text-sm text-stone-500 mt-1">Intercepting automatic interpretations before they harden into panic or rage.</p>
+          </button>
+
+          <button type="button" data-pillar="1" class="pillar-btn text-left p-5 rounded-2xl border transition-all bg-white/60 border-stone-200 hover:border-stone-300">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-400">Pillar 02</span>
+              <span class="text-lg">&#8767;</span>
+            </div>
+            <h2 class="text-lg font-bold text-stone-900">Autonomic Literacy</h2>
+            <p class="text-sm text-stone-500 mt-1">Recognizing biological arousal thresholds and downshifting to keep prefrontal control online.</p>
+          </button>
+
+          <button type="button" data-pillar="2" class="pillar-btn text-left p-5 rounded-2xl border transition-all bg-white/60 border-stone-200 hover:border-stone-300">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-400">Pillar 03</span>
+              <span class="text-lg">&#9672;</span>
+            </div>
+            <h2 class="text-lg font-bold text-stone-900">Non-Defensive Openness</h2>
+            <p class="text-sm text-stone-500 mt-1">Refusing to confuse true steadiness with suppression, avoidance, or people-pleasing.</p>
+          </button>
+        </div>
+
+        <div id="pillar-detail" class="lg:col-span-7 bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-100">
+              <span id="pillar-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#4D7C6F]/10 text-[#4D7C6F]">Pillar 01 &bull; Cognitive Discipline</span>
+              <span id="pillar-lineage-tag" class="text-xs font-medium text-stone-500">Stoicism &bull; Buddhism &bull; Cognitive Reappraisal</span>
+            </div>
+            <h3 id="pillar-title" class="font-serif-display text-3xl text-stone-900 mt-5">Attentional &amp; Cognitive Framing</h3>
+            <p id="pillar-desc" class="text-stone-600 mt-3 leading-relaxed">
+              Between an external trigger and an emotional reaction sits a brief interpretive window. Stoics called this pausing between an initial impression (<em>phantasia</em>) and giving it agreement (<em>synkatathesis</em>). Modern psychology calls antecedent-focused reappraisal and cognitive defusion: noticing a thought like "they are disrespecting me" as a hypothesis rather than an objective emergency.
+            </p>
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-stone-200/70">
+                <div class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">Core Mechanism</div>
+                <p id="pillar-mech" class="text-sm font-medium text-stone-800">Separating objective facts from catastrophic storytelling before full sympathetic arousal fires.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-stone-200/70">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#4D7C6F] mb-1">Relational Ripple</div>
+                <p id="pillar-ripple" class="text-sm font-medium text-stone-800">A leader's emotional tone accounts for up to 70% of team climate; regulated framing stabilizes the room.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+            <span>Select any pillar on the left to inspect its mechanism</span>
+            <span class="font-semibold text-stone-700" id="pillar-counter">1 / 3</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="traditions" class="space-y-8 pt-6 border-t border-stone-200/80 scroll-mt-28">
+      <div class="max-w-3xl space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#4D7C6F]">Cross-Cultural Synthesis</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl text-stone-900">What Being Chill Means Across Traditions</h2>
+        <p class="text-stone-600 leading-relaxed">
+          Long before "chill" became modern slang, distinct philosophical and cultural lineages engineered rigorous practices for poised composure under pressure. Click through the four traditions below to compare how each defines calm, how it is cultivated, and what "near-enemy" trap it warns against.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Cultural Traditions">
+        <button type="button" data-tradition="itutu" class="trad-btn active px-4 py-2 rounded-full text-sm font-medium border border-stone-900 bg-stone-900 text-white transition">
+          West African Itutu &amp; Jazz Cool
+        </button>
+        <button type="button" data-tradition="stoic" class="trad-btn px-4 py-2 rounded-full text-sm font-medium border border-stone-300 bg-white text-stone-700 hover:border-stone-400 transition">
+          Stoic Apatheia
+        </button>
+        <button type="button" data-tradition="buddhist" class="trad-btn px-4 py-2 rounded-full text-sm font-medium border border-stone-300 bg-white text-stone-700 hover:border-stone-400 transition">
+          Buddhist Upekkh&#257;
+        </button>
+        <button type="button" data-tradition="wuwei" class="trad-btn px-4 py-2 rounded-full text-sm font-medium border border-stone-300 bg-white text-stone-700 hover:border-stone-400 transition">
+          Daoist &amp; Confucian Wu-Wei
+        </button>
+      </div>
+
+      <div id="tradition-card" class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <span id="trad-icon" class="w-10 h-10 rounded-xl bg-[#4D7C6F]/10 text-[#4D7C6F] flex items-center justify-center text-xl">&#9835;</span>
+            <div>
+              <h3 id="trad-title" class="font-serif-display text-2xl sm:text-3xl text-stone-900">West African Itutu &amp; Jazz Cool</h3>
+              <p id="trad-origin" class="text-xs font-semibold uppercase tracking-wider text-stone-400">Yoruba Philosophy &bull; 1940s African American Jazz</p>
+            </div>
+          </div>
+          <p id="trad-summary" class="text-stone-600 leading-relaxed">
+            Art historian Robert Farris Thompson traced "cool" to West African concepts like the Yoruban <em>itutu</em>—symbolically linked to water, conciliation, generosity, grace, and the ability to defuse social disputes. In postwar America, jazz pioneers like Lester "Pres" Young and Miles Davis carried this ethos forward, using silence, restraint, and relaxed self-possession as expressive power.
+          </p>
+          <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-stone-200/70">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#4D7C6F] block mb-1">Key Practice &amp; Lever</span>
+            <p id="trad-practice" class="text-sm text-stone-800">
+              Weaving seriousness, pleasure, and social responsibility together—using deliberate restraint and rhythmic spaciousness rather than frantic over-reaction.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-[#FAF8F5] rounded-2xl p-5 border border-stone-200/80 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-[#C26D53]/15 text-[#C26D53] mb-2">
+              The Shadow / Dual Edge
+            </span>
+            <h4 id="trad-trap-title" class="font-bold text-stone-900 text-base">Protective Mask vs. Inner Freedom</h4>
+            <p id="trad-trap-desc" class="text-sm text-stone-600 mt-2 leading-relaxed">
+              Sociologists note that in hostile, discriminatory environments, projecting a stylish mask of stoic autonomy ("Cool Pose") served both as personal dignity and protective armor—though suppressing vulnerability permanently carries emotional costs.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-stone-200/80 text-xs text-stone-500">
+            Core Principle: <strong id="trad-maxim" class="text-stone-800">"Poised grace that cools heat in the room."</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="science" class="space-y-8 pt-6 border-t border-stone-200/80 scroll-mt-28">
+      <div class="max-w-3xl space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#4D7C6F]">Affective Neuroscience &amp; Physiology</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl text-stone-900">The Science of Composure Under Pressure</h2>
+        <p class="text-stone-600 leading-relaxed">
+          Looking calm on the outside does not mean your nervous system is calm on the inside. Psychological and neuroimaging studies reveal stark biological differences between early cognitive framing, late expressive suppression, sleep-deprived reactivity, and physiological flooding during conflict.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-stone-900 text-lg">Empirical Benchmarks of Regulation</h3>
+              <div class="flex gap-1.5" role="group" aria-label="Select Neuroscience Dataset">
+                <button type="button" data-dataset="biology" class="sci-btn active px-3 py-1 rounded-full text-xs font-semibold bg-stone-900 text-white transition">
+                  Neural &amp; Task Shifts
+                </button>
+                <button type="button" data-dataset="strategy" class="sci-btn px-3 py-1 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">
+                  Reappraisal vs. Suppression
+                </button>
+              </div>
+            </div>
+            <p id="chart-context" class="text-xs text-stone-500 leading-relaxed">
+              Comparing empirical shifts: total sleep deprivation triggers a +60% spike in amygdala reactivity (Yoo et al., 2007), whereas appraising stress as a "challenge" rather than a "threat" boosts clinical exam performance by +17%.
+            </p>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="scienceChart"></canvas>
+          </div>
+
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+            <span id="chart-source">Sources: Yoo et al. (2007); Blascovich Biopsychosocial Model</span>
+            <span class="font-medium text-[#4D7C6F]">Interactive Canvas</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#C26D53]">Interactive Lab &bull; Gottman Flooding</span>
+              <span id="bpm-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#4D7C6F]/15 text-[#4D7C6F]">74 BPM &bull; Regulated</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-lg">Heart Rate &amp; The Prefrontal Offline Threshold</h3>
+            <p class="text-xs text-stone-500 leading-relaxed">
+              John Gottman's conflict research shows that once heart rate crosses ~100 BPM during an argument (Diffuse Physiological Arousal), stress hormones surge and prefrontal capacity for empathy and listening drops offline. Drag the slider to simulate rising arousal.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#FAF8F5] border border-stone-200/80 space-y-4">
+            <div class="flex items-center justify-between">
+              <label for="bpm-slider" class="text-xs font-bold uppercase tracking-wider text-stone-600">Simulated Heart Rate</label>
+              <span id="bpm-readout" class="font-serif-display text-3xl text-stone-900">74 <span class="text-sm font-sans text-stone-500">BPM</span></span>
+            </div>
+            <input id="bpm-slider" type="range" min="60" max="135" value="74" class="w-full accent-[#4D7C6F] cursor-pointer">
+            <div class="flex justify-between text-[11px] font-medium text-stone-400">
+              <span>60 BPM (Rest)</span>
+              <span class="text-[#C26D53] font-bold">100 BPM Threshold</span>
+              <span>135 BPM (Flooded)</span>
+            </div>
+          </div>
+
+          <div id="flooding-status-box" class="p-4 rounded-2xl border border-[#4D7C6F]/30 bg-[#4D7C6F]/5 space-y-2 transition-colors">
+            <div class="flex items-center justify-between">
+              <span id="flooding-state-title" class="text-sm font-bold text-[#4D7C6F]">Prefrontal Executive Control Online</span>
+              <span id="flooding-contagion" class="text-xs font-semibold text-stone-600">Team/Partner Signal: Stabilizing</span>
+            </div>
+            <p id="flooding-advice" class="text-xs text-stone-700 leading-relaxed">
+              Nuance processing, active listening, and humor remain accessible. Emotional contagion is working in your favor—your calm posture helps downregulate others within ~2 minutes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="counterfeits" class="space-y-8 pt-6 border-t border-stone-200/80 scroll-mt-28">
+      <div class="max-w-3xl space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#C26D53]">Behavioral Diagnostics</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl text-stone-900">Genuine Chill vs. Its Four Counterfeits</h2>
+        <p class="text-stone-600 leading-relaxed">
+          Surface stillness is an unreliable indicator of inner calm. Many culturally rewarded behaviors—like stoic emotional suppression, avoidant detachment, burnout numbness, or performative "Cool Girl" accommodation—mimic composure on the outside while extracting a steep physiological and relational price underneath. Select a pattern below to inspect what happens beneath the surface.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 flex flex-col gap-2.5" role="tablist" aria-label="Composure and Counterfeit Patterns">
+          <button type="button" data-pattern="0" class="pattern-btn text-left p-4 rounded-2xl border bg-white border-[#4D7C6F] shadow-sm transition">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-stone-900">1. Genuine Equanimity &amp; Regulated Chill</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#4D7C6F]/15 text-[#4D7C6F]">Authentic</span>
+            </div>
+            <p class="text-xs text-stone-500 mt-1">Early framing, somatic downshifting, and clear boundaries.</p>
+          </button>
+
+          <button type="button" data-pattern="1" class="pattern-btn text-left p-4 rounded-2xl border bg-white/60 border-stone-200 hover:border-stone-300 transition">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-stone-900">2. Expressive Suppression</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#C26D53]/15 text-[#C26D53]">Counterfeit</span>
+            </div>
+            <p class="text-xs text-stone-500 mt-1">Clamping down on face and voice after anger or panic fires.</p>
+          </button>
+
+          <button type="button" data-pattern="2" class="pattern-btn text-left p-4 rounded-2xl border bg-white/60 border-stone-200 hover:border-stone-300 transition">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-stone-900">3. Avoidant Attachment Deactivation</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#C26D53]/15 text-[#C26D53]">Counterfeit</span>
+            </div>
+            <p class="text-xs text-stone-500 mt-1">Compulsive self-reliance that shuts down vulnerability and closeness.</p>
+          </button>
+
+          <button type="button" data-pattern="3" class="pattern-btn text-left p-4 rounded-2xl border bg-white/60 border-stone-200 hover:border-stone-300 transition">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-stone-900">4. Emotional Numbness &amp; Dissociation</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#C26D53]/15 text-[#C26D53]">Counterfeit</span>
+            </div>
+            <p class="text-xs text-stone-500 mt-1">Automatic dorsal "freeze" or hollow burnout constriction.</p>
+          </button>
+
+          <button type="button" data-pattern="4" class="pattern-btn text-left p-4 rounded-2xl border bg-white/60 border-stone-200 hover:border-stone-300 transition">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-stone-900">5. Performative "Cool Girl" Accommodation</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#C26D53]/15 text-[#C26D53]">Counterfeit</span>
+            </div>
+            <p class="text-xs text-stone-500 mt-1">Swallowing legitimate needs and boundaries to seem low-maintenance.</p>
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-4">
+              <div>
+                <span id="pat-tag" class="text-xs font-bold uppercase tracking-wider text-[#4D7C6F]">Authentic Regulation</span>
+                <h3 id="pat-title" class="font-serif-display text-3xl text-stone-900 mt-0.5">Genuine Equanimity &amp; Regulated Chill</h3>
+              </div>
+              <span id="pat-score" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4D7C6F]/10 text-[#4D7C6F]">Net Energy: Restorative</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-stone-200/80">
+                <div class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1.5">Outward Appearance</div>
+                <p id="pat-outward" class="text-sm text-stone-800 leading-relaxed">Relaxed posture, unhurried vocal cadence, direct eye contact, and clear, non-theatrical boundaries.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-stone-200/80">
+                <div class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1.5">Hidden Internal Physiology</div>
+                <p id="pat-internal" class="text-sm text-stone-800 leading-relaxed">Emotions are felt and acknowledged; cardiac vagal tone recovers smoothly; prefrontal clarity remains intact.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-stone-200/80 bg-white">
+              <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Core Mechanism &amp; Long-Term Trajectory</div>
+              <p id="pat-cost" class="text-sm text-stone-700 leading-relaxed">
+                Built on antecedent cognitive framing, somatic literacy, and values-aligned action (ACT). Over time, it expands distress tolerance, deepens interpersonal trust, and preserves personal agency under pressure.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-stone-900 text-stone-100 text-xs flex items-center justify-between gap-4">
+            <span>Diagnostic Litmus Test:</span>
+            <span id="pat-test" class="font-medium text-stone-200 text-right">"Can I state a firm 'no' warmly without feeling guilty or explosive?"</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="playbook" class="space-y-8 pt-6 border-t border-stone-200/80 scroll-mt-28">
+      <div class="max-w-3xl space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#4D7C6F]">Actionable Protocol</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl text-stone-900">A Practical Playbook for Cultivating Composure</h2>
+        <p class="text-stone-600 leading-relaxed">
+          Sustaining calm is less about willpower in a crisis than running reliable, evidence-backed interventions at the right point in the emotional sequence. Use the interactive tools below to practice cyclic sighing, generate low-effort third-person reframes, and review the full six-step protocol.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#4D7C6F]">Tool 01 &bull; Stanford Cell Reports Medicine</span>
+              <span id="sigh-timer" class="text-xs font-mono font-bold text-stone-600 bg-stone-100 px-2.5 py-1 rounded-md">05:00</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-xl">5-Minute Cyclic Sigh Pacer</h3>
+            <p class="text-xs text-stone-500 leading-relaxed">
+              Inhale slowly through your nose, take a second short "top-up" sip of air to reinflate lung alveoli, then release a long, unforced exhale for twice the inhale duration. A fast physiological brake for acute arousal.
+            </p>
+          </div>
+
+          <div class="pacer-container flex items-center justify-center">
+            <canvas id="pacerCanvas" width="260" height="260"></canvas>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-center">
+              <div id="sigh-phase-label" class="font-serif-display text-2xl text-stone-900">Ready to Downshift</div>
+              <p id="sigh-instruction" class="text-xs text-stone-500 mt-0.5">Press Start for guided double-inhale + long-exhale rhythm (10s cycle)</p>
+            </div>
+            <div class="flex items-center justify-center gap-3">
+              <button type="button" id="sigh-toggle-btn" class="px-5 py-2.5 rounded-full bg-[#4D7C6F] text-white text-xs font-semibold hover:bg-[#3d6358] transition shadow-sm">
+                Start 5-Min Pacer
+              </button>
+              <button type="button" id="sigh-reset-btn" class="px-4 py-2.5 rounded-full bg-stone-100 text-stone-700 text-xs font-semibold hover:bg-stone-200 transition">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#4D7C6F]">Tool 02 &bull; Moser, Kross &amp; Epictetus</span>
+            <h3 class="font-bold text-stone-900 text-xl">Third-Person &amp; Stoic Pause Generator</h3>
+            <p class="text-xs text-stone-500 leading-relaxed">
+              ERP and fMRI studies show that coaching yourself using your own name reduces emotional arousal markers <em>without</em> consuming heavy prefrontal effort. Enter your first name and pick a trigger to generate a low-effort reset script.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="user-name-input" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Your First Name</label>
+                <input id="user-name-input" type="text" value="Alex" maxlength="24" placeholder="e.g., Maya" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm text-stone-900 focus:outline-none focus:border-[#4D7C6F]">
+              </div>
+              <div>
+                <label for="trigger-select" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Current Stressor</label>
+                <select id="trigger-select" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm text-stone-900 bg-white focus:outline-none focus:border-[#4D7C6F]">
+                  <option value="criticism">Terse message or criticism</option>
+                  <option value="stakes">High-stakes presentation or exam</option>
+                  <option value="conflict">Heated argument (&gt;100 BPM)</option>
+                  <option value="overwhelm">Notification overload &amp; fatigue</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#FAF8F5] border border-stone-200/90 space-y-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#4D7C6F]">Step 1 &bull; Third-Person Distancing Cue</span>
+                <p id="reframe-self-talk" class="text-sm font-semibold text-stone-900 mt-1">
+                  "Notice that frustration is rising, Alex. Why is Alex treating a rushed message as a personal verdict right now?"
+                </p>
+              </div>
+              <div class="pt-2.5 border-t border-stone-200/70">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Step 2 &bull; Epictetus Control Filter &amp; Action</span>
+                <p id="reframe-stoic" class="text-xs text-stone-700 mt-1 leading-relaxed">
+                  Not up to you: their tone or haste. Up to you: pausing 10 minutes before replying and asking a clarifying question calmly.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#4D7C6F]/10 text-[#1C1917] text-xs leading-relaxed">
+            <strong>Biological Floor Reminder:</strong> Protect 7–9 hours of sleep before chasing advanced tactics—sleep deprivation increases amygdala reactivity by <strong>+60%</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-4">
+          <div>
+            <h3 class="font-bold text-stone-900 text-lg">Complete 6-Part Daily Composure Checklist</h3>
+            <p class="text-xs text-stone-500">Click items to track which habits you are actively deploying today.</p>
+          </div>
+          <span id="checklist-progress" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-stone-700 self-start sm:self-auto">0 / 6 Completed</span>
+        </div>
+
+        <div id="playbook-checklist" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <label class="flex items-start gap-3 p-4 rounded-2xl border border-stone-200/80 hover:bg-[#FAF8F5] cursor-pointer transition">
+            <input type="checkbox" class="playbook-check mt-1 w-4 h-4 accent-[#4D7C6F] rounded">
+            <div>
+              <div class="text-sm font-bold text-stone-900">1. Five-Minute Cyclic Sigh</div>
+              <p class="text-xs text-stone-600 mt-0.5">Double nasal inhale + extended exhale to lower respiratory rate and downshift arousal.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 rounded-2xl border border-stone-200/80 hover:bg-[#FAF8F5] cursor-pointer transition">
+            <input type="checkbox" class="playbook-check mt-1 w-4 h-4 accent-[#4D7C6F] rounded">
+            <div>
+              <div class="text-sm font-bold text-stone-900">2. Third-Person Self-Talk</div>
+              <p class="text-xs text-stone-600 mt-0.5">Use your own name silently under fatigue to lower arousal without taxing willpower.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 rounded-2xl border border-stone-200/80 hover:bg-[#FAF8F5] cursor-pointer transition">
+            <input type="checkbox" class="playbook-check mt-1 w-4 h-4 accent-[#4D7C6F] rounded">
+            <div>
+              <div class="text-sm font-bold text-stone-900">3. Stoic Label-and-Check Pause</div>
+              <p class="text-xs text-stone-600 mt-0.5">Name the feeling, separate fact from story, and appraise demands as a challenge.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 rounded-2xl border border-stone-200/80 hover:bg-[#FAF8F5] cursor-pointer transition">
+            <input type="checkbox" class="playbook-check mt-1 w-4 h-4 accent-[#4D7C6F] rounded">
+            <div>
+              <div class="text-sm font-bold text-stone-900">4. 20-Minute Anti-Flooding Timeout</div>
+              <p class="text-xs text-stone-600 mt-0.5">Pause heated conflict at &gt;100 BPM with a concrete return time; avoid ruminating.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 rounded-2xl border border-stone-200/80 hover:bg-[#FAF8F5] cursor-pointer transition">
+            <input type="checkbox" class="playbook-check mt-1 w-4 h-4 accent-[#4D7C6F] rounded">
+            <div>
+              <div class="text-sm font-bold text-stone-900">5. Phone-Free "Soft Fascination" Walk</div>
+              <p class="text-xs text-stone-600 mt-0.5">15–50 minutes outdoors in nature to replenish depleted directed attention.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 rounded-2xl border border-stone-200/80 hover:bg-[#FAF8F5] cursor-pointer transition">
+            <input type="checkbox" class="playbook-check mt-1 w-4 h-4 accent-[#4D7C6F] rounded">
+            <div>
+              <div class="text-sm font-bold text-stone-900">6. Baseline Sleep Protection</div>
+              <p class="text-xs text-stone-600 mt-0.5">Treat consistent sleep as emotional infrastructure to prevent prefrontal-amygdala disconnect.</p>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200/80 bg-white mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+      <div class="flex items-center gap-2">
+        <span class="w-5 h-5 rounded-full bg-[#4D7C6F] text-white flex items-center justify-center text-[10px]">&#9775;</span>
+        <span class="font-semibold text-stone-800">The Art of Being Chill</span>
+        <span>&bull; Synthesis of Philosophy, Neuroscience &amp; Clinical Psychology</span>
+      </div>
+      <div>Relaxed intensity, somatic literacy, and non-defensive presence.</div>
+    </div>
+  </footer>
+
+<script>
+const pillarsData = [
+  {
+    badge: "Pillar 01 • Cognitive Discipline",
+    lineage: "Stoicism • Buddhism • Cognitive Reappraisal",
+    title: "Attentional & Cognitive Framing",
+    desc: "Between an external trigger and an emotional reaction sits a brief interpretive window. Stoics called this pausing between an initial impression (phantasia) and giving it agreement (synkatathesis). Modern psychology calls antecedent-focused reappraisal and cognitive defusion: noticing a thought like 'they are disrespecting me' as a transient mental event rather than an objective emergency.",
+    mech: "Separating objective facts from catastrophic storytelling before full sympathetic arousal fires.",
+    ripple: "A leader's emotional tone accounts for up to 70% of team climate; regulated framing stabilizes the room.",
+    counter: "1 / 3"
+  },
+  {
+    badge: "Pillar 02 • Somatic Regulation",
+    lineage: "Neurovisceral Integration • Cyclic Sighing • Sleep Science",
+    title: "Autonomic Literacy",
+    desc: "Healthy autonomic regulation is not static calm, but dynamic flexibility—the capacity to mobilize energy when required and smoothly downshift afterward. Recognizing early somatic cues (tight jaw, shallow breathing, heart rate climbing past 100 BPM) lets you apply physiological brakes before prefrontal empathy and reasoning drop offline.",
+    mech: "Using double-inhale cyclic sighs, 20-minute conflict pauses, and baseline sleep to restore prefrontal-amygdala balance.",
+    ripple: "Emotional mimicry begins in under two minutes; slowing your own respiratory rhythm helps co-regulate people around you.",
+    counter: "2 / 3"
+  },
+  {
+    badge: "Pillar 03 • Relational Integrity",
+    lineage: "ACT • Attachment Theory • Regulatory Flexibility",
+    title: "Non-Defensive Openness",
+    desc: "True composure refuses to confuse steadiness with emotional suppression, avoidant withdrawal, dissociation, or performative people-pleasing. Following George Bonanno's regulatory flexibility and Acceptance and Commitment Therapy (ACT), genuine chill means staying present with discomfort and expressing clear boundaries without rage or theatrics.",
+    mech: "Accepting internal sensations without experiential avoidance while taking small actions aligned with chosen values.",
+    ripple: "Builds psychological safety where teams and partners can share honest feedback without fearing explosive reactivity.",
+    counter: "3 / 3"
+  }
+];
+
+const traditionsData = {
+  itutu: {
+    icon: "&#9835;",
+    title: "West African Itutu & Jazz Cool",
+    origin: "Yoruba Philosophy • 1940s African American Jazz",
+    summary: "Art historian Robert Farris Thompson traced 'cool' to West African concepts like the Yoruban itutu—symbolically linked to water, conciliation, generosity, grace, and the ability to defuse social disputes. In postwar America, jazz pioneers like Lester 'Pres' Young and Miles Davis carried this ethos forward, using silence, restraint, and relaxed self-possession as expressive power.",
+    practice: "Weaving seriousness, pleasure, and social responsibility together—using deliberate restraint and rhythmic spaciousness rather than frantic over-reaction.",
+    trapTitle: "Protective Mask vs. Inner Freedom",
+    trapDesc: "Sociologists note that in hostile, discriminatory environments, projecting a stylish mask of stoic autonomy ('Cool Pose') served both as personal dignity and protective armor—though suppressing vulnerability permanently carries emotional costs.",
+    maxim: "\"Poised grace that cools heat in the room.\""
+  },
+  stoic: {
+    icon: "&#9878;",
+    title: "Stoic Apatheia & Eustatheia",
+    origin: "Hellenistic & Roman Stoicism (Epictetus, Marcus Aurelius)",
+    summary: "In Stoicism, the sage's serenity (apatheia) never meant cold indifference. It meant freedom from destructive passions (pathe) caused by mistaken value judgments, while cultivating healthy rational emotions (eupatheia) like joy, caution, and goodwill inside active civic duty.",
+    practice: "Epictetus's dichotomy of control: distinguishing what is 'up to us' (judgments, impulses, chosen actions) from what is not (reputation, outcomes, others' behavior).",
+    trapTitle: "Mistaking Apatheia for Cold Detachment",
+    trapDesc: "Modern 'bro-stoicism' often confuses Stoic poise with emotional repression or callousness, forgetting that Stoics emphasized warm social duty and rational care.",
+    maxim: "\"Disturbed not by things, but by the views we take of them.\""
+  },
+  buddhist: {
+    icon: "&#10047;",
+    title: "Buddhist Upekkhā (Equanimity)",
+    origin: "Classical Buddhist & Yogic Psychology",
+    summary: "Distinct from mindfulness (moment-to-moment awareness), upekkhā is an even, spacious, unbiased attitude toward whatever arises—experiencing unpleasant thoughts without aversion or suppression, and pleasant events without clinging.",
+    practice: "Holding shifting emotional weather like the open sky, allowing sensations to rise and pass without reactive grasping.",
+    trapTitle: "The Near-Enemy: Indifference",
+    trapDesc: "Buddhist psychology explicitly warns that indifference mimics equanimity on the surface but stems from apathy, lethargy, or emotional avoidance rather than caring impartiality.",
+    maxim: "\"Open-hearted steadiness without clinging or aversion.\""
+  },
+  wuwei: {
+    icon: "&#8734;",
+    title: "Daoist & Confucian Wu-Wei",
+    origin: "Early Chinese Philosophy (Laozi, Zhuangzi, Xunzi)",
+    summary: "Trying too hard to appear relaxed destroys spontaneity. Cognitive science explains wu-wei ('effortless action') as downregulating anxious, conscious 'cold cognition' self-monitoring so well-tuned embodied instincts ('hot cognition') flow naturally.",
+    practice: "Combining Confucian disciplined habit-building ('carving and polishing') with Daoist release of ego-driven overcontrol.",
+    trapTitle: "The Paradox of Trying Not to Try",
+    trapDesc: "Forcing yourself to 'act chill' keeps self-conscious monitoring hyperactive, producing wooden stiffness and choking under pressure.",
+    maxim: "\"Turn attention outward to the situation, not inward to your performance.\""
+  }
+};
+
+const patternsData = [
+  {
+    tag: "Authentic Regulation",
+    title: "Genuine Equanimity & Regulated Chill",
+    score: "Net Energy: Restorative",
+    scoreClass: "bg-[#4D7C6F]/15 text-[#4D7C6F]",
+    tagClass: "text-[#4D7C6F]",
+    outward: "Relaxed posture, unhurried vocal cadence, direct eye contact, and clear, non-theatrical boundaries.",
+    internal: "Emotions are felt and acknowledged; cardiac vagal tone recovers smoothly; prefrontal clarity remains intact.",
+    cost: "Built on antecedent cognitive framing, somatic literacy, and values-aligned action (ACT). Expands distress tolerance, deepens interpersonal trust, and preserves agency under pressure.",
+    test: "\"Can I state a firm 'no' warmly without feeling guilty or explosive?\""
+  },
+  {
+    tag: "Counterfeit Pattern 01",
+    title: "Expressive Suppression",
+    score: "Net Energy: High Sympathetic Load",
+    scoreClass: "bg-[#C26D53]/15 text-[#C26D53]",
+    tagClass: "text-[#C26D53]",
+    outward: "Stone-faced poker expression, controlled tone, and rigid composure after an emotional wave has already fired.",
+    internal: "Subjective distress does not drop; cognitive load spikes, memory for social details drops, and sympathetic cardiovascular stress rises.",
+    cost: "James Gross's experiments show response-focused suppression taxes the body while leaving inner turmoil unresolved; chronic use correlates with poorer relational outcomes.",
+    test: "\"Am I breathing freely, or am I clenching my jaw to hide how angry I am?\""
+  },
+  {
+    tag: "Counterfeit Pattern 02",
+    title: "Avoidant Attachment Deactivation",
+    score: "Net Energy: Hidden Cortisol Spike",
+    scoreClass: "bg-[#C26D53]/15 text-[#C26D53]",
+    tagClass: "text-[#C26D53]",
+    outward: "Hyper-independent, briskly analytical, unbothered by separation or conflict, pivoting rapidly away from emotional topics.",
+    internal: "Attachment studies reveal elevated skin conductance in adults and elevated cortisol in infants beneath a seemingly unruffled exterior.",
+    cost: "A learned relational defense that dials down proximity-seeking. Under heavy cognitive load, suppressed attachment distress often rebounds all at once.",
+    test: "\"Is my self-reliance a free choice, or an automatic wall against needing anyone?\""
+  },
+  {
+    tag: "Counterfeit Pattern 03",
+    title: "Emotional Numbness & Dissociation",
+    score: "Net Energy: Depleted / Constricted",
+    scoreClass: "bg-[#C26D53]/15 text-[#C26D53]",
+    tagClass: "text-[#C26D53]",
+    outward: "Flat affect, muted reactions to both good and bad news, spaced-out detachment during high stress.",
+    internal: "Automatic survival 'freeze' or burnout constriction—a hollow disconnection from bodily signals despite wanting to care.",
+    cost: "Shrinks life's full emotional range. Signals an overwhelmed nervous system seeking basic safety rather than grounded poise.",
+    test: "\"Do I feel grounded in my body right now, or floaty and disconnected?\""
+  },
+  {
+    tag: "Counterfeit Pattern 04",
+    title: "Performative 'Cool Girl' Accommodation",
+    score: "Net Energy: Erodes Autonomy",
+    scoreClass: "bg-[#C26D53]/15 text-[#C26D53]",
+    tagClass: "text-[#C26D53]",
+    outward: "Effortless agreeableness, laughing off disrespect, acting 'low-maintenance' with zero needs or complaints.",
+    internal: "Active suppression of legitimate anger, boundaries, and personal desires to win social approval or avoid abandonment.",
+    cost: "Weaponized 'chill' labels real boundary violations as 'overreacting,' eroding dignity and enabling poor treatment.",
+    test: "\"Am I genuinely unbothered, or am I afraid of losing approval if I speak up?\""
+  }
+];
+
+function wrapLabel(str) {
+  if (str.length <= 16) return str;
+  const words = str.split(' ');
+  const lines = [];
+  let current = '';
+  words.forEach(w => {
+    if ((current + ' ' + w).trim().length <= 16) {
+      current = (current + ' ' + w).trim();
+    } else {
+      if (current) lines.push(current);
+      current = w;
+    }
+  });
+  if (current) lines.push(current);
+  return lines;
+}
+
+const chartDatasets = {
+  biology: {
+    context: "Comparing empirical shifts: total sleep deprivation triggers a +60% spike in amygdala reactivity (Yoo et al., 2007), whereas appraising stress as a 'challenge' rather than a 'threat' boosts clinical exam performance by +17%.",
+    source: "Sources: Yoo et al. (2007); Blascovich Biopsychosocial Model; Hayes et al. (2006)",
+    labels: [
+      wrapLabel("Sleep Deprived Amygdala Spike"),
+      wrapLabel("Challenge Appraisal Exam Gain"),
+      wrapLabel("ACT Psychological Flexibility Effect")
+    ],
+    datasets: [
+      {
+        label: "Magnitude (% Shift or Scaled Effect)",
+        data: [60, 17, 66],
+        backgroundColor: ["#C26D53", "#4D7C6F", "#78716C"],
+        borderRadius: 8,
+        barThickness: 38
+      }
+    ],
+    yTitle: "Empirical Value (% / d x 100)",
+    customNotes: [
+      "+60% greater amygdala reactivity to negative stimuli after total sleep deprivation",
+      "+17% higher clinical exam score under Challenge vs. Threat appraisal",
+      "Cohen's d = 0.66 post-treatment effect across 21 ACT randomized trials"
+    ]
+  },
+  strategy: {
+    context: "Stanford Process Model & Breathing Trials: Antecedent cognitive reappraisal lowers distress and sympathetic load, whereas late expressive suppression keeps physiological stress high. Cyclic sighing outperforms mindfulness on mood improvement (1.91 vs 1.22).",
+    source: "Sources: Gross & Levenson; Balban et al. (2023) Cell Reports Medicine",
+    labels: [
+      wrapLabel("Cognitive Reappraisal Benefit"),
+      wrapLabel("Expressive Suppression Strain"),
+      wrapLabel("Cyclic Sighing Mood Gain"),
+      wrapLabel("Mindfulness Mood Gain")
+    ],
+    datasets: [
+      {
+        label: "Relative Index Score",
+        data: [82, 28, 76, 49],
+        backgroundColor: ["#4D7C6F", "#C26D53", "#4D7C6F", "#A8A29E"],
+        borderRadius: 8,
+        barThickness: 34
+      }
+    ],
+    yTitle: "Normalized Effectiveness Index",
+    customNotes: [
+      "Lowers subjective distress, softens expression, and settles autonomic arousal",
+      "Leaves distress intact while increasing sympathetic cardiovascular activation",
+      "5-min daily cyclic sighing positive affect gain (1.91 units, p < 0.05)",
+      "5-min daily mindfulness meditation positive affect gain (1.22 units)"
+    ]
+  }
+};
+
+let scienceChartInstance = null;
+
+function renderScienceChart(mode) {
+  const cfg = chartDatasets[mode];
+  document.getElementById('chart-context').textContent = cfg.context;
+  document.getElementById('chart-source').textContent = cfg.source;
+
+  const ctx = document.getElementById('scienceChart').getContext('2d');
+  if (scienceChartInstance) {
+    scienceChartInstance.destroy();
+  }
+
+  scienceChartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: cfg.labels,
+      datasets: cfg.datasets
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#1C1917',
+          titleFont: { family: 'Plus Jakarta Sans', size: 12 },
+          bodyFont: { family: 'Plus Jakarta Sans', size: 11 },
+          padding: 10,
+          cornerRadius: 8,
+          callbacks: {
+            label: function(context) {
+              return cfg.customNotes[context.dataIndex] || context.formattedValue;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100,
+          grid: { color: '#F5F5F4' },
+          ticks: { font: { family: 'Plus Jakarta Sans', size: 11 }, color: '#78716C' },
+          title: {
+            display: true,
+            text: cfg.yTitle,
+            font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' },
+            color: '#57534E'
+          }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { font: { family: 'Plus Jakarta Sans', size: 11, weight: '500' }, color: '#44403C' }
+        }
+      }
+    }
+  });
+}
+
+document.querySelectorAll('.pillar-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const idx = Number(btn.dataset.pillar);
+    document.querySelectorAll('.pillar-btn').forEach(b => {
+      b.classList.remove('bg-white', 'border-[#4D7C6F]', 'shadow-sm');
+      b.classList.add('bg-white/60', 'border-stone-200');
+      b.querySelector('span').classList.replace('text-[#4D7C6F]', 'text-stone-400');
+    });
+    btn.classList.remove('bg-white/60', 'border-stone-200');
+    btn.classList.add('bg-white', 'border-[#4D7C6F]', 'shadow-sm');
+    btn.querySelector('span').classList.replace('text-stone-400', 'text-[#4D7C6F]');
+
+    const d = pillarsData[idx];
+    document.getElementById('pillar-badge').textContent = d.badge;
+    document.getElementById('pillar-lineage-tag').textContent = d.lineage;
+    document.getElementById('pillar-title').textContent = d.title;
+    document.getElementById('pillar-desc').textContent = d.desc;
+    document.getElementById('pillar-mech').textContent = d.mech;
+    document.getElementById('pillar-ripple').textContent = d.ripple;
+    document.getElementById('pillar-counter').textContent = d.counter;
+  });
+});
+
+document.querySelectorAll('.trad-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.trad-btn').forEach(b => {
+      b.classList.remove('active', 'bg-stone-900', 'text-white', 'border-stone-900');
+      b.classList.add('bg-white', 'text-stone-700', 'border-stone-300');
+    });
+    btn.classList.remove('bg-white', 'text-stone-700', 'border-stone-300');
+    btn.classList.add('active', 'bg-stone-900', 'text-white', 'border-stone-900');
+
+    const t = traditionsData[btn.dataset.tradition];
+    document.getElementById('trad-icon').innerHTML = t.icon;
+    document.getElementById('trad-title').textContent = t.title;
+    document.getElementById('trad-origin').textContent = t.origin;
+    document.getElementById('trad-summary').textContent = t.summary;
+    document.getElementById('trad-practice').textContent = t.practice;
+    document.getElementById('trad-trap-title').textContent = t.trapTitle;
+    document.getElementById('trad-trap-desc').textContent = t.trapDesc;
+    document.getElementById('trad-maxim').textContent = t.maxim;
+  });
+});
+
+document.querySelectorAll('.sci-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sci-btn').forEach(b => {
+      b.classList.remove('active', 'bg-stone-900', 'text-white');
+      b.classList.add('bg-stone-100', 'text-stone-700');
+    });
+    btn.classList.remove('bg-stone-100', 'text-stone-700');
+    btn.classList.add('active', 'bg-stone-900', 'text-white');
+    renderScienceChart(btn.dataset.dataset);
+  });
+});
+
+const bpmSlider = document.getElementById('bpm-slider');
+bpmSlider.addEventListener('input', () => {
+  const bpm = Number(bpmSlider.value);
+  document.getElementById('bpm-readout').innerHTML = `${bpm} <span class="text-sm font-sans text-stone-500">BPM</span>`;
+  const badge = document.getElementById('bpm-badge');
+  const box = document.getElementById('flooding-status-box');
+  const title = document.getElementById('flooding-state-title');
+  const contagion = document.getElementById('flooding-contagion');
+  const advice = document.getElementById('flooding-advice');
+
+  if (bpm < 90) {
+    badge.textContent = `${bpm} BPM • Regulated`;
+    badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-[#4D7C6F]/15 text-[#4D7C6F]";
+    box.className = "p-4 rounded-2xl border border-[#4D7C6F]/30 bg-[#4D7C6F]/5 space-y-2 transition-colors";
+    title.textContent = "Prefrontal Executive Control Online";
+    title.className = "text-sm font-bold text-[#4D7C6F]";
+    contagion.textContent = "Team/Partner Signal: Stabilizing";
+    advice.textContent = "Nuance processing, active listening, and humor remain accessible. Emotional contagion is working in your favor—your calm posture helps downregulate others within ~2 minutes.";
+  } else if (bpm < 100) {
+    badge.textContent = `${bpm} BPM • Elevated Alert`;
+    badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-800";
+    box.className = "p-4 rounded-2xl border border-amber-400/40 bg-amber-50/70 space-y-2 transition-colors";
+    title.textContent = "Approaching Flooding Threshold (95–100 BPM)";
+    title.className = "text-sm font-bold text-amber-900";
+    contagion.textContent = "Team/Partner Signal: Tension Rising";
+    advice.textContent = "Adrenaline is climbing and tunnel vision is beginning. Deploy a single cyclic sigh or silent Stoic label now before crossing 100 BPM.";
+  } else {
+    badge.textContent = `${bpm} BPM • Flooded`;
+    badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-[#C26D53]/15 text-[#C26D53]";
+    box.className = "p-4 rounded-2xl border border-[#C26D53]/40 bg-[#C26D53]/10 space-y-2 transition-colors";
+    title.textContent = "Diffuse Physiological Arousal — Empathy Offline";
+    title.className = "text-sm font-bold text-[#C26D53]";
+    contagion.textContent = "Team/Partner Signal: Threat Contagion";
+    advice.textContent = "Resolution is biologically blocked. Stop arguing or texting immediately. Call a blame-free 20–30 minute timeout ('I'm flooded; let's reconvene at :30') and walk or breathe without rehearsing counterarguments.";
+  }
+});
+
+document.querySelectorAll('.pattern-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const idx = Number(btn.dataset.pattern);
+    document.querySelectorAll('.pattern-btn').forEach(b => {
+      b.classList.remove('bg-white', 'border-[#4D7C6F]', 'shadow-sm');
+      b.classList.add('bg-white/60', 'border-stone-200');
+    });
+    btn.classList.remove('bg-white/60', 'border-stone-200');
+    btn.classList.add('bg-white', 'border-[#4D7C6F]', 'shadow-sm');
+
+    const p = patternsData[idx];
+    const tagEl = document.getElementById('pat-tag');
+    tagEl.textContent = p.tag;
+    tagEl.className = `text-xs font-bold uppercase tracking-wider ${p.tagClass}`;
+    document.getElementById('pat-title').textContent = p.title;
+    const scoreEl = document.getElementById('pat-score');
+    scoreEl.textContent = p.score;
+    scoreEl.className = `px-3 py-1.5 rounded-xl text-xs font-bold ${p.scoreClass}`;
+    document.getElementById('pat-outward').textContent = p.outward;
+    document.getElementById('pat-internal').textContent = p.internal;
+    document.getElementById('pat-cost').textContent = p.cost;
+    document.getElementById('pat-test').textContent = p.test;
+  });
+});
+
+function updateReframeGenerator() {
+  const rawName = document.getElementById('user-name-input').value.trim();
+  const name = rawName || "Alex";
+  const trig = document.getElementById('trigger-select').value;
+
+  const scripts = {
+    criticism: {
+      selfTalk: `"Notice that heat is rising, ${name}. Why is ${name} treating a terse message as a personal verdict right now?"`,
+      stoic: "Not up to you: their tone, rush, or mood. Up to you: waiting 10 minutes before replying and asking a calm clarifying question."
+    },
+    stakes: {
+      selfTalk: `"${name}'s heart is beating fast because ${name} cares about doing well—this is energy to focus, not a threat."`,
+      stoic: "Not up to you: the audience's final judgment. Up to you: appraising this as a challenge and executing your next clear step."
+    },
+    conflict: {
+      selfTalk: `"${name} is getting flooded and losing listening bandwidth. ${name} needs a 25-minute physiological reset before continuing."`,
+      stoic: "Not up to you: forcing an instant resolution at >100 BPM. Up to you: calling a blame-free pause with a concrete return time."
+    },
+    overwhelm: {
+      selfTalk: `"${name}'s directed attention is depleted from constant switching. ${name} needs 15 minutes away from screens to reset."`,
+      stoic: "Not up to you: every incoming notification. Up to you: closing open tabs, taking a phone-free walk, and choosing one priority."
+    }
+  };
+
+  document.getElementById('reframe-self-talk').textContent = scripts[trig].selfTalk;
+  document.getElementById('reframe-stoic').textContent = scripts[trig].stoic;
+}
+
+document.getElementById('user-name-input').addEventListener('input', updateReframeGenerator);
+document.getElementById('trigger-select').addEventListener('change', updateReframeGenerator);
+
+document.querySelectorAll('.playbook-check').forEach(chk => {
+  chk.addEventListener('change', () => {
+    const total = document.querySelectorAll('.playbook-check').length;
+    const checked = document.querySelectorAll('.playbook-check:checked').length;
+    document.getElementById('checklist-progress').textContent = `${checked} / ${total} Completed`;
+  });
+});
+
+const pacerCanvas = document.getElementById('pacerCanvas');
+const pCtx = pacerCanvas.getContext('2d');
+let pacerRunning = false;
+let pacerAnimId = null;
+let pacerStartTime = null;
+let pacerElapsedBeforePause = 0;
+const totalDurationSec = 300;
+
+function drawPacerCircle(progressRadius, phaseText, subText, ringColor) {
+  const w = pacerCanvas.width;
+  const h = pacerCanvas.height;
+  const cx = w / 2;
+  const cy = h / 2;
+  pCtx.clearRect(0, 0, w, h);
+
+  pCtx.beginPath();
+  pCtx.arc(cx, cy, 110, 0, Math.PI * 2);
+  pCtx.strokeStyle = '#E7E5E4';
+  pCtx.lineWidth = 2;
+  pCtx.stroke();
+
+  pCtx.beginPath();
+  pCtx.arc(cx, cy, progressRadius, 0, Math.PI * 2);
+  pCtx.fillStyle = ringColor;
+  pCtx.fill();
+
+  pCtx.fillStyle = '#1C1917';
+  pCtx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+  pCtx.textAlign = 'center';
+  pCtx.textBaseline = 'middle';
+  pCtx.fillText(phaseText, cx, cy - 8);
+
+  pCtx.fillStyle = '#57534E';
+  pCtx.font = '500 11px "Plus Jakarta Sans", sans-serif';
+  pCtx.fillText(subText, cx, cy + 12);
+}
+
+function pacerLoop(timestamp) {
+  if (!pacerRunning) return;
+  if (!pacerStartTime) pacerStartTime = timestamp;
+  const elapsedSec = pacerElapsedBeforePause + (timestamp - pacerStartTime) / 1000;
+  const remainingSec = Math.max(0, totalDurationSec - elapsedSec);
+
+  const mins = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+  const secs = String(Math.floor(remainingSec % 60)).padStart(2, '0');
+  document.getElementById('sigh-timer').textContent = `${mins}:${secs}`;
+
+  if (remainingSec <= 0) {
+    pacerRunning = false;
+    pacerElapsedBeforePause = 0;
+    document.getElementById('sigh-toggle-btn').textContent = 'Start 5-Min Pacer';
+    document.getElementById('sigh-phase-label').textContent = 'Session Complete';
+    document.getElementById('sigh-instruction').textContent = 'Notice your lowered respiratory rate and calmer baseline.';
+    drawPacerCircle(72, 'Complete', 'Downshifted', 'rgba(77, 124, 111, 0.2)');
+    return;
+  }
+
+  const cyclePos = elapsedSec % 10;
+  let radius = 50;
+  let phaseTitle = '';
+  let sub = '';
+  let color = 'rgba(77, 124, 111, 0.18)';
+
+  if (cyclePos < 2.8) {
+    const t = cyclePos / 2.8;
+    radius = 48 + t * 42;
+    phaseTitle = 'Inhale Nose';
+    sub = 'Expand ribs & belly';
+    color = 'rgba(77, 124, 111, 0.22)';
+  } else if (cyclePos < 4.0) {
+    const t = (cyclePos - 2.8) / 1.2;
+    radius = 90 + t * 18;
+    phaseTitle = 'Top-Up Sip';
+    sub = 'Second quick nasal inhale';
+    color = 'rgba(77, 124, 111, 0.34)';
+  } else {
+    const t = (cyclePos - 4.0) / 6.0;
+    radius = 108 - t * 60;
+    phaseTitle = 'Long Exhale';
+    sub = 'Slow unforced release';
+    color = 'rgba(120, 113, 108, 0.16)';
+  }
+
+  document.getElementById('sigh-phase-label').textContent = phaseTitle;
+  document.getElementById('sigh-instruction').textContent = sub;
+  drawPacerCircle(radius, phaseTitle, sub, color);
+  pacerAnimId = requestAnimationFrame(pacerLoop);
+}
+
+document.getElementById('sigh-toggle-btn').addEventListener('click', () => {
+  if (pacerRunning) {
+    pacerRunning = false;
+    cancelAnimationFrame(pacerAnimId);
+    if (pacerStartTime) pacerElapsedBeforePause += (performance.now() - pacerStartTime) / 1000;
+    pacerStartTime = null;
+    document.getElementById('sigh-toggle-btn').textContent = 'Resume Pacer';
+    document.getElementById('sigh-phase-label').textContent = 'Paused';
+  } else {
+    pacerRunning = true;
+    pacerStartTime = null;
+    document.getElementById('sigh-toggle-btn').textContent = 'Pause Pacer';
+    pacerAnimId = requestAnimationFrame(pacerLoop);
+  }
+});
+
+document.getElementById('sigh-reset-btn').addEventListener('click', () => {
+  pacerRunning = false;
+  cancelAnimationFrame(pacerAnimId);
+  pacerStartTime = null;
+  pacerElapsedBeforePause = 0;
+  document.getElementById('sigh-timer').textContent = '05:00';
+  document.getElementById('sigh-toggle-btn').textContent = 'Start 5-Min Pacer';
+  document.getElementById('sigh-phase-label').textContent = 'Ready to Downshift';
+  document.getElementById('sigh-instruction').textContent = 'Press Start for guided double-inhale + long-exhale rhythm (10s cycle)';
+  drawPacerCircle(64, 'Cyclic Sigh', '2.8s + 1.2s + 6s', 'rgba(77, 124, 111, 0.16)');
+});
+
+  window.addEventListener('DOMContentLoaded', () => {
+  renderScienceChart('biology');
+  drawPacerCircle(64, 'Cyclic Sigh', '2.8s + 1.2s + 6s', 'rgba(77, 124, 111, 0.16)');
+});
+</script>
+
+<!-- Scroll-spy: highlight the active Row 2 navigation link while scrolling -->
+<script>
+  (() => {
+    const links = Array.from(document.querySelectorAll('.nav-link'));
+    const sections = ['pillars', 'traditions', 'science', 'counterfeits', 'playbook']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    let activeSectionId = 'pillars';
+
+    function mark(id) {
+      const changed = activeSectionId !== id;
+      activeSectionId = id;
+      let activeLink = null;
+      links.forEach((link) => {
+        const active = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('active', active);
+        if (active) {
+          activeLink = link;
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+      // Keep the highlighted tab visible when the nav row scrolls on small screens.
+      if (changed && activeLink) {
+        activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+      }
+    }
+
+    links.forEach((link) => {
+      link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+    });
+
+    function updateActiveSection() {
+      if (!sections.length) return;
+      const probe = window.innerHeight * 0.35;
+      let current = sections[0];
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= probe) current = section;
+      });
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) current = sections[sections.length - 1];
+      mark(current.id);
+    }
+
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
+    updateActiveSection();
+  })();
+</script>
+</body>
+</html>

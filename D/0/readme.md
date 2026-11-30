@@ -83,6 +83,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [The Art of Being Chill](./art_of_being_chill/)
+**Relaxed Intensity & Regulatory Flexibility** — why genuine composure is not apathy or an effortless poker face but the capacity to absorb stress, stay in contact with reality, and choose a measured response without nervous-system hijack. Traces calm through West African Itutu and jazz cool, Stoic apatheia, Buddhist upekkhā and Daoist wu-wei, then through Gross's process model, Bonanno's regulatory flexibility, ACT, affective neuroscience and Gottman's flooding threshold, before separating genuine equanimity from the counterfeits of suppression, avoidance, numbness and performative accommodation.
+
+- 📝 [The Full Report](./art_of_being_chill/readme.md) — the long-form essay with 86 cited sources. (`readme.md`)
+- 🌿 [Interactive Infographic](./art_of_being_chill/index.html) — the warm sage & alabaster interactive page: three-pillar selector, four-tradition lineage comparator, Chart.js empirical benchmarks, a 100 BPM Gottman flooding simulator, counterfeits diagnostic, five-minute cyclic-sigh pacer with animated canvas ring, third-person/Stoic reframe generator and a six-step daily composure checklist. (`index.html`)
+
+---
+
 ### 📁 [Breadcrumb Method](./breadcrumb_method/)
 **The Architecture of Micro-Progress** — why daunting goals become tractable when sliced into five-minute markers. Traces the breadcrumb method from Amabile & Kramer's Progress Principle and the asymmetry of setbacks through amygdala threat detection, vmPFC effort valuation, dopaminergic reward prediction error and Altmann & Trafton's resumption lag, then into multi-step form CRO, India's Form 16/AIS tax-filing flow, Nielsen's breadcrumb heuristics, dark-pattern ethics and Schema.org `BreadcrumbList` markup.
 
