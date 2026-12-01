@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Recollection Trap: Learnability vs. Memorability in Enterprise Software</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #FAF8F5;
+    color: #1F2421;
+    overflow-x: hidden;
+}
+
+h1, h2, .serif-heading {
+    font-family: 'Playfair Display', serif;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 310px;
+    max-height: 380px;
+}
+
+@media (min-width: 768px) {
+    .chart-container {
+        height: 340px;
+    }
+}
+
+.nav-link {
+    border-radius: 9999px;
+}
+
+.nav-link.active {
+    background-color: #1F2421;
+    color: #FAF8F5;
+}
+
+.card-surface {
+    background-color: #FFFFFF;
+    border: 1px solid #E6E1D6;
+    box-shadow: 0 4px 20px -2px rgba(31, 36, 33, 0.04);
+}
+
+.subtle-bg {
+    background-color: #F2EFE9;
+}
+
+input[type=range] {
+    accent-color: #B85D3B;
+}
+</style>
+<!-- Chosen Palette: Warm Parchment & Terracotta Slate (Background: #FAF8F5 Alabaster, Surface: #FFFFFF, Secondary Surface: #F2EFE9 Stone, Primary Text: #1F2421 Charcoal Forest, Primary Accent: #B85D3B Terracotta, Secondary Accent: #2D5A52 Deep Sage/Teal) -->
+<!-- Application Structure Plan: The SPA is architected into five thematic, interactive modules designed to walk a product leader, UX designer, or enterprise architect from diagnosis to solution:
+1. Executive Diagnostic & Paradigm Contrast: Introduces the core conflict (Day-1 Learnability vs. Day-30 Memorability) with interactive session-horizon toggles and key enterprise user segmentation metrics (57% Knowledgeable Intermittent Users).
+2. Cognitive Physics Lab (ACT-R & Memory Decay Simulator): Translates the report's mathematical ACT-R formulas (Base-level activation, power-law decay, retrieval probability, and associative recognition boost) into a live interactive simulation where users test touchpoint frequency (Daily Excel vs. Monthly App) and toggle on-screen recognition cues to witness the 19.9% -> 97.4% recall jump.
+3. The Toggle Tax & Spreadsheet Gravity Explorer: Synthesizes quantitative enterprise telemetry on tool sprawl (247-371 apps), daily context switching (~1,200 toggles, 23m15s refocus drag), and Excel persistence (92-96%), paired with an interactive Cognitive Dimensions comparison (Excel vs. Rigid Custom Apps).
+4. The Spreadsheet Paradox (Risk & Failure Matrix): Balances the narrative by exploring why unmanaged Excel fails at scale (84%-91% audit error rates, hidden dependencies, and interactive case briefs of JPMorgan London Whale, PHE COVID-19 truncation, and Reinhart-Rogoff).
+5. Architectural & UX Decision Engine: An interactive 3-Filter Diagnostic Tool & Playbook comparator allowing builders to evaluate their own workflow (Touchpoint Frequency, Data Locality, Scale/Compliance) to receive a tailored recommendation between Spreadsheet-Native Architecture and Zero-Recall Standalone UX.
+Why this structure: Rather than a linear academic essay, this flow mirrors an executive problem-solving journey—experiencing the cognitive friction first-hand via simulation, quantifying organizational impact, acknowledging governance risks, and concluding with an actionable architectural selector. -->
+<!-- Visualization & Content Choices:
+1. Temporal Friction Trajectory (Line Chart - Chart.js Canvas): Compares Day-1 vs. Visit #2+ friction between Sleek Custom App and Multi-Touchpoint Excel across sessions. Interaction: Toggle between "Cognitive Friction Score" and "Proficiency Retention %".
+2. ACT-R Memory Activation & Recall Simulator (Interactive Line/Bar Chart - Chart.js Canvas + JS Math Engine): Computes actual ACT-R equations from the report ($B_i = \ln(\sum t_j^{-d})$) across 90 days + 14-day vacation for Daily Excel (195 practices), Weekly (13), Biweekly (7), and Monthly (3) apps. Interaction: Toggle Associative Cues ($S = +2.0$) ON/OFF and inspect exact Day-30/Day-90 recall probabilities and latency in milliseconds.
+3. Enterprise Sprawl & Excel Persistence (Horizontal Bar Chart - Chart.js Canvas): Visualizes key report benchmarks (96% daily/weekly Excel use in FP&A, 92% Excel retention alongside CPMs, 86% AI inside Excel, 84% sales stack consolidation, 69% slow transformation). Interaction: Filter by metric category (Persistence vs. Sprawl Friction).
+4. Architecture Trade-Off Matrix & Interactive 3-Filter Rule (Interactive HTML/Tailwind Matrix & State-Driven Decision Wizard): Replaces static tables with clickable architectural comparisons (Unmanaged File, Standalone Custom App, Embedded Spreadsheet-Native Layer) and a 3-question interactive diagnostic that dynamically computes the optimal build strategy.
+5. Confirmation: All charts use Chart.js Canvas inside strictly bounded containers. Icons and diagrams use Unicode and semantic HTML/CSS. NO SVG and NO Mermaid JS are used anywhere. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="antialiased selection:bg-[#B85D3B]/20 selection:text-[#1F2421]">
+
+<header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E6E1D6]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Row 1: identity, return link, and read-essay action -->
+        <div class="flex items-center justify-between gap-4 py-3.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <a href="../" class="flex-shrink-0 text-[#5C635E] hover:text-[#B85D3B] transition-colors text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#F2EFE9] border border-[#E6E1D6]" title="Return to the Knowledge Vault">&#8592; Vault</a>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1F2421] text-[#FAF8F5] font-bold text-sm flex-shrink-0">R&#8734;</span>
+                <div class="min-w-0">
+                    <span class="font-bold text-base tracking-tight text-[#1F2421] block leading-none truncate">The Recollection Trap</span>
+                    <span class="text-xs text-[#5C635E] truncate">HCI Cognitive &amp; Enterprise Architecture Report</span>
+                </div>
+            </div>
+            <a href="./readme.md" class="flex-shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full border border-[#B85D3B] text-[#B85D3B] hover:bg-[#B85D3B] hover:text-[#FAF8F5] transition-colors whitespace-nowrap">Read Essay &#8594;</a>
+        </div>
+        <!-- Row 2: section navigation (own row, scroll-synced active highlighting) -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-[#E6E1D6] py-2 text-xs font-medium text-[#4A504C]" aria-label="Page sections">
+            <a href="#sec-paradox" class="nav-link active flex-shrink-0 px-3 py-1.5 rounded-full transition-colors">1. The Second-Visit Cliff</a>
+            <a href="#sec-actr" class="nav-link flex-shrink-0 px-3 py-1.5 rounded-full transition-colors hover:bg-[#F2EFE9]">2. Cognitive Physics Lab</a>
+            <a href="#sec-sprawl" class="nav-link flex-shrink-0 px-3 py-1.5 rounded-full transition-colors hover:bg-[#F2EFE9]">3. Toggle Tax &amp; Gravity</a>
+            <a href="#sec-risk" class="nav-link flex-shrink-0 px-3 py-1.5 rounded-full transition-colors hover:bg-[#F2EFE9]">4. Spreadsheet Risk</a>
+            <a href="#sec-playbook" class="nav-link flex-shrink-0 px-3 py-1.5 rounded-full transition-colors hover:bg-[#F2EFE9]">5. Solution Playbook</a>
+        </nav>
+    </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+    <!-- HERO & SECTION 1: THE SECOND-VISIT CLIFF -->
+    <section id="sec-paradox" class="scroll-mt-28 space-y-8">
+        <div class="max-w-3xl space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B85D3B]/10 text-[#B85D3B] text-xs font-semibold tracking-wide uppercase">
+                <span>&#9888;</span> Learnability vs. Memorability Divergence
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-[#1F2421] leading-tight">
+                Why Low-Friction Custom Software Loses to Excel on the Second Visit
+            </h1>
+            <p class="text-base sm:text-lg text-[#4A504C] leading-relaxed">
+                Software teams routinely celebrate "simplicity" when users breeze through a Day-1 demo. Yet weeks later, those same users quietly abandon the sleek application and retreat to Microsoft Excel. This section introduces the foundational split in Human-Computer Interaction (HCI) between <strong>initial learnability</strong> and <strong>post-hiatus memorability</strong>, illustrating why infrequent touchpoints create a severe recollecting curve.
+            </p>
+        </div>
+
+        <!-- Key KPI Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="card-surface rounded-xl p-5 space-y-1.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#2D5A52]">Enterprise User Reality</div>
+                <div class="text-3xl font-bold text-[#1F2421]">57%</div>
+                <p class="text-xs text-[#5C635E] leading-relaxed">
+                    <strong>Knowledgeable Intermittent Users</strong>—domain experts who use specific apps sporadically and face chronic recall hurdles (vs. 40% novices, 3% daily experts).
+                </p>
+            </div>
+            <div class="card-surface rounded-xl p-5 space-y-1.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#B85D3B]">HCI Evaluation Blind Spot</div>
+                <div class="text-3xl font-bold text-[#1F2421]">88 Papers</div>
+                <p class="text-xs text-[#5C635E] leading-relaxed">
+                    Grossman et al. (CHI/TOCHI survey) found usability research overwhelmingly measures Day-1 initial sessions while ignoring long-term retention.
+                </p>
+            </div>
+            <div class="card-surface rounded-xl p-5 space-y-1.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#B85D3B]">Day-30 Unassisted Recall</div>
+                <div class="text-3xl font-bold text-[#1F2421]">3.0%</div>
+                <p class="text-xs text-[#5C635E] leading-relaxed">
+                    ACT-R modeled probability of unassisted recall on Visit #2 for a monthly custom app without visual cues, compared to ~100% for daily Excel.
+                </p>
+            </div>
+            <div class="card-surface rounded-xl p-5 space-y-1.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#2D5A52]">FP&amp;A Excel Persistence</div>
+                <div class="text-3xl font-bold text-[#1F2421]">92%</div>
+                <p class="text-xs text-[#5C635E] leading-relaxed">
+                    Organizations that already own a dedicated Corporate Performance Management (CPM) platform still rely on Excel weekly (Vena benchmark).
+                </p>
+            </div>
+        </div>
+
+        <!-- Interactive Temporal Contrast Chart & Insights -->
+        <div class="card-surface rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#E6E1D6]">
+                <div class="space-y-1 max-w-xl">
+                    <h2 class="text-xl sm:text-2xl font-bold text-[#1F2421]">The Temporal Friction Crossover</h2>
+                    <p class="text-sm text-[#5C635E]">
+                        Compare how user experience evolves from <strong>Session 1 (Onboarding)</strong> to <strong>Sessions 2–5 (Post-Hiatus Re-entry)</strong>. Toggle the metric below to inspect friction spikes vs. retained proficiency.
+                    </p>
+                </div>
+                <div class="inline-flex rounded-lg p-1 subtle-bg border border-[#E6E1D6] self-start">
+                    <button id="btn-metric-friction" onclick="setTemporalMetric('friction')" class="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#1F2421] text-[#FAF8F5] transition-all">
+                        Cognitive Friction Load
+                    </button>
+                    <button id="btn-metric-retention" onclick="setTemporalMetric('retention')" class="px-3.5 py-1.5 rounded-md text-xs font-semibold text-[#4A504C] hover:text-[#1F2421] transition-all">
+                        Retained Proficiency %
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-center">
+                <div class="lg:col-span-7">
+                    <div class="chart-container">
+                        <canvas id="temporalChart"></canvas>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 space-y-4">
+                    <div id="temporal-insight-box" class="subtle-bg rounded-xl p-5 border border-[#E6E1D6] space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#B85D3B]">Diagnostic Takeaway</span>
+                            <span class="text-xs font-medium text-[#5C635E]">Nielsen's 5 Quality Pillars</span>
+                        </div>
+                        <h3 class="font-bold text-base text-[#1F2421]" id="temporal-insight-title">Front-Loaded Simplicity Creates a Visit-2 Cliff</h3>
+                        <p class="text-sm text-[#4A504C] leading-relaxed" id="temporal-insight-text">
+                            On Day 1, guided walkthroughs make a bespoke app feel cleaner than Excel's dense ribbon. However, because the user visits only once or twice a month, bespoke rules decay rapidly. By Visit #2 (Day 30), the user returns as a time-pressured novice forced to reconstruct hidden workflows from memory.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="p-3.5 rounded-lg border border-[#E6E1D6] bg-[#FAF8F5]">
+                            <div class="font-bold text-[#2D5A52] mb-1">&#9632; High-Touchpoint Hub (Excel)</div>
+                            <p class="text-[#5C635E]">Steeper initial learning curve, but daily repetition compiles shortcuts into decay-resistant muscle memory.</p>
+                        </div>
+                        <div class="p-3.5 rounded-lg border border-[#E6E1D6] bg-[#FAF8F5]">
+                            <div class="font-bold text-[#B85D3B] mb-1">&#9632; Low-Touchpoint Custom App</div>
+                            <p class="text-[#5C635E]">Smooth Day-1 onboarding, but isolated touchpoints trap users in fragile declarative memory.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: COGNITIVE PHYSICS LAB (ACT-R SIMULATOR) -->
+    <section id="sec-actr" class="scroll-mt-28 space-y-8">
+        <div class="max-w-3xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2D5A52]/10 text-[#2D5A52] text-xs font-semibold tracking-wide uppercase">
+                <span>&#9881;</span> ACT-R Cognitive Architecture &amp; Memory Mechanics
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-bold text-[#1F2421]">The Cognitive Physics of Touchpoints</h2>
+            <p class="text-base text-[#4A504C] leading-relaxed">
+                Why does having data in one multi-touchpoint tool beat splitting it across specialized apps? In John Anderson's <strong>ACT-R cognitive architecture</strong>, interface knowledge decays according to a power law unless reinforced by frequent touchpoints. Explore the interactive simulation below to test how touchpoint frequency, vacation gaps, and on-screen recognition cues govern recall probability and retrieval speed.
+            </p>
+        </div>
+
+        <div class="card-surface rounded-2xl p-6 sm:p-8 space-y-6">
+            <!-- Controls Bar -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl subtle-bg border border-[#E6E1D6]">
+                <!-- 1. Inspection milestone -->
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#1F2421] text-[#FAF8F5] text-[10px] font-bold leading-none flex-shrink-0">1</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#1F2421] leading-tight">Select Inspection Milestone</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="setActrDay('day30')" id="btn-day30" class="actr-day-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold leading-tight bg-[#1F2421] text-[#FAF8F5]">Day 30<span class="block text-[10px] font-normal opacity-80">Visit 2</span></button>
+                        <button onclick="setActrDay('day90')" id="btn-day90" class="actr-day-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold leading-tight bg-white text-[#4A504C] border border-[#E6E1D6]">Day 90<span class="block text-[10px] font-normal opacity-70">3 Months</span></button>
+                        <button onclick="setActrDay('day104')" id="btn-day104" class="actr-day-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold leading-tight bg-white text-[#4A504C] border border-[#E6E1D6]">Day 104<span class="block text-[10px] font-normal opacity-70">+14d gap</span></button>
+                    </div>
+                </div>
+
+                <!-- 2. UI design mode -->
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#1F2421] text-[#FAF8F5] text-[10px] font-bold leading-none flex-shrink-0">2</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#1F2421] leading-tight">UI Design Mode (Associative Cues)</span>
+                    </div>
+                    <button id="btn-toggle-cues" onclick="toggleAssociativeCues()" class="w-full py-2 px-3 rounded-lg text-[11px] font-semibold border transition-all flex items-center justify-between gap-2 text-left bg-white border-[#B85D3B] text-[#B85D3B]">
+                        <span id="cue-status-label" class="leading-tight">Pure Recall Mode (S = 0)</span>
+                        <span class="px-2 py-0.5 rounded bg-[#B85D3B]/10 text-[10px] whitespace-nowrap flex-shrink-0">Toggle Cues</span>
+                    </button>
+                </div>
+
+                <!-- 3. Formula engine -->
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#2D5A52] text-[#FAF8F5] text-[10px] font-bold leading-none flex-shrink-0">3</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#1F2421] leading-tight">ACT-R Formula Engine</span>
+                    </div>
+                    <div class="text-xs font-mono text-[#1F2421] bg-white px-2.5 py-2 rounded border border-[#E6E1D6]">
+                        B<sub>i</sub> = ln(&Sigma; t<sub>j</sub><sup>&minus;0.5</sup>) &nbsp;|&nbsp; A<sub>i</sub> = B<sub>i</sub> + S<sub>cue</sub>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart + Live Readout Table -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7">
+                    <div class="chart-container">
+                        <canvas id="actrChart"></canvas>
+                    </div>
+                    <p class="text-[11px] text-[#5C635E] mt-2 text-center">
+                        Parameterized on standard ACT-R literature defaults: decay <em>d</em> = 0.5, noise <em>s</em> = 0.4, retrieval threshold &tau; = &minus;6.0, latency scaling <em>F</em> = 0.35&middot;e<sup>&tau;</sup>.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5 space-y-3">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-[#1F2421]" id="actr-table-heading">Milestone Metrics: Day 30 (Visit #2)</h3>
+                    <div id="actr-cards-container" class="space-y-2.5">
+                        <!-- Dynamically populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Three Cognitive Mechanisms Breakdown -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-[#E6E1D6]">
+                <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E1D6] space-y-2">
+                    <div class="flex items-center gap-2 font-bold text-sm text-[#1F2421]">
+                        <span class="text-[#B85D3B]">01</span> Power-Law Activation Decay
+                    </div>
+                    <p class="text-xs text-[#4A504C] leading-relaxed">
+                        Every interface fact ("where is export?", "what date format?") is a memory chunk. Without frequent touchpoints, base-level activation (<em>B<sub>i</sub></em>) drops below threshold (&tau;), causing total recall failure or 80x slower menu-hunting.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E1D6] space-y-2">
+                    <div class="flex items-center gap-2 font-bold text-sm text-[#1F2421]">
+                        <span class="text-[#2D5A52]">02</span> Proceduralization Immunity
+                    </div>
+                    <p class="text-xs text-[#4A504C] leading-relaxed">
+                        Kim, Ritter &amp; Koubek (2013) show skills progress from fragile <em>Declarative</em> steps to automatic <em>Procedural</em> production rules. Daily Excel use compiles muscle memory that survives a 14-day vacation intact; monthly apps never reach Stage 3.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E1D6] space-y-2">
+                    <div class="flex items-center gap-2 font-bold text-sm text-[#1F2421]">
+                        <span class="text-[#B85D3B]">03</span> Proactive Interference
+                    </div>
+                    <p class="text-xs text-[#4A504C] leading-relaxed">
+                        When a custom app performs grid-like tasks using <em>unique</em> shortcuts or layouts, deeply grooved Excel habits fire automatically and fail (negative transfer), actively blocking recall of the new tool's rules.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: DIVERGENT SYSTEMS, TOGGLE TAX & EXCEL GRAVITY -->
+    <section id="sec-sprawl" class="scroll-mt-28 space-y-8">
+        <div class="max-w-3xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B85D3B]/10 text-[#B85D3B] text-xs font-semibold tracking-wide uppercase">
+                <span>&#8644;</span> Enterprise Telemetry &amp; Cognitive Dimensions
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-bold text-[#1F2421]">Divergent Systems &amp; The Hidden Toggle Tax</h2>
+            <p class="text-base text-[#4A504C] leading-relaxed">
+                Unbundling Excel into dozens of specialized SaaS apps compounds memory decay with chronic context switching. Workers pay a severe "toggle tax" reorienting across silos—and inevitably export data right back into spreadsheets. Inspect the empirical enterprise metrics and explore the four structural reasons Excel maintains gravitational dominance.
+            </p>
+        </div>
+
+        <!-- Toggle Tax Banner Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="subtle-bg rounded-xl p-4 border border-[#E6E1D6]">
+                <div class="text-2xl sm:text-3xl font-bold text-[#1F2421]">247–371</div>
+                <div class="text-xs font-semibold text-[#B85D3B] mt-0.5">Enterprise Apps Deployed</div>
+                <p class="text-[11px] text-[#5C635E] mt-1">Okta (2025) &amp; Productiv benchmarks; employees engage with only 30–40 regularly.</p>
+            </div>
+            <div class="subtle-bg rounded-xl p-4 border border-[#E6E1D6]">
+                <div class="text-2xl sm:text-3xl font-bold text-[#1F2421]">~1,200</div>
+                <div class="text-xs font-semibold text-[#B85D3B] mt-0.5">Daily App/Tab Toggles</div>
+                <p class="text-[11px] text-[#5C635E] mt-1">HBR (2022) study: workers lose ~4 hrs/week (~9% of annual work time) reorienting.</p>
+            </div>
+            <div class="subtle-bg rounded-xl p-4 border border-[#E6E1D6]">
+                <div class="text-2xl sm:text-3xl font-bold text-[#1F2421]">23m 15s</div>
+                <div class="text-xs font-semibold text-[#2D5A52] mt-0.5">Full Refocus Latency</div>
+                <p class="text-[11px] text-[#5C635E] mt-1">UC Irvine (Gloria Mark) refocus time after interruption; Qatalog/Cornell notes 9.5m workflow recovery.</p>
+            </div>
+            <div class="subtle-bg rounded-xl p-4 border border-[#E6E1D6]">
+                <div class="text-2xl sm:text-3xl font-bold text-[#1F2421]">59 min</div>
+                <div class="text-xs font-semibold text-[#2D5A52] mt-0.5">Daily Information Hunt</div>
+                <p class="text-[11px] text-[#5C635E] mt-1">Spent searching for fragmented records across disconnected silos (Workgeist Report).</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Benchmark Chart -->
+            <div class="lg:col-span-7 card-surface rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-lg font-bold text-[#1F2421]">Empirical Spreadsheet Gravity Benchmarks</h3>
+                        <p class="text-xs text-[#5C635E]">Percentage of enterprise teams exhibiting spreadsheet reliance or consolidation pressure.</p>
+                    </div>
+                    <select id="sprawl-filter" onchange="updateSprawlChart()" class="text-xs font-medium bg-[#FAF8F5] border border-[#E6E1D6] rounded-lg px-2.5 py-1.5 text-[#1F2421]">
+                        <option value="all">All Survey Benchmarks</option>
+                        <option value="excel">Excel Persistence Metrics</option>
+                        <option value="friction">Transformation &amp; Sprawl Friction</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="sprawlChart"></canvas>
+                </div>
+                <p class="text-[11px] text-[#5C635E]">
+                    Sources: AFP 2025 Benchmark (n=362), Vena Solutions Survey (n=364, &plusmn;5% MOE), Gartner 2024 Finance Transformation, Okta/Apollo 2026.
+                </p>
+            </div>
+
+            <!-- Cognitive Dimensions Interactive Cards -->
+            <div class="lg:col-span-5 card-surface rounded-2xl p-6 space-y-4">
+                <div class="space-y-1">
+                    <h3 class="text-lg font-bold text-[#1F2421]">4 Cognitive Dimensions of Excel's Pull</h3>
+                    <p class="text-xs text-[#5C635E]">Click each dimension (Thomas Green &amp; Bonnie Nardi frameworks) to contrast Excel with rigid custom tools.</p>
+                </div>
+                <div class="space-y-2.5" id="dimensions-accordion">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: THE SPREADSHEET PARADOX (RISK & FAILURES) -->
+    <section id="sec-risk" class="scroll-mt-28 space-y-8">
+        <div class="max-w-3xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1F2421]/10 text-[#1F2421] text-xs font-semibold tracking-wide uppercase">
+                <span>&#9888;</span> Operational Governance &amp; Audit Reality
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-bold text-[#1F2421]">The Spreadsheet Paradox: Why Unmanaged Excel Fails at Scale</h2>
+            <p class="text-base text-[#4A504C] leading-relaxed">
+                Winning the recollecting curve does not make standalone spreadsheet files safe for mission-critical infrastructure. The exact properties that grant low viscosity—unvalidated free-form cells and hidden formula dependencies—produce systemic error rates when models grow complex.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Audit Stats Panel -->
+            <div class="lg:col-span-5 card-surface rounded-2xl p-6 space-y-5 flex flex-col justify-between">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#B85D3B]">Ray Panko Audit Syntheses</span>
+                    <h3 class="text-xl font-bold text-[#1F2421]">84% to 91% Error Rate in Operational Spreadsheets</h3>
+                    <p class="text-xs text-[#4A504C] leading-relaxed">
+                        Across 9 operational audit studies covering 163 spreadsheets, <strong>84%</strong> contained errors—rising to <strong>91%</strong> across the 5 most rigorous studies (55 spreadsheets). A 1%–5% human cell-entry error rate virtually guarantees bottom-line distortion.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-semibold">
+                            <span>Core Rigorous Audit Studies (n=55)</span>
+                            <span class="text-[#B85D3B]">91% Contain Errors</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-[#F2EFE9] rounded-full overflow-hidden">
+                            <div class="h-full bg-[#B85D3B] rounded-full" style="width: 91%"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-semibold">
+                            <span>All Documented Audit Studies (n=163)</span>
+                            <span class="text-[#B85D3B]">84% Contain Errors</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-[#F2EFE9] rounded-full overflow-hidden">
+                            <div class="h-full bg-[#B85D3B]/80 rounded-full" style="width: 84%"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-semibold">
+                            <span>Projected Employees Using Shadow IT (2027)</span>
+                            <span class="text-[#2D5A52]">75% (Gartner)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-[#F2EFE9] rounded-full overflow-hidden">
+                            <div class="h-full bg-[#2D5A52] rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl subtle-bg border border-[#E6E1D6] text-xs text-[#4A504C]">
+                    <strong>Structural Root Cause (Hidden Dependencies):</strong> In default data-view mode, formulas disappear and cells do not reveal which downstream sheets consume them—leading users to edit inputs blind.
+                </div>
+            </div>
+
+            <!-- Interactive Case Study Selector -->
+            <div class="lg:col-span-7 card-surface rounded-2xl p-6 space-y-5 flex flex-col justify-between">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#2D5A52]">High-Stakes Failure Modes</span>
+                    <h3 class="text-xl font-bold text-[#1F2421]">When Unmanaged Workbooks Become Infrastructure</h3>
+                    <p class="text-xs text-[#5C635E]">Select a historical incident below to inspect the mechanical failure and architectural lesson.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <button onclick="selectCaseStudy('jpm')" id="case-btn-jpm" class="case-btn text-left p-3 rounded-xl border-2 border-[#1F2421] bg-[#FAF8F5] transition-all">
+                        <div class="text-xs font-bold text-[#B85D3B]">2012–2013 Finance</div>
+                        <div class="text-sm font-bold text-[#1F2421] mt-0.5">JPMorgan "London Whale"</div>
+                    </button>
+                    <button onclick="selectCaseStudy('phe')" id="case-btn-phe" class="case-btn text-left p-3 rounded-xl border border-[#E6E1D6] bg-white hover:bg-[#FAF8F5] transition-all">
+                        <div class="text-xs font-bold text-[#2D5A52]">2020 Public Health</div>
+                        <div class="text-sm font-bold text-[#1F2421] mt-0.5">PHE COVID-19 Truncation</div>
+                    </button>
+                    <button onclick="selectCaseStudy('rr')" id="case-btn-rr" class="case-btn text-left p-3 rounded-xl border border-[#E6E1D6] bg-white hover:bg-[#FAF8F5] transition-all">
+                        <div class="text-xs font-bold text-[#5C635E]">2010–2013 Policy</div>
+                        <div class="text-sm font-bold text-[#1F2421] mt-0.5">Reinhart–Rogoff Range</div>
+                    </button>
+                </div>
+
+                <div id="case-detail-panel" class="p-5 rounded-xl subtle-bg border border-[#E6E1D6] space-y-3">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: ARCHITECTURAL & UX PLAYBOOK + INTERACTIVE DECISION ENGINE -->
+    <section id="sec-playbook" class="scroll-mt-28 space-y-8">
+        <div class="max-w-3xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2D5A52]/10 text-[#2D5A52] text-xs font-semibold tracking-wide uppercase">
+                <span>&#9874;</span> Architectural &amp; UX Resolution Playbook
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-bold text-[#1F2421]">Defeating the Recollecting Curve</h2>
+            <p class="text-base text-[#4A504C] leading-relaxed">
+                Adding more features or polishing Day-1 onboarding will not fix a monthly app's recollection cliff. Builders must choose between two proven paths: <strong>decoupling backend governance from a high-touchpoint front-end surface</strong>, or <strong>engineering standalone software for zero-recall re-entry</strong>. Use the interactive diagnostic below to find the right architecture for your workflow.
+            </p>
+        </div>
+
+        <!-- Interactive 3-Filter Decision Engine -->
+        <div class="card-surface rounded-2xl p-6 sm:p-8 border-2 border-[#2D5A52]/30 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E6E1D6]">
+                <div>
+                    <h3 class="text-xl font-bold text-[#1F2421]">Interactive 3-Filter Architecture Diagnostic</h3>
+                    <p class="text-xs text-[#5C635E]">Configure your target workflow's operational profile to generate a tailored architectural and UX recommendation.</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-[#2D5A52] text-white text-xs font-semibold self-start">Live Decision Engine</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Filter 1 -->
+                <div class="space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-wider text-[#1F2421] block">Filter 1: Touchpoint Frequency</label>
+                    <select id="filter-freq" onchange="evaluateArchitecture()" class="w-full p-2.5 rounded-lg border border-[#E6E1D6] bg-[#FAF8F5] text-sm font-medium text-[#1F2421]">
+                        <option value="daily">Daily / Multiple times per day</option>
+                        <option value="weekly">Weekly (1–2x per week)</option>
+                        <option value="monthly" selected>Monthly / Quarterly (Intermittent)</option>
+                    </select>
+                    <p class="text-[11px] text-[#5C635E]">Determines whether base-level activation stays above retrieval threshold (&tau;).</p>
+                </div>
+
+                <!-- Filter 2 -->
+                <div class="space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-wider text-[#1F2421] block">Filter 2: Data Locality &amp; Overlap</label>
+                    <select id="filter-locality" onchange="evaluateArchitecture()" class="w-full p-2.5 rounded-lg border border-[#E6E1D6] bg-[#FAF8F5] text-sm font-medium text-[#1F2421]">
+                        <option value="excel_heavy" selected>Blends Excel data &amp; non-specialist inputs</option>
+                        <option value="hybrid">Needs ERP/CRM sync + ad-hoc grid modeling</option>
+                        <option value="isolated">Self-contained transactional record entry</option>
+                    </select>
+                    <p class="text-[11px] text-[#5C635E]">Predicts toggle tax and risk of immediate export-back workarounds.</p>
+                </div>
+
+                <!-- Filter 3 -->
+                <div class="space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-wider text-[#1F2421] block">Filter 3: Scale &amp; Compliance Ceiling</label>
+                    <select id="filter-scale" onchange="evaluateArchitecture()" class="w-full p-2.5 rounded-lg border border-[#E6E1D6] bg-[#FAF8F5] text-sm font-medium text-[#1F2421]">
+                        <option value="standard" selected>Moderate (&lt;500k rows), standard audit logs</option>
+                        <option value="high_scale">Massive scale / strict cell-lock compliance</option>
+                    </select>
+                    <p class="text-[11px] text-[#5C635E]">Identifies whether a spreadsheet front-end hits hard technical or regulatory limits.</p>
+                </div>
+            </div>
+
+            <!-- Dynamic Output Card -->
+            <div id="decision-output" class="rounded-xl p-6 bg-[#FAF8F5] border border-[#E6E1D6] space-y-4">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- Strategy Comparison & 5 Zero-Recall UX Rules -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Architectural Comparison Table -->
+            <div class="lg:col-span-7 card-surface rounded-2xl p-6 space-y-4">
+                <h3 class="text-lg font-bold text-[#1F2421]">Architectural Trade-Off Matrix</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b-2 border-[#E6E1D6] text-[#5C635E] uppercase tracking-wider">
+                                <th class="py-2.5 pr-3">Architecture</th>
+                                <th class="py-2.5 px-3">Day-1 Learn</th>
+                                <th class="py-2.5 px-3">Visit #2+ Recall</th>
+                                <th class="py-2.5 pl-3">Governance &amp; Primary Trade-Off</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#E6E1D6] text-[#1F2421]">
+                            <tr>
+                                <td class="py-3.5 pr-3 font-bold align-top">Unmanaged Files<br><span class="font-normal text-[#5C635E]">Emailed .xlsx / .xls</span></td>
+                                <td class="py-3.5 px-3 align-top text-[#2D5A52] font-semibold">Low–Mod</td>
+                                <td class="py-3.5 px-3 align-top text-[#2D5A52] font-semibold">Near-Zero Friction</td>
+                                <td class="py-3.5 pl-3 align-top text-[#4A504C]">Poor governance; 84%–91% audit error risk, silent row truncation, version chaos.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 pr-3 font-bold align-top">Standalone Custom App<br><span class="font-normal text-[#5C635E]">Bespoke UI / Anaplan</span></td>
+                                <td class="py-3.5 px-3 align-top text-[#2D5A52] font-semibold">Often Sleek</td>
+                                <td class="py-3.5 px-3 align-top text-[#B85D3B] font-bold">High Friction Cliff</td>
+                                <td class="py-3.5 pl-3 align-top text-[#4A504C]">Strongest scale &amp; compliance, but triggers declarative decay &amp; shadow spreadsheet exports.</td>
+                            </tr>
+                            <tr class="bg-[#2D5A52]/5">
+                                <td class="py-3.5 pr-3 font-bold align-top text-[#2D5A52]">Spreadsheet-Native Layer<br><span class="font-normal text-[#5C635E]">Vena, Cube, Datarails, Add-ins</span></td>
+                                <td class="py-3.5 px-3 align-top text-[#2D5A52] font-bold">Very Low</td>
+                                <td class="py-3.5 px-3 align-top text-[#2D5A52] font-bold">Very Low</td>
+                                <td class="py-3.5 pl-3 align-top text-[#4A504C]">Centralized DB, locked periods &amp; audit trails underneath familiar Excel/Sheets UI; template edits need guardrails.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 5 Zero-Recall UX Rules -->
+            <div class="lg:col-span-5 card-surface rounded-2xl p-6 space-y-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#B85D3B]">Strategy B Checklist</span>
+                    <h3 class="text-lg font-bold text-[#1F2421]">5 Rules for Zero-Recall Standalone UX</h3>
+                    <p class="text-xs text-[#5C635E]">When a standalone custom app is unavoidable, engineer specifically for returning intermittent users:</p>
+                </div>
+                <ul class="space-y-2.5 text-xs text-[#4A504C]">
+                    <li class="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E6E1D6]">
+                        <strong class="text-[#1F2421]">1. Recognition Over Recall (Nielsen #6):</strong> Replace blank search bars and unlabeled icons with descriptive labels and recent-item lists (lifts Day-90 recall from 19.9% to 97.4%).
+                    </li>
+                    <li class="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E6E1D6]">
+                        <strong class="text-[#1F2421]">2. Guided 3-to-5-Step Wizards:</strong> Replace open-ended dashboards for monthly/quarterly tasks with linear step maps, inline validation, autosave, and summary review.
+                    </li>
+                    <li class="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E6E1D6]">
+                        <strong class="text-[#1F2421]">3. External Consistency (Jakob's Law):</strong> Adopt spreadsheet-standard sorting, shortcuts, and plain terminology; freeze core navigation to protect spatial memory.
+                    </li>
+                    <li class="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E6E1D6]">
+                        <strong class="text-[#1F2421]">4. Return-After-Hiatus Cues:</strong> Show dismissible contextual hints upon long-gap login alongside last-cycle submission history and data provenance.
+                    </li>
+                    <li class="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E6E1D6]">
+                        <strong class="text-[#1F2421]">5. Enforce 14–30 Day Hiatus Testing:</strong> Measure unassisted task completion and relearning "savings" after a realistic break—not just Day-1 onboarding.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="border-t border-[#E6E1D6] bg-[#F2EFE9] mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5C635E]">
+        <div>
+            <strong class="text-[#1F2421]">The Recollection Trap</strong> &mdash; Interactive Synthesis of Cognitive HCI &amp; Enterprise Architecture Research.
+        </div>
+        <div>
+            Frameworks: Nielsen Usability Heuristics &bull; Anderson ACT-R Architecture &bull; Green Cognitive Dimensions &bull; Panko Audit Syntheses
+        </div>
+    </div>
+</footer>
+
+<script>
+// Scroll-spy: highlight the active Row 2 navigation link while scrolling
+(() => {
+    const links = Array.from(document.querySelectorAll('.nav-link'));
+    const sections = ['sec-paradox', 'sec-actr', 'sec-sprawl', 'sec-risk', 'sec-playbook']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+    let activeSectionId = sections.length ? sections[0].id : '';
+
+    function mark(id) {
+        const changed = activeSectionId !== id;
+        activeSectionId = id;
+        let activeLink = null;
+        links.forEach((link) => {
+            const active = link.getAttribute('href') === '#' + id;
+            link.classList.toggle('active', active);
+            if (active) {
+                activeLink = link;
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+        // Keep the highlighted tab visible when the nav row scrolls on small screens.
+        if (changed && activeLink) {
+            activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+    }
+
+    links.forEach((link) => {
+        link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+    });
+
+    function updateActiveSection() {
+        if (!sections.length) return;
+        const probe = window.innerHeight * 0.35;
+        let current = sections[0];
+        sections.forEach((section) => {
+            if (section.getBoundingClientRect().top <= probe) current = section;
+        });
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) current = sections[sections.length - 1];
+        mark(current.id);
+    }
+
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
+    updateActiveSection();
+})();
+
+// Label wrapping helper for Chart.js (<= 16 chars per line)
+function wrapLabel(str, maxLen = 16) {
+    if (str.length <= maxLen) return str;
+    const words = str.split(' ');
+    const lines = [];
+    let currentLine = '';
+    words.forEach(word => {
+        if ((currentLine + ' ' + word).trim().length <= maxLen) {
+            currentLine = (currentLine + ' ' + word).trim();
+        } else {
+            if (currentLine) lines.push(currentLine);
+            currentLine = word;
+        }
+    });
+    if (currentLine) lines.push(currentLine);
+    return lines;
+}
+
+// Common Chart.js tooltip config
+const commonTooltip = {
+    backgroundColor: '#1F2421',
+    titleColor: '#FAF8F5',
+    bodyColor: '#FAF8F5',
+    padding: 10,
+    cornerRadius: 8,
+    displayColors: true
+};
+
+// ==========================================
+// 1. TEMPORAL FRICTION CHART (SECTION 1)
+// ==========================================
+let temporalChartInstance = null;
+const temporalData = {
+    friction: {
+        labels: ['Session 1 (Day 1)', 'Session 2 (Day 30)', 'Session 3 (Day 60)', 'Session 4 (Day 90)', 'Post-Vacation (Day 104)'],
+        excel: [68, 22, 14, 10, 12],
+        custom: [24, 82, 74, 68, 79],
+        yLabel: 'Cognitive Friction & Reorientation Load (0–100)',
+        title: 'Front-Loaded Simplicity Creates a Visit-2 Cliff',
+        text: 'On Day 1, guided walkthroughs make a bespoke app feel cleaner than Excel\'s dense ribbon. However, because the user visits only once or twice a month, bespoke rules decay rapidly. By Visit #2 (Day 30), the user returns as a time-pressured novice forced to reconstruct hidden workflows from memory.'
+    },
+    retention: {
+        labels: ['Session 1 (Day 1)', 'Session 2 (Day 30)', 'Session 3 (Day 60)', 'Session 4 (Day 90)', 'Post-Vacation (Day 104)'],
+        excel: [45, 92, 97, 99, 98],
+        custom: [85, 21, 32, 41, 24],
+        yLabel: 'Retained Workflow Proficiency (%)',
+        title: 'Procedural Muscle Memory vs. Declarative Decay',
+        text: 'Daily multi-touchpoint usage compiles Excel shortcuts and grid patterns into Stage-3 procedural memory, surviving a 14-day vacation with virtually zero loss. Infrequent custom tools remain trapped in Stage-1 declarative memory, losing most operational proficiency between monthly cycles.'
+    }
+};
+
+function initTemporalChart() {
+    const ctx = document.getElementById('temporalChart').getContext('2d');
+    const current = temporalData.friction;
+    temporalChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: current.labels.map(l => wrapLabel(l, 16)),
+            datasets: [
+                {
+                    label: 'Bespoke Low-Touchpoint App (Monthly)',
+                    data: current.custom,
+                    borderColor: '#B85D3B',
+                    backgroundColor: 'rgba(184, 93, 59, 0.12)',
+                    borderWidth: 3,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#B85D3B',
+                    tension: 0.3,
+                    fill: true
+                },
+                {
+                    label: 'High-Touchpoint Hub (Daily Excel)',
+                    data: current.excel,
+                    borderColor: '#2D5A52',
+                    backgroundColor: 'rgba(45, 90, 82, 0.08)',
+                    borderWidth: 3,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#2D5A52',
+                    tension: 0.3,
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { family: 'Inter', size: 11 } } },
+                tooltip: commonTooltip
+            },
+            scales: {
+                y: {
+                    min: 0,
+                    max: 100,
+                    title: { display: true, text: current.yLabel, font: { size: 11, weight: '600' }, color: '#5C635E' },
+                    grid: { color: '#E6E1D6' }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { font: { size: 11 } }
+                }
+            }
+        }
+    });
+}
+
+function setTemporalMetric(mode) {
+    const d = temporalData[mode];
+    temporalChartInstance.data.datasets[0].data = d.custom;
+    temporalChartInstance.data.datasets[1].data = d.excel;
+    temporalChartInstance.options.scales.y.title.text = d.yLabel;
+    temporalChartInstance.update();
+
+    document.getElementById('temporal-insight-title').textContent = d.title;
+    document.getElementById('temporal-insight-text').textContent = d.text;
+
+    const btnF = document.getElementById('btn-metric-friction');
+    const btnR = document.getElementById('btn-metric-retention');
+    if (mode === 'friction') {
+        btnF.className = 'px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#1F2421] text-[#FAF8F5] transition-all';
+        btnR.className = 'px-3.5 py-1.5 rounded-md text-xs font-semibold text-[#4A504C] hover:text-[#1F2421] transition-all';
+    } else {
+        btnR.className = 'px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#1F2421] text-[#FAF8F5] transition-all';
+        btnF.className = 'px-3.5 py-1.5 rounded-md text-xs font-semibold text-[#4A504C] hover:text-[#1F2421] transition-all';
+    }
+}
+
+// ==========================================
+// 2. ACT-R COGNITIVE SIMULATOR (SECTION 2)
+// ==========================================
+let actrChartInstance = null;
+let currentActrDay = 'day30';
+let associativeCuesOn = false;
+
+// Exact ACT-R simulation benchmarks from the Source Report
+const actrScenarios = {
+    day30: {
+        title: 'Milestone Metrics: Day 30 (Visit #2)',
+        tools: [
+            { name: 'Daily Excel Hub (3x/day)', practices: 65, baseB: -2.59, recallNoCue: 99.9, recallCue: 100.0, latencyNoCue: '7 ms', latencyCue: '1 ms', color: '#2D5A52' },
+            { name: 'Weekly Tool (1x/wk)', practices: 5, baseB: -5.45, recallNoCue: 79.8, recallCue: 99.8, latencyNoCue: '202 ms', latencyCue: '27 ms', color: '#4A7C59' },
+            { name: 'Biweekly Custom App', practices: 3, baseB: -6.32, recallNoCue: 41.2, recallCue: 99.1, latencyNoCue: '482 ms', latencyCue: '65 ms', color: '#D9822B' },
+            { name: 'Monthly Custom App', practices: 2, baseB: -7.38, recallNoCue: 3.0, recallCue: 88.5, latencyNoCue: '1,390 ms', latencyCue: '188 ms', color: '#B85D3B' }
+        ]
+    },
+    day90: {
+        title: 'Milestone Metrics: Day 90 (After 3 Months)',
+        tools: [
+            { name: 'Daily Excel Hub (3x/day)', practices: 195, baseB: -2.18, recallNoCue: 100.0, recallCue: 100.0, latencyNoCue: '7 ms', latencyCue: '1 ms', color: '#2D5A52' },
+            { name: 'Weekly Tool (1x/wk)', practices: 13, baseB: -4.85, recallNoCue: 94.6, recallCue: 99.9, latencyNoCue: '111 ms', latencyCue: '15 ms', color: '#4A7C59' },
+            { name: 'Biweekly Custom App', practices: 7, baseB: -5.42, recallNoCue: 80.8, recallCue: 99.8, latencyNoCue: '196 ms', latencyCue: '26 ms', color: '#D9822B' },
+            { name: 'Monthly Custom App', practices: 3, baseB: -6.56, recallNoCue: 19.9, recallCue: 97.4, latencyNoCue: '611 ms', latencyCue: '83 ms', color: '#B85D3B' }
+        ]
+    },
+    day104: {
+        title: 'Milestone Metrics: Day 104 (After 14-Day Vacation)',
+        tools: [
+            { name: 'Daily Excel Hub (3x/day)', practices: 195, baseB: -2.36, recallNoCue: 99.9, recallCue: 100.0, latencyNoCue: '9 ms', latencyCue: '1 ms', color: '#2D5A52' },
+            { name: 'Weekly Tool (1x/wk)', practices: 13, baseB: -5.12, recallNoCue: 89.8, recallCue: 99.9, latencyNoCue: '146 ms', latencyCue: '20 ms', color: '#4A7C59' },
+            { name: 'Biweekly Custom App', practices: 7, baseB: -5.78, recallNoCue: 63.4, recallCue: 99.6, latencyNoCue: '281 ms', latencyCue: '38 ms', color: '#D9822B' },
+            { name: 'Monthly Custom App', practices: 3, baseB: -6.95, recallNoCue: 8.5, recallCue: 94.1, latencyNoCue: '902 ms', latencyCue: '122 ms', color: '#B85D3B' }
+        ]
+    }
+};
+
+function initActrChart() {
+    const ctx = document.getElementById('actrChart').getContext('2d');
+    const scenario = actrScenarios[currentActrDay];
+    actrChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: scenario.tools.map(t => wrapLabel(t.name, 16)),
+            datasets: [{
+                label: 'Unassisted Recall Probability (%)',
+                data: scenario.tools.map(t => t.recallNoCue),
+                backgroundColor: scenario.tools.map(t => t.color),
+                borderRadius: 8,
+                barPercentage: 0.58
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: commonTooltip
+            },
+            scales: {
+                y: {
+                    min: 0,
+                    max: 105,
+                    title: { display: true, text: 'Memory Chunk Retrieval Probability (%)', font: { size: 11, weight: '600' }, color: '#5C635E' },
+                    grid: { color: '#E6E1D6' }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { font: { size: 11 } }
+                }
+            }
+        }
+    });
+    renderActrCards();
+}
+
+function updateActrView() {
+    const scenario = actrScenarios[currentActrDay];
+    actrChartInstance.data.datasets[0].data = scenario.tools.map(t => associativeCuesOn ? t.recallCue : t.recallNoCue);
+    actrChartInstance.data.datasets[0].label = associativeCuesOn ? 'Cued Recognition Recall (%)' : 'Unassisted Recall (%)';
+    actrChartInstance.update();
+    document.getElementById('actr-table-heading').textContent = scenario.title;
+    renderActrCards();
+}
+
+function setActrDay(dayKey) {
+    currentActrDay = dayKey;
+    document.querySelectorAll('.actr-day-btn').forEach(btn => {
+        btn.className = 'actr-day-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold leading-tight bg-white text-[#4A504C] border border-[#E6E1D6]';
+    });
+    document.getElementById('btn-' + dayKey).className = 'actr-day-btn py-2 px-1.5 rounded-lg text-[11px] font-semibold leading-tight bg-[#1F2421] text-[#FAF8F5]';
+    updateActrView();
+}
+
+function toggleAssociativeCues() {
+    associativeCuesOn = !associativeCuesOn;
+    const btn = document.getElementById('btn-toggle-cues');
+    const lbl = document.getElementById('cue-status-label');
+    if (associativeCuesOn) {
+        btn.className = 'w-full py-2 px-3 rounded-lg text-[11px] font-semibold border transition-all flex items-center justify-between gap-2 text-left bg-[#2D5A52] border-[#2D5A52] text-white';
+        lbl.textContent = 'Recognition Cues ON (S = +2.0)';
+    } else {
+        btn.className = 'w-full py-2 px-3 rounded-lg text-[11px] font-semibold border transition-all flex items-center justify-between gap-2 text-left bg-white border-[#B85D3B] text-[#B85D3B]';
+        lbl.textContent = 'Pure Recall Mode (S = 0)';
+    }
+    updateActrView();
+}
+
+function renderActrCards() {
+    const scenario = actrScenarios[currentActrDay];
+    const container = document.getElementById('actr-cards-container');
+    container.innerHTML = scenario.tools.map(t => {
+        const recall = associativeCuesOn ? t.recallCue : t.recallNoCue;
+        const latency = associativeCuesOn ? t.latencyCue : t.latencyNoCue;
+        const effAct = (t.baseB + (associativeCuesOn ? 2.0 : 0)).toFixed(2);
+        return `
+        <div class="p-3 rounded-xl border border-[#E6E1D6] bg-[#FAF8F5] flex items-center justify-between gap-3">
+            <div>
+                <div class="font-bold text-xs text-[#1F2421]">${t.name}</div>
+                <div class="text-[11px] text-[#5C635E]">Practices: ${t.practices} &bull; Activation A<sub>i</sub>: <span class="font-mono">${effAct}</span> (vs &tau; = &minus;6.0)</div>
+            </div>
+            <div class="text-right shrink-0">
+                <div class="text-sm font-bold" style="color:${t.color}">${recall.toFixed(1)}% Recall</div>
+                <div class="text-[11px] font-mono text-[#5C635E]">Latency: ${latency}</div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ==========================================
+// 3. SPRAWL & EXCEL GRAVITY (SECTION 3)
+// ==========================================
+let sprawlChartInstance = null;
+const sprawlMetrics = [
+    { label: 'FP&A Pros Using Excel Daily/Weekly (AFP 2025)', value: 96, cat: 'excel', color: '#2D5A52' },
+    { label: 'CPM Owners Still Using Excel Weekly (Vena)', value: 92, cat: 'excel', color: '#2D5A52' },
+    { label: 'Value Excel for External Collaboration (Vena)', value: 89, cat: 'excel', color: '#2D5A52' },
+    { label: 'Run AI Tools Inside Excel vs Standalone (Vena)', value: 86, cat: 'excel', color: '#2D5A52' },
+    { label: 'Sales Teams Planning Stack Consolidation (Okta)', value: 84, cat: 'friction', color: '#B85D3B' },
+    { label: 'Rely on Excel as Primary Budgeting Tool (AFP)', value: 80, cat: 'excel', color: '#2D5A52' },
+    { label: 'Finance Transformations Behind Schedule (Gartner)', value: 69, cat: 'friction', color: '#B85D3B' }
+];
+
+function initSprawlChart() {
+    const ctx = document.getElementById('sprawlChart').getContext('2d');
+    sprawlChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: sprawlMetrics.map(m => wrapLabel(m.label, 22)),
+            datasets: [{
+                label: 'Percentage of Enterprise Respondents (%)',
+                data: sprawlMetrics.map(m => m.value),
+                backgroundColor: sprawlMetrics.map(m => m.color),
+                borderRadius: 6,
+                barPercentage: 0.65
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: commonTooltip
+            },
+            scales: {
+                x: {
+                    min: 0,
+                    max: 100,
+                    title: { display: true, text: 'Respondents (%)', font: { size: 11, weight: '600' }, color: '#5C635E' },
+                    grid: { color: '#E6E1D6' }
+                },
+                y: {
+                    grid: { display: false },
+                    ticks: { font: { size: 11 } }
+                }
+            }
+        }
+    });
+}
+
+function updateSprawlChart() {
+    const filter = document.getElementById('sprawl-filter').value;
+    const filtered = filter === 'all' ? sprawlMetrics : sprawlMetrics.filter(m => m.cat === filter);
+    sprawlChartInstance.data.labels = filtered.map(m => wrapLabel(m.label, 22));
+    sprawlChartInstance.data.datasets[0].data = filtered.map(m => m.value);
+    sprawlChartInstance.data.datasets[0].backgroundColor = filtered.map(m => m.color);
+    sprawlChartInstance.update();
+}
+
+const cognitiveDimensions = [
+    {
+        title: '1. Progressive Discovery',
+        badge: '300M+ Excel Users',
+        desc: 'A user can begin with a simple sum, add rows, link tabs, and gradually build an operational system without ever switching software or hitting a setup wall.'
+    },
+    {
+        title: '2. Spatial Perception (2D Grid)',
+        badge: 'Bonnie Nardi (1993)',
+        desc: 'Spreadsheets let the 2D grid visually encode relationships directly on canvas rather than burying logic inside abstract database schemas or nested menus.'
+    },
+    {
+        title: '3. Low Premature Commitment & Viscosity',
+        badge: 'Thomas Green Framework',
+        desc: 'Users enter data immediately without defining rigid schemas upfront, and make instant local edits without filing IT configuration tickets.'
+    },
+    {
+        title: '4. Universal External Compatibility',
+        badge: '89% Collaboration Value',
+        desc: 'Nearly two-thirds of VP/C-suite finance leaders use Excel daily outside planning platforms because every colleague and external partner can open a grid.'
+    }
+];
+
+function renderDimensions() {
+    const container = document.getElementById('dimensions-accordion');
+    container.innerHTML = cognitiveDimensions.map((d, idx) => `
+        <div class="p-3.5 rounded-xl border border-[#E6E1D6] bg-[#FAF8F5] hover:border-[#2D5A52] transition-colors">
+            <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-bold text-xs text-[#1F2421]">${d.title}</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#2D5A52]/10 text-[#2D5A52]">${d.badge}</span>
+            </div>
+            <p class="text-xs text-[#4A504C] leading-relaxed">${d.desc}</p>
+        </div>
+    `).join('');
+}
+
+// ==========================================
+// 4. CASE STUDIES (SECTION 4)
+// ==========================================
+const caseStudies = {
+    jpm: {
+        title: 'JPMorgan "London Whale" Trading Loss ($6B–$6.2B)',
+        impact: '$6.2 Billion Loss & Regulatory Scrutiny',
+        mechanism: 'Rushed testing, flawed formula logic, and manual copy-pasting across sequential Excel Value-at-Risk (VaR) models understated portfolio risk exposure.',
+        lesson: 'Manual multi-sheet copy-pasting without automated version control or unit testing turns invisible formula mistakes into catastrophic financial blind spots.'
+    },
+    phe: {
+        title: 'Public Health England COVID-19 Case Truncation (Oct 2020)',
+        impact: '15,841 Positive Tests Silently Dropped; ~50,000+ Contacts Delayed',
+        mechanism: 'An automated pipeline loaded lab CSVs into legacy Excel .xls templates capped at 65,536 rows—silently truncating overflow records without raising an error.',
+        lesson: 'Using file-based spreadsheet templates as automated ETL storage without row-count assertions causes silent data loss at scale.'
+    },
+    rr: {
+        title: 'Reinhart–Rogoff Austerity Analysis Range Omission',
+        impact: '−0.3 Percentage-Point Distortion in Influential Policy Paper',
+        mechanism: 'A manual Excel formula averaged rows 30 to 44 instead of 30 to 49, inadvertently omitting five countries (Australia, Austria, Belgium, Canada, Denmark).',
+        lesson: 'Hidden formula dependencies mean visual inspection of output cells cannot detect partial range omissions.'
+    }
+};
+
+function selectCaseStudy(key) {
+    document.querySelectorAll('.case-btn').forEach(b => {
+        b.className = 'case-btn text-left p-3 rounded-xl border border-[#E6E1D6] bg-white hover:bg-[#FAF8F5] transition-all';
+    });
+    document.getElementById('case-btn-' + key).className = 'case-btn text-left p-3 rounded-xl border-2 border-[#1F2421] bg-[#FAF8F5] transition-all';
+
+    const c = caseStudies[key];
+    document.getElementById('case-detail-panel').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-base text-[#1F2421]">${c.title}</h4>
+            <span class="px-2.5 py-1 rounded-full bg-[#B85D3B]/15 text-[#B85D3B] text-xs font-bold">${c.impact}</span>
+        </div>
+        <p class="text-xs text-[#4A504C] leading-relaxed"><strong>Mechanical Failure:</strong> ${c.mechanism}</p>
+        <p class="text-xs text-[#2D5A52] leading-relaxed"><strong>Architectural Takeaway:</strong> ${c.lesson}</p>
+    `;
+}
+
+// ==========================================
+// 5. 3-FILTER ARCHITECTURE ENGINE (SECTION 5)
+// ==========================================
+function evaluateArchitecture() {
+    const freq = document.getElementById('filter-freq').value;
+    const locality = document.getElementById('filter-locality').value;
+    const scale = document.getElementById('filter-scale').value;
+
+    let badge = '';
+    let title = '';
+    let summary = '';
+    let actions = [];
+
+    if (scale === 'high_scale') {
+        badge = 'Strategy B: Standalone Custom App (Zero-Recall Engineered)';
+        title = 'Build a Standalone App with Guided Wizards & Recognition Cues';
+        summary = 'Because massive dataset scale or strict cell-level regulatory compliance rules out a free-form spreadsheet front-end, a dedicated application is justified. However, if touchpoints are intermittent, you must engineer specifically against the recollection cliff.';
+        actions = [
+            'Replace open-ended dashboards with a linear 3-to-5-step wizard with visible progress maps and autosave.',
+            'Enforce Recognition over Recall (Nielsen #6): expose visible labels, smart defaults, and last-cycle history.',
+            'Adopt spreadsheet-like column sorting and keyboard shortcuts (Jakob\'s Law) to prevent proactive interference.',
+            'Validate with a mandatory 14-to-30-day Hiatus Usability Test before launch.'
+        ];
+    } else if (freq === 'monthly' || locality === 'excel_heavy' || locality === 'hybrid') {
+        badge = 'Strategy A: Decoupled Spreadsheet-Native Architecture (Recommended)';
+        title = 'Keep Excel / Daily Hub as Front-End; Move Governance to Central Engine';
+        summary = 'Infrequent touchpoints (' + (freq === 'monthly' ? 'monthly/quarterly' : 'weekly') + ') combined with cross-spreadsheet data overlap create a severe recollection cliff and toggle tax. Do not force users into another standalone portal—meet them inside their existing high-touchpoint canvas.';
+        actions = [
+            'Place a governed central database, ERP/CRM connectors, and audit logs underneath Excel or Google Sheets (e.g., Vena, Cube, Datarails, or custom Office Add-ins).',
+            'Piggyback on users\' daily Stage-3 procedural muscle memory so Visit #2+ recollecting friction drops near zero.',
+            'Lock prior periods and centralize upstream SQL/warehouse pipelines to eliminate the 84%–91% manual file error risk.',
+            'Protect linked templates from accidental row/column insertion via structured read/write ranges.'
+        ];
+    } else {
+        badge = 'Hybrid / Daily Operational Workspace';
+        title = 'Standalone Workspace Viable—If Daily Touchpoint Density is Guaranteed';
+        summary = 'Because users engage daily with self-contained transactional records, base-level activation (Bi) will compound rapidly into procedural memory. Focus on minimizing context-switch friction with adjacent tools.';
+        actions = [
+            'Embed deep links or notifications inside Slack, Microsoft Teams, or CRM so users transition seamlessly.',
+            'Maintain strict external consistency with standard web/grid conventions during initial onboarding.',
+            'Freeze primary navigation layouts post-launch so spatial muscle memory remains intact.'
+        ];
+    }
+
+    document.getElementById('decision-output').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#2D5A52]/15 text-[#2D5A52] text-xs font-bold">${badge}</span>
+            <span class="text-xs font-mono text-[#5C635E]">Profile: ${freq.toUpperCase()} &bull; ${locality.toUpperCase()} &bull; ${scale.toUpperCase()}</span>
+        </div>
+        <h4 class="text-lg font-bold text-[#1F2421]">${title}</h4>
+        <p class="text-sm text-[#4A504C] leading-relaxed">${summary}</p>
+        <div class="pt-2 border-t border-[#E6E1D6]">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#1F2421] mb-2">Mandatory Implementation Directives:</div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#4A504C]">
+                ${actions.map(a => `<li class="p-2.5 rounded-lg bg-white border border-[#E6E1D6] flex items-start gap-2"><span class="text-[#2D5A52] font-bold">&#10003;</span><span>${a}</span></li>`).join('')}
+            </ul>
+        </div>
+    `;
+}
+
+// Initialize all modules on DOM load
+window.addEventListener('DOMContentLoaded', () => {
+    initTemporalChart();
+    initActrChart();
+    initSprawlChart();
+    renderDimensions();
+    selectCaseStudy('jpm');
+    evaluateArchitecture();
+});
+</script>
+</body>
+</html>

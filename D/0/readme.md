@@ -300,6 +300,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Learnability vs. Recollection Friction](./learnability_versus_recollection_friction/)
+**The Recollection Trap** — why a cleaner, faster, more automated custom app can still be quietly abandoned after its first use: the HCI split between Day-1 *learnability* and Day-30 *memorability*, where daily Excel touchpoints compile procedural muscle memory while monthly bespoke apps decay in fragile declarative memory. Traces ACT-R base-level activation decay, proceduralization and proactive interference through the toggle tax and spreadsheet failure risk, then resolves it with a spreadsheet-native vs. zero-recall architecture playbook.
+
+- 📝 [The Full Report](./learnability_versus_recollection_friction/readme.md) — the long-form essay with 91 cited sources. (`readme.md`)
+- 🧠 [Interactive Infographic](./learnability_versus_recollection_friction/index.html) — the warm parchment & terracotta interactive page: five modules with a temporal friction crossover chart, an ACT-R memory-decay simulator (milestone and associative-cue toggles), toggle-tax and spreadsheet-gravity benchmarks, a cognitive-dimensions explorer, Panko audit and failure case studies, and a live three-filter architecture decision engine. (`index.html`)
+
+---
+
 ### 📁 [Learned Helplessness](./learned_helplessness/)
 **The Architecture of Learned Helplessness** — why a severed action–outcome contingency teaches organisms not merely to fail but to expect futility. Traces the construct from Seligman & Maier's 1967 triadic design and the three signature deficits through Abramson's attributional reformulation and Dweck's attributional retraining, the 2016 DRN/vmPFC paradigm shift (passivity is the default; control is what gets learned), BDNF histone silencing and ketamine synaptogenesis, to the Learned Helplessness Scale, organizational micromanagement and algorithmic helplessness in AI UX.
 
