@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurocognitive Mechanics of Task-Load Thresholds</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎚️</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 360px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 340px;
+            }
+        }
+        /* Scroll-spy highlight for the Row 2 section navigation */
+        .nav-link {
+            border-radius: 0.5rem;
+        }
+        .nav-link.active {
+            color: #2c4a3e;
+            background-color: rgba(44, 74, 62, 0.12);
+            box-shadow: inset 0 -2px 0 #2c4a3e;
+            font-weight: 600;
+        }
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #c26d4a;
+            outline-offset: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #2c4a3e;
+            cursor: pointer;
+            border: 3px solid #faf8f5;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        }
+        input[type=range]::-moz-range-thumb {
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #2c4a3e;
+            cursor: pointer;
+            border: 3px solid #faf8f5;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        }
+    </style>
+</head>
+<body class="bg-[#faf8f5] text-[#292524] font-sans antialiased selection:bg-[#2c4a3e] selection:text-white">
+<!-- Chosen Palette: Calm Warm Neutrals & Botanical Slate (#faf8f5 warm alabaster background, #ffffff pure crisp cards, #f2efe9 subtle stone secondary surfaces, #2c4a3e deep forest sage primary accent, #c26d4a warm terracotta highlight, #3b6978 muted teal secondary data accent, #292524 warm charcoal text) -->
+
+<!-- Application Structure Plan: 
+The SPA is structured into five task-oriented, interactive modules designed to translate dense neurocognitive synthesis into experiential understanding rather than mimicking linear academic chapters:
+1. Interactive Task-Load Simulator (Hero Dashboard): Places the user immediately in control of an active task-count slider (1 to 12 tasks) linked dynamically to a multi-axis Chart.js inverted-U neurocognitive curve and a 4-layer diagnostic readout (Behavioral State, Working Memory/Cowan's Limit, dlPFC/LC-NE Neuromodulation, and Decision/EVC Calculus). This directly answers the user's core question about why 1–2 stalls, 3–5 flows, 5–8 rushes, and 8–10+ freezes.
+2. The Serial-Parallel Paradox Explorer: Uses a visual interactive comparison contrasting the single-channel lateral PFC execution bottleneck against the 5 parallel interference channels (Prospective Memory Monitoring, Unplanned Open Loops/Ovsiankina, Visual Biased Competition, Opportunity Cost Exhaustion, and Aggregate Uncontrollability), allowing users to toggle queued background tasks ON/OFF to observe theoretical bandwidth erosion on Task #1.
+3. The Post-Break Reset Mechanism & Timeline: Debunks the "willpower fuel-tank" myth with empirical replication metrics (Hagger 2016, Vohs 2021) and provides an interactive 5-Stage Reset Sequencer (Autonomic Downshift, lPFC Glutamate Relief, Attention Residue Flush, Fresh Start Accounting, and Working-Memory Anxiety Gating) alongside a break-duration efficacy chart (Albulescu 2022, Kang & Kurtzberg 2019).
+4. Individual Phenotype Curve Modulator: Allows users to toggle cognitive/affective traits (High vs. Low Working Memory Capacity, Trait Anxiety/Perfectionistic Concerns, Maximizing vs. Satisficing, and ADHD/Delay Aversion) to dynamically reshape the threshold inflection points on a live Chart.js comparison curve.
+5. Evidence-Calibrated Workflow Architect & Interactive Sandbox: Features a playable "Two-Tier Kanban & WIP=1 Sandbox" demonstrating cognitive offloading (hiding a 10-task Master Backlog into a 4-item Active Menu and 1 Execution Slot) paired with meta-analytically calibrated intervention cards (Sheeran 2025 Implementation Intentions, Balban 2023 Cyclic Sighing, Smits 2025 Pacing).
+Why this structure: Users exploring their own productivity thresholds learn fastest by manipulating the exact variables (task count, queued background load, trait modifiers, WIP limits) and immediately seeing the coupled behavioral, cognitive, and neural consequences. -->
+
+<!-- Visualization & Content Choices:
+1. Four-Regime Threshold Curve -> Goal: Compare & Inform -> Multi-line Chart.js Canvas visualization plotting Execution Efficiency, Working Memory Load (vs. Cowan's ~4-chunk ceiling), and Stress/Arousal across 1–12 tasks -> Interactive slider (1–12 tasks) + quick regime preset buttons update a vertical active marker on the chart and dynamically rewrite the 4-layer neurocognitive readout -> Justifies how LC-NE gain, α2A/D1 receptors, and Cowan's 4-chunk limit interact non-linearly -> Chart.js (Canvas).
+2. Parallel Interference vs. Serial Execution -> Goal: Organize & Explain Paradox -> Interactive HTML/CSS/Tailwind bandwidth allocator + Chart.js horizontal stacked bar showing Task #1 Germane Bandwidth vs. 5 Parallel Interference Channels -> Toggling each interference channel updates the bandwidth breakdown and explains the empirical mechanism (Cohen 2008 PAM costs, Masicampo 2011 open loops, Kurzban 2013 opportunity cost) -> Chart.js (Canvas) + Tailwind UI.
+3. Post-Break Reset & Meta-Analytic Effect Sizes -> Goal: Compare & Inform -> Interactive 5-Step HTML/CSS Sequencer + Chart.js Grouped Bar Chart comparing Replicated Effect Sizes (e.g., Ego Depletion replications d=0.04–0.06 vs. Micro-break Vigor d=0.36, Ovsiankina resumption 67%, Implementation Intentions Time+Place d=0.46) -> Clicking reset stages reveals neurobiological timelines (HPA cortisol 15–25m peak, Wiehler 2022 lPFC glutamate) -> Chart.js (Canvas) + Tailwind UI.
+4. Individual Differences Curve Shift -> Goal: Change & Relationships -> Interactive Trait Selector Buttons modifying a dual-curve Chart.js line plot (Population Baseline vs. Selected Phenotype Execution Curve) -> Toggling traits (High WMC, Trait Anxiety, Maximizer, ADHD Delay Aversion) shifts peak threshold left/right and updates tailored mechanism notes -> Chart.js (Canvas).
+5. Two-Tier Cognitive Offloading Sandbox -> Goal: Engage & Apply -> Interactive HTML/JS Kanban simulator where users move tasks from a "Hidden 10-Task Crisis Backlog" into a "3–5 Task Active Menu" and a single "WIP=1 Execution Slot", triggering live regime feedback -> Teaches structural manufacturing of Regime 2 without willpower -> Vanilla JS + Tailwind CSS.
+-->
+
+<!-- CONFIRMATION: NO SVG graphics or Mermaid JS used in the infographic (the favicon is a data-URI emoji only). -->
+
+    <!-- Layout Convention: the sticky header uses TWO rows — Row 1 = back-to-Vault link, brand and read-essay action; Row 2 = section navigation on its own row (always visible, scrolls horizontally on small screens, with scroll-spy highlighting). -->
+    <header class="sticky top-0 z-40 bg-[#faf8f5]/95 backdrop-blur-md border-b border-[#e5e0d8]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Row 1: back link + brand + read-essay action -->
+            <div class="flex items-center justify-between gap-3 h-16">
+                <div class="flex items-center gap-3 min-w-0">
+                    <a href="../" class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-[#e5e0d8] text-[#57534e] hover:text-[#2c4a3e] transition whitespace-nowrap" title="Return to the D/0 Knowledge Vault">← Vault</a>
+                    <span class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-lg bg-[#2c4a3e] text-[#faf8f5] font-bold text-sm tracking-tight" aria-hidden="true">N4</span>
+                    <div class="min-w-0">
+                        <h1 class="text-sm sm:text-base font-bold tracking-tight text-[#292524] truncate">Neurocognitive Task-Load Explorer</h1>
+                        <p class="hidden sm:block text-xs text-[#78716c] truncate">Non-Linear Thresholds, Serial Execution &amp; The Post-Break Reset</p>
+                    </div>
+                </div>
+                <a href="./readme.md" class="shrink-0 text-xs font-semibold px-3 py-2 rounded-lg bg-white hover:bg-[#f2efe9] border border-[#e5e0d8] text-[#57534e] transition whitespace-nowrap" title="Read the full long-form report">📄 <span class="hidden sm:inline">Read Essay</span><span class="sm:hidden">Essay</span></a>
+            </div>
+            <!-- Row 2: section navigation (always visible, scrolls horizontally on small screens) -->
+            <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto whitespace-nowrap border-t border-[#e5e0d8] py-1.5 text-xs sm:text-sm font-medium text-[#57534e]" aria-label="Page sections">
+                <a href="#overview" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-[#f2efe9] transition">Overview</a>
+                <a href="#simulator" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-[#f2efe9] transition">1. Thresholds</a>
+                <a href="#paradox" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-[#f2efe9] transition">2. Paradox</a>
+                <a href="#reset" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-[#f2efe9] transition">3. Break Reset</a>
+                <a href="#phenotypes" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-[#f2efe9] transition">4. Phenotypes</a>
+                <a href="#architect" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-[#f2efe9] transition">5. Workflow</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <section id="overview" class="bg-white rounded-2xl border border-[#e5e0d8] p-6 sm:p-8 shadow-sm scroll-mt-28">
+            <div class="max-w-3xl">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-[#f2efe9] text-[#2c4a3e] mb-3">Executive Synthesis</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#292524] mb-4">Why Your Brain Stalls at 1–2 Tasks, Flows at 3–5, Rushes at 5–8, and Freezes at 8–10+</h2>
+                <p class="text-[#57534e] leading-relaxed text-sm sm:text-base">
+                    Human task execution is strictly <strong>serial</strong>—limited by a single-channel response-selection bottleneck in the lateral prefrontal cortex—yet valuation, prospective monitoring, and threat appraisal operate in <strong>parallel</strong> across every perceived obligation. As active task count rises, four coupled systems cross physiological and computational thresholds: locus coeruleus–norepinephrine (LC-NE) gain modes, dorsolateral prefrontal cortex (dlPFC) receptor dynamics, Nelson Cowan’s ~4-chunk central working-memory limit, and dorsal anterior cingulate cortex (dACC) Expected Value of Control.
+                </p>
+            </div>
+        </section>
+
+        <section id="simulator" class="scroll-mt-28 space-y-6">
+            <div class="max-w-3xl">
+                <h2 class="text-xl sm:text-2xl font-bold text-[#292524]">1. Interactive Task-Load Threshold Simulator</h2>
+                <p class="text-sm sm:text-base text-[#57534e] mt-1 leading-relaxed">
+                    Use the slider or regime buttons below to adjust the number of active tasks in your immediate mental horizon (from 1 to 12). Observe how execution efficiency peaks inside Cowan’s ~4-chunk working-memory window before collapsing under monitoring overhead and uncontrollable-stress catecholamine flooding.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-[#e5e0d8] p-5 sm:p-6 shadow-sm space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#f2efe9] pb-4">
+                        <div>
+                            <label for="taskSlider" class="block text-xs font-semibold uppercase tracking-wider text-[#78716c]">Active Task Queue Size</label>
+                            <div class="flex items-baseline gap-2 mt-1">
+                                <span id="taskCountDisplay" class="text-3xl font-extrabold text-[#2c4a3e]">4</span>
+                                <span class="text-sm font-medium text-[#57534e]">active tasks</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="setTaskCount(2)" class="regime-preset px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#e5e0d8] hover:bg-[#f2efe9] transition" data-range="1-2">1–2: Slack</button>
+                            <button onclick="setTaskCount(4)" class="regime-preset px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2c4a3e] text-white transition" data-range="3-5">3–5: Sweet Spot</button>
+                            <button onclick="setTaskCount(7)" class="regime-preset px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#e5e0d8] hover:bg-[#f2efe9] transition" data-range="5-8">5–8: Hurried</button>
+                            <button onclick="setTaskCount(10)" class="regime-preset px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#e5e0d8] hover:bg-[#f2efe9] transition" data-range="8-12">8–10+: Freeze</button>
+                        </div>
+                    </div>
+
+                    <div class="px-1">
+                        <input id="taskSlider" type="range" min="1" max="12" value="4" class="w-full h-2.5 bg-[#e5e0d8] rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between text-[11px] font-medium text-[#78716c] mt-2">
+                            <span>1</span>
+                            <span>2</span>
+                            <span class="text-[#2c4a3e] font-bold">3</span>
+                            <span class="text-[#2c4a3e] font-bold">4 (Cowan Limit)</span>
+                            <span class="text-[#2c4a3e] font-bold">5</span>
+                            <span>6</span>
+                            <span>7</span>
+                            <span>8</span>
+                            <span>9</span>
+                            <span class="text-[#c26d4a] font-bold">10+</span>
+                            <span>11</span>
+                            <span>12</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="thresholdChart"></canvas>
+                    </div>
+                    <p class="text-xs text-[#78716c] text-center">
+                        Model synthesizes Cowan (2001) ~4-chunk capacity, Aston-Jones &amp; Cohen (2005) LC-NE Adaptive Gain, Arnsten (2009) α2A/D1 inverted-U, and Shenhav et al. (2013) EVC.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-[#e5e0d8] p-5 sm:p-6 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span id="regimeBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-[#2c4a3e]/10 text-[#2c4a3e]">Regime 2: Optimal Exploitation</span>
+                        <span id="regimeFormulaTag" class="text-xs font-mono text-[#78716c]">3–5 Items</span>
+                    </div>
+                    <h3 id="regimeTitle" class="text-lg sm:text-xl font-bold text-[#292524]">"Energized, decisive, steady completion one by one"</h3>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="p-3.5 rounded-xl bg-[#faf8f5] border border-[#e5e0d8]">
+                            <div class="text-xs font-bold uppercase tracking-wider text-[#2c4a3e] mb-1">1. Working Memory &amp; Cognitive Load</div>
+                            <p id="layerWM" class="text-xs sm:text-sm text-[#44403c] leading-relaxed"></p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-[#faf8f5] border border-[#e5e0d8]">
+                            <div class="text-xs font-bold uppercase tracking-wider text-[#3b6978] mb-1">2. Neuromodulatory &amp; Prefrontal State</div>
+                            <p id="layerNeuro" class="text-xs sm:text-sm text-[#44403c] leading-relaxed"></p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-[#faf8f5] border border-[#e5e0d8]">
+                            <div class="text-xs font-bold uppercase tracking-wider text-[#c26d4a] mb-1">3. Decision &amp; Motivational Calculus</div>
+                            <p id="layerDecision" class="text-xs sm:text-sm text-[#44403c] leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <div id="equationBox" class="p-3 rounded-xl bg-[#f2efe9] text-xs text-[#292524] font-mono leading-relaxed"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="paradox" class="scroll-mt-28 space-y-6">
+            <div class="max-w-3xl">
+                <h2 class="text-xl sm:text-2xl font-bold text-[#292524]">2. Resolving the Core Paradox: Serial Execution vs. Parallel Interference</h2>
+                <p class="text-sm sm:text-base text-[#57534e] mt-1 leading-relaxed">
+                    If Pashler’s (1994) Psychological Refractory Period proves that central response selection in the lateral PFC can only execute <strong>one task at a time</strong>, why do queued tasks #2 through #10 paralyze Task #1? Toggle each parallel interference channel below to see how unexecuted background tasks silently consume working memory before Task #1 even begins.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-white rounded-2xl border border-[#e5e0d8] p-5 sm:p-6 shadow-sm">
+                <div class="lg:col-span-6 space-y-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#78716c]">Toggle Active Parallel Channels</span>
+                        <button onclick="toggleAllChannels()" class="text-xs font-semibold text-[#2c4a3e] underline">Toggle All</button>
+                    </div>
+
+                    <div id="channelList" class="space-y-2.5"></div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="bg-[#faf8f5] rounded-xl border border-[#e5e0d8] p-4">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#57534e]">Available Executive Bandwidth for Task #1</span>
+                            <span id="germanePct" class="text-xl font-extrabold text-[#2c4a3e]">100%</span>
+                        </div>
+                        <div class="chart-container" style="height: 220px; max-height: 240px;">
+                            <canvas id="bandwidthChart"></canvas>
+                        </div>
+                    </div>
+                    <div id="paradoxInsight" class="p-4 rounded-xl bg-[#f2efe9] text-xs sm:text-sm text-[#292524] leading-relaxed"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reset" class="scroll-mt-28 space-y-6">
+            <div class="max-w-3xl">
+                <h2 class="text-xl sm:text-2xl font-bold text-[#292524]">3. Why Starting Fresh After a Break Restores Single-Task Focus</h2>
+                <p class="text-sm sm:text-base text-[#57534e] mt-1 leading-relaxed">
+                    Large multi-laboratory replications (Hagger et al., 2016; Vohs et al., 2021) dismantled the literal "willpower fuel-tank" (ego depletion) metaphor (d = 0.04–0.06). Instead, stepping away restores single-task focus through <strong>five synchronized neurobiological, metabolic, and cognitive-framing resets</strong>—even when the exact same 10-task backlog remains.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-[#e5e0d8] p-5 sm:p-6 shadow-sm space-y-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#78716c]">Click Each Stage of the Post-Break Reset Sequence</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2" id="resetTabs"></div>
+                    <div id="resetDetailCard" class="p-5 rounded-xl bg-[#faf8f5] border border-[#e5e0d8] space-y-3 min-h-[210px]"></div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-[#e5e0d8] p-5 sm:p-6 shadow-sm space-y-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#78716c]">Empirical Benchmark: Replication Reality Check</div>
+                    <p class="text-xs text-[#57534e]">Comparing discredited ego-depletion effects against replicated restoration and behavioral mechanisms (Cohen's d).</p>
+                    <div class="chart-container" style="height: 250px; max-height: 270px;">
+                        <canvas id="evidenceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="phenotypes" class="scroll-mt-28 space-y-6">
+            <div class="max-w-3xl">
+                <h2 class="text-xl sm:text-2xl font-bold text-[#292524]">4. Individual Differences: Why Threshold Numbers Shift Across People</h2>
+                <p class="text-sm sm:text-base text-[#57534e] mt-1 leading-relaxed">
+                    While the 1–2 / 3–5 / 5–8 / 8–10+ curve reflects population averages anchored near Cowan’s ~4-chunk ceiling, executive attention, anxiety, decision style, and dopaminergic reward signaling shift inflection points dramatically. Select an individual profile below to compare its execution curve against the population baseline.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-white rounded-2xl border border-[#e5e0d8] p-5 sm:p-6 shadow-sm">
+                <div class="lg:col-span-5 space-y-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#78716c]">Select Cognitive / Affective Phenotype</div>
+                    <div id="phenotypeButtons" class="space-y-2"></div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="chart-container" style="height: 270px; max-height: 300px;">
+                        <canvas id="phenotypeChart"></canvas>
+                    </div>
+                    <div id="phenotypeExplanation" class="p-4 rounded-xl bg-[#faf8f5] border border-[#e5e0d8] text-xs sm:text-sm text-[#44403c] leading-relaxed"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="architect" class="scroll-mt-28 space-y-6 pb-12">
+            <div class="max-w-3xl">
+                <h2 class="text-xl sm:text-2xl font-bold text-[#292524]">5. Engineering the Sweet Spot: Two-Tier Offloading Sandbox &amp; Actionable Levers</h2>
+                <p class="text-sm sm:text-base text-[#57534e] mt-1 leading-relaxed">
+                    Sustainable execution requires <strong>structurally manufacturing Regime 2</strong> regardless of true backlog size. Practice cognitive offloading below: park 10 urgent demands inside a visually hidden Master Backlog, curate an Active Menu of 3–5 tasks, and lock a single item into your WIP=1 Execution Slot.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-[#e5e0d8] p-5 sm:p-6 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f2efe9] pb-4">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-[#292524]">Interactive Kanban &amp; WIP=1 Cognitive Offloading Simulator</h3>
+                        <p id="sandboxStatus" class="text-xs sm:text-sm text-[#c26d4a] font-medium mt-0.5">Current Horizon: 10 visible tasks → Regime 4 Overload! Hide the backlog and pull 3–4 items into Active Menu.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="toggleBacklogVisibility()" id="toggleBacklogBtn" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#2c4a3e] text-white hover:bg-[#223a30] transition">Hide Master Backlog (Offload)</button>
+                        <button onclick="resetSandbox()" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[#e5e0d8] text-[#57534e] hover:bg-[#f2efe9] transition">Reset 10 Tasks</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-[#faf8f5] border border-[#e5e0d8] flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#78716c]">Tier 1: Master Backlog</span>
+                            <span id="backlogCountBadge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#c26d4a]/15 text-[#c26d4a]">10 items</span>
+                        </div>
+                        <div id="backlogList" class="space-y-2 flex-1"></div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-[#faf8f5] border border-[#2c4a3e]/30 flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#2c4a3e]">Tier 2: Active Menu (Target: 3–5)</span>
+                            <span id="activeCountBadge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#2c4a3e]/15 text-[#2c4a3e]">0 / 5 items</span>
+                        </div>
+                        <div id="activeList" class="space-y-2 flex-1 min-h-[180px]"></div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-[#2c4a3e]/5 border-2 border-[#2c4a3e] flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#2c4a3e]">Tier 3: Execution Slot (WIP = 1)</span>
+                            <span id="wipCountBadge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#2c4a3e] text-white">0 / 1</span>
+                        </div>
+                        <div id="wipSlot" class="flex-1 flex flex-col justify-center min-h-[180px]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white rounded-2xl border border-[#e5e0d8] p-5 shadow-sm space-y-2.5">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#f2efe9] text-[#292524]">Escaping 1–2 Tasks</span>
+                    <h4 class="font-bold text-base text-[#292524]">Compress Delay &amp; Use 1 If–Then Plan</h4>
+                    <p class="text-xs sm:text-sm text-[#57534e] leading-relaxed">
+                        Shrink open-ended time blocks (Bryan &amp; Locke, 1967) and lower the opening step until aversiveness nears zero (Behavioral Activation). Write <strong>one single If–Then plan</strong> specifying both concrete <em>time and place</em> (d = 0.46 vs. 0.25 for time alone; Sheeran et al., 2025, 642 tests)—avoiding 3–5 competing plans that dilute commitment.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-[#e5e0d8] p-5 shadow-sm space-y-2.5">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#2c4a3e]/10 text-[#2c4a3e]">Protecting 3–5 Tasks</span>
+                    <h4 class="font-bold text-base text-[#292524]">30-Sec Hand-Off Notes &amp; Satisficing</h4>
+                    <p class="text-xs sm:text-sm text-[#57534e] leading-relaxed">
+                        Before pausing mid-task, jot down <em>where you stopped and the exact next action, time, and place</em> to extinguish intrusive Ovsiankina activation (Masicampo &amp; Baumeister, 2011; Leroy &amp; Glomb, 2018). Strip competing tabs (McMains &amp; Kastner, 2011) and <strong>satisfice</strong> task order rather than maximizing (Schwartz et al., 2002).
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-[#e5e0d8] p-5 shadow-sm space-y-2.5">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#c26d4a]/15 text-[#c26d4a]">Breaking 8–10+ Freeze</span>
+                    <h4 class="font-bold text-base text-[#292524]">Physiological Downshift &amp; Blind Re-Entry</h4>
+                    <p class="text-xs sm:text-sm text-[#57534e] leading-relaxed">
+                        Step away screen-free (15–30+ min after deep HPA/cortisol overload; Albulescu et al., 2022) and practice 5 min of exhale-emphasized cyclic sighing (Balban et al., 2023). Close the guilt account via self-compassion (Sirois) and <strong>re-enter blind to the 10-task list</strong>—loading one isolated action so WM engagement quiets amygdala anxiety (Vytal et al., 2012).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-[#e5e0d8] bg-[#f2efe9] py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#78716c]">
+            <div>Synthesized from peer-reviewed cognitive neuroscience, behavioral economics, and clinical motivation research (1908–2026).</div>
+            <div>Note: Ariely &amp; Wertenbroch (2002) self-imposed deadline effect excluded following Sept 2026 retraction (Hyndman &amp; Bisin, 2026).</div>
+        </div>
+    </footer>
+
+    <script>
+        function wrapLabel(str, maxChars = 16) {
+            if (str.length <= maxChars) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let current = '';
+            words.forEach(w => {
+                if ((current + ' ' + w).trim().length <= maxChars) {
+                    current = (current + ' ' + w).trim();
+                } else {
+                    if (current) lines.push(current);
+                    current = w;
+                }
+            });
+            if (current) lines.push(current);
+            return lines;
+        }
+
+        const regimeData = {
+            1: {
+                badge: 'Regime 1: Temporal Slack & Under-Arousal',
+                badgeClass: 'bg-[#3b6978]/15 text-[#3b6978]',
+                range: '1–2 Items',
+                title: '"I will do it later"; sluggish initiation & low-effort distraction drift',
+                wm: 'Under-loaded (<50% of Cowan’s ~4-chunk core capacity). Unallocated perceptual capacity invites automatic distraction spillover (Lavie, 2005) while wide slack lowers task salience.',
+                neuro: 'Low tonic LC-NE firing leaves cortical networks drowsy. Sub-optimal baseline norepinephrine (α2A) and dopamine (D1) tone in dlPFC, plus low nucleus accumbens activational vigor, fail to recruit top-down effort.',
+                decision: 'High perceived Delay inflates the Temporal Motivation Theory denominator. Under the Temporal Decision Model (Zhang & Feng, 2020), future aversiveness is discounted while current aversiveness feels acute, triggering mood-repair procrastination (Sirois & Pychyl, 2013) and Parkinsonian pace slowing (Bryan & Locke, 1967).',
+                formula: 'TMT Utility = (Expectancy × Value) / (1 + Impulsiveness × High Delay) → Below Initiation Floor'
+            },
+            2: {
+                badge: 'Regime 2: Optimal Exploitation Sweet Spot',
+                badgeClass: 'bg-[#2c4a3e]/15 text-[#2c4a3e]',
+                range: '3–5 Items',
+                title: '"Energized, decisive, steady completion one by one"',
+                wm: 'Fits cleanly inside Nelson Cowan’s ~4-chunk central focus of attention (3–5 items). The entire active set forms a transparent mental map with minimal meta-management or triage friction.',
+                neuro: 'Moderate tonic LC-NE supports crisp, time-locked phasic bursts (exploitation). Catecholamines hit the apex of Arnsten’s inverted-U: α2A receptors strengthen preferred task signals while optimal D1 stimulation gates out neural noise.',
+                decision: 'Compressed Delay lifts dACC Expected Value of Control (EVC) above effort cost. Mild acute stress accelerates motor execution without hurting accuracy (Shields et al., 2019), and each completion clears 20–33% of the visible queue, driving goal-gradient acceleration (Kivetz et al., 2006).',
+                formula: 'WM Load ≈ 4 Chunks + Moderate LC-NE Phasic Gain + High Goal-Gradient Slope → Flow'
+            },
+            3: {
+                badge: 'Regime 3: Monitoring Tax & Hurried Rushing',
+                badgeClass: 'bg-[#d97706]/15 text-[#b45309]',
+                range: '5–8 Items',
+                title: '"Intensely hurried, tense, reactive switching & rising error risk"',
+                wm: 'Exceeds Cowan’s ~4-chunk core limit into rehearsal-taxed span. Prospective-memory monitoring costs rise linearly above 3 targets (Cohen et al., 2008), compounded by Ovsiankina resumption urges (67% rate; Ghibellini & Meier, 2025) and attention residue (Leroy, 2009).',
+                neuro: 'High tonic LC-NE abolishes sharp phasic target bursts, inducing distractible scanning. Sympathetic arousal spikes heart rate while HPA-axis cortisol climbs toward a 15–25 min peak. Pre-SMA and anterior striatum lower decision thresholds (Forstmann et al., 2008).',
+                decision: 'Under Attentional Control Theory (Eysenck et al., 2007), anxiety erodes processing efficiency before output drops—workers compensate by rushing ("hurry burry"), sacrificing accuracy (97% → 88% in speed-accuracy paradigms) and spiking frustration (Mark et al., 2008).',
+                formula: 'Linear PAM Cost (≥3 cues) + Lowered Pre-SMA Caution Threshold → Hurried Speed-Accuracy Trade-off'
+            },
+            4: {
+                badge: 'Regime 4: Prefrontal Shutdown & Threat Freeze',
+                badgeClass: 'bg-[#c26d4a]/15 text-[#c26d4a]',
+                range: '8–10+ Items',
+                title: '"Paralyzed, overwhelmed, staring or escaping into avoidance (doing nothing)"',
+                wm: 'Saturated by extraneous cognitive load (Sweller): sorting, reprioritizing, and suppressing 9+ competing open loops consumes 100% of working-memory bandwidth before Step 1 of any task can be processed.',
+                neuro: 'Perceived uncontrollability floods dlPFC with catecholamines; supranormal D1/cAMP-HCN signaling suppresses dlPFC neuronal firing while strengthening amygdala and habitual basal ganglia loops (Arnsten, 2009). Fronto-amygdala–vlPAG circuits trigger threat-driven motor inhibition (Roelofs, 2017).',
+                decision: 'All 4 conditional choice-overload antecedents align (Chernev et al., 2015: complex set, time pressure, unclear priority, effort minimization). Net dACC EVC collapses toward zero because finishing 1 item barely dents the 10-task crisis, triggering inaction inertia and mood-repair escape.',
+                formula: 'EVC = [P(Outcome|Control) × Value] − Extreme Triage Cost ≤ 0 → dlPFC Offline & Freeze'
+            }
+        };
+
+        const taskCounts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+        const executionCurve = [34, 48, 86, 96, 89, 72, 58, 42, 24, 14, 10, 8];
+        const wmLoadCurve = [22, 44, 72, 92, 100, 100, 100, 100, 100, 100, 100, 100];
+        const stressArousalCurve = [18, 28, 46, 55, 64, 76, 85, 93, 97, 99, 100, 100];
+
+        let currentSelectedTask = 4;
+
+        const verticalLinePlugin = {
+            id: 'verticalLine',
+            afterDatasetsDraw(chart) {
+                const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+                const xPos = x.getPixelForValue(currentSelectedTask - 1);
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(xPos, top);
+                ctx.lineTo(xPos, bottom);
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#292524';
+                ctx.setLineDash([4, 4]);
+                ctx.stroke();
+                ctx.restore();
+            }
+        };
+
+        const thresholdCtx = document.getElementById('thresholdChart').getContext('2d');
+        const thresholdChart = new Chart(thresholdCtx, {
+            type: 'line',
+            data: {
+                labels: taskCounts.map(n => n + (n === 1 ? ' task' : ' tasks')),
+                datasets: [
+                    {
+                        label: 'Execution Efficiency',
+                        data: executionCurve,
+                        borderColor: '#2c4a3e',
+                        backgroundColor: 'rgba(44, 74, 62, 0.12)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.35,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#2c4a3e'
+                    },
+                    {
+                        label: 'Core WM Saturation (%)',
+                        data: wmLoadCurve,
+                        borderColor: '#3b6978',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.3,
+                        pointRadius: 2
+                    },
+                    {
+                        label: 'LC-NE / Stress Arousal',
+                        data: stressArousalCurve,
+                        borderColor: '#c26d4a',
+                        borderWidth: 2.5,
+                        fill: false,
+                        tension: 0.35,
+                        pointRadius: 3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { boxWidth: 12, font: { size: 11 } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: items => `Queue Size: ${items[0].label}`
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 108,
+                        title: { display: true, text: 'Relative Index (0–100)', font: { size: 11 } },
+                        grid: { color: '#f2efe9' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 10 } }
+                    }
+                }
+            },
+            plugins: [verticalLinePlugin]
+        });
+
+        function updateSimulator(count) {
+            currentSelectedTask = parseInt(count, 10);
+            document.getElementById('taskSlider').value = currentSelectedTask;
+            document.getElementById('taskCountDisplay').textContent = currentSelectedTask;
+
+            let regimeKey = 2;
+            let activePreset = '3-5';
+            if (currentSelectedTask <= 2) { regimeKey = 1; activePreset = '1-2'; }
+            else if (currentSelectedTask <= 5) { regimeKey = 2; activePreset = '3-5'; }
+            else if (currentSelectedTask <= 8) { regimeKey = 3; activePreset = '5-8'; }
+            else { regimeKey = 4; activePreset = '8-12'; }
+
+            const info = regimeData[regimeKey];
+            const badge = document.getElementById('regimeBadge');
+            badge.textContent = info.badge;
+            badge.className = `px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide ${info.badgeClass}`;
+            document.getElementById('regimeFormulaTag').textContent = info.range;
+            document.getElementById('regimeTitle').textContent = info.title;
+            document.getElementById('layerWM').textContent = info.wm;
+            document.getElementById('layerNeuro').textContent = info.neuro;
+            document.getElementById('layerDecision').textContent = info.decision;
+            document.getElementById('equationBox').textContent = info.formula;
+
+            document.querySelectorAll('.regime-preset').forEach(btn => {
+                if (btn.dataset.range === activePreset) {
+                    btn.className = 'regime-preset px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2c4a3e] text-white transition';
+                } else {
+                    btn.className = 'regime-preset px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#e5e0d8] text-[#57534e] hover:bg-[#f2efe9] transition';
+                }
+            });
+
+            thresholdChart.update();
+        }
+
+        function setTaskCount(n) {
+            updateSimulator(n);
+        }
+
+        document.getElementById('taskSlider').addEventListener('input', e => updateSimulator(e.target.value));
+
+        const interferenceChannels = [
+            {
+                id: 'pam',
+                name: 'Prospective-Memory Monitoring',
+                cite: 'Smith (2003); Cohen et al. (2008)',
+                cost: 22,
+                active: true,
+                desc: 'Maintaining ≥3 deferred intentions usurps capacity-consuming preparatory monitoring from your ongoing primary task, adding linearly rising latency costs.'
+            },
+            {
+                id: 'loops',
+                name: 'Unplanned Open Loops & Attention Residue',
+                cite: 'Masicampo & Baumeister (2011); Leroy & Glomb (2018)',
+                cost: 21,
+                active: true,
+                desc: 'Unfulfilled goals without concrete plans double mind-wandering (~67% vs. ~33%), while anticipating time pressure on another task injects residue into Task #1.'
+            },
+            {
+                id: 'visual',
+                name: 'Bottom-Up Visual Biased Competition',
+                cite: 'McMains & Kastner (2011)',
+                cost: 16,
+                active: true,
+                desc: 'Visible browser tabs, badge counts, and long lists compete in visual cortex, requiring continuous top-down prefrontal suppression.'
+            },
+            {
+                id: 'oppcost',
+                name: 'Opportunity-Cost Fatigue Signal',
+                cite: 'Kurzban et al. (2013)',
+                cost: 18,
+                active: true,
+                desc: 'Working on Task #1 while 9 urgent tasks wait spikes the perceived cost of foregone alternatives, worsening mood and pushing disengagement.'
+            },
+            {
+                id: 'threat',
+                name: 'Aggregate Uncontrollability Appraisal',
+                cite: 'Arnsten (2009, 2015)',
+                cost: 23,
+                active: true,
+                desc: 'Stress circuits evaluate the whole 10-task crisis rather than Task #1 alone, triggering D1/cAMP-HCN signaling that takes dlPFC circuits offline.'
+            }
+        ];
+
+        const bwCtx = document.getElementById('bandwidthChart').getContext('2d');
+        const bandwidthChart = new Chart(bwCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Working Memory Budget'],
+                datasets: [
+                    { label: 'Task #1 Execution', data: [0], backgroundColor: '#2c4a3e' },
+                    { label: 'PAM Monitoring', data: [22], backgroundColor: '#3b6978' },
+                    { label: 'Open Loops/Residue', data: [21], backgroundColor: '#5c8d89' },
+                    { label: 'Visual Competition', data: [16], backgroundColor: '#d97706' },
+                    { label: 'Opportunity Cost', data: [18], backgroundColor: '#e07a5f' },
+                    { label: 'Threat/dlPFC Gate', data: [23], backgroundColor: '#c26d4a' }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+                },
+                scales: {
+                    x: { stacked: true, min: 0, max: 100, grid: { color: '#e5e0d8' } },
+                    y: { stacked: true, display: false }
+                }
+            }
+        });
+
+        function renderChannels() {
+            const container = document.getElementById('channelList');
+            container.innerHTML = '';
+            let totalTax = 0;
+
+            interferenceChannels.forEach((ch, idx) => {
+                if (ch.active) totalTax += ch.cost;
+                const card = document.createElement('div');
+                card.className = `p-3.5 rounded-xl border transition cursor-pointer ${ch.active ? 'bg-[#faf8f5] border-[#c26d4a]/50' : 'bg-white border-[#e5e0d8] opacity-70'}`;
+                card.onclick = () => {
+                    ch.active = !ch.active;
+                    renderChannels();
+                };
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold ${ch.active ? 'bg-[#c26d4a] text-white' : 'bg-[#e5e0d8] text-[#78716c]'}">${ch.active ? 'ON' : 'OFF'}</span>
+                            <span class="text-xs sm:text-sm font-bold text-[#292524]">${ch.name}</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold ${ch.active ? 'text-[#c26d4a]' : 'text-[#78716c]'}">-${ch.cost}% WM</span>
+                    </div>
+                    <p class="text-xs text-[#57534e] mt-1.5 leading-relaxed">${ch.desc} <span class="text-[#78716c] italic">(${ch.cite})</span></p>
+                `;
+                container.appendChild(card);
+            });
+
+            const remaining = Math.max(0, 100 - totalTax);
+            document.getElementById('germanePct').textContent = remaining + '%';
+            document.getElementById('germanePct').className = `text-xl font-extrabold ${remaining >= 60 ? 'text-[#2c4a3e]' : remaining >= 25 ? 'text-[#d97706]' : 'text-[#c26d4a]'}`;
+
+            bandwidthChart.data.datasets[0].data = [remaining];
+            interferenceChannels.forEach((ch, i) => {
+                bandwidthChart.data.datasets[i + 1].data = [ch.active ? ch.cost : 0];
+            });
+            bandwidthChart.update();
+
+            const insight = document.getElementById('paradoxInsight');
+            if (remaining === 0) {
+                insight.innerHTML = '<strong>Complete Paralysis (0% Germane Bandwidth):</strong> Even though execution is strictly serial, all 5 parallel interference channels are active simultaneously—leaving zero executive bandwidth to initiate Task #1.';
+            } else if (remaining >= 75) {
+                insight.innerHTML = '<strong>Protected Serial Execution (' + remaining + '% Germane Bandwidth):</strong> By offloading plans, hiding visual clutter, and isolating Task #1, your lateral PFC bottleneck can execute smoothly without background interference.';
+            } else {
+                insight.innerHTML = '<strong>Partial Interference (' + remaining + '% Germane Bandwidth):</strong> You can still execute Task #1, but active background channels create measurable latency, mind-wandering, and hurried effort.';
+            }
+        }
+
+        function toggleAllChannels() {
+            const anyOn = interferenceChannels.some(c => c.active);
+            interferenceChannels.forEach(c => c.active = !anyOn);
+            renderChannels();
+        }
+
+        const resetStages = [
+            {
+                step: 'Stage 1',
+                shortTitle: 'Autonomic Shift',
+                title: '1. Autonomic Downshift & Catecholamine/Cortisol Normalization',
+                time: 'Minutes 1–25+',
+                body: 'Stepping away removes immediate threat cues driving sympathetic and HPA-axis activation. Heart rate normalizes within minutes, while HPA cortisol peaks 15–25 minutes post-stressor and returns toward baseline within an hour. Prefrontal catecholamines descend from firing-suppressing excess back into the optimal α2A/D1 window, and the locus coeruleus shifts from high-tonic scanning back to phasic readiness.',
+                cite: 'Aston-Jones & Cohen (2005); Arnsten (2009); Albulescu et al. (2022, N = 2,335)'
+            },
+            {
+                step: 'Stage 2',
+                shortTitle: 'lPFC Glutamate',
+                title: '2. Neurometabolic Relief in Lateral Prefrontal Cortex',
+                time: 'Screen-Free Pause',
+                body: 'While simple blood-glucose ego depletion failed replication, MRS imaging by Wiehler, Pessiglione, et al. (2022) revealed that strenuous cognitive control causes glutamate accumulation and altered glutamate/glutamine diffusion in the lateral PFC—raising the subjective cost of control. Genuine screen-free rest (unlike smartphone scrolling; Kang & Kurtzberg, 2019) allows control-cost sensitivity to normalize.',
+                cite: 'Wiehler et al. (2022, Current Biology); Kang & Kurtzberg (2019, N = 414)'
+            },
+            {
+                step: 'Stage 3',
+                shortTitle: 'Residue Flush',
+                title: '3. Flushing Attention Residue & Resetting Opportunity Costs',
+                time: 'Mode Switch',
+                body: 'Changing activity mode from analytical overload to physical movement or natural "soft fascination" (Kaplan & Kaplan, 1989) allows lingering task-set activation and reactive inhibition to decay. Aesthetically restorative breaks also recalibrate the dACC opportunity-cost calculus, increasing post-break willingness to invest effort on demanding work.',
+                cite: 'Leroy (2009); Kaplan (1995); Kurzban et al. (2013)'
+            },
+            {
+                step: 'Stage 4',
+                shortTitle: 'Fresh Start',
+                title: '4. The Fresh Start Effect & Clean-Slate Emotional Reappraisal',
+                time: 'Boundary Moment',
+                body: 'Temporal landmarks—like a clearly demarcated post-break block—open a new mental accounting period (Dai, Milkman, & Riis, 2014). This separates your current self from the stalled frustration of the prior session (neutralizing Sirois & Pychyl’s guilt-avoidance loop) and shifts cognition toward high-level, big-picture goal desirability.',
+                cite: 'Dai, Milkman, & Riis (2014); Sirois (2014)'
+            },
+            {
+                step: 'Stage 5',
+                shortTitle: 'WM Anxiety Gate',
+                title: '5. Narrowed Perceptual Entry & Working-Memory Anxiety Gating',
+                time: 'First 60 Seconds',
+                body: 'Returning from a break lets you bypass the 10-task master list and load a single concrete step into an uncluttered working-memory buffer. Neuroimaging proves that maintaining a task in working memory actively reduces amygdala reactivity and downregulates state anxiety (Vytal et al., 2012, 2013; Van Dillen et al., 2009)—turning focus itself into an anti-anxiety shield.',
+                cite: 'Vytal et al. (2012, 2013); Van Dillen et al. (2009)'
+            }
+        ];
+
+        let activeResetIdx = 0;
+
+        function renderResetTabs() {
+            const tabsEl = document.getElementById('resetTabs');
+            tabsEl.innerHTML = '';
+            resetStages.forEach((st, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `p-2.5 rounded-xl text-left border transition ${idx === activeResetIdx ? 'bg-[#2c4a3e] text-white border-[#2c4a3e]' : 'bg-[#faf8f5] text-[#57534e] border-[#e5e0d8] hover:bg-[#f2efe9]'}`;
+                btn.onclick = () => {
+                    activeResetIdx = idx;
+                    renderResetTabs();
+                };
+                btn.innerHTML = `
+                    <div class="text-[10px] font-bold uppercase opacity-80">${st.step}</div>
+                    <div class="text-xs font-bold mt-0.5 truncate">${st.shortTitle}</div>
+                `;
+                tabsEl.appendChild(btn);
+            });
+
+            const current = resetStages[activeResetIdx];
+            document.getElementById('resetDetailCard').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-base font-bold text-[#292524]">${current.title}</h4>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2c4a3e]/10 text-[#2c4a3e]">${current.time}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-[#44403c] leading-relaxed">${current.body}</p>
+                <div class="pt-2 border-t border-[#e5e0d8] text-xs text-[#78716c]"><strong>Key Evidence:</strong> ${current.cite}</div>
+            `;
+        }
+
+        const evCtx = document.getElementById('evidenceChart').getContext('2d');
+        new Chart(evCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('Ego Depletion (Hagger 2016)', 16),
+                    wrapLabel('Ego Depletion (Vohs 2021)', 16),
+                    wrapLabel('If-Then Overall (Sheeran 2025)', 16),
+                    wrapLabel('Micro-Break Vigor (Albulescu 2022)', 16),
+                    wrapLabel('If-Then Time+Place (Sheeran 2025)', 16),
+                    wrapLabel('Ovsiankina Resume (2025 Meta)', 16)
+                ],
+                datasets: [{
+                    label: 'Effect Size (Cohen’s d / Rate)',
+                    data: [0.04, 0.06, 0.27, 0.36, 0.46, 0.67],
+                    backgroundColor: ['#a8a29e', '#a8a29e', '#3b6978', '#2c4a3e', '#2c4a3e', '#c26d4a'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ctx.dataIndex === 5 ? 'Resumption rate: 67% (vs. 50% chance)' : `Cohen's d = ${ctx.raw}`
+                        }
+                    }
+                },
+                scales: {
+                    x: { min: 0, max: 0.8, grid: { color: '#f2efe9' }, title: { display: true, text: 'Magnitude (d or Proportion)', font: { size: 10 } } },
+                    y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                }
+            }
+        });
+
+        const phenotypes = [
+            {
+                id: 'baseline',
+                name: 'Population Baseline (~4 Chunks)',
+                tag: 'Standard Curve',
+                curve: [34, 48, 86, 96, 89, 72, 58, 42, 24, 14, 10, 8],
+                desc: 'Anchored near Nelson Cowan’s ~4-chunk central working-memory ceiling. Procrastination dominates at 1–2 items, optimal phasic LC-NE flow peaks at 3–5 items, hurried rushing emerges at 5–8 items, and dlPFC shutdown occurs at 8–10+ items.'
+            },
+            {
+                id: 'highwmc',
+                name: 'High Working Memory Capacity / Executive Attention',
+                tag: 'Right-Shifted Peak',
+                curve: [32, 46, 82, 95, 96, 88, 76, 60, 42, 26, 16, 10],
+                desc: 'Domain-general executive attention (Engle, 2002; Miyake & Friedman, 2012 Common EF) maintains task goals against proactive interference, widening Regime 2 into 5–6 items and delaying monitoring collapse.'
+            },
+            {
+                id: 'anxiety',
+                name: 'Trait Anxiety & Perfectionistic Concerns',
+                tag: 'Left-Shifted Freeze',
+                curve: [22, 36, 78, 74, 52, 32, 18, 10, 6, 4, 3, 2],
+                desc: 'Trait anxiety disrupts inhibition/shifting via threat bias (Eysenck et al., 2007), while perfectionistic concerns (fear of failure; Sirois et al., 2017) amplify Regime 1 aversiveness and trigger Regime 4 uncontrollability paralysis earlier (around 5–6 tasks).'
+            },
+            {
+                id: 'maximizer',
+                name: 'Maximizing Decision Style',
+                tag: 'Early Choice Overload',
+                curve: [34, 48, 84, 80, 56, 34, 18, 10, 6, 4, 3, 2],
+                desc: 'Maximizers exhaustively compare options and experience heightened anticipated regret (r = 0.52; Schwartz et al., 2002), accelerating conditional choice overload (Chernev et al., 2015) whenever 5+ tasks lack an explicit priority rule.'
+            },
+            {
+                id: 'adhd',
+                name: 'ADHD Traits & Delay Aversion',
+                tag: 'Compressed Both Ends',
+                curve: [14, 24, 76, 88, 68, 40, 20, 10, 6, 4, 3, 2],
+                desc: 'Lower nucleus accumbens D2/D3 and DAT availability (Volkow et al., 2009) and amygdala-mediated delay aversion (Sonuga-Barke, 2005) steepen temporal discounting—deepening Regime 1 stalling while narrower WM filtering triggers Regime 4 overload earlier.'
+            }
+        ];
+
+        let selectedPhenotype = 0;
+
+        const phenoCtx = document.getElementById('phenotypeChart').getContext('2d');
+        const phenotypeChart = new Chart(phenoCtx, {
+            type: 'line',
+            data: {
+                labels: taskCounts.map(n => n + ' tasks'),
+                datasets: [
+                    {
+                        label: 'Population Baseline',
+                        data: phenotypes[0].curve,
+                        borderColor: '#a8a29e',
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        tension: 0.35,
+                        pointRadius: 2
+                    },
+                    {
+                        label: 'Selected Phenotype',
+                        data: phenotypes[0].curve,
+                        borderColor: '#c26d4a',
+                        backgroundColor: 'rgba(194, 109, 74, 0.12)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.35,
+                        pointRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+                scales: {
+                    y: { min: 0, max: 105, grid: { color: '#f2efe9' }, title: { display: true, text: 'Execution Efficiency', font: { size: 10 } } },
+                    x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                }
+            }
+        });
+
+        function renderPhenotypes() {
+            const btnContainer = document.getElementById('phenotypeButtons');
+            btnContainer.innerHTML = '';
+            phenotypes.forEach((p, idx) => {
+                const isSel = idx === selectedPhenotype;
+                const btn = document.createElement('button');
+                btn.className = `w-full p-3 rounded-xl border text-left transition flex items-center justify-between gap-2 ${isSel ? 'bg-[#2c4a3e] text-white border-[#2c4a3e]' : 'bg-[#faf8f5] text-[#292524] border-[#e5e0d8] hover:bg-[#f2efe9]'}`;
+                btn.onclick = () => {
+                    selectedPhenotype = idx;
+                    renderPhenotypes();
+                };
+                btn.innerHTML = `
+                    <span class="text-xs sm:text-sm font-bold">${p.name}</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-semibold whitespace-nowrap ${isSel ? 'bg-white/20 text-white' : 'bg-[#e5e0d8] text-[#57534e]'}">${p.tag}</span>
+                `;
+                btnContainer.appendChild(btn);
+            });
+
+            const current = phenotypes[selectedPhenotype];
+            phenotypeChart.data.datasets[1].label = current.name;
+            phenotypeChart.data.datasets[1].data = current.curve;
+            phenotypeChart.update();
+            document.getElementById('phenotypeExplanation').textContent = current.desc;
+        }
+
+        const initialSandboxTasks = [
+            { id: 1, title: 'Finalize Q4 financial variance memo', zone: 'backlog' },
+            { id: 2, title: 'Reply to client contract redlines', zone: 'backlog' },
+            { id: 3, title: 'Review engineering sprint blockers', zone: 'backlog' },
+            { id: 4, title: 'Approve vendor invoice batch', zone: 'backlog' },
+            { id: 5, title: 'Draft board slide on retention metrics', zone: 'backlog' },
+            { id: 6, title: 'Schedule security audit follow-up', zone: 'backlog' },
+            { id: 7, title: 'Clean up shared analytics folder', zone: 'backlog' },
+            { id: 8, title: 'Prepare 1:1 feedback notes for Alex', zone: 'backlog' },
+            { id: 9, title: 'Submit quarterly expense report', zone: 'backlog' },
+            { id: 10, title: 'Update API documentation changelog', zone: 'backlog' }
+        ];
+
+        let sandboxTasks = JSON.parse(JSON.stringify(initialSandboxTasks));
+        let backlogHidden = false;
+
+        function renderSandbox() {
+            const backlogItems = sandboxTasks.filter(t => t.zone === 'backlog');
+            const activeItems = sandboxTasks.filter(t => t.zone === 'active');
+            const wipItems = sandboxTasks.filter(t => t.zone === 'wip');
+
+            document.getElementById('backlogCountBadge').textContent = `${backlogItems.length} items`;
+            document.getElementById('activeCountBadge').textContent = `${activeItems.length} / 5 items`;
+            document.getElementById('wipCountBadge').textContent = `${wipItems.length} / 1`;
+
+            const toggleBtn = document.getElementById('toggleBacklogBtn');
+            toggleBtn.textContent = backlogHidden ? 'Show Master Backlog' : 'Hide Master Backlog (Offload)';
+            toggleBtn.className = `px-3.5 py-2 rounded-lg text-xs font-semibold transition ${backlogHidden ? 'bg-[#3b6978] text-white' : 'bg-[#2c4a3e] text-white hover:bg-[#223a30]'}`;
+
+            const backlogEl = document.getElementById('backlogList');
+            if (backlogHidden) {
+                backlogEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center p-4 rounded-lg bg-[#e5e0d8]/50 border border-dashed border-[#a8a29e]">
+                        <div class="text-xs font-bold text-[#2c4a3e]">Master Backlog Visually Offloaded</div>
+                        <p class="text-[11px] text-[#57534e] mt-1">${backlogItems.length} tasks safely parked out of sight—eliminating bottom-up visual competition and threat overload.</p>
+                    </div>
+                `;
+            } else {
+                backlogEl.innerHTML = backlogItems.map(t => `
+                    <div class="p-2.5 rounded-lg bg-white border border-[#e5e0d8] flex items-center justify-between gap-2 text-xs">
+                        <span class="text-[#44403c] truncate">${t.title}</span>
+                        <button onclick="moveSandboxTask(${t.id}, 'active')" class="px-2 py-1 rounded bg-[#f2efe9] hover:bg-[#2c4a3e] hover:text-white font-semibold text-[11px] shrink-0 transition">+ Pull</button>
+                    </div>
+                `).join('') || '<p class="text-xs text-[#78716c] italic text-center py-6">Master backlog empty!</p>';
+            }
+
+            const activeEl = document.getElementById('activeList');
+            activeEl.innerHTML = activeItems.map(t => `
+                <div class="p-2.5 rounded-lg bg-white border border-[#2c4a3e]/30 flex items-center justify-between gap-2 text-xs shadow-xs">
+                    <span class="font-medium text-[#292524] truncate">${t.title}</span>
+                    <div class="flex gap-1 shrink-0">
+                        <button onclick="moveSandboxTask(${t.id}, 'wip')" class="px-2 py-1 rounded bg-[#2c4a3e] text-white font-semibold text-[11px] hover:bg-[#223a30] transition">Focus</button>
+                        <button onclick="moveSandboxTask(${t.id}, 'backlog')" class="px-1.5 py-1 rounded bg-[#f2efe9] text-[#78716c] hover:text-[#292524] text-[11px]">↩</button>
+                    </div>
+                </div>
+            `).join('') || '<p class="text-xs text-[#78716c] italic text-center py-8">Pull 3–5 tasks here to build your Cowan-bounded Active Menu.</p>';
+
+            const wipEl = document.getElementById('wipSlot');
+            if (wipItems.length > 0) {
+                const w = wipItems[0];
+                wipEl.innerHTML = `
+                    <div class="p-4 rounded-xl bg-white border border-[#2c4a3e] shadow-sm space-y-3">
+                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-[#2c4a3e]/10 text-[#2c4a3e]">Active Serial Execution</span>
+                        <div class="text-sm font-bold text-[#292524]">${w.title}</div>
+                        <p class="text-[11px] text-[#57534e]">Working memory is locked on 1 isolated task—downregulating amygdala anxiety while your 3–5 menu sustains urgency.</p>
+                        <div class="flex gap-2 pt-1">
+                            <button onclick="completeSandboxTask(${w.id})" class="flex-1 py-2 rounded-lg bg-[#2c4a3e] text-white text-xs font-bold hover:bg-[#223a30] transition">Complete Task ✓</button>
+                            <button onclick="moveSandboxTask(${w.id}, 'active')" class="px-2.5 py-2 rounded-lg border border-[#e5e0d8] text-xs text-[#57534e] hover:bg-[#f2efe9]">Pause</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                wipEl.innerHTML = '<p class="text-xs text-[#57534e] italic text-center px-3">Click "Focus" on one Active Menu item to lock your lateral PFC onto a single task.</p>';
+            }
+
+            const visibleHorizon = (backlogHidden ? 0 : backlogItems.length) + activeItems.length + wipItems.length;
+            const statusEl = document.getElementById('sandboxStatus');
+            if (!backlogHidden && visibleHorizon >= 8) {
+                statusEl.textContent = `Visible Horizon: ${visibleHorizon} tasks → Regime 4 Overload! Click "Hide Master Backlog" to offload unseen items.`;
+                statusEl.className = 'text-xs sm:text-sm text-[#c26d4a] font-semibold mt-0.5';
+            } else if (backlogHidden && activeItems.length + wipItems.length >= 3 && activeItems.length + wipItems.length <= 5 && wipItems.length === 1) {
+                statusEl.textContent = `Optimal Regime 2 Architecture! Master backlog hidden, ${activeItems.length + wipItems.length} tasks in Active Horizon, and WIP = 1 locked in.`;
+                statusEl.className = 'text-xs sm:text-sm text-[#2c4a3e] font-bold mt-0.5';
+            } else if (backlogHidden && activeItems.length + wipItems.length === 0) {
+                statusEl.textContent = 'Master Backlog hidden—now pull 3 to 5 tasks into your Active Menu to ignite Regime 2 momentum.';
+                statusEl.className = 'text-xs sm:text-sm text-[#3b6978] font-semibold mt-0.5';
+            } else {
+                statusEl.textContent = `Visible Horizon: ${visibleHorizon} tasks | Active Menu: ${activeItems.length} | WIP Slot: ${wipItems.length}/1.`;
+                statusEl.className = 'text-xs sm:text-sm text-[#57534e] font-medium mt-0.5';
+            }
+        }
+
+        function moveSandboxTask(id, targetZone) {
+            if (targetZone === 'active') {
+                const activeCount = sandboxTasks.filter(t => t.zone === 'active').length;
+                if (activeCount >= 5) {
+                    alert('Cowan Limit Guardrail: Keep your Active Menu capped at 3–5 items to prevent Regime 3 rushing.');
+                    return;
+                }
+            }
+            if (targetZone === 'wip') {
+                sandboxTasks.forEach(t => {
+                    if (t.zone === 'wip') t.zone = 'active';
+                });
+            }
+            const task = sandboxTasks.find(t => t.id === id);
+            if (task) task.zone = targetZone;
+            renderSandbox();
+        }
+
+        function completeSandboxTask(id) {
+            sandboxTasks = sandboxTasks.filter(t => t.id !== id);
+            renderSandbox();
+        }
+
+        function toggleBacklogVisibility() {
+            backlogHidden = !backlogHidden;
+            renderSandbox();
+        }
+
+        function resetSandbox() {
+            sandboxTasks = JSON.parse(JSON.stringify(initialSandboxTasks));
+            backlogHidden = false;
+            renderSandbox();
+        }
+
+        // Scroll-spy: highlight the active Row 2 navigation link while scrolling.
+        (() => {
+            const links = Array.from(document.querySelectorAll('.nav-link'));
+            const sections = ['overview', 'simulator', 'paradox', 'reset', 'phenotypes', 'architect']
+                .map((id) => document.getElementById(id))
+                .filter(Boolean);
+            if (!links.length || !sections.length) return;
+            let activeSectionId = 'overview';
+
+            function mark(id) {
+                const changed = activeSectionId !== id;
+                activeSectionId = id;
+                let activeLink = null;
+                links.forEach((link) => {
+                    const active = link.getAttribute('href') === `#${id}`;
+                    link.classList.toggle('active', active);
+                    if (active) {
+                        activeLink = link;
+                        link.setAttribute('aria-current', 'location');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+                // Keep the highlighted tab visible when the nav row scrolls on small screens.
+                if (changed && activeLink) {
+                    activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+                }
+            }
+
+            links.forEach((link) => {
+                link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+            });
+
+            function updateActiveSection() {
+                const probe = window.innerHeight * 0.35;
+                let current = sections[0];
+                sections.forEach((section) => {
+                    if (section.getBoundingClientRect().top <= probe) current = section;
+                });
+                const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+                if (atBottom) current = sections[sections.length - 1];
+                mark(current.id);
+            }
+
+            window.addEventListener('scroll', updateActiveSection, { passive: true });
+            window.addEventListener('resize', updateActiveSection);
+            updateActiveSection();
+        })();
+
+        updateSimulator(4);
+        renderChannels();
+        renderResetTabs();
+        renderPhenotypes();
+        renderSandbox();
+    </script>
+</body>
+</html>

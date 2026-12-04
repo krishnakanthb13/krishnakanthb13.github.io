@@ -381,6 +381,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Psychology of Task-Load Thresholds](./psychology_of_task_load_thresholds/)
+**The Neurocognitive Mechanics of Non-Linear Task Thresholds and the Post-Break Reset** — why the brain stalls at 1–2 tasks, flows at 3–5, rushes at 5–8, and freezes at 8–10+: execution is strictly serial in the lateral prefrontal cortex while valuation, prospective monitoring, and threat appraisal run in parallel. Traces four coupled thresholds—LC-NE gain, dlPFC α2A/D1 receptor dynamics, Cowan's ~4-chunk working-memory limit, and dACC Expected Value of Control—then explains why stepping away restores single-task focus through a five-stage neurobiological reset rather than refilling a "willpower fuel tank."
+
+- 📝 [The Full Report](./psychology_of_task_load_thresholds/readme.md) — the long-form essay with 150 cited sources. (`readme.md`)
+- 🎚️ [Interactive Infographic](./psychology_of_task_load_thresholds/index.html) — the complete deep-forest-sage & terracotta interactive page: task-load slider with a multi-axis inverted-U threshold chart and four-layer neurocognitive readout, a serial-execution vs. parallel-interference toggle, a five-stage post-break reset sequencer with replication effect sizes, a phenotype curve modulator, and a two-tier Kanban WIP=1 cognitive-offloading sandbox. (`index.html`)
+
+---
+
 ### 📁 [Receiving Paradox](./receiving_paradox/)
 **The Caregiver's Dilemma** — why those who dedicate their lives to caring for others experience profound distress, guilt, and counter-dependent resistance when care is reciprocated—a pattern spanning personal intimacy and professional leadership, driving chronic over-functioning, micromanagement, and systemic burnout. Synthesizes attachment theory (Bowlby), Bowen family systems theory, and Schema Therapy (Young).
 
