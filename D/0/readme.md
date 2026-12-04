@@ -164,6 +164,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Decoding Post-Effort Spending & Eating Urges](./decoding_post_effort_spending_urges/)
+**Decoding the Post-Effort Urge to Spend and Eat** — why hard work triggers a predictable collision of self-licensing, effort-reward compensation, prefrontal fatigue and habit automation, and why frictionless payments turn the "I deserve this" signal into spending money you do not have. Synthesizes Huberts' licensing-justification experiments, Siegrist's Effort-Reward Imbalance model, Wiehler's prefrontal-glutamate findings, Berridge's incentive sensitization, Wegner's ironic rebound, Prelec & Loewenstein's pain of paying and Müller's CBSD criteria, before closing with a four-part reset plan of financial friction, urge surfing, if-then plans and functional self-licensing.
+
+- 📝 [The Full Report](./decoding_post_effort_spending_urges/readme.md) — the long-form essay with 82 cited sources. (`readme.md`)
+- 🧾 [Interactive Infographic](./decoding_post_effort_spending_urges/index.html) — the complete warm stone & terracotta interactive page: four-stage self-diagnostic dashboard with a self-licensing justification chart, a 5-day fatigue & urge-escalation simulator, an interactive CBSD boundary checklist, and a four-part toolkit (financial friction, 20-minute urge-surfing timer with ABC urge logger, if-then planner, and functional self-licensing rules). (`index.html`)
+
+---
+
 ### 📁 [Dopamine vs. Discipline](./dopamine_vs_discipline/)
 **The Neurobiology of Goal Pursuit** — why dopamine is the engine and discipline is the steering: motivation is incentive salience, not pleasure, and self-control is an economic allocation of cognitive effort rather than a finite tank of willpower. Synthesizes Berridge's wanting/liking dissociation, Schultz's reward prediction error, the Expected Value of Control model, COMT Val158Met genetics, hyperbolic discounting, the ventral-to-dorsal habit shift, and the stress, sleep, and pleasure-pain disruptors that decouple the two systems.
 

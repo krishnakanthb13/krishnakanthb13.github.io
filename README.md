@@ -26,6 +26,7 @@ All about me: [krishnakanthb13](https://krishnakanthb13.github.io/)
 		- [Connection Guilt](https://krishnakanthb13.github.io/D/0/connection_guilt/) - The Trajectory of Relational Recovery
 		- [Consistency & Success](https://krishnakanthb13.github.io/D/0/consistency_n_success/) — The Architecture of Adaptive Consistency
 		- [Counter-Dependency Paradox](https://krishnakanthb13.github.io/D/0/counter_dependency_paradox/) — The Architecture of the Isolated Self
+		- [Decoding Post-Effort Spending & Eating Urges](https://krishnakanthb13.github.io/D/0/decoding_post_effort_spending_urges/) — The Psychology of Post-Effort Reward Urges
 		- [Dopamine vs. Discipline](https://krishnakanthb13.github.io/D/0/dopamine_vs_discipline/) — The Neurobiology of Goal Pursuit
 		- [Effort Paradox](https://krishnakanthb13.github.io/D/0/effort_paradox/) — The Rationalist Fallacy in Human Bonding
 		- [Embodied Values vs. Dynamic Heuristics](https://krishnakanthb13.github.io/D/0/embodied_values_vs_dynamic_heuristics/) — The Architecture of Inertia and Adaptability
@@ -257,6 +258,9 @@ All about me: [krishnakanthb13](https://krishnakanthb13.github.io/)
 	- [Counter-Dependency Paradox](https://krishnakanthb13.github.io/D/0/counter_dependency_paradox/): The Architecture of the Isolated Self — why compulsive self-reliance is a developmental flight from intimacy, not strength.
 		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/counter_dependency_paradox/): Weinhold stage explorer, pursuer-distancer loop simulator, diagnostic matrices, polyvagal explorer, somatic map & dependency-paradox chart.
 		- [The Full Report](https://krishnakanthb13.github.io/D/0/counter_dependency_paradox/readme.md): Long-form research essay with 63 cited sources.
+	- [Decoding Post-Effort Spending & Eating Urges](https://krishnakanthb13.github.io/D/0/decoding_post_effort_spending_urges/): The Psychology of Post-Effort Reward Urges — why hard work triggers self-licensing, effort-reward compensation, prefrontal fatigue and habit automation, and how frictionless payments turn "I deserve this" into spending money you do not have.
+		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/decoding_post_effort_spending_urges/): Warm-stone four-stage decoder with a self-licensing justification chart, 5-day fatigue & urge simulator, CBSD boundary checklist, and a four-part toolkit (financial friction, 20-minute urge-surfing timer & ABC log, if-then plans, functional self-licensing).
+		- [The Full Report](https://krishnakanthb13.github.io/D/0/decoding_post_effort_spending_urges/readme.md): Long-form research essay with 82 cited sources.
 	- [Dopamine vs. Discipline](https://krishnakanthb13.github.io/D/0/dopamine_vs_discipline/): The Neurobiology of Goal Pursuit — why dopamine is the engine and discipline is the steering, and why self-control is an economic allocation of cognitive effort rather than a finite tank of willpower.
 		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/dopamine_vs_discipline/): Reward-prediction-error simulator with cue-shift chart, Expected Value of Control calculator, COMT genotype switcher, hyperbolic-vs-exponential discounting chart, basal-ganglia pathway explorer, ventral-to-dorsal habit timeline, stress/sleep disruptor panels & 4-question alignment diagnostic.
 		- [The Full Report](https://krishnakanthb13.github.io/D/0/dopamine_vs_discipline/readme.md): Long-form research essay with 90 cited sources.

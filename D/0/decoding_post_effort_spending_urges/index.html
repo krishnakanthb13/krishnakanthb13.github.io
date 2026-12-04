@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decoding Post-Effort Spending & Eating Urges</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧾</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 280px;
+            max-height: 360px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 320px;
+            }
+        }
+        body {
+            background-color: #FAF8F5;
+            color: #2C2A29;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        /* Scroll-spy highlight for the Row 2 section navigation */
+        .nav-link {
+            border-radius: 0.5rem;
+        }
+        .nav-link.active {
+            color: #C26D4A;
+            background-color: rgba(194, 109, 74, 0.12);
+            box-shadow: inset 0 -2px 0 #C26D4A;
+            font-weight: 600;
+        }
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #4A7C6F;
+            outline-offset: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-stone-900">
+    <!-- Chosen Palette: Warm Stone & Terracotta Calm (Background: #FAF8F5 Warm Alabaster, Cards: #FFFFFF, Primary Text: #2C2A29 Deep Charcoal, Secondary Text: #635E5A Warm Slate, Primary Accent: #C26D4A Muted Terracotta, Secondary Accent: #4A7C6F Sage Teal) -->
+    <!-- Application Structure Plan: Designed as a 4-stage interactive self-diagnostic and recovery dashboard ("Understand the Mechanism", "See the Multi-Day Fatigue Curve", "Check the Habit vs. Clinical Boundary", and "Interactive 4-Part Action Toolkit"). Rather than mirroring a linear academic report, this architecture moves the user from validation/decoding -> visual insight -> self-assessment -> immediate practical tools (including a live Urge Surfing Timer, ABC Log generator, and If-Then Plan builder), prioritizing calm cognitive offloading for someone experiencing post-work fatigue. -->
+    <!-- Visualization & Content Choices: 1. Self-Licensing Justification Chart (Horizontal Bar Chart via Chart.js) -> Inform/Compare -> Shows experimental rates of excuses (65% celebrate, 58% effort, 56% deserve) to normalize and expose the "I deserve this" trap. 2. Multi-Day Fatigue & Urge Escalation Simulator (Interactive Line Chart via Chart.js with Day 1-5 slider/buttons) -> Change/Relationships -> Illustrates Wiehler et al.'s prefrontal glutamate buildup (+8% after ~6.25h) and Sonnentag's Recovery Paradox across consecutive workdays, dynamically updating text explanations. 3. Interactive Boundary Self-Check (JS checklist) -> Organize/Inform -> Translates Müller et al. CBSD criteria into a non-alarmist self-reflection tool. 4. Interactive Action Toolkit (JS tabs/timer/form) -> Engage/Apply -> Live 20-min Urge Surfing countdown, interactive ABC Urge Logger, and dynamic If-Then Cue-to-Recovery matcher. Confirmed NO SVG and NO Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics or Mermaid JS used in the infographic (the favicon is a data-URI emoji only). -->
+
+    <!-- Layout Convention: the sticky header uses TWO rows — Row 1 = back-to-Vault link, brand and read-essay action; Row 2 = section navigation on its own row (always visible, scrolls horizontally on small screens, with scroll-spy highlighting). -->
+    <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <!-- Row 1: back link + brand + read-essay action -->
+            <div class="flex items-center justify-between gap-3 h-16">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <a href="../" class="shrink-0 text-stone-600 hover:text-[#C26D4A] transition-colors text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-stone-300 whitespace-nowrap" title="Return to the D/0 Knowledge Vault">← Vault</a>
+                    <span class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-full bg-[#C26D4A] text-white text-sm font-bold" aria-hidden="true">🧾</span>
+                    <div class="min-w-0">
+                        <span class="block font-semibold tracking-tight text-stone-900 text-sm sm:text-base truncate">Post-Effort Urge Decoder</span>
+                        <span class="hidden sm:block text-xs text-stone-500 truncate">Behavioral &amp; Neurobiological Decoder</span>
+                    </div>
+                </div>
+                <a href="./readme.md" class="shrink-0 text-xs font-semibold px-3 py-2 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-stone-700 transition whitespace-nowrap" title="Read the full long-form report">📄 <span class="hidden sm:inline">Read Essay</span><span class="sm:hidden">Essay</span></a>
+            </div>
+            <!-- Row 2: section navigation (always visible, scrolls horizontally on small screens) -->
+            <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto whitespace-nowrap border-t border-stone-200 py-1.5 text-xs sm:text-sm font-medium" aria-label="Page sections">
+                <a href="#overview" class="nav-link shrink-0 px-2.5 py-1.5 text-stone-700 hover:bg-stone-200/70 transition">Overview</a>
+                <a href="#decode" class="nav-link shrink-0 px-2.5 py-1.5 text-stone-700 hover:bg-stone-200/70 transition">1. The 4 Triggers</a>
+                <a href="#fatigue-curve" class="nav-link shrink-0 px-2.5 py-1.5 text-stone-700 hover:bg-stone-200/70 transition">2. Multi-Day Curve</a>
+                <a href="#boundary" class="nav-link shrink-0 px-2.5 py-1.5 text-stone-700 hover:bg-stone-200/70 transition">3. Habit Check</a>
+                <a href="#toolkit" class="nav-link shrink-0 px-2.5 py-1.5 text-stone-700 hover:bg-stone-200/70 transition">4. Action Toolkit</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+        <!-- Hero Synthesis Banner -->
+        <section id="overview" class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-sm scroll-mt-28">
+            <div class="max-w-3xl">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#4A7C6F]">Overview</span>
+                <h1 class="text-xl sm:text-2xl font-bold text-stone-900 tracking-tight mt-1">Why Hard Work Triggers the Urge to Spend &amp; Eat</h1>
+                <h2 class="text-base sm:text-lg font-semibold text-stone-700 mt-3 mb-3">It is not a collapse of willpower—it is a predictable neuro-behavioral loop.</h2>
+                <p class="text-stone-600 leading-relaxed mb-5">
+                    When you work hard—especially without immediate financial or material payoff—your brain experiences a measurable drop in prefrontal self-control resources alongside an acute hunger for reciprocity. Combined with frictionless digital payments, the internal <em>"I deserve this"</em> signal overrides your budget before you have time to deliberate.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+                <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-stone-200/70">
+                    <div class="text-xs font-bold uppercase text-[#C26D4A] mb-1">1. Self-Licensing</div>
+                    <div class="text-sm font-medium text-stone-800">Treating effort as earned moral credit to break budget rules.</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-stone-200/70">
+                    <div class="text-xs font-bold uppercase text-[#4A7C6F] mb-1">2. Effort-Reward Gap</div>
+                    <div class="text-sm font-medium text-stone-800">Buying treats to supply the payoff your work did not deliver.</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-stone-200/70">
+                    <div class="text-xs font-bold uppercase text-[#C26D4A] mb-1">3. Prefrontal Fatigue</div>
+                    <div class="text-sm font-medium text-stone-800">Cumulative mental strain raises the biological cost of saying no.</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-stone-200/70">
+                    <div class="text-xs font-bold uppercase text-[#4A7C6F] mb-1">4. Frictionless Pay</div>
+                    <div class="text-sm font-medium text-stone-800">One-tap digital checkout hides the pain of paying money you lack.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Decoding the 4 Mechanisms -->
+        <section id="decode" class="space-y-6 scroll-mt-28">
+            <div>
+                <h2 class="text-2xl font-bold text-stone-900">1. Decoding Your Exact Symptoms</h2>
+                <p class="text-stone-600 mt-1 leading-relaxed">
+                    Each part of what you described—the sense of entitlement, the urge even without pay, the failure of mental distraction, and spending money you do not have—maps directly to documented cognitive mechanisms. Select any symptom card below to explore the science behind it and compare experimental data on self-licensing justifications.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Interactive Symptom Selector -->
+                <div class="lg:col-span-7 space-y-3" id="symptom-cards">
+                    <button type="button" data-index="0" aria-pressed="true" class="symptom-btn w-full text-left p-5 rounded-xl bg-white border-2 border-[#C26D4A] shadow-sm transition">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#C26D4A]">Symptom A • Entitlement</span>
+                            <span class="text-xs font-medium px-2 py-0.5 rounded bg-amber-50 text-amber-900">Self-Licensing</span>
+                        </div>
+                        <h3 class="text-base font-bold text-stone-900 mt-1">"I worked hard, I deserve this"</h3>
+                        <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                            Unlike blind impulsivity, <strong>self-licensing</strong> relies on logical-sounding excuses to permit an indulgence. You resolve the conflict between saving money and wanting relief by treating past effort as earned credit.
+                        </p>
+                    </button>
+
+                    <button type="button" data-index="1" class="symptom-btn w-full text-left p-5 rounded-xl bg-white border border-stone-200 hover:border-stone-300 transition" aria-pressed="false">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Symptom B • Unpaid Effort</span>
+                            <span class="text-xs font-medium px-2 py-0.5 rounded bg-stone-100 text-stone-700">Effort-Reward Imbalance</span>
+                        </div>
+                        <h3 class="text-base font-bold text-stone-900 mt-1">Urge hits even without money or material return</h3>
+                        <p class="text-sm text-stone-600 mt-2 leading-relaxed hidden symptom-detail">
+                            Siegrist’s <strong>Effort-Reward Imbalance (ERI)</strong> model shows that high effort without tangible or social payoff creates acute strain. People bridge this gap via <strong>self-gifting</strong>—using purchases or takeaway food (which uniquely serves both reward and consolation) to manufacture the missing payoff.
+                        </p>
+                    </button>
+
+                    <button type="button" data-index="2" class="symptom-btn w-full text-left p-5 rounded-xl bg-white border border-stone-200 hover:border-stone-300 transition" aria-pressed="false">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Symptom C • Distraction Fails</span>
+                            <span class="text-xs font-medium px-2 py-0.5 rounded bg-stone-100 text-stone-700">Habit & Ironic Rebound</span>
+                        </div>
+                        <h3 class="text-base font-bold text-stone-900 mt-1">Diverting the thought used to work—now it doesn't</h3>
+                        <p class="text-sm text-stone-600 mt-2 leading-relaxed hidden symptom-detail">
+                            Repeatedly pairing exhaustion with shopping or food shifts control to automatic <strong>dorsolateral striatal</strong> habit loops, while dopamine spikes urgent cue-triggered <em>"wanting"</em>. Worse, under fatigue, Wegner’s <strong>Ironic Process Theory</strong> shows that actively suppressing a thought weakens distraction while the brain's automatic monitor keeps pinging—causing a rebound surge.
+                        </p>
+                    </button>
+
+                    <button type="button" data-index="3" class="symptom-btn w-full text-left p-5 rounded-xl bg-white border border-stone-200 hover:border-stone-300 transition" aria-pressed="false">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Symptom D • Overspending</span>
+                            <span class="text-xs font-medium px-2 py-0.5 rounded bg-stone-100 text-stone-700">Decoupled Pain of Paying</span>
+                        </div>
+                        <h3 class="text-base font-bold text-stone-900 mt-1">Ending up spending money you do not have</h3>
+                        <p class="text-sm text-stone-600 mt-2 leading-relaxed hidden symptom-detail">
+                            Instant digital payments (UPI, saved cards, BNPL) decouple immediate pleasure from the delayed <strong>pain of paying</strong>. Under financial tightness, <strong>present bias</strong> narrows attention to immediate emotional relief while obscuring future debt.
+                        </p>
+                    </button>
+                </div>
+
+                <!-- Chart: Self-Licensing Justifications -->
+                <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-[#4A7C6F]">Research Evidence</span>
+                        <h3 class="text-base font-bold text-stone-900">Top Excuses Used to Justify Indulgence</h3>
+                        <p class="text-xs text-stone-500 mt-1">
+                            Percentage of participants selecting specific self-licensing justifications when tempted by a luxury treat (Huberts et al.).
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="licensingChart"></canvas>
+                    </div>
+                    <p class="text-xs text-stone-500 mt-3 pt-3 border-t border-stone-100">
+                        Notice how all three top justifications frame indulgence as an earned entitlement rather than a loss of control.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Multi-Day Fatigue & Recovery Paradox -->
+        <section id="fatigue-curve" class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6 scroll-mt-28">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#C26D4A]">Neurobiology & Recovery</span>
+                    <h2 class="text-2xl font-bold text-stone-900 mt-1">2. Why It Strikes After Just a Few Days of Hard Work</h2>
+                    <p class="text-stone-600 text-sm mt-2 leading-relaxed">
+                        Neuroimaging shows ~6.25 hours of intense cognitive work raises lateral prefrontal cortex glutamate by <strong>8%</strong>, making deliberate self-control biologically costly. Combined with the <strong>Recovery Paradox</strong>—where heavy workload prevents mental detachment in the evening—unrecovered strain compounds across days. Click through a 5-day work sprint below to see how your braking system erodes.
+                    </p>
+                </div>
+                <div class="flex items-center gap-1.5 bg-[#FAF8F5] p-1.5 rounded-xl border border-stone-200 self-start">
+                    <button type="button" data-day="1" aria-pressed="true" class="day-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#2C2A29] text-white transition">Day 1</button>
+                    <button type="button" data-day="2" class="day-btn px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:bg-stone-200/60 transition" aria-pressed="false">Day 2</button>
+                    <button type="button" data-day="3" class="day-btn px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:bg-stone-200/60 transition" aria-pressed="false">Day 3</button>
+                    <button type="button" data-day="4" class="day-btn px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:bg-stone-200/60 transition" aria-pressed="false">Day 4</button>
+                    <button type="button" data-day="5" class="day-btn px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:bg-stone-200/60 transition" aria-pressed="false">Day 5</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7">
+                    <div class="chart-container">
+                        <canvas id="fatigueChart"></canvas>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 bg-[#FAF8F5] p-5 rounded-xl border border-stone-200/80 space-y-3" id="day-insight-box">
+                    <div class="flex items-center justify-between">
+                        <span id="day-badge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">Day 1: Baseline Control</span>
+                        <span id="day-risk" class="text-xs font-semibold text-stone-500">Urge Risk: Low</span>
+                    </div>
+                    <h3 id="day-title" class="text-lg font-bold text-stone-900">Prefrontal Brakes Are Fresh</h3>
+                    <p id="day-desc" class="text-sm text-stone-600 leading-relaxed">
+                        At the start of a work sprint, lateral prefrontal cortex glutamate levels are balanced. You can easily weigh long-term financial goals against short-term impulses and redirect thoughts when a craving appears.
+                    </p>
+                    <div class="pt-2 border-t border-stone-200/80">
+                        <div class="text-xs font-bold text-stone-700 uppercase">Key Intervention Window:</div>
+                        <p id="day-action" class="text-xs text-stone-600 mt-1">
+                            Protect evening mental detachment now so fatigue does not carry over into tomorrow.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Habit Loop vs. Clinical Boundary -->
+        <section id="boundary" class="space-y-6 scroll-mt-28">
+            <div>
+                <h2 class="text-2xl font-bold text-stone-900">3. Checking the Boundary: Stress Loop vs. Clinical Concern</h2>
+                <p class="text-stone-600 mt-1 leading-relaxed">
+                    Occasional reward spending or comfort food after intense work is a common mood-regulation habit. However, clinical frameworks for <strong>Compulsive Buying-Shopping Disorder (CBSD)</strong> highlight specific warning signs where loss of control persists despite harm. Check any statements below that reflect your recent experience to get tailored guidance.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Interactive Self-Reflection Checklist</div>
+                    <label class="flex items-start gap-3 p-3 rounded-xl bg-[#FAF8F5] hover:bg-stone-100/80 cursor-pointer transition">
+                        <input type="checkbox" class="cbsd-check mt-1 h-4 w-4 rounded border-stone-300 text-[#C26D4A] focus:ring-[#C26D4A]">
+                        <span class="text-sm text-stone-700"><strong>Intrusive Preoccupation:</strong> Thoughts about buying or browsing crowd out other daily priorities or rest.</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3 rounded-xl bg-[#FAF8F5] hover:bg-stone-100/80 cursor-pointer transition">
+                        <input type="checkbox" class="cbsd-check mt-1 h-4 w-4 rounded border-stone-300 text-[#C26D4A] focus:ring-[#C26D4A]">
+                        <span class="text-sm text-stone-700"><strong>Repeated Failed Cutbacks:</strong> I have tried multiple times to stop or set limits, but consistently fail.</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3 rounded-xl bg-[#FAF8F5] hover:bg-stone-100/80 cursor-pointer transition">
+                        <input type="checkbox" class="cbsd-check mt-1 h-4 w-4 rounded border-stone-300 text-[#C26D4A] focus:ring-[#C26D4A]">
+                        <span class="text-sm text-stone-700"><strong>Withdrawal-Like Restlessness:</strong> Trying to resist a purchase triggers sharp anxiety, irritability, or agitation.</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3 rounded-xl bg-[#FAF8F5] hover:bg-stone-100/80 cursor-pointer transition">
+                        <input type="checkbox" class="cbsd-check mt-1 h-4 w-4 rounded border-stone-300 text-[#C26D4A] focus:ring-[#C26D4A]">
+                        <span class="text-sm text-stone-700"><strong>Escalation Despite Harm:</strong> Spending continues or escalates despite mounting debt, unpaid bills, or relationship strain.</span>
+                    </label>
+                </div>
+
+                <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-stone-200 shadow-sm flex flex-col justify-between" id="boundary-result">
+                    <div>
+                        <span id="boundary-tag" class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-teal-50 text-[#4A7C6F]">0 of 4 Indicators Selected</span>
+                        <h3 id="boundary-heading" class="text-lg font-bold text-stone-900 mt-3">Situational Post-Effort Reward Loop</h3>
+                        <p id="boundary-text" class="text-sm text-stone-600 mt-2 leading-relaxed">
+                            Your pattern aligns closely with fatigue-driven self-licensing and low payment friction. Because your prefrontal brakes are depleted at the end of work sprints, structural barriers and true recovery habits (Step 1–4 below) are your highest-leverage fixes.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-stone-100 text-xs text-stone-500">
+                        Note: Craving alone does not define a clinical disorder; persistence despite real financial or personal harm is the key clinical boundary.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interactive 4-Part Reset Toolkit -->
+        <section id="toolkit" class="space-y-6 scroll-mt-28">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#C26D4A]">Practical Next Steps</span>
+                <h2 class="text-2xl font-bold text-stone-900 mt-1">4. Your Interactive Four-Part Reset Plan</h2>
+                <p class="text-stone-600 mt-1 leading-relaxed">
+                    Because willpower is lowest after multi-day sprints, do not rely on arguing with yourself at 9:00 PM. Use the interactive tools below to rebuild external friction, surf cravings without fighting them, and replace spending with genuine recovery.
+                </p>
+            </div>
+
+            <!-- Toolkit Tabs -->
+            <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+                <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-stone-200 bg-[#FAF8F5]">
+                    <button type="button" data-tab="tab-friction" class="toolkit-tab py-3.5 px-4 text-xs sm:text-sm font-bold text-[#C26D4A] border-b-2 border-[#C26D4A] bg-white transition">
+                        Step 1: Add Friction
+                    </button>
+                    <button type="button" data-tab="tab-surf" class="toolkit-tab py-3.5 px-4 text-xs sm:text-sm font-bold text-stone-600 hover:text-stone-900 transition">
+                        Step 2: Urge Surf & Log
+                    </button>
+                    <button type="button" data-tab="tab-ifthen" class="toolkit-tab py-3.5 px-4 text-xs sm:text-sm font-bold text-stone-600 hover:text-stone-900 transition">
+                        Step 3: If-Then Plans
+                    </button>
+                    <button type="button" data-tab="tab-functional" class="toolkit-tab py-3.5 px-4 text-xs sm:text-sm font-bold text-stone-600 hover:text-stone-900 transition">
+                        Step 4: Safe Rewards
+                    </button>
+                </div>
+
+                <!-- Tab 1: Financial Friction -->
+                <div id="tab-friction" class="toolkit-panel p-6 sm:p-8 space-y-6">
+                    <div class="max-w-2xl">
+                        <h3 class="text-lg font-bold text-stone-900">Restore Financial Friction Before Fatigue Hits</h3>
+                        <p class="text-sm text-stone-600 mt-1">
+                            When your brain is tired, ease of payment turns fleeting thoughts into debt. Complete these three structural locks while you are rested:
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-xl bg-[#FAF8F5] border border-stone-200">
+                            <div class="text-sm font-bold text-stone-900 mb-2">1. Quarantine a Reward Wallet</div>
+                            <p class="text-xs text-stone-600 leading-relaxed">
+                                Open a separate low-balance account, prepaid card, or physical cash envelope strictly for treats. Fund it at the start of the week with money you actually have. No overdraft or credit attached.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-[#FAF8F5] border border-stone-200">
+                            <div class="text-sm font-bold text-stone-900 mb-2">2. Kill One-Tap & BNPL</div>
+                            <p class="text-xs text-stone-600 leading-relaxed">
+                                Delete saved cards from food delivery and shopping apps, disable Buy Now Pay Later (BNPL), and turn off one-click checkout so every purchase forces manual friction.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-[#FAF8F5] border border-stone-200">
+                            <div class="text-sm font-bold text-stone-900 mb-2">3. Enforce a 24–48h Cart Freeze</div>
+                            <p class="text-xs text-stone-600 leading-relaxed">
+                                Move any non-essential want to a wishlist and wait one full night. Sleep clears prefrontal glutamate; most emotional urges vanish by morning.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Urge Surfing Timer & ABC Log -->
+                <div id="tab-surf" class="toolkit-panel hidden p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Live 20-Min Urge Surfing Wave Timer -->
+                        <div class="lg:col-span-5 bg-[#FAF8F5] p-5 rounded-xl border border-stone-200 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#4A7C6F]">ACT & Mindfulness Tool</span>
+                                <h3 class="text-lg font-bold text-stone-900 mt-1">20-Minute Urge Surfing Timer</h3>
+                                <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+                                    Unmet cravings crest and subside within <strong>20 to 30 minutes</strong>. Do not fight the thought—label it <em>("There is my Post-Sprint Entitlement Story")</em> and watch the wave pass.
+                                </p>
+                            </div>
+                            <div class="my-6 text-center bg-white py-5 rounded-xl border border-stone-200">
+                                <div id="timer-display" class="text-4xl font-mono font-bold text-stone-900 tracking-wider">20:00</div>
+                                <div id="timer-phase" class="text-xs font-medium text-stone-500 mt-1">Ready to ride the wave</div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" id="timer-start" class="flex-1 py-2.5 px-4 rounded-lg bg-[#4A7C6F] hover:bg-[#3b655a] text-white text-xs font-bold transition">Start 20m Wave</button>
+                                <button type="button" id="timer-reset" class="py-2.5 px-4 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-bold transition">Reset</button>
+                            </div>
+                        </div>
+
+                        <!-- Interactive ABC Urge Logger -->
+                        <div class="lg:col-span-7 bg-[#FAF8F5] p-5 rounded-xl border border-stone-200 space-y-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#C26D4A]">CBT Self-Monitoring</span>
+                                <h3 class="text-lg font-bold text-stone-900 mt-1">Quick ABC Urge Log</h3>
+                                <p class="text-xs text-stone-600 mt-1">
+                                    Logging the trigger, belief, and feeling brings automatic habits into conscious view without suppressing them.
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-stone-700 mb-1">A: Activating Event</label>
+                                    <input type="text" id="abc-a" placeholder="e.g., Day 3 sprint, zero praise" class="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-[#C26D4A]">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-stone-700 mb-1">B: Entitlement Belief</label>
+                                    <input type="text" id="abc-b" placeholder="e.g., I earned a delivery treat" class="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-[#C26D4A]">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-stone-700 mb-1">C: Urge Intensity (1–10)</label>
+                                    <input type="number" id="abc-c" min="1" max="10" value="8" class="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-[#C26D4A]">
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between gap-3">
+                                <button type="button" id="abc-add" class="py-2 px-4 rounded-lg bg-[#2C2A29] hover:bg-stone-800 text-white text-xs font-bold transition">Log Urge Entry</button>
+                                <span class="text-xs text-stone-500">Saved locally in your current session</span>
+                            </div>
+                            <div id="abc-list" class="space-y-2 max-h-36 overflow-y-auto pt-1">
+                                <div class="p-2.5 rounded-lg bg-white border border-stone-200 text-xs text-stone-600">
+                                    <span class="font-bold text-stone-800">Sample:</span> Day 3 intense focus → <em>"I deserve relief now"</em> → Urge 8/10 (Defused with 20m timer)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: If-Then Plans -->
+                <div id="tab-ifthen" class="toolkit-panel hidden p-6 sm:p-8 space-y-5">
+                    <div class="max-w-2xl">
+                        <h3 class="text-lg font-bold text-stone-900">Automate Recovery with Implementation Intentions ("If-Then" Plans)</h3>
+                        <p class="text-sm text-stone-600 mt-1">
+                            Meta-analyses show pre-deciding your exact response to a high-risk cue yields a large boost in goal protection (d = 0.77) because it bypasses fatigued decision-making. Select your trigger below:
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 space-y-2">
+                            <div class="text-xs font-bold uppercase text-[#C26D4A]">If...</div>
+                            <div class="text-sm font-bold text-stone-900">I finish Day 2 or 3 of intense work feeling drained</div>
+                            <div class="text-xs font-bold uppercase text-[#4A7C6F] pt-1">Then...</div>
+                            <div class="text-sm text-stone-700">I close my laptop, leave my phone in another room, and take a 15-minute walk outside to trigger <strong>psychological detachment</strong>.</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 space-y-2">
+                            <div class="text-xs font-bold uppercase text-[#C26D4A]">If...</div>
+                            <div class="text-sm font-bold text-stone-900">I hear "I worked hard, I deserve a treat" at night</div>
+                            <div class="text-xs font-bold uppercase text-[#4A7C6F] pt-1">Then...</div>
+                            <div class="text-sm text-stone-700">I log A-B-C, name the story, and start a 20-minute urge-surfing timer instead of opening delivery or shopping apps.</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 space-y-2">
+                            <div class="text-xs font-bold uppercase text-[#C26D4A]">If...</div>
+                            <div class="text-sm font-bold text-stone-900">I hit a goal with zero external money or recognition</div>
+                            <div class="text-xs font-bold uppercase text-[#4A7C6F] pt-1">Then...</div>
+                            <div class="text-sm text-stone-700">I spend 30 protected minutes on a personal hobby/skill or call a friend to meet my need for <strong>mastery and social reward</strong>.</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 space-y-2">
+                            <div class="text-xs font-bold uppercase text-[#C26D4A]">If...</div>
+                            <div class="text-sm font-bold text-stone-900">I still genuinely want a specific item after a tough week</div>
+                            <div class="text-xs font-bold uppercase text-[#4A7C6F] pt-1">Then...</div>
+                            <div class="text-sm text-stone-700">I put it on my wishlist and review it on Sunday using <em>only</em> money already inside my pre-funded reward wallet.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Functional Self-Licensing -->
+                <div id="tab-functional" class="toolkit-panel hidden p-6 sm:p-8 space-y-5">
+                    <div class="max-w-2xl">
+                        <h3 class="text-lg font-bold text-stone-900">Shift from Dysfunctional to "Functional" Self-Licensing</h3>
+                        <p class="text-sm text-stone-600 mt-1">
+                            You do not need rigid deprivation. Research by Prinsen et al. shows that <strong>planned, strategic indulgence</strong> prevents burnout and actually strengthens long-term self-control—provided it follows three rules:
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-xl bg-[#FAF8F5] border border-stone-200">
+                            <span class="text-xs font-bold uppercase text-[#4A7C6F]">Rule 1 • Pre-Planned</span>
+                            <h4 class="text-sm font-bold text-stone-900 mt-1">Decide When Rested</h4>
+                            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                                Schedule your reward at the start of the week, never in the heat of post-work exhaustion. Planned treats carry zero post-purchase regret.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-[#FAF8F5] border border-stone-200">
+                            <span class="text-xs font-bold uppercase text-[#4A7C6F]">Rule 2 • Cash-Capped</span>
+                            <h4 class="text-sm font-bold text-stone-900 mt-1">Never Borrow From Tomorrow</h4>
+                            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                                Honor your hard work by protecting your future peace of mind. A reward paid for with debt is a punishment disguised as a treat.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-[#FAF8F5] border border-stone-200">
+                            <span class="text-xs font-bold uppercase text-[#4A7C6F]">Rule 3 • Sleep First</span>
+                            <h4 class="text-sm font-bold text-stone-900 mt-1">Clear the Metabolic Debt</h4>
+                            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                                Prioritize an early night after Day 2 or 3 of intense focus. Sleep is the primary biological mechanism that clears prefrontal glutamate buildup.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-xs text-stone-500 border-t border-stone-200 pt-6 pb-8 flex flex-col sm:flex-row justify-between gap-2">
+            <span>Synthesized from peer-reviewed behavioral economics, occupational recovery, and clinical psychology research.</span>
+            <span>Informational purposes only; consult a licensed professional for clinical or financial advice.</span>
+        </footer>
+    </main>
+
+    <script>
+        const wrapLabel = (label) => {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let current = '';
+            words.forEach(word => {
+                if ((current + ' ' + word).trim().length <= 16) {
+                    current = (current + ' ' + word).trim();
+                } else {
+                    if (current) lines.push(current);
+                    current = word;
+                }
+            });
+            if (current) lines.push(current);
+            return lines;
+        };
+
+        const licensingCtx = document.getElementById('licensingChart').getContext('2d');
+        new Chart(licensingCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('I have something to celebrate'),
+                    wrapLabel('Exerted effort for something important'),
+                    wrapLabel('I deserve a reward')
+                ],
+                datasets: [{
+                    label: '% Selecting Justification',
+                    data: [65, 58, 56],
+                    backgroundColor: ['#C26D4A', '#D98A6C', '#4A7C6F'],
+                    borderRadius: 6,
+                    barThickness: 28
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: (items) => Array.isArray(items[0].label) ? items[0].label.join(' ') : items[0].label,
+                            label: (ctx) => ` ${ctx.raw}% of participants used this excuse`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        min: 0,
+                        max: 80,
+                        grid: { color: '#F0ECE6' },
+                        ticks: { callback: (v) => v + '%', font: { size: 11 } }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { font: { size: 11, weight: '600' }, color: '#2C2A29' }
+                    }
+                }
+            }
+        });
+
+        const dayData = {
+            1: {
+                badge: 'Day 1: Baseline Control',
+                badgeClass: 'bg-emerald-100 text-emerald-900',
+                risk: 'Urge Risk: Low (20%)',
+                title: 'Prefrontal Brakes Are Fresh',
+                desc: 'At the start of a work sprint, lateral prefrontal cortex glutamate levels are balanced. You can easily weigh long-term financial goals against short-term impulses and redirect thoughts when a craving appears.',
+                action: 'Protect evening mental detachment now so fatigue does not carry over into tomorrow.'
+            },
+            2: {
+                badge: 'Day 2: Early Carryover',
+                badgeClass: 'bg-amber-100 text-amber-900',
+                risk: 'Urge Risk: Moderate (45%)',
+                title: 'The Recovery Paradox Begins',
+                desc: 'Heavy workload depletes the exact self-regulatory energy needed to mentally switch off at night. Unrecovered strain begins carrying over, and self-licensing thoughts ("I worked hard today") start surfacing.',
+                action: 'Create a hard shut-down ritual at the end of work and avoid browsing shopping or food apps.'
+            },
+            3: {
+                badge: 'Day 3: Glutamate Spike',
+                badgeClass: 'bg-orange-100 text-orange-900',
+                risk: 'Urge Risk: High (78%)',
+                title: 'Self-Control Becomes Biologically Costly',
+                desc: 'Cumulative cognitive fatigue downregulates prefrontal braking while dopamine heightens sensitivity to immediate reward cues. Distracting yourself fails because ironic monitoring keeps pinging the craving.',
+                action: 'Do not debate the urge. Use the 20-minute urge-surfing timer and prioritize early sleep.'
+            },
+            4: {
+                badge: 'Day 4: Entitlement Peak',
+                badgeClass: 'bg-rose-100 text-rose-900',
+                risk: 'Urge Risk: Critical (92%)',
+                title: 'Effort-Reward Imbalance Triggers Overspending',
+                desc: 'After several days of high effort without external financial or material payoff, the urge to self-gift peaks. Frictionless digital payments allow the entitlement impulse to spend money you do not have.',
+                action: 'Rely strictly on pre-set financial friction (no saved cards/BNPL) and pre-funded cash caps.'
+            },
+            5: {
+                badge: 'Day 5: Habit Consolidation',
+                badgeClass: 'bg-rose-100 text-rose-900',
+                risk: 'Urge Risk: Automated (95%)',
+                title: 'Fatigue Becomes an Automatic Cue',
+                desc: 'If you have repeatedly bought food or items at this stage, dorsolateral striatal habit circuits automatically link exhaustion with spending—bypassing conscious deliberation entirely.',
+                action: 'Execute an If-Then recovery plan (walk, hobby, social connection) immediately upon closing work.'
+            }
+        };
+
+        const fatigueCtx = document.getElementById('fatigueChart').getContext('2d');
+        const fatigueChart = new Chart(fatigueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'],
+                datasets: [
+                    {
+                        label: 'Prefrontal Self-Control Capacity',
+                        data: [90, 72, 48, 30, 22],
+                        borderColor: '#4A7C6F',
+                        backgroundColor: 'rgba(74, 124, 111, 0.1)',
+                        tension: 0.35,
+                        fill: true,
+                        pointRadius: [7, 5, 5, 5, 5],
+                        pointBackgroundColor: '#4A7C6F'
+                    },
+                    {
+                        label: 'Post-Effort Entitlement & Spending Urge',
+                        data: [20, 45, 78, 92, 95],
+                        borderColor: '#C26D4A',
+                        backgroundColor: 'rgba(194, 109, 74, 0.1)',
+                        tension: 0.35,
+                        fill: true,
+                        pointRadius: [7, 5, 5, 5, 5],
+                        pointBackgroundColor: '#C26D4A'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 12, font: { size: 11 } }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100,
+                        grid: { color: '#F0ECE6' },
+                        ticks: { callback: (v) => v + '%', font: { size: 11 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 11, weight: '600' } }
+                    }
+                }
+            }
+        });
+
+        document.querySelectorAll('.day-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const day = parseInt(btn.dataset.day, 10);
+                document.querySelectorAll('.day-btn').forEach(b => {
+                    b.classList.remove('bg-[#2C2A29]', 'text-white');
+                    b.classList.add('text-stone-600');
+                    b.setAttribute('aria-pressed', 'false');
+                });
+                btn.classList.add('bg-[#2C2A29]', 'text-white');
+                btn.classList.remove('text-stone-600');
+                btn.setAttribute('aria-pressed', 'true');
+
+                const info = dayData[day];
+                const badge = document.getElementById('day-badge');
+                badge.textContent = info.badge;
+                badge.className = `text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${info.badgeClass}`;
+                document.getElementById('day-risk').textContent = info.risk;
+                document.getElementById('day-title').textContent = info.title;
+                document.getElementById('day-desc').textContent = info.desc;
+                document.getElementById('day-action').textContent = info.action;
+
+                fatigueChart.data.datasets[0].pointRadius = [1, 2, 3, 4, 5].map(d => d === day ? 8 : 4);
+                fatigueChart.data.datasets[1].pointRadius = [1, 2, 3, 4, 5].map(d => d === day ? 8 : 4);
+                fatigueChart.update();
+            });
+        });
+
+        document.querySelectorAll('.symptom-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.symptom-btn').forEach(b => {
+                    b.classList.remove('border-2', 'border-[#C26D4A]', 'shadow-sm');
+                    b.classList.add('border', 'border-stone-200');
+                    b.setAttribute('aria-pressed', 'false');
+                    const detail = b.querySelector('.symptom-detail');
+                    if (detail) detail.classList.add('hidden');
+                });
+                btn.classList.remove('border', 'border-stone-200');
+                btn.classList.add('border-2', 'border-[#C26D4A]', 'shadow-sm');
+                btn.setAttribute('aria-pressed', 'true');
+                const detail = btn.querySelector('.symptom-detail');
+                if (detail) detail.classList.remove('hidden');
+            });
+        });
+
+        document.querySelectorAll('.cbsd-check').forEach(chk => {
+            chk.addEventListener('change', () => {
+                const count = document.querySelectorAll('.cbsd-check:checked').length;
+                const tag = document.getElementById('boundary-tag');
+                const heading = document.getElementById('boundary-heading');
+                const text = document.getElementById('boundary-text');
+
+                tag.textContent = `${count} of 4 Indicators Selected`;
+                if (count === 0) {
+                    tag.className = 'inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-teal-50 text-[#4A7C6F]';
+                    heading.textContent = 'Situational Post-Effort Reward Loop';
+                    text.textContent = 'Your pattern aligns closely with fatigue-driven self-licensing and low payment friction. Structural barriers and genuine recovery habits (Steps 1–4 below) are your highest-leverage fixes.';
+                } else if (count <= 2) {
+                    tag.className = 'inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-900';
+                    heading.textContent = 'Elevated Habit Entrenchment';
+                    text.textContent = 'Your reward habit is starting to cause friction or distress. Implement strict payment barriers (Step 1) and daily ABC urge logging (Step 2) immediately to interrupt the automatic loop.';
+                } else {
+                    tag.className = 'inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-100 text-rose-900';
+                    heading.textContent = 'Consider Structured Clinical Support';
+                    text.textContent = 'Persistent loss of control and escalation despite financial or personal harm are core warning signs of Compulsive Buying-Shopping Disorder. Alongside Step 1 financial locks, speaking with a therapist trained in Cognitive Behavioral Therapy (CBT) is strongly recommended.';
+                }
+            });
+        });
+
+        document.querySelectorAll('.toolkit-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.toolkit-tab').forEach(t => {
+                    t.classList.remove('text-[#C26D4A]', 'border-b-2', 'border-[#C26D4A]', 'bg-white');
+                    t.classList.add('text-stone-600');
+                });
+                tab.classList.add('text-[#C26D4A]', 'border-b-2', 'border-[#C26D4A]', 'bg-white');
+                tab.classList.remove('text-stone-600');
+
+                document.querySelectorAll('.toolkit-panel').forEach(p => p.classList.add('hidden'));
+                document.getElementById(tab.dataset.tab).classList.remove('hidden');
+            });
+        });
+
+        let timerInterval = null;
+        let secondsLeft = 20 * 60;
+        const timerDisplay = document.getElementById('timer-display');
+        const timerPhase = document.getElementById('timer-phase');
+        const timerStartBtn = document.getElementById('timer-start');
+
+        const updateTimerUI = () => {
+            const m = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
+            const s = (secondsLeft % 60).toString().padStart(2, '0');
+            timerDisplay.textContent = `${m}:${s}`;
+            if (secondsLeft > 15 * 60) {
+                timerPhase.textContent = 'Phase 1: Notice where tension sits in your body';
+            } else if (secondsLeft > 7 * 60) {
+                timerPhase.textContent = 'Phase 2: Wave cresting — breathe slowly, do not fight it';
+            } else if (secondsLeft > 0) {
+                timerPhase.textContent = 'Phase 3: Wave subsiding — prefrontal control returning';
+            } else {
+                timerPhase.textContent = 'Wave complete! Notice how the urgency has shifted.';
+            }
+        };
+
+        timerStartBtn.addEventListener('click', () => {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                timerStartBtn.textContent = 'Resume Wave';
+                return;
+            }
+            timerStartBtn.textContent = 'Pause';
+            timerInterval = setInterval(() => {
+                if (secondsLeft > 0) {
+                    secondsLeft--;
+                    updateTimerUI();
+                } else {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    timerStartBtn.textContent = 'Completed';
+                    timerStartBtn.disabled = true;
+                    timerStartBtn.classList.add('opacity-60', 'cursor-not-allowed');
+                }
+            }, 1000);
+        });
+
+        document.getElementById('timer-reset').addEventListener('click', () => {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            secondsLeft = 20 * 60;
+            timerDisplay.textContent = '20:00';
+            timerPhase.textContent = 'Ready to ride the wave';
+            timerStartBtn.textContent = 'Start 20m Wave';
+            timerStartBtn.disabled = false;
+            timerStartBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+        });
+
+        document.getElementById('abc-add').addEventListener('click', () => {
+            const aInput = document.getElementById('abc-a');
+            const bInput = document.getElementById('abc-b');
+            const cInput = document.getElementById('abc-c');
+            const a = aInput.value.trim();
+            const b = bInput.value.trim();
+            const c = Math.min(10, Math.max(1, parseInt(cInput.value, 10) || 7));
+            if (!a && !b) return;
+
+            const list = document.getElementById('abc-list');
+            const entry = document.createElement('div');
+            entry.className = 'p-2.5 rounded-lg bg-white border border-stone-200 text-xs text-stone-700';
+            // Build with text nodes so user-written trigger/belief text is never parsed as HTML.
+            const label = document.createElement('span');
+            label.className = 'font-bold text-[#C26D4A]';
+            label.textContent = 'Logged:';
+            const belief = document.createElement('em');
+            belief.textContent = `"${b || 'I deserve a reward'}"`;
+            entry.append(label, ` ${a || 'Post-work fatigue'} → `, belief, ` → Urge ${c}/10`);
+            list.prepend(entry);
+
+            aInput.value = '';
+            bInput.value = '';
+            cInput.value = '8';
+        });
+
+        // Scroll-spy: highlight the active Row 2 navigation link while scrolling.
+        (() => {
+            const links = Array.from(document.querySelectorAll('.nav-link'));
+            const sections = ['overview', 'decode', 'fatigue-curve', 'boundary', 'toolkit']
+                .map((id) => document.getElementById(id))
+                .filter(Boolean);
+            if (!links.length || !sections.length) return;
+            let activeSectionId = 'overview';
+
+            function mark(id) {
+                const changed = activeSectionId !== id;
+                activeSectionId = id;
+                let activeLink = null;
+                links.forEach((link) => {
+                    const active = link.getAttribute('href') === `#${id}`;
+                    link.classList.toggle('active', active);
+                    if (active) {
+                        activeLink = link;
+                        link.setAttribute('aria-current', 'location');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+                // Keep the highlighted tab visible when the nav row scrolls on small screens.
+                if (changed && activeLink) {
+                    activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+                }
+            }
+
+            links.forEach((link) => {
+                link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+            });
+
+            function updateActiveSection() {
+                const probe = window.innerHeight * 0.35;
+                let current = sections[0];
+                sections.forEach((section) => {
+                    if (section.getBoundingClientRect().top <= probe) current = section;
+                });
+                const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+                if (atBottom) current = sections[sections.length - 1];
+                mark(current.id);
+            }
+
+            window.addEventListener('scroll', updateActiveSection, { passive: true });
+            window.addEventListener('resize', updateActiveSection);
+            updateActiveSection();
+        })();
+    </script>
+</body>
+</html>
