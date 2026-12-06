@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confident Humility: Behavioral Science &amp; The "Never Be Humble" Debate</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230f766e%22/><text x=%2250%22 y=%2273%22 font-size=%2268%22 font-family=%22Arial%2C%20sans-serif%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23ffffff%22>H</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #faf9f6;
+      color: #1c1917;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+    /* Scroll-spy highlight for the Row 2 section navigation */
+    .nav-link {
+      background-color: rgba(231, 229, 228, 0.7);
+      color: #44403c;
+    }
+    .nav-link:not(.active):hover {
+      background-color: rgba(214, 211, 209, 0.85);
+      color: #0f766e;
+    }
+    .nav-link.active {
+      background-color: #0f766e;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      border-bottom: 2px solid #0f766e;
+      color: #0f766e;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+<!-- Chosen Palette: Warm Alabaster & Slate Teal (Ground: #faf9f6 warm stone neutral, Cards: #ffffff with #e7e5e4 borders, Primary Accent: #0f766e deep slate teal for constructive/confident humility, Secondary Accent: #b45309 warm amber-terracotta for unapologetic ambition and boundary alerts) -->
+
+<!-- Application Structure Plan: The application translates the linear research report into a five-stage interactive synthesis designed for non-linear exploration and practical decision-making: (1) Context & Origin (unpacking Sandeep Das's Episode FO595 viral clip and the 7 structural youth labor pressures driving it), (2) The Definitional Split (an interactive psychological comparator separating Appreciative vs. Self-Abasing Humility with recall data), (3) The Empirical Evidence Lab (tabbed quantitative visualizations comparing organizational meta-analyses across N=56,691 workers with sports/learning nonlinearity curves), (4) Boundary Conditions & Fawning Audit (an interactive explorer of the 4 workplace penalties plus a self-audit comparing genuine kindness vs. compulsive fawning), and (5) The Confident Humility Calibrator (executive case studies paired with a dynamic 6-arena situational matrix and actionable shifts). This structure moves the user from cultural trigger -> conceptual clarity -> hard data -> edge-case traps -> actionable playbook. -->
+
+<!-- Visualization & Content Choices:
+1. Viral Context Grid & Quote Contrast (Section 1): Report Info -> 7 macro/labor figures from FO595 & Das's prior FO455 quote. Goal -> Organize & Contextualize. Method -> Filterable HTML/Tailwind cards with JS state. Justification -> Makes dense tabular statistics scannable by economic theme without overwhelming the reader.
+2. Humility Recall & Trait Split Chart (Section 2): Report Info -> Exline & Geyer (2004) recall proportions (61% success, 24% humiliation, 15% other) + Weidman et al. (N=1,479) and Owens et al. (2013) binary profiles. Goal -> Inform & Compare. Method -> Chart.js Doughnut Chart + interactive profile toggle. Justification -> Clearly visualizes the split meaning of a single word. Library -> Chart.js (Canvas).
+3. Workplace Meta-Analysis Bar Chart (Section 3, Tab A): Report Info -> Guo et al. (2025) meta-analysis (113 studies, N=56,691) correlation effect sizes (rho) across follower outcomes. Goal -> Compare. Method -> Chart.js Horizontal Bar Chart with interactive metric selector. Justification -> Highlights that leader humility boosts follower self-efficacy (0.26) and engagement while showing non-significant direct exhaustion/turnover links. Library -> Chart.js (Canvas).
+4. Confidence-Performance Nonlinearity Curve (Section 3, Tab B): Report Info -> Jekauc et al. (2023), Lochbaum et al. (2022), and Vancouver & Kendall (2006) between-person vs. within-person overconfidence penalty. Goal -> Relationships & Change. Method -> Chart.js Line Chart illustrating the divergence between healthy self-belief and uncalibrated overconfidence during preparation. Justification -> Visually demonstrates why intellectual humility prevents complacency at the top. Library -> Chart.js (Canvas).
+5. Boundary Explorer & Fawning Audit (Section 4): Report Info -> 4 boundary conditions (Crisis, Male Modesty Backlash, Female Dominance Penalty, Cultural/Tall Poppy/Fake Humility) + Pete Walker's Fawn vs. Genuine Kindness traits. Goal -> Organize & Self-Assess. Method -> Interactive HTML/JS scenario selector and two-column toggle. Justification -> Allows users to inspect specific career friction points relevant to their context.
+6. Situational Calibration Matrix (Section 5): Report Info -> 6-arena calibration table + Steve Jobs vs. Marcel Ospel cases + 4 practical shifts. Goal -> Synthesize & Apply. Method -> Interactive arena selector updating a 3-column tactical dashboard (Dial Up Ambition, Dial Up Humility, Failure Mode). Justification -> Converts academic synthesis into an immediate behavioral decision tool.
+-->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <!-- Layout Convention: the sticky header uses TWO rows — Row 1 = back-to-Vault link, page title and read-essay action; Row 2 = section navigation on its own row (always visible, scrolls horizontally on small screens, with scroll-spy highlighting). -->
+  <header class="sticky top-0 z-50 bg-stone-50/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Row 1: back link + page identity + read-essay action -->
+      <div class="flex items-center justify-between gap-3 h-16">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="../" class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-stone-600 hover:text-teal-700 hover:border-teal-300 transition whitespace-nowrap" title="Return to the D/0 Knowledge Vault">← Vault</a>
+          <div class="min-w-0">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-teal-700 truncate">Behavioral Science Synthesis</span>
+            <h1 class="text-base sm:text-lg font-bold text-stone-900 leading-tight truncate">Why "Never Be Humble" Went Viral</h1>
+          </div>
+        </div>
+        <a href="./readme.md" class="shrink-0 text-xs font-semibold px-3 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white transition whitespace-nowrap" title="Read the full long-form report">📄 <span class="hidden sm:inline">Read Essay</span><span class="sm:hidden">Essay</span></a>
+      </div>
+      <!-- Row 2: section navigation (always visible, scrolls horizontally on small screens, with scroll-spy highlighting) -->
+      <nav aria-label="Page sections" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto whitespace-nowrap border-t border-stone-200/80 py-1.5 text-xs sm:text-sm font-medium text-stone-600">
+        <a href="#context" class="nav-link active flex-shrink-0 px-3 py-1.5 rounded-full transition" aria-current="location">1. Viral Context</a>
+        <a href="#definition" class="nav-link flex-shrink-0 px-3 py-1.5 rounded-full transition">2. Two Humilities</a>
+        <a href="#evidence" class="nav-link flex-shrink-0 px-3 py-1.5 rounded-full transition">3. Empirical Data</a>
+        <a href="#boundaries" class="nav-link flex-shrink-0 px-3 py-1.5 rounded-full transition">4. Traps &amp; Fawning</a>
+        <a href="#calibrator" class="nav-link flex-shrink-0 px-3 py-1.5 rounded-full transition">5. Calibrator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <section class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium mb-4">
+          <span>Podcast Episode FO595 &bull; Dec 1, 2026 &bull; Empirical Review</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mb-4">
+          "Don't be humble. It's a waste of time."
+        </h2>
+        <p class="text-stone-600 text-base sm:text-lg leading-relaxed mb-6">
+          When management consultant Sandeep Das told host Raj Shamani that excessive humility kills the belief that you can become world number one—and makes you forget to think about yourself—the clip sparked fierce debate. Measured against empirical psychology, sports science, and organizational research, <strong class="text-stone-900">Das is directionally right about the psychological trap he is attacking, but imprecise in calling it "humility."</strong>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-stone-100">
+        <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200/70">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">The Viral Critique</div>
+          <p class="text-sm text-stone-700">Cultural conditioning toward self-shrinking and people-pleasing suppresses self-advocacy and caps audacious ambition.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200/70">
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-800 mb-1">The Scientific Verdict</div>
+          <p class="text-sm text-stone-700">Constructive humility (accurate self-view + teachability) boosts job performance, learning speed, and follower self-efficacy (<em>N</em> = 56,691).</p>
+        </div>
+        <div class="p-4 rounded-xl bg-stone-100 border border-stone-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-stone-800 mb-1">The Winning Profile</div>
+          <p class="text-sm text-stone-700"><strong>Confident Humility:</strong> Unapologetic conviction in world-class targets paired with ruthless coachability and clear boundaries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="context" class="scroll-mt-28 space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Section 01 &bull; Origin &amp; Structural Pressure</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1 mb-3">Why Sandeep Das Targeted Humility</h2>
+        <p class="text-stone-600 leading-relaxed">
+          This section unpacks the economic backdrop behind Das's viral remark. Delivered during a 2-hour-15-minute critique of youth labor stagnation, his advice acted as a deliberate shock intervention against passive compliance. Filter the seven structural pressures cited in Episode FO595 below to examine the career friction driving his message, and compare his viral soundbite against his broader leadership philosophy.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-stone-100">
+          <div>
+            <h3 class="font-bold text-stone-900">Structural Pressures Cited in Episode FO595</h3>
+            <p class="text-xs text-stone-500">Click a category filter to explore figures cited in podcast coverage (attributed to ILO, ASSOCHAM, Unstop &amp; TOI analyses).</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="pressure-filters">
+            <button data-filter="all" class="filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-stone-900 text-white">All (7)</button>
+            <button data-filter="pay" class="filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 text-stone-700 hover:bg-stone-200">Jobs &amp; Pay</button>
+            <button data-filter="workplace" class="filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 text-stone-700 hover:bg-stone-200">Workplace &amp; Burnout</button>
+            <button data-filter="structural" class="filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 text-stone-700 hover:bg-stone-200">Education &amp; Equity</button>
+          </div>
+        </div>
+
+        <div id="pressure-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <div class="mt-6 pt-5 border-t border-stone-200 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold uppercase text-amber-800">Episode FO595 (Dec 2026)</span>
+              <span class="text-xs text-amber-700">Shock Intervention</span>
+            </div>
+            <p class="text-sm font-semibold text-stone-900 mb-1">"Be selfish. Think about yourself... Don't think of your neighbors."</p>
+            <p class="text-xs text-stone-600">Aimed at breaking young professionals out of dutiful waiting, flat entry-level salaries, and fear of voicing big ambitions.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold uppercase text-teal-800">Episode FO455 &amp; Career Interviews</span>
+              <span class="text-xs text-teal-700">Broader Philosophy</span>
+            </div>
+            <p class="text-sm font-semibold text-stone-900 mb-1">"Selfish Limits Career Growth" &amp; "Do not take yourself too seriously."</p>
+            <p class="text-xs text-stone-600">Clarifies Das's intended boundary: stay grounded in how you treat colleagues, but refuse to shrink your own potential.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="definition" class="scroll-mt-28 space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 02 &bull; The Definitional Trap</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1 mb-3">Two Completely Different Kinds of Humility</h2>
+        <p class="text-stone-600 leading-relaxed">
+          Public debates over humility stall because one word describes two opposite psychological states. Based on Weidman, Cheng, and Tracy's five-study factor analysis (<em>N</em> = 1,479) and Owens, Johnson, and Mitchell's (2013) organizational framework, this interactive comparator lets you inspect the divergence between <strong>Appreciative/Expressed Humility</strong> and <strong>Self-Abasing Humility</strong>, alongside how everyday people recall feeling humble.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <h3 class="font-bold text-stone-900">Psychological Profile Comparator</h3>
+            <div class="inline-flex rounded-lg bg-stone-100 p-1" role="group">
+              <button id="btn-appreciative" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-teal-700 text-white transition">Appreciative (Constructive)</button>
+              <button id="btn-selfabasing" class="px-3 py-1.5 rounded-md text-xs font-semibold text-stone-700 hover:text-stone-900 transition">Self-Abasing (Toxic)</button>
+            </div>
+          </div>
+
+          <div id="humility-profile-card" class="space-y-4"></div>
+
+          <div class="mt-6 p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-600">
+            <strong class="text-stone-900">Key Distinction:</strong> Owens et al. (2013) proved that <em>expressed humility</em> correlates <strong>positively</strong> with core self-evaluations, emotional stability, and global self-efficacy. As management scholar Dusya Vera notes, accurate self-awareness lets you be simultaneously "humble and ambitious, humble and driven, humble and courageous."
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col">
+          <h3 class="font-bold text-stone-900 mb-1">Everyday Memory Split (Exline &amp; Geyer, 2004)</h3>
+          <p class="text-xs text-stone-500 mb-4">When asked to recall a moment they felt humble, participants split between triumph and shame—explaining why the word triggers mixed reactions.</p>
+          <div class="chart-container">
+            <canvas id="recallChart"></canvas>
+          </div>
+          <p class="text-xs text-stone-500 mt-3 text-center">Hover over segments to inspect how personal success vs. humiliation shapes everyday usage.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence" class="scroll-mt-28 space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 03 &bull; Quantitative Evidence Lab</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1 mb-3">What Sports &amp; Workplace Data Actually Show</h2>
+        <p class="text-stone-600 leading-relaxed">
+          Does humility hold back career ascent or stop athletes from reaching world number one? Switch between the two empirical research arenas below to examine effect sizes from a 2025 organizational meta-analysis of 56,691 employees and longitudinal control-theory experiments on confidence and mastery.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex border-b border-stone-200 mb-6 gap-6">
+          <button id="tab-workplace" class="tab-btn active pb-3 text-sm transition">Workplace Meta-Analysis (N = 56,691)</button>
+          <button id="tab-sports" class="tab-btn pb-3 text-sm text-stone-500 hover:text-stone-800 transition">Sports &amp; Mastery Nonlinearity</button>
+        </div>
+
+        <div id="panel-workplace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-stone-900 text-base">Leader Humility &amp; Follower Outcomes (Guo et al., 2025)</h3>
+                <p class="text-xs text-stone-500">Meta-analytic correlations (&rho;) across 113 primary studies &amp; 188 effect sizes.</p>
+              </div>
+              <select id="workplace-highlight" class="text-xs border border-stone-300 rounded-lg px-2.5 py-1.5 bg-stone-50 text-stone-800">
+                <option value="all">Highlight: All Outcomes</option>
+                <option value="efficacy">Highlight: Follower Self-Efficacy (&rho; = 0.26)</option>
+                <option value="nulls">Highlight: Non-Significant Links</option>
+              </select>
+            </div>
+            <div class="chart-container">
+              <canvas id="workplaceChart"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+              <h4 class="text-sm font-bold text-teal-900 mb-1">1. Humility Expands Follower Self-Efficacy</h4>
+              <p class="text-xs text-stone-700 leading-relaxed">
+                Contrary to the fear that humility breeds timidity, leader humility correlates positively with <strong>follower self-efficacy (&rho; = 0.26)</strong> and boosts in-role job performance primarily by increasing work engagement (<em>B</em> = 0.11 vs. LMX <em>B</em> = 0.04).
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <h4 class="text-sm font-bold text-stone-900 mb-1">2. Outpredicts IQ for Skill Growth</h4>
+              <p class="text-xs text-stone-700 leading-relaxed">
+                In Owens, Johnson, and Mitchell (2013), expressed humility outperformed conscientiousness, global self-efficacy, and general mental ability (GMA) as the strongest predictor of <strong>individual performance improvement</strong>.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
+              <h4 class="text-sm font-bold text-amber-900 mb-1">3. Not a Universal Panacea</h4>
+              <p class="text-xs text-stone-700 leading-relaxed">
+                Guo et al. found non-significant bivariate correlations with emotional exhaustion (&rho; = 0.06) and turnover intention (&rho; = &minus;0.10), and another team study found no direct main effect on team creativity (<em>b</em> = 0.31, <em>p</em> &gt; .05).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-sports" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-stone-900 text-base">The Confidence-Performance Nonlinearity Trap</h3>
+                <p class="text-xs text-stone-500">Between-person advantage vs. within-person complacency penalty (Vancouver &amp; Kendall, 2006; Jekauc et al., 2023).</p>
+              </div>
+              <select id="sport-context-select" class="text-xs border border-stone-300 rounded-lg px-2.5 py-1.5 bg-stone-50 text-stone-800">
+                <option value="both">Compare Both Trajectories</option>
+                <option value="solo">Solo Short-Duration Sport (Stronger Confidence Link)</option>
+                <option value="team">Long-Duration Team Sport (Interdependent)</option>
+              </select>
+            </div>
+            <div class="chart-container">
+              <canvas id="sportsChart"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+              <h4 class="text-sm font-bold text-amber-900 mb-1">Where Unapologetic Confidence Wins</h4>
+              <p id="sport-context-note" class="text-xs text-stone-700 leading-relaxed">
+                Meta-analyses (Lochbaum et al., 2022) confirm confidence boosts execution—most strongly in <strong>short-duration, individual sports</strong> (e.g., Petanque study <em>r</em> = 0.624; pre-match soccer winners scored higher in confidence the day prior).
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+              <h4 class="text-sm font-bold text-teal-900 mb-1">The Within-Person Complacency Penalty</h4>
+              <p class="text-xs text-stone-700 leading-relaxed">
+                Tracking 63 students across 5 exams, Vancouver &amp; Kendall (2006) found higher within-person self-efficacy <strong>reduced study effort and exam scores</strong>. Under scarce time, high self-efficacy cut resource allocation (&gamma; = &minus;5.30 vs. +12.49 when time was abundant).
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+              <h4 class="text-sm font-bold text-stone-900 mb-1">Intellectual Humility &amp; Coachability</h4>
+              <p class="text-xs text-stone-700 leading-relaxed">
+                Intellectual humility independently drives mastery (effect size = 0.17 beyond growth mindset) by preventing epistemic overconfidence and keeping elite performers open to feedback.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boundaries" class="scroll-mt-28 space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Section 04 &bull; Real Career Penalties &amp; Fawning</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1 mb-3">When "Be Humble" Really Does Backfire</h2>
+        <p class="text-stone-600 leading-relaxed">
+          Das's warning resonates because social hierarchies do penalize humility under specific conditions. Explore the four research-backed workplace boundary conditions on the left, and use the interactive Aftermath Audit on the right to distinguish healthy, freely chosen kindness from compulsive people-pleasing ("fawning").
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-stone-900 mb-1">Four Workplace Boundary Conditions</h3>
+            <p class="text-xs text-stone-500 mb-4">Select a condition to examine the empirical mechanism and strategic implication.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5" id="boundary-tabs">
+              <button data-boundary="0" class="boundary-btn px-3 py-2 rounded-xl text-xs font-semibold bg-stone-900 text-white text-left">1. Acute Crisis</button>
+              <button data-boundary="1" class="boundary-btn px-3 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 text-left">2. Male Modesty</button>
+              <button data-boundary="2" class="boundary-btn px-3 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 text-left">3. Gender Bind</button>
+              <button data-boundary="3" class="boundary-btn px-3 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 text-left">4. Tall Poppy &amp; Fake</button>
+            </div>
+            <div id="boundary-detail" class="p-5 rounded-xl bg-stone-50 border border-stone-200 space-y-3"></div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-500">
+            Takeaway: Blanket rules fail because status norms penalize modest men and self-promoting women in opposite directions.
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-stone-900">The Aftermath Self-Audit</h3>
+              <div class="inline-flex rounded-lg bg-stone-100 p-1">
+                <button id="btn-kindness" class="px-2.5 py-1 rounded text-xs font-semibold bg-teal-700 text-white">Genuine Kindness</button>
+                <button id="btn-fawning" class="px-2.5 py-1 rounded text-xs font-semibold text-stone-700">Compulsive Fawning</button>
+              </div>
+            </div>
+            <p class="text-xs text-stone-500 mb-4">Addressing Das's second critique: <em>"we think so much about people around us, we've forgotten to think about ourselves."</em></p>
+            <div id="fawn-panel" class="space-y-3"></div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-500">
+            Note: "Fawning" (coined by Pete Walker) is a descriptive clinical concept rather than a formal psychiatric diagnosis, supported by research showing autonomous helping boosts well-being while obligated helping causes burnout.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calibrator" class="scroll-mt-28 space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Section 05 &bull; The Winning Synthesis</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1 mb-3">Deploying "Confident Humility" in Practice</h2>
+        <p class="text-stone-600 leading-relaxed">
+          Organizational research (Owens, Wallace, &amp; Waldman, 2015) shows that bold vision and expressed humility do not cancel each other out—they multiply leadership effectiveness. Contrast two iconic executive trajectories below, then use the interactive <strong>Situational Calibration Matrix</strong> to tailor your balance of ambition and humility across six real-world arenas.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-teal-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Tempered Ambition &bull; Synergistic</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-50 text-teal-800">High Effectiveness</span>
+          </div>
+          <h3 class="font-bold text-stone-900 text-base mb-2">Steve Jobs's Second Apple Tenure (Owens et al., 2015)</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Field research at a major health insurer found that leaders high in <em>both</em> bold ambition and expressed humility generated superior objective follower performance. Researchers cited Jobs's return to Apple—still fiercely driven to build world-number-one products, yet far more willing to empower and listen to strong lieutenants—as a prime example.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Unchecked Drive &bull; Cautionary</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800">$50B Writedown</span>
+          </div>
+          <h3 class="font-bold text-stone-900 text-base mb-2">Marcel Ospel at UBS (INSEAD / Kets de Vries)</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Driven to rival Wall Street giants, Ospel lifted UBS pretax profits 47% to $3.6B (2002–2004). Without humility, he sidelined Swiss risk analysts and surrounded himself with yes-men—culminating in ~$50B in 2007 mortgage writedowns and 11,000 layoffs. Without humility, leaders face "walls, mirrors and liars."
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm">
+        <div class="mb-5">
+          <h3 class="font-bold text-stone-900 text-lg">Interactive Situational Calibration Matrix</h3>
+          <p class="text-xs text-stone-500">Choose an arena below to see how to calibrate unapologetic ambition vs. intellectual &amp; expressed humility.</p>
+        </div>
+
+        <div id="arena-buttons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-6"></div>
+
+        <div id="arena-output" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+        <div class="mt-8 pt-6 border-t border-stone-200">
+          <h4 class="font-bold text-stone-900 text-sm uppercase tracking-wider mb-3">Four Practical Shifts to Apply Immediately</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-teal-800 mb-1">01. Separate Target from Ego</div>
+              <p class="text-stone-600">Be fiercely ambitious about your goal (even world #1), while keeping your methods permanently open to critique.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-teal-800 mb-1">02. Run the Aftermath Test</div>
+              <p class="text-stone-600">Genuine humility leaves you grounded; self-abasing fawning leaves you hollowed out, anxious, or quietly resentful.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-teal-800 mb-1">03. Use Accurate Self-Reporting</div>
+              <p class="text-stone-600">Drop both defensive minimizing ("just luck") and empty bragging; state concrete wins plainly and credit teammates.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="font-bold text-teal-800 mb-1">04. Confidence In, Humility Inside</div>
+              <p class="text-stone-600">Use bold self-belief to enter rooms timid peers avoid, then rely on coachability to out-learn everyone inside.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <div>Interactive Behavioral Science Synthesis &bull; Source Report: <em>Why "Never Be Humble" Went Viral</em></div>
+      <div>Refuse to make yourself small &mdash; yet never become too big to learn.</div>
+    </div>
+  </footer>
+
+  <script>
+    const pressuresData = [
+      {
+        category: "pay",
+        title: "Youth & Graduate Unemployment",
+        stat: "29% grad unemployment",
+        sub: "82% of all unemployed Indians are youth",
+        implication: "Credentials alone no longer secure opportunity; passive waiting fails."
+      },
+      {
+        category: "pay",
+        title: "Wage Stagnation vs. CEO Pay",
+        stat: "₹3–6L flat for 20 yrs",
+        sub: "Entry IT pay flat despite 5–7% inflation; CEO pay up 20x–80x",
+        implication: "Quiet compliance at the bottom of the ladder is poorly rewarded."
+      },
+      {
+        category: "pay",
+        title: "Housing Unaffordability",
+        stat: "11x to 20x+ income",
+        sub: "Price-to-income ratio 11 nationally; 20+ yrs in Mumbai, Bengaluru, Delhi",
+        implication: "Traditional career trajectories no longer buy promised life milestones."
+      },
+      {
+        category: "structural",
+        title: "Higher-Education Employability",
+        stat: "93% unemployable",
+        sub: "Cited for Tier 2/3 MBA grads; 4.1% GDP education spend vs. 6% target",
+        implication: "Institutions fail to build practical skills; self-directed upskilling is vital."
+      },
+      {
+        category: "workplace",
+        title: "Productivity & Burnout Crisis",
+        stat: "59% worker burnout",
+        sub: "Vs. 20% global avg; productivity $24k/worker (6.3x below US)",
+        implication: "Face-time-obsessed offices turn high-potential 'lions' into compliant 'donkeys'."
+      },
+      {
+        category: "structural",
+        title: "Gendered Career Penalties",
+        stat: "40% female LFPR",
+        sub: "Vs. 70% in Vietnam; 70% of Indian women report workplace harassment",
+        implication: "Cultural norms routinely pressure women to shrink career ambitions."
+      },
+      {
+        category: "workplace",
+        title: "Gig & MSME Bottlenecks",
+        stat: "1 crore gig workers",
+        sub: "Minimal progression; 75% of manufacturing/MSMEs employ <5 workers",
+        implication: "Traditional corporate ladders and middle-management tracks are narrowing."
+      }
+    ];
+
+    const humilityProfiles = {
+      appreciative: {
+        badge: "Constructive & Growth-Oriented",
+        badgeClass: "bg-teal-100 text-teal-800",
+        title: "Appreciative & Expressed Humility",
+        source: "Weidman, Cheng & Tracy (N = 1,479); Owens, Johnson & Mitchell (2013)",
+        trigger: "Elicited by personal success and secure self-acceptance rather than ego threat.",
+        behaviors: [
+          "Manifested willingness to view oneself accurately (both strengths and blind spots).",
+          "Displayed appreciation of others' strengths and specific contributions.",
+          "High teachability: active openness to feedback, critique, and new ideas."
+        ],
+        correlates: "Positively correlates with self-esteem, core self-evaluations, emotional stability, global self-efficacy, and prestige-based status."
+      },
+      selfabasing: {
+        badge: "Maladaptive & Ambition-Capping",
+        badgeClass: "bg-amber-100 text-amber-800",
+        title: "Self-Abasing Humility",
+        source: "Weidman, Cheng & Tracy (N = 1,479); Feather (Tall Poppy Research)",
+        trigger: "Elicited by personal failure, fear of peer envy, or social scrutiny.",
+        behaviors: [
+          "Negative self-evaluations, defensive minimizing ('it was nothing'), and hiding wins.",
+          "Self-silencing to avoid Tall Poppy hostility or appearing impolite.",
+          "Putting one's own priorities last out of anxiety or submissiveness."
+        ],
+        correlates: "Positively correlates with shame, low self-esteem, submissiveness, reduced self-efficacy, and emotional exhaustion."
+      }
+    };
+
+    const boundaryData = [
+      {
+        title: "1. High Environmental Uncertainty & Crisis",
+        study: "Xu, Mao & Zhang (2022) — Leadership & Organization Development Journal",
+        finding: "While leader humility normally boosts perceived support, high environmental uncertainty significantly weakens that link, lowering follower performance.",
+        why: "During acute disruption, teams look for decisive, visibly confident direction to restore order; excessive tentativeness is misread as low support."
+      },
+      {
+        title: "2. Male Modesty Backlash (Getting to the Top)",
+        study: "Moss-Racusin, Phelan & Rudman (2010) — Status Incongruity Hypothesis; Pfeffer (2015)",
+        finding: "Modest men suffer social and economic backlash—rated less likable and less hirable than equally modest women.",
+        why: "Modesty violates high-status masculine prescriptions (confidence, ambition) and triggers low-status proscriptions (weakness, uncertainty) in political hierarchies."
+      },
+      {
+        title: "3. The Gender Double Bind (Dominance Penalty)",
+        study: "Rudman, Moss-Racusin, Phelan & Nauts (2012) — J. Experimental Social Psychology",
+        finding: "Agentic, self-promoting women face a mirror-image 'dominance penalty': assertiveness establishes competence but provokes social backlash.",
+        why: "Violating feminine modesty norms triggers pushback from status-quo defenders—mirroring Das's FO595 discussion of Indian women pressured to downsize ambitions."
+      },
+      {
+        title: "4. Cultural Ceilings, Tall Poppy & Fake Humility",
+        study: "Lu et al. (2020) PNAS; Kurman (2001); Feather; Qin et al. (2020)",
+        finding: "Cultural modesty norms suppress leadership emergence (e.g., East Asian vs. South Asian/White U.S. attainment), while insincere humility destroys trust.",
+        why: "Tall Poppy norms pressure achievers to self-silence, whereas performative or self-serving humility breeds cynicism and workplace deviance."
+      }
+    ];
+
+    const fawnData = {
+      kindness: {
+        header: "Genuine Kindness (Values-Based & Autonomous)",
+        headerClass: "text-teal-800 bg-teal-50 border-teal-200",
+        points: [
+          "Freely chosen after checking your real time, energy, and capacity.",
+          "You retain the freedom to say 'no' cleanly without panic or guilt.",
+          "Supported by empirical helping research: autonomous helpers experience higher psychological well-being.",
+          "Aftermath feeling: Grounded, steady, and aligned with personal values."
+        ]
+      },
+      fawning: {
+        header: "Compulsive Fawning (Fear-Based & Appeasing)",
+        headerClass: "text-amber-800 bg-amber-50 border-amber-200",
+        points: [
+          "Automatic reflex to say 'yes', over-apologize, and manage others' moods to prevent disapproval.",
+          "Downplaying personal achievements and erasing career priorities to keep peace.",
+          "In high-burnout settings (59% burnout in India), fawning masquerades as 'loyalty' or 'humility'.",
+          "Aftermath feeling: Hollowed out, exhausted, anxious, and quietly resentful."
+        ]
+      }
+    };
+
+    const calibrationArenas = [
+      {
+        id: "goals",
+        short: "Goal-Setting",
+        name: "Goal-Setting & Career Vision",
+        ambition: "Aim for top-tier, world-number-one outcomes; refuse to shrink dreams just to keep peers or neighbors comfortable.",
+        humility: "Reality-test your current skill baseline accurately without self-delusion or wishful shortcuts.",
+        failure: "Self-abasing shrinking (never entering the arena) OR ungrounded fantasy without disciplined execution."
+      },
+      {
+        id: "hiring",
+        short: "Negotiations",
+        name: "Hiring, Promotions & Negotiations",
+        ambition: "Articulate measurable wins, fixed-pay expectations, and leadership readiness to counter modesty penalties.",
+        humility: "Ground claims in concrete evidence and credit collaborators accurately rather than boasting vaguely.",
+        failure: "Getting passed over for appearing 'weak' (male modesty penalty) OR triggering dominance backlash."
+      },
+      {
+        id: "learning",
+        short: "Skill Mastery",
+        name: "Skill Acquisition & Training",
+        ambition: "Maintain relentless persistence through setbacks and uphold demanding long-term standards.",
+        humility: "Stay ruthlessly coachable; seek disconfirming feedback and treat errors as diagnostic data.",
+        failure: "Within-person overconfidence reducing study/preparation effort and spiking error rates."
+      },
+      {
+        id: "crisis",
+        short: "Crisis & Risk",
+        name: "Crisis & High Uncertainty",
+        ambition: "Provide decisive direction, clear priorities, and visible conviction to stabilize the team.",
+        humility: "Stay privately open to rapidly updating plans as new evidence emerges; protect dissenting risk voices.",
+        failure: "Ambiguity misread as low leader support OR rigid hubris ignoring fatal warning signs (UBS trap)."
+      },
+      {
+        id: "team",
+        short: "Team Leadership",
+        name: "Daily Team Leadership & Collaboration",
+        ambition: "Demand world-class outcomes and ownership rather than performative face time.",
+        humility: "Publicly recognize others' strengths, own mistakes, and build psychological safety.",
+        failure: "Turning capable 'lions' into compliant 'donkeys' OR surrounding yourself with 'walls, mirrors and liars'."
+      },
+      {
+        id: "boundaries",
+        short: "Boundaries",
+        name: "Personal & Family Boundaries",
+        ambition: "Decline requests cleanly when they exceed capacity or derail core life priorities.",
+        humility: "Offer genuine, freely chosen kindness without resentment, martyrdom, or score-keeping.",
+        failure: "Chronic fawning, emotional exhaustion, and gradual identity erosion."
+      }
+    ];
+
+    function wrapLabel(label) {
+      if (label.length <= 16) return label;
+      const words = label.split(" ");
+      const lines = [];
+      let currentLine = "";
+      words.forEach(word => {
+        if ((currentLine + " " + word).trim().length <= 16) {
+          currentLine = (currentLine + " " + word).trim();
+        } else {
+          if (currentLine) lines.push(currentLine);
+          currentLine = word;
+        }
+      });
+      if (currentLine) lines.push(currentLine);
+      return lines;
+    }
+
+    function renderPressures(filter) {
+      const grid = document.getElementById("pressure-grid");
+      const items = filter === "all" ? pressuresData : pressuresData.filter(d => d.category === filter);
+      grid.innerHTML = items.map(item => `
+        <div class="p-4 rounded-xl border border-stone-200 bg-stone-50/60 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-semibold text-stone-500 mb-1">${item.title}</div>
+            <div class="text-xl font-extrabold text-amber-800 mb-1">${item.stat}</div>
+            <div class="text-xs text-stone-600 mb-3">${item.sub}</div>
+          </div>
+          <div class="pt-2.5 border-t border-stone-200/80 text-xs text-stone-800 font-medium">
+            <span class="text-teal-700 font-bold">Takeaway:</span> ${item.implication}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-stone-100 text-stone-700 hover:bg-stone-200";
+        });
+        btn.className = "filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-stone-900 text-white";
+        renderPressures(btn.dataset.filter);
+      });
+    });
+
+    function renderHumilityProfile(type) {
+      const p = humilityProfiles[type];
+      const container = document.getElementById("humility-profile-card");
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="text-lg font-bold text-stone-900">${p.title}</h4>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${p.badgeClass}">${p.badge}</span>
+        </div>
+        <div class="text-xs text-stone-500">${p.source}</div>
+        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-700">
+          <strong class="text-stone-900">Primary Trigger:</strong> ${p.trigger}
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Observable Behaviors</div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700">
+            ${p.behaviors.map(b => `<li class="flex items-start gap-2"><span class="text-teal-700 font-bold">&bull;</span><span>${b}</span></li>`).join("")}
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-xl border ${type === 'appreciative' ? 'bg-teal-50/70 border-teal-200' : 'bg-amber-50/70 border-amber-200'} text-xs sm:text-sm text-stone-800">
+          <strong>Empirical Correlates:</strong> ${p.correlates}
+        </div>
+      `;
+    }
+
+    document.getElementById("btn-appreciative").addEventListener("click", (e) => {
+      e.target.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-teal-700 text-white transition";
+      document.getElementById("btn-selfabasing").className = "px-3 py-1.5 rounded-md text-xs font-semibold text-stone-700 hover:text-stone-900 transition";
+      renderHumilityProfile("appreciative");
+    });
+
+    document.getElementById("btn-selfabasing").addEventListener("click", (e) => {
+      e.target.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-700 text-white transition";
+      document.getElementById("btn-appreciative").className = "px-3 py-1.5 rounded-md text-xs font-semibold text-stone-700 hover:text-stone-900 transition";
+      renderHumilityProfile("selfabasing");
+    });
+
+    const recallCtx = document.getElementById("recallChart").getContext("2d");
+    new Chart(recallCtx, {
+      type: "doughnut",
+      data: {
+        labels: ["Personal Success & Accomplishment", "Humiliation & Shame", "Other / Mixed Contexts"].map(wrapLabel),
+        datasets: [{
+          data: [61, 24, 15],
+          backgroundColor: ["#0f766e", "#b45309", "#d6d3d1"],
+          borderColor: "#ffffff",
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "58%",
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: { boxWidth: 12, font: { size: 11 } }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                return ` ${ctx.parsed}% of participants recalled feeling humble here`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    const workplaceLabels = [
+      "Follower Self-Efficacy",
+      "Work Engagement (Indirect Driver)",
+      "In-Role Job Performance",
+      "Team Psychological Safety",
+      "Emotional Exhaustion (n.s.)",
+      "Turnover Intention (n.s.)"
+    ];
+    const workplaceValues = [0.26, 0.34, 0.24, 0.31, 0.06, -0.10];
+
+    const workplaceCtx = document.getElementById("workplaceChart").getContext("2d");
+    const workplaceChart = new Chart(workplaceCtx, {
+      type: "bar",
+      data: {
+        labels: workplaceLabels.map(wrapLabel),
+        datasets: [{
+          label: "Meta-Analytic Correlation (ρ)",
+          data: workplaceValues,
+          backgroundColor: ["#0f766e", "#0f766e", "#0f766e", "#0f766e", "#a8a29e", "#a8a29e"],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            min: -0.2,
+            max: 0.45,
+            grid: { color: "#f5f5f4" },
+            title: { display: true, text: "Correlation Effect Size (ρ)", font: { size: 11 } }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: 11 } }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                const val = ctx.parsed.x;
+                const sig = Math.abs(val) <= 0.10 ? " (statistically non-significant)" : " (statistically significant positive link)";
+                return ` ρ = ${val}${sig}`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    document.getElementById("workplace-highlight").addEventListener("change", (e) => {
+      const mode = e.target.value;
+      const colors = workplaceValues.map((v, i) => {
+        if (mode === "all") return i < 4 ? "#0f766e" : "#a8a29e";
+        if (mode === "efficacy") return i === 0 ? "#b45309" : "#d6d3d1";
+        if (mode === "nulls") return i >= 4 ? "#b45309" : "#d6d3d1";
+        return "#0f766e";
+      });
+      workplaceChart.data.datasets[0].backgroundColor = colors;
+      workplaceChart.update();
+    });
+
+    const sportsCtx = document.getElementById("sportsChart").getContext("2d");
+    const sportsChart = new Chart(sportsCtx, {
+      type: "line",
+      data: {
+        labels: ["Low Belief", "Emerging Belief", "Calibrated High Belief", "Unchecked Overconfidence", "Arrogant Complacency"].map(wrapLabel),
+        datasets: [
+          {
+            label: "Confident Humility (High Belief + Coachability)",
+            data: [35, 58, 86, 92, 95],
+            borderColor: "#0f766e",
+            backgroundColor: "rgba(15, 118, 110, 0.12)",
+            tension: 0.35,
+            fill: true,
+            pointRadius: 4
+          },
+          {
+            label: "Pure Ego (Complacency Penalty in Prep)",
+            data: [35, 58, 85, 68, 48],
+            borderColor: "#b45309",
+            backgroundColor: "rgba(180, 83, 9, 0.08)",
+            borderDash: [5, 5],
+            tension: 0.35,
+            fill: false,
+            pointRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: 20,
+            max: 100,
+            title: { display: true, text: "Sustained Mastery & Execution Index", font: { size: 11 } },
+            grid: { color: "#f5f5f4" }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10 } }
+          }
+        },
+        plugins: {
+          legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                return ` ${ctx.dataset.label}: ${ctx.parsed.y}/100`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    document.getElementById("sport-context-select").addEventListener("change", (e) => {
+      const note = document.getElementById("sport-context-note");
+      if (e.target.value === "solo") {
+        note.innerHTML = "<strong>Solo Short-Duration Sports:</strong> Lochbaum et al. (2022) found the confidence–performance link is strongest here (e.g., Petanque study <em>r</em> = 0.624). Unapologetic self-belief translates directly into precision execution.";
+      } else if (e.target.value === "team") {
+        note.innerHTML = "<strong>Long-Duration Team Sports:</strong> Individual swagger cannot override collective breakdowns, and inflated ego harms coordination—making expressed humility and coachability vital.";
+      } else {
+        note.innerHTML = "Meta-analyses (Lochbaum et al., 2022) confirm confidence boosts execution—most strongly in <strong>short-duration, individual sports</strong> (e.g., Petanque study <em>r</em> = 0.624; pre-match soccer winners scored higher in confidence the day prior).";
+      }
+    });
+
+    document.getElementById("tab-workplace").addEventListener("click", () => {
+      document.getElementById("tab-workplace").className = "tab-btn active pb-3 text-sm transition";
+      document.getElementById("tab-sports").className = "tab-btn pb-3 text-sm text-stone-500 hover:text-stone-800 transition";
+      document.getElementById("panel-workplace").classList.remove("hidden");
+      document.getElementById("panel-sports").classList.add("hidden");
+    });
+
+    document.getElementById("tab-sports").addEventListener("click", () => {
+      document.getElementById("tab-sports").className = "tab-btn active pb-3 text-sm transition";
+      document.getElementById("tab-workplace").className = "tab-btn pb-3 text-sm text-stone-500 hover:text-stone-800 transition";
+      document.getElementById("panel-sports").classList.remove("hidden");
+      document.getElementById("panel-workplace").classList.add("hidden");
+      // The chart was created while its panel was hidden, so give it a real size now.
+      sportsChart.resize();
+    });
+
+    function renderBoundary(idx) {
+      const b = boundaryData[idx];
+      document.getElementById("boundary-detail").innerHTML = `
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-800">${b.study}</div>
+        <h4 class="text-base font-bold text-stone-900">${b.title}</h4>
+        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed"><strong>Empirical Finding:</strong> ${b.finding}</p>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed"><strong>Mechanism:</strong> ${b.why}</p>
+      `;
+    }
+
+    document.querySelectorAll(".boundary-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".boundary-btn").forEach(b => {
+          b.className = "boundary-btn px-3 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 text-left";
+        });
+        btn.className = "boundary-btn px-3 py-2 rounded-xl text-xs font-semibold bg-stone-900 text-white text-left";
+        renderBoundary(Number(btn.dataset.boundary));
+      });
+    });
+
+    function renderFawn(mode) {
+      const d = fawnData[mode];
+      document.getElementById("fawn-panel").innerHTML = `
+        <div class="p-3 rounded-xl border font-bold text-xs sm:text-sm ${d.headerClass}">${d.header}</div>
+        <ul class="space-y-2 text-xs sm:text-sm text-stone-700 pt-1">
+          ${d.points.map(pt => `<li class="flex items-start gap-2"><span class="font-bold ${mode === 'kindness' ? 'text-teal-700' : 'text-amber-700'}">&bull;</span><span>${pt}</span></li>`).join("")}
+        </ul>
+      `;
+    }
+
+    document.getElementById("btn-kindness").addEventListener("click", (e) => {
+      e.target.className = "px-2.5 py-1 rounded text-xs font-semibold bg-teal-700 text-white";
+      document.getElementById("btn-fawning").className = "px-2.5 py-1 rounded text-xs font-semibold text-stone-700";
+      renderFawn("kindness");
+    });
+
+    document.getElementById("btn-fawning").addEventListener("click", (e) => {
+      e.target.className = "px-2.5 py-1 rounded text-xs font-semibold bg-amber-700 text-white";
+      document.getElementById("btn-kindness").className = "px-2.5 py-1 rounded text-xs font-semibold text-stone-700";
+      renderFawn("fawning");
+    });
+
+    function renderArena(index) {
+      const a = calibrationArenas[index];
+      document.getElementById("arena-output").innerHTML = `
+        <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1.5">Dial Up: Unapologetic Ambition</div>
+          <p class="text-xs sm:text-sm text-stone-800 leading-relaxed">${a.ambition}</p>
+        </div>
+        <div class="p-5 rounded-xl bg-teal-50/70 border border-teal-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-800 mb-1.5">Dial Up: Expressed &amp; Intellectual Humility</div>
+          <p class="text-xs sm:text-sm text-stone-800 leading-relaxed">${a.humility}</p>
+        </div>
+        <div class="p-5 rounded-xl bg-stone-100 border border-stone-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Failure Mode to Avoid</div>
+          <p class="text-xs sm:text-sm text-stone-800 leading-relaxed">${a.failure}</p>
+        </div>
+      `;
+    }
+
+    const arenaBtnContainer = document.getElementById("arena-buttons");
+    arenaBtnContainer.innerHTML = calibrationArenas.map((a, idx) => `
+      <button data-arena="${idx}" class="arena-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition text-center ${idx === 0 ? 'bg-teal-700 text-white border-teal-700' : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'}">
+        ${a.short}
+      </button>
+    `).join("");
+
+    document.querySelectorAll(".arena-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".arena-btn").forEach(b => {
+          b.className = "arena-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition text-center bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100";
+        });
+        btn.className = "arena-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition text-center bg-teal-700 text-white border-teal-700";
+        renderArena(Number(btn.dataset.arena));
+      });
+    });
+
+    renderPressures("all");
+    renderHumilityProfile("appreciative");
+    renderBoundary(0);
+    renderFawn("kindness");
+    renderArena(0);
+
+    // ---------- Navigation scroll-spy ----------
+    (() => {
+      const links = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = ['context', 'definition', 'evidence', 'boundaries', 'calibrator']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      let activeSectionId = 'context';
+
+      function mark(id) {
+        const changed = activeSectionId !== id;
+        activeSectionId = id;
+        let activeLink = null;
+        links.forEach((link) => {
+          const active = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('active', active);
+          if (active) {
+            activeLink = link;
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        // Keep the highlighted tab visible when the nav row scrolls on small screens.
+        if (changed && activeLink) {
+          activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+      }
+
+      links.forEach((link) => {
+        link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+      });
+
+      function updateActiveSection() {
+        if (!sections.length) return;
+        // A section becomes active once its top crosses the upper third of the viewport.
+        const probe = window.innerHeight * 0.35;
+        let current = sections[0];
+        sections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= probe) current = section;
+        });
+        // At the very bottom of the page, always light up the final section.
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) current = sections[sections.length - 1];
+        mark(current.id);
+      }
+
+      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      window.addEventListener('resize', updateActiveSection);
+      updateActiveSection();
+    })();
+  </script>
+</body>
+</html>

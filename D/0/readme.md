@@ -268,6 +268,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Humility Critique](./humility_critique/)
+**Confident Humility: Why "Never Be Humble" Went Viral** — why Sandeep Das's FO595 advice struck a nerve and why behavioral science says the true target is self-abasement, Tall Poppy self-silencing and compulsive fawning, not humility in its scientific sense. Traces the seven structural youth-labor pressures behind the clip; Weidman, Cheng & Tracy's two-factor split between appreciative and self-abasing humility; Owens, Johnson & Mitchell's expressed humility (accurate self-view, appreciation of others, teachability); Guo et al.'s 2025 meta-analysis of 113 studies (*N* = 56,691) showing humility expands follower self-efficacy without directly causing exhaustion or turnover; the between-person vs. within-person confidence penalty in sports mastery; four workplace boundary conditions where modesty backfires; and the synthesis of "confident humility"—world-class ambition multiplied by coachability and clean boundaries.
+
+- 📝 [The Full Report](./humility_critique/readme.md) — the long-form essay with 73 cited sources. (`readme.md`)
+- ⚖️ [Interactive Infographic](./humility_critique/index.html) — the five-stage warm-alabaster & slate-teal interactive page: filterable 7-pressure context grid with FO595/FO455 quote contrast, appreciative-vs-self-abasing profile comparator, Exline & Geyer recall doughnut chart, Guo meta-analysis horizontal bar chart with highlight selector, confidence–performance nonlinearity line chart, four boundary-condition explorer, genuine-kindness-vs-fawning self-audit, executive case studies & a six-arena situational calibration matrix. (`index.html`)
+
+---
+
 ### 📁 [Identity Habit Formation](./identity_habit_formation/)
 **The Architecture of Self-Transformation** — why behavior decoupled from identity is processed by the brain as a temporary deviation rather than an intrinsic trait, and why grafting a disciplined future self's habits onto an undisciplined present self guarantees relapse. Reverse-engineers the full change sequence: collapsing the neural distance to the future self (vmPFC, age-progression, vivid visualization), Bem's self-perception theory and Oyserman's identity-based motivation turning behavior into belief, offloading control from the fragile prefrontal cortex to the basal-ganglia habit loop, pre-loading If-Then implementation intentions and choice architecture, and reframing lapses as statistical outliers rather than identity regressions.
 
