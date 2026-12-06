@@ -477,6 +477,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Truth, Deception & Unconditional Care](./truth_deception_n_unconditional_care/)
+**The Ethics of Indifferent Goodwill** — why the well-intentioned declaration *"I do not care if you tell me the truth or tell me a lie; as long as you are good to yourself, I am totally fine with what you do"* collides with its own welfare condition. Structurally, the statement yokes an epistemic abdication to a conditional blessing of welfare: at its most generous it expresses radical, non-possessive love, but under scrutiny it fractures into an internal ethical paradox (actively deceiving a close loved one rarely coexists with genuinely being good to oneself) and acute interpersonal risks (an exit from mutual moral standing, a withdrawal of responsiveness, and a demotion of the loved one to a managed object). Traces the fault lines through Stoic and Buddhist ego-detachment and the "near enemy," Kantian self-duty, Platonic soul-health, Aristotelian *philia*, Noddings's care ethics and Rogers's unconditional positive regard, then tests them empirically against Kelly & Wang, DePaulo & Kashy and Slepian before closing with four distinct modes of non-disclosure and a clause-by-clause speech reframer.
+
+- 📝 [The Full Report](./truth_deception_n_unconditional_care/readme.md) — the long-form essay with 94 cited sources. (`readme.md`)
+- ⚖️ [Interactive Infographic](./truth_deception_n_unconditional_care/index.html) — the complete warm sand & sage interactive page: two-clause statement deconstructor, four-tradition near-enemy selector with a virtue-vs-counterfeit radar chart, four-mode non-disclosure matrix with a self-care vs. intimacy bar chart, attachment-lens simulator, and a clause-by-clause speech reframer that assembles a copyable, ethically grounded alternative. (`index.html`)
+
+---
+
 ### 📁 [Winning & Losing](./winning_n_losing/)
 **The Architecture of Defeat** — why a comic strip about a boy predestined to fail became a fifty-year philosophical monument. Unpacks the 1969 *A Boy Named Charlie Brown* tic-tac-toe monologue, then reads *Peanuts* through Camus's Sisyphus, Sartrean radical freedom, Senecan daily dread, Umberto Eco's semiotics and Robert L. Short's Theology of the Cross—grounded in Schulz's mother's death, unrequited love, and the essential tremor that made every ink line a seismograph of the soul.
 

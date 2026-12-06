@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ethics of Indifferent Goodwill — Interactive Analysis</title>
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+      },
+      colors: {
+        sand: {
+          50: '#FAF8F5',
+          100: '#F3EFEA',
+          200: '#E5DDD3',
+          300: '#D1C4B4',
+          800: '#3D3730',
+          900: '#25211D',
+        },
+        sage: {
+          50: '#F2F6F4',
+          100: '#E0EBE5',
+          600: '#3F6E58',
+          700: '#2F5443',
+          800: '#223E31',
+        },
+        terracotta: {
+          50: '#FDF4F2',
+          100: '#FAE3DD',
+          600: '#B84A35',
+          700: '#943726',
+        },
+        amber: {
+          50: '#FDF9F0',
+          600: '#B4761E',
+        }
+      }
+    }
+  }
+}
+</script>
+<style>
+  body {
+    background-color: #FAF8F5;
+    color: #25211D;
+    overflow-x: hidden;
+  }
+  .chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 300px;
+    max-height: 380px;
+  }
+  @media (min-width: 768px) {
+    .chart-container {
+      height: 330px;
+    }
+  }
+  /* Scroll-spy highlight for the Row 2 section navigation */
+  .nav-link {
+    border-radius: 0.5rem;
+  }
+  .nav-link.active {
+    color: #2F5443;
+    background-color: rgba(47, 84, 67, 0.12);
+    box-shadow: inset 0 -2px 0 #2F5443;
+    font-weight: 600;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible {
+    outline: 3px solid #B84A35;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  .fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body class="font-sans antialiased selection:bg-sage-100 selection:text-sage-800">
+
+<!-- Chosen Palette: Warm Sand & Sage Harmony (#FAF8F5 Warm Alabaster background, #F3EFEA Soft Sand cards, #25211D Deep Charcoal ink, #2F5443 Sage Green primary accent, #B84A35 Terracotta warning/risk accent) -->
+<!-- Application Structure Plan: Designed as an interactive 4-part exploratory journey mirroring how a thoughtful speaker moves from inner intention to interpersonal impact and practical speech: (1) Statement Anatomy & Clause Deconstructor (Hero interactive breakdown of the two halves of the quote), (2) The Near-Enemy Trap (Interactive comparison across Stoic, Buddhist, DBT, and Person-Centered frameworks showing how virtues slip into counterfeits), (3) The Central Paradox & Empirical Evidence (Interactive radar/bar visualizations + 4-mode non-disclosure matrix testing whether lying aligns with self-care), and (4) Relational Impact & Speech Reframer (Attachment lens simulator, Perceived Partner Responsiveness pillars, and an interactive clause-by-clause speech translator). Chosen over a linear essay layout so the user can actively test their own intent against philosophical/empirical safeguards and craft a grounded alternative. -->
+<!-- Visualization & Content Choices: 1) Statement Anatomy -> Interactive Two-Clause Toggle -> Allows user to inspect the Epistemic Abdication vs. Welfare Condition independently -> Vanilla JS + Tailwind. 2) Near-Enemy Explorer -> Interactive Tradition Selector + Radar Chart comparing 'Mature Virtue' vs 'Counterfeit Collapse' across Care, Autonomy, Boundaries, and Shared Reality -> Chart.js Canvas. 3) Empirical & Ethical Paradox -> Grouped Horizontal Bar Chart comparing 4 Modes of Non-Disclosure on Self-Care Compatibility vs. Relational Intimacy Cost (synthesizing Kant, Plato, Kelly & Wang, DePaulo & Kashy, Slepian) -> Chart.js Canvas. 4) Attachment & Speech Reframer -> Interactive Listener Attachment Selector (Anxious, Secure, Avoidant) + Clause Reframer Cards -> Vanilla JS + Tailwind. -->
+<!-- CONFIRMATION: NO SVG graphics or Mermaid JS used in the infographic (the favicon is a data-URI emoji only). -->
+
+<!-- Layout Convention: the sticky header uses TWO rows — Row 1 = back-to-Vault link, brand and read-essay action; Row 2 = section navigation on its own row (always visible, scrolls horizontally on small screens, with scroll-spy highlighting). -->
+<header class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur-md border-b border-sand-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Row 1: back link + brand + read-essay action -->
+    <div class="flex items-center justify-between gap-3 h-16">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="../" class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-sand-200 text-sand-800 hover:text-sage-700 hover:bg-sand-100 transition-colors whitespace-nowrap" title="Return to the D/0 Knowledge Vault">← Vault</a>
+        <span class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-lg bg-sage-700 text-sand-50 font-serif text-xl" aria-hidden="true">⚖</span>
+        <div class="min-w-0">
+          <h1 class="font-serif text-lg sm:text-xl leading-none text-sand-900 truncate">The Ethics of Indifferent Goodwill</h1>
+          <p class="hidden sm:block text-xs text-sand-800/70 mt-0.5 truncate">Philosophical, Ethical &amp; Psychological Analysis of Permissive Love</p>
+        </div>
+      </div>
+      <a href="./readme.md" class="shrink-0 text-xs font-semibold px-3 py-2 rounded-lg bg-white hover:bg-sand-100 border border-sand-200 text-sand-800 transition-colors whitespace-nowrap" title="Read the full long-form report">📄 <span class="hidden sm:inline">Read Essay</span><span class="sm:hidden">Essay</span></a>
+    </div>
+    <!-- Row 2: section navigation (always visible, scrolls horizontally on small screens) -->
+    <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto whitespace-nowrap border-t border-sand-200 py-2 text-xs sm:text-sm font-medium text-sand-800" aria-label="Page sections">
+      <a href="#anatomy" class="nav-link active shrink-0 px-2.5 py-1.5 hover:bg-sand-200/70 transition-colors" aria-current="location">1. Statement Anatomy</a>
+      <a href="#near-enemies" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-sand-200/70 transition-colors">2. Near-Enemy Trap</a>
+      <a href="#paradox" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-sand-200/70 transition-colors">3. Self-Care Paradox</a>
+      <a href="#relational-reframer" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-sand-200/70 transition-colors">4. Relational Impact &amp; Reframer</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+  <!-- SECTION 1: STATEMENT ANATOMY -->
+  <section id="anatomy" class="scroll-mt-28 space-y-6">
+    <div class="max-w-3xl">
+      <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sage-700 bg-sage-100 px-2.5 py-1 rounded-md mb-2">Section 01 · Structural Deconstruction</span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-sand-900 leading-tight">A Collision Between Inner Ideal and Speech Act</h2>
+      <p class="mt-3 text-sm sm:text-base text-sand-800/85 leading-relaxed">
+        This opening section breaks down the exact architecture of your statement. While your inner motive reaches for non-possessive love and ego-detachment, the spoken sentence yokes together two philosophically incompatible halves—an <strong>epistemic abdication</strong> and a <strong>conditional blessing of welfare</strong>. Click either clause below to inspect its underlying philosophical structure and hidden fault line.
+      </p>
+    </div>
+
+    <div class="bg-white border border-sand-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+      <p class="text-xs font-semibold uppercase tracking-wider text-sand-800/60 mb-4">Interactive Quote Explorer — Select a Clause to Analyze</p>
+      
+      <div class="p-5 sm:p-6 rounded-xl bg-sand-100/80 border border-sand-200 font-serif text-2xl sm:text-3xl leading-snug text-sand-900">
+        <span>“</span>
+        <button id="btn-clause-1" onclick="selectClause(1)" class="text-left inline rounded-lg px-2 py-0.5 transition-all bg-terracotta-100 text-terracotta-700 ring-2 ring-terracotta-600/40 font-normal">
+          I do not care if you tell me the truth or tell me a lie;
+        </button>
+        <button id="btn-clause-2" onclick="selectClause(2)" class="text-left inline rounded-lg px-2 py-0.5 transition-all hover:bg-sage-100/80 text-sand-900 font-normal mt-1 sm:mt-0">
+          as long as you are good to yourself, I am totally fine with what you do.
+        </button>
+        <span>”</span>
+      </div>
+
+      <div id="clause-detail-panel" class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 fade-in">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: THE NEAR-ENEMY TRAP -->
+  <section id="near-enemies" class="scroll-mt-28 space-y-6">
+    <div class="max-w-3xl">
+      <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sage-700 bg-sage-100 px-2.5 py-1 rounded-md mb-2">Section 02 · Contemplative & Clinical Traditions</span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-sand-900 leading-tight">Ego-Detachment and the Trap of “Near Enemies”</h2>
+      <p class="mt-3 text-sm sm:text-base text-sand-800/85 leading-relaxed">
+        Ancient contemplative systems and modern clinical therapies celebrate detachment from egoic control—yet each warns of a <strong>“near enemy”</strong>: a counterfeit state that mimics a virtue on the surface while hollowing out care underneath. Explore how four major frameworks distinguish mature non-attachment from the relational collapses triggered by saying <em>“I do not care”</em> and <em>“I am totally fine with what you do.”</em>
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Interactive Tradition Selector & Detail -->
+      <div class="lg:col-span-7 bg-white border border-sand-200 rounded-2xl p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Philosophical and Clinical Traditions">
+          <button onclick="selectTradition('buddhist')" class="trad-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-sage-700 text-white transition-all" data-trad="buddhist">Buddhist Psychology</button>
+          <button onclick="selectTradition('dbt')" class="trad-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-sand-100 text-sand-800 hover:bg-sand-200 transition-all" data-trad="dbt">DBT Radical Acceptance</button>
+          <button onclick="selectTradition('rogers')" class="trad-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-sand-100 text-sand-800 hover:bg-sand-200 transition-all" data-trad="rogers">Person-Centered (Rogers)</button>
+          <button onclick="selectTradition('strawson')" class="trad-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-sand-100 text-sand-800 hover:bg-sand-200 transition-all" data-trad="strawson">Moral Philosophy (Strawson)</button>
+        </div>
+
+        <div id="tradition-card" class="space-y-4 fade-in">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Radar Chart Comparing True Virtue vs Near Enemy -->
+      <div class="lg:col-span-5 bg-white border border-sand-200 rounded-2xl p-6 shadow-sm flex flex-col">
+        <div class="mb-3">
+          <h3 class="font-serif text-xl text-sand-900">Virtue vs. Counterfeit Collapse Profile</h3>
+          <p class="text-xs text-sand-800/75 mt-1">Comparing mature equanimity against expressed indifference across four relational dimensions.</p>
+        </div>
+        <div class="chart-container flex-grow">
+          <canvas id="nearEnemyRadarChart"></canvas>
+        </div>
+        <p class="text-xs text-sand-800/70 mt-3 bg-sand-100 p-3 rounded-lg">
+          <strong>Key Takeaway:</strong> True equanimity (<em>upekkha</em>) stays anchored by loving-kindness (<em>metta</em>) and clear boundaries. Stripping away accountability drops responsiveness and mutual equality to near zero.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THE CENTRAL PARADOX -->
+  <section id="paradox" class="scroll-mt-28 space-y-6">
+    <div class="max-w-3xl">
+      <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sage-700 bg-sage-100 px-2.5 py-1 rounded-md mb-2">Section 03 · Ethical & Empirical Scrutiny</span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-sand-900 leading-tight">The Central Paradox: Can Deception Be “Good to Oneself”?</h2>
+      <p class="mt-3 text-sm sm:text-base text-sand-800/85 leading-relaxed">
+        Your statement treats lying to a close partner and <em>“being good to yourself”</em> as independent choices. Yet Kantian ethics, Platonic soul-health, Sartrean bad faith, and empirical studies by Kelly &amp; Wang, DePaulo &amp; Kashy, and Slepian converge on a stark finding: <strong>actively lying to someone close typically harms the liar's own peace, health, and dignity</strong>—even when permission is granted. Compare the four distinct modes of non-disclosure below to see where self-care actually lives.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Grouped Bar Chart: 4 Modes of Non-Disclosure -->
+      <div class="lg:col-span-6 bg-white border border-sand-200 rounded-2xl p-6 shadow-sm flex flex-col">
+        <div class="mb-3">
+          <h3 class="font-serif text-xl text-sand-900">Modes of Non-Disclosure: Self-Care vs. Intimacy</h3>
+          <p class="text-xs text-sand-800/75 mt-1">Synthesizing ethical standing and empirical psychological toll across four non-disclosure behaviors.</p>
+        </div>
+        <div class="chart-container">
+          <canvas id="nonDisclosureChart"></canvas>
+        </div>
+        <div class="mt-4 grid grid-cols-2 gap-2.5 text-xs">
+          <div class="p-2.5 rounded-lg bg-sage-50 border border-sage-100">
+            <span class="font-bold text-sage-800">Notre Dame Study (N=110):</span>
+            <p class="text-sand-800/80 mt-0.5">10 weeks of refraining from lies significantly lowered mental tension &amp; physical complaints—while <em>omissions &amp; privacy</em> remained permitted.</p>
+          </div>
+          <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-600/20">
+            <span class="font-bold text-amber-600">DePaulo &amp; Slepian Findings:</span>
+            <p class="text-sand-800/80 mt-0.5">Lies to close partners trigger higher discomfort, lower intimacy, and chronic cognitive drag via secrecy preoccupation.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Mode & Philosophical Tradition Inspector -->
+      <div class="lg:col-span-6 bg-white border border-sand-200 rounded-2xl p-6 shadow-sm space-y-5">
+        <div>
+          <label for="disclosure-selector" class="block text-xs font-semibold uppercase tracking-wider text-sand-800/60 mb-2">Inspect Mode of Non-Disclosure</label>
+          <select id="disclosure-selector" onchange="renderDisclosureMode(this.value)" class="w-full rounded-xl border border-sand-300 bg-sand-50 px-3.5 py-2.5 text-sm font-medium text-sand-900 focus:outline-none focus:ring-2 focus:ring-sage-600">
+            <option value="privacy">1. Protective Privacy &amp; Reticence (Healthy Boundaries)</option>
+            <option value="tact">2. Compassionate Tact / Upaya (Non-Injurious Omission)</option>
+            <option value="fear">3. Fear-Based / Appeasement Lying (Conflict Avoidance)</option>
+            <option value="betrayal">4. Self-Serving / Betrayal Lying (Unilateral Advantage)</option>
+          </select>
+        </div>
+
+        <div id="disclosure-detail-box" class="space-y-3.5 fade-in">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="pt-3 border-t border-sand-200">
+          <p class="text-xs font-semibold uppercase tracking-wider text-sand-800/60 mb-2">Philosophical Verdict on Consent to Be Lied To</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-sand-100/80">
+              <strong class="text-sand-900 block mb-1">Kant (Metaphysics of Morals)</strong>
+              <span class="text-sand-800/85">A listener cannot waive another's ethical duty to themselves; accepting a license to lie still debases the liar's rational dignity.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-sand-100/80">
+              <strong class="text-sand-900 block mb-1">Plato (Gorgias 479d) &amp; Sartre</strong>
+              <span class="text-sand-800/85">Escaping loving accountability lets moral erosion fester, while sustaining a lie pulls consciousness into <em>bad faith</em>.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: RELATIONAL IMPACT & SPEECH REFRAMER -->
+  <section id="relational-reframer" class="scroll-mt-28 space-y-6">
+    <div class="max-w-3xl">
+      <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sage-700 bg-sage-100 px-2.5 py-1 rounded-md mb-2">Section 04 · Interpersonal Mechanics & Practical Synthesis</span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-sand-900 leading-tight">How the Statement Lands — and How to Say What You Actually Mean</h2>
+      <p class="mt-3 text-sm sm:text-base text-sand-800/85 leading-relaxed">
+        Even when motivated by pure care, voicing indifference to honesty disrupts <strong>Perceived Partner Responsiveness</strong> (Reis), acts as a sweeping <strong>“turn away”</strong> from emotional bids (Gottman), and threatens the listener's <strong>positive face</strong> (Brown &amp; Levinson). Use the Attachment Simulator to see how your words land on different partners, then use the Clause Reframer to translate your generous intent into clear, grounded speech.
+      </p>
+    </div>
+
+    <!-- Attachment & Communication Impact Simulator -->
+    <div class="bg-white border border-sand-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-sand-200 pb-4">
+        <div>
+          <h3 class="font-serif text-2xl text-sand-900">Relational Impact &amp; Attachment Lens Simulator</h3>
+          <p class="text-xs text-sand-800/75 mt-0.5">Select the relational dynamic or attachment orientation to inspect how the literal utterance is interpreted.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="selectAttachment('anxious')" class="att-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-terracotta-600 text-white transition-all" data-att="anxious">Anxiously Attached Listener</button>
+          <button onclick="selectAttachment('avoidant')" class="att-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-sand-100 text-sand-800 hover:bg-sand-200 transition-all" data-att="avoidant">Avoidant Speaker / Armor</button>
+          <button onclick="selectAttachment('peer')" class="att-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-sand-100 text-sand-800 hover:bg-sand-200 transition-all" data-att="peer">Equal Adult Partner (PPR)</button>
+        </div>
+      </div>
+
+      <div id="attachment-output" class="grid grid-cols-1 md:grid-cols-3 gap-4 fade-in">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Clause-by-Clause Speech Reframer -->
+    <div class="bg-sage-800 text-sand-50 rounded-2xl p-6 sm:p-8 shadow-md space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sage-100 bg-sage-700 px-2.5 py-1 rounded-md mb-2">Interactive Speech Translator</span>
+          <h3 class="font-serif text-2xl sm:text-3xl text-white">Preserving the Noble Impulse Without the Relational Cost</h3>
+          <p class="text-xs sm:text-sm text-sand-200/90 mt-2 leading-relaxed">
+            Toggle individual clauses below between your <strong>Original Phrasing</strong> and the <strong>Ethically &amp; Psychologically Sound Reframing</strong> to assemble a message that offers safety and privacy without abandoning mutual care.
+          </p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="setAllClauses('original')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sage-700 hover:bg-sage-600 text-sand-100 transition-colors">View All Original</button>
+          <button onclick="setAllClauses('reframed')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-50 text-sage-800 hover:bg-sand-200 transition-colors">View All Reframed</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="reframer-cards">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Live Assembled Statement Output -->
+      <div class="bg-sage-700/70 border border-sage-600 rounded-xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sage-100">Assembled Spoken Statement</span>
+          <button id="copy-btn" onclick="copyAssembledSpeech()" class="px-3 py-1 rounded-md text-xs font-semibold bg-sand-50 text-sage-800 hover:bg-sand-200 transition-colors">Copy Statement</button>
+        </div>
+        <p id="assembled-speech-text" class="font-serif text-xl sm:text-2xl text-white leading-relaxed"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-sand-200 bg-sand-100/60 mt-16 py-8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sand-800/75">
+    <p>Synthesized from Stoic, Buddhist, Kantian, Aristotelian, Sartrean, Care Ethics &amp; Empirical Relationship Science.</p>
+    <p class="font-medium text-sand-900">“Equanimity meets engagement: valuing freedom without pretending truth does not matter.”</p>
+  </div>
+</footer>
+
+<script>
+const clauseData = {
+  1: {
+    title: "Clause 1: Epistemic Abdication",
+    quote: "“I do not care if you tell me the truth or tell me a lie;”",
+    intentTitle: "Noble Inner Intent",
+    intentText: "Removes punitive interrogation and courtroom pressure. Signals that you will not trap, police, or judge the loved one for what they reveal.",
+    riskTitle: "Interpersonal & Ethical Hazard",
+    riskText: "Announces an exit from mutual moral standing (Strawson's objective attitude) and renounces accurate understanding—one of the three core pillars of intimacy (Reis).",
+    pillColor: "terracotta"
+  },
+  2: {
+    title: "Clause 2: Conditional Blessing of Welfare",
+    quote: "“as long as you are good to yourself, I am totally fine with what you do.”",
+    intentTitle: "Noble Inner Intent",
+    intentText: "Enacts non-possessive goodwill (Aristotelian philia and Rogers's unconditional regard), prioritizing the loved one's flourishing over your own ego or control.",
+    riskTitle: "The Self-Canceling Paradox",
+    riskText: "Active deception erodes the liar's own dignity (Kant), peace of mind (Kelly & Wang), and cognitive clarity (Slepian)—so lying rarely coexists with being good to oneself.",
+    pillColor: "sage"
+  }
+};
+
+const traditionData = {
+  buddhist: {
+    name: "Buddhist Psychology: Equanimity (Upekkha)",
+    virtue: "Calm, non-reactive presence grounded in recognizing that others are owners of their own actions (kamma), held together by loving-kindness (metta) and compassion (karuna).",
+    tippingPoint: "Saying “I do not care if you tell me the truth or tell me a lie” strips upekkha of metta, treating ethical truth and relational honesty as immaterial.",
+    nearEnemy: "Worldly Indifference (“Equanimity of Unknowing”): Cold aloofness disguised as spiritual detachment, where ethical discernment disappears.",
+    scores: { virtue: [90, 88, 85, 85], enemy: [20, 95, 15, 15] }
+  },
+  dbt: {
+    name: "Dialectical Behavior Therapy: Radical Acceptance",
+    virtue: "Acknowledging painful reality plainly as it is without adding a second layer of suffering through denial or futile mental resistance, freeing energy for wise action.",
+    tippingPoint: "Declaring “I am totally fine with what you do” erases discernment and confuses emotional surrender with inner peace.",
+    nearEnemy: "Blanket Approval & Resignation: Pretending harmful or dishonest behavior is fine and abandoning responsive boundaries altogether.",
+    scores: { virtue: [85, 80, 90, 88], enemy: [25, 95, 10, 20] }
+  },
+  rogers: {
+    name: "Person-Centered Psychology: Unconditional Positive Regard",
+    virtue: "Prizing another person warmly as a separate individual with inherent worth, paired with congruence (transparent authenticity) and accurate empathy.",
+    tippingPoint: "Claiming to be “totally fine” with being lied to violates congruence—masking human vulnerability behind an invulnerable facade.",
+    nearEnemy: "Passive Enabling: Collapsing non-judgmental warmth into boundaryless tolerance of self-defeating or deceptive habits.",
+    scores: { virtue: [95, 85, 80, 92], enemy: [35, 95, 15, 25] }
+  },
+  strawson: {
+    name: "Moral Philosophy: Participant Reactive Attitudes (Strawson)",
+    virtue: "Engaging a loved one as a fully responsible moral peer—holding shared expectations of honesty alongside forgiveness, gratitude, and mutual respect.",
+    tippingPoint: "Waiving all expectation of truthfulness demotes the partner from equal moral peer to someone managed from above.",
+    nearEnemy: "Objective Detachment: Treating a close partner like an object of clinical indulgence or pity rather than an equal adult.",
+    scores: { virtue: [88, 82, 88, 95], enemy: [20, 90, 20, 10] }
+  }
+};
+
+const disclosureModes = {
+  privacy: {
+    badge: "Compatible with Self-Care: YES",
+    badgeClass: "bg-sage-100 text-sage-800",
+    title: "Protective Privacy & Reticence",
+    motivation: "Preserving autonomy, personal space, and healthy psychological boundaries without asserting falsehoods.",
+    ethics: "Explicitly permitted even in strict honesty experiments (Kelly & Wang) and recognized in Kantian ethics as prudential discretion rather than lying.",
+    psychology: "Avoids internal conflict and cognitive dissonance while protecting negative face (autonomy)."
+  },
+  tact: {
+    badge: "Compatible with Self-Care: CONDITIONALLY",
+    badgeClass: "bg-amber-50 text-amber-600 border border-amber-600/30",
+    title: "Compassionate Tact / Skillful Means (Upaya)",
+    motivation: "Preventing disproportionate harm (ahimsa / hita-satya) or buffering minor everyday friction without egoistic avoidance.",
+    ethics: "Conditionally endorsed in the Mahabharata and Mahayana upaya when strictly free of self-interest, though contested by strict Kantians.",
+    psychology: "Minimal distress when rare and genuinely benevolent, though frequent reliance still lowers felt relational intimacy (DePaulo & Kashy)."
+  },
+  fear: {
+    badge: "Compatible with Self-Care: NO",
+    badgeClass: "bg-terracotta-100 text-terracotta-700",
+    title: "Fear-Based / Appeasement Lying",
+    motivation: "Concealing true feelings or choices to avoid partner-imposed punishment, judgment, conflict, or abandonment anxiety.",
+    ethics: "Compromises authentic agency, fractures shared reality, and draws consciousness into Sartrean bad faith.",
+    psychology: "Generates chronic tension, mind-wandering preoccupation around secrets (Slepian), and reduced relational closeness."
+  },
+  betrayal: {
+    badge: "Compatible with Self-Care: NO",
+    badgeClass: "bg-terracotta-100 text-terracotta-700",
+    title: "Self-Serving / Betrayal Lying",
+    motivation: "Deceiving a close partner to protect ego, convenience, or covert breaches at the loved one's expense.",
+    ethics: "Violates Kantian self-duty, degrades character (Aristotle), and cuts off corrective accountability (Plato's Gorgias).",
+    psychology: "Forces proliferating defensive lies (Buddhist Right Speech commentary), high discovery risk, and sharp trust collapse."
+  }
+};
+
+const attachmentData = {
+  anxious: {
+    card1Title: "Immediate Emotional Reception",
+    card1Text: "“I do not care” triggers an acute attachment alarm—registering not as serene liberation, but as emotional withdrawal, misattunement, and impending abandonment.",
+    card2Title: "Behavioral Consequence",
+    card2Text: "Because anxiously attached partners already use appeasement lies to keep the peace, telling them honesty is immaterial deepens ambiguity and insecurity.",
+    card3Title: "Politeness & Bid Dynamics",
+    card3Text: "Acts as a severe positive face threat (Brown & Levinson) and a sweeping “turn away” from bids for connection (Gottman)."
+  },
+  avoidant: {
+    card1Title: "Hidden Motive in the Speaker",
+    card1Text: "Framing withdrawal in the exalted language of ego-detachment can function as sophisticated preemptive armor: “If I expect nothing, you can never disappoint me.”",
+    card2Title: "The Cost of Invulnerability",
+    card2Text: "As Sandra Murray and Philip Brickman note, deep relational meaning is forged through interdependence and vulnerability—not frictionless self-insulation.",
+    card3Title: "Meta-Communication (Watzlawick)",
+    card3Text: "Establishes a rigid one-up posture—casting the speaker as an untouchable sage looking down upon a flawed partner."
+  },
+  peer: {
+    card1Title: "Perceived Partner Responsiveness (Reis)",
+    card1Text: "Intimacy requires feeling understood, validated, and cared for. Saying you don't care about truth explicitly renounces accurate understanding of the “real” partner.",
+    card2Title: "Exit from Moral Equality (Strawson)",
+    card2Text: "Replaces adult partnership with clinical indulgence—removing the respectful accountability that affirms the partner is a capable moral equal.",
+    card3Title: "Autonomy vs. Permissiveness (SDT)",
+    card3Text: "Self-Determination Theory pairs autonomy with relatedness and honest feedback; blanket approval severs autonomy from genuine connection."
+  }
+};
+
+const reframerData = [
+  {
+    id: 0,
+    label: "Clause 1 · Safety vs. Indifference",
+    original: "I do not care if you tell me the truth or tell me a lie;",
+    reframed: "Honesty matters deeply to me because I want to know the real you—and you always have the right to privacy or to say you aren't ready to talk, without needing to hide behind a lie;",
+    note: "Replaces indifference with explicit permission for healthy privacy.",
+    state: "reframed"
+  },
+  {
+    id: 1,
+    label: "Clause 2 · Welfare & Integrity",
+    original: "as long as you are good to yourself,",
+    reframed: "because I care deeply about your well-being and want you to make choices that honor your own integrity and peace,",
+    note: "Aligns self-care with internal coherence rather than self-concealment.",
+    state: "reframed"
+  },
+  {
+    id: 2,
+    label: "Clause 3 · Autonomy vs. Enabling",
+    original: "I am totally fine with what you do.",
+    reframed: "I respect your autonomy and will continue to care for you as a person even when we disagree—while staying honest with you about my own feelings and boundaries.",
+    note: "Preserves unconditional regard while keeping speaker congruence intact.",
+    state: "reframed"
+  }
+];
+
+function selectClause(num) {
+  const c = clauseData[num];
+  const btn1 = document.getElementById('btn-clause-1');
+  const btn2 = document.getElementById('btn-clause-2');
+
+  if (num === 1) {
+    btn1.className = "text-left inline rounded-lg px-2 py-0.5 transition-all bg-terracotta-100 text-terracotta-700 ring-2 ring-terracotta-600/40 font-normal";
+    btn2.className = "text-left inline rounded-lg px-2 py-0.5 transition-all hover:bg-sage-100/80 text-sand-900 font-normal mt-1 sm:mt-0";
+  } else {
+    btn1.className = "text-left inline rounded-lg px-2 py-0.5 transition-all hover:bg-terracotta-100/70 text-sand-900 font-normal";
+    btn2.className = "text-left inline rounded-lg px-2 py-0.5 transition-all bg-sage-100 text-sage-800 ring-2 ring-sage-600/40 font-normal mt-1 sm:mt-0";
+  }
+
+  const panel = document.getElementById('clause-detail-panel');
+  panel.innerHTML = `
+    <div class="p-4 rounded-xl bg-sand-50 border border-sand-200">
+      <span class="text-xs font-semibold uppercase tracking-wider text-sand-800/60">Selected Component</span>
+      <h3 class="font-serif text-xl text-sand-900 mt-1">${c.title}</h3>
+      <p class="text-xs italic text-sand-800/80 mt-2">${c.quote}</p>
+    </div>
+    <div class="p-4 rounded-xl bg-sage-50 border border-sage-100">
+      <span class="text-xs font-semibold uppercase tracking-wider text-sage-700">✓ ${c.intentTitle}</span>
+      <p class="text-xs sm:text-sm text-sand-900 mt-1.5 leading-relaxed">${c.intentText}</p>
+    </div>
+    <div class="p-4 rounded-xl bg-terracotta-50 border border-terracotta-100">
+      <span class="text-xs font-semibold uppercase tracking-wider text-terracotta-700">⚠ ${c.riskTitle}</span>
+      <p class="text-xs sm:text-sm text-sand-900 mt-1.5 leading-relaxed">${c.riskText}</p>
+    </div>
+  `;
+}
+
+let radarChart = null;
+function initRadarChart() {
+  const ctx = document.getElementById('nearEnemyRadarChart').getContext('2d');
+  radarChart = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: ['Warm Care & Metta', 'Freedom from Coercion', 'Healthy Boundaries', 'Mutual Moral Equality'],
+      datasets: [
+        {
+          label: 'Mature Equanimity',
+          data: [90, 88, 85, 85],
+          backgroundColor: 'rgba(47, 84, 67, 0.18)',
+          borderColor: '#2F5443',
+          pointBackgroundColor: '#2F5443',
+          borderWidth: 2
+        },
+        {
+          label: 'Expressed Indifference (Near Enemy)',
+          data: [20, 95, 15, 15],
+          backgroundColor: 'rgba(184, 74, 53, 0.18)',
+          borderColor: '#B84A35',
+          pointBackgroundColor: '#B84A35',
+          borderWidth: 2
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          min: 0,
+          max: 100,
+          ticks: { display: false },
+          grid: { color: '#E5DDD3' },
+          angleLines: { color: '#E5DDD3' },
+          pointLabels: {
+            font: { family: "'Plus Jakarta Sans', sans-serif", size: 11, weight: '600' },
+            color: '#25211D'
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            boxWidth: 12,
+            font: { family: "'Plus Jakarta Sans', sans-serif", size: 11 },
+            color: '#25211D'
+          }
+        }
+      }
+    }
+  });
+}
+
+function selectTradition(key) {
+  const t = traditionData[key];
+  document.querySelectorAll('.trad-btn').forEach(btn => {
+    if (btn.dataset.trad === key) {
+      btn.className = "trad-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-sage-700 text-white transition-all";
+    } else {
+      btn.className = "trad-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-sand-100 text-sand-800 hover:bg-sand-200 transition-all";
+    }
+  });
+
+  document.getElementById('tradition-card').innerHTML = `
+    <h3 class="font-serif text-2xl text-sand-900">${t.name}</h3>
+    <div class="p-4 rounded-xl bg-sage-50 border border-sage-100">
+      <span class="text-xs font-bold uppercase tracking-wider text-sage-800">True Virtue of Detachment</span>
+      <p class="text-xs sm:text-sm text-sand-900 mt-1 leading-relaxed">${t.virtue}</p>
+    </div>
+    <div class="p-4 rounded-xl bg-amber-50 border border-amber-600/20">
+      <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Where the Spoken Words Slip</span>
+      <p class="text-xs sm:text-sm text-sand-900 mt-1 leading-relaxed">${t.tippingPoint}</p>
+    </div>
+    <div class="p-4 rounded-xl bg-terracotta-50 border border-terracotta-100">
+      <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">Counterfeit Near Enemy</span>
+      <p class="text-xs sm:text-sm text-sand-900 mt-1 leading-relaxed">${t.nearEnemy}</p>
+    </div>
+  `;
+
+  if (radarChart) {
+    radarChart.data.datasets[0].data = t.scores.virtue;
+    radarChart.data.datasets[1].data = t.scores.enemy;
+    radarChart.update();
+  }
+}
+
+function initNonDisclosureChart() {
+  const ctx = document.getElementById('nonDisclosureChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: [
+        ['Protective Privacy', '& Reticence'],
+        ['Compassionate Tact', '/ Upaya (Rare)'],
+        ['Fear-Based /', 'Appeasement Lie'],
+        ['Self-Serving /', 'Betrayal Lie']
+      ],
+      datasets: [
+        {
+          label: 'Self-Care & Peace Alignment',
+          data: [92, 65, 22, 10],
+          backgroundColor: '#2F5443',
+          borderRadius: 6
+        },
+        {
+          label: 'Relational Trust & Intimacy',
+          data: [85, 60, 28, 8],
+          backgroundColor: '#D1C4B4',
+          borderRadius: 6
+        }
+      ]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: {
+          min: 0,
+          max: 100,
+          grid: { color: '#F3EFEA' },
+          ticks: {
+            font: { family: "'Plus Jakarta Sans', sans-serif", size: 11 },
+            color: '#3D3730'
+          }
+        },
+        y: {
+          grid: { display: false },
+          ticks: {
+            font: { family: "'Plus Jakarta Sans', sans-serif", size: 11, weight: '600' },
+            color: '#25211D'
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            boxWidth: 12,
+            font: { family: "'Plus Jakarta Sans', sans-serif", size: 11 },
+            color: '#25211D'
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return ` ${context.dataset.label}: ${context.parsed.x}/100 (Qualitative Index)`;
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+function renderDisclosureMode(key) {
+  const d = disclosureModes[key];
+  document.getElementById('disclosure-detail-box').innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h4 class="font-serif text-xl text-sand-900">${d.title}</h4>
+      <span class="text-xs font-bold px-2.5 py-1 rounded-md ${d.badgeClass}">${d.badge}</span>
+    </div>
+    <div class="space-y-2 text-xs sm:text-sm text-sand-800/90 leading-relaxed">
+      <p><strong class="text-sand-900">Core Motivation:</strong> ${d.motivation}</p>
+      <p><strong class="text-sand-900">Ethical Standing:</strong> ${d.ethics}</p>
+      <p><strong class="text-sand-900">Psychological Impact:</strong> ${d.psychology}</p>
+    </div>
+  `;
+}
+
+function selectAttachment(key) {
+  const a = attachmentData[key];
+  document.querySelectorAll('.att-btn').forEach(btn => {
+    if (btn.dataset.att === key) {
+      btn.className = "att-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-terracotta-600 text-white transition-all";
+    } else {
+      btn.className = "att-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-sand-100 text-sand-800 hover:bg-sand-200 transition-all";
+    }
+  });
+
+  document.getElementById('attachment-output').innerHTML = `
+    <div class="p-4 rounded-xl bg-sand-50 border border-sand-200">
+      <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">${a.card1Title}</span>
+      <p class="text-xs sm:text-sm text-sand-900 mt-1.5 leading-relaxed">${a.card1Text}</p>
+    </div>
+    <div class="p-4 rounded-xl bg-sand-50 border border-sand-200">
+      <span class="text-xs font-bold uppercase tracking-wider text-sand-800/70">${a.card2Title}</span>
+      <p class="text-xs sm:text-sm text-sand-900 mt-1.5 leading-relaxed">${a.card2Text}</p>
+    </div>
+    <div class="p-4 rounded-xl bg-sand-50 border border-sand-200">
+      <span class="text-xs font-bold uppercase tracking-wider text-sage-700">${a.card3Title}</span>
+      <p class="text-xs sm:text-sm text-sand-900 mt-1.5 leading-relaxed">${a.card3Text}</p>
+    </div>
+  `;
+}
+
+function renderReframer() {
+  const container = document.getElementById('reframer-cards');
+  container.innerHTML = reframerData.map(item => {
+    const isReframed = item.state === 'reframed';
+    return `
+      <div class="rounded-xl p-4 border transition-all flex flex-col justify-between ${isReframed ? 'bg-sage-700/90 border-sage-500' : 'bg-terracotta-700/30 border-terracotta-500/40'}">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-semibold text-sand-200">${item.label}</span>
+            <button onclick="toggleClauseState(${item.id})" class="px-2.5 py-1 rounded text-xs font-bold transition-colors ${isReframed ? 'bg-sand-50 text-sage-800' : 'bg-terracotta-100 text-terracotta-800'}">
+              ${isReframed ? 'Reframed ✓' : 'Original'}
+            </button>
+          </div>
+          <p class="text-sm font-medium text-white leading-relaxed">
+            “${isReframed ? item.reframed : item.original}”
+          </p>
+        </div>
+        <p class="text-xs text-sand-200/80 mt-3 pt-2.5 border-t border-white/10">
+          ${item.note}
+        </p>
+      </div>
+    `;
+  }).join('');
+
+  const fullSentence = reframerData.map(item => item.state === 'reframed' ? item.reframed : item.original).join(' ');
+  document.getElementById('assembled-speech-text').textContent = `“${fullSentence}”`;
+}
+
+function toggleClauseState(id) {
+  reframerData[id].state = reframerData[id].state === 'reframed' ? 'original' : 'reframed';
+  renderReframer();
+}
+
+function setAllClauses(targetState) {
+  reframerData.forEach(item => item.state = targetState);
+  renderReframer();
+}
+
+function copyAssembledSpeech() {
+  const text = document.getElementById('assembled-speech-text').textContent;
+  const btn = document.getElementById('copy-btn');
+  const showCopied = () => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => { btn.textContent = 'Copy Statement'; }, 1800);
+  };
+  // Clipboard API is unavailable on file:// and some non-secure contexts — fall back to a hidden textarea.
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showCopied).catch(() => legacyCopy(text, showCopied));
+  } else {
+    legacyCopy(text, showCopied);
+  }
+}
+
+function legacyCopy(text, onSuccess) {
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.setAttribute('readonly', '');
+  field.style.position = 'fixed';
+  field.style.opacity = '0';
+  document.body.appendChild(field);
+  field.select();
+  try {
+    if (document.execCommand('copy')) onSuccess();
+  } catch (err) {
+    // Copy is best-effort; leave the button label unchanged on failure.
+  }
+  document.body.removeChild(field);
+}
+
+// Scroll-spy: highlight the active Row 2 navigation link while scrolling.
+(() => {
+  const links = Array.from(document.querySelectorAll('.nav-link'));
+  const sections = ['anatomy', 'near-enemies', 'paradox', 'relational-reframer']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  if (!links.length || !sections.length) return;
+  let activeSectionId = 'anatomy';
+
+  function mark(id) {
+    const changed = activeSectionId !== id;
+    activeSectionId = id;
+    let activeLink = null;
+    links.forEach((link) => {
+      const active = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('active', active);
+      if (active) {
+        activeLink = link;
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+    // Keep the highlighted tab visible when the nav row scrolls on small screens.
+    if (changed && activeLink) {
+      activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
+  }
+
+  links.forEach((link) => {
+    link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+  });
+
+  function updateActiveSection() {
+    const probe = window.innerHeight * 0.35;
+    let current = sections[0];
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= probe) current = section;
+    });
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom) current = sections[sections.length - 1];
+    mark(current.id);
+  }
+
+  window.addEventListener('scroll', updateActiveSection, { passive: true });
+  window.addEventListener('resize', updateActiveSection);
+  updateActiveSection();
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+  selectClause(1);
+  initRadarChart();
+  selectTradition('buddhist');
+  initNonDisclosureChart();
+  renderDisclosureMode('privacy');
+  selectAttachment('anxious');
+  renderReframer();
+});
+</script>
+</body>
+</html>
