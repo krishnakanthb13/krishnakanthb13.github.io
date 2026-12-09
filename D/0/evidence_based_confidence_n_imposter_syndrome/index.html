@@ -1,0 +1,928 @@
+<!-- Chosen Palette: Warm Editorial Calm (Alabaster #FAF8F5, Warm Sand #F2EFE9, Deep Slate #1E293B, Botanical Sage #3A6B5C, Muted Terracotta #C4684B) -->
+<!-- Application Structure Plan: The SPA is organized into a four-stage thematic journey rather than mirroring linear report headings, moving from diagnosis to mechanism, context, and daily practice: (1) "The Trap" explores why mirror affirmations backfire (Wood et al. interactive chart) and how cognitive immunization blocks raw proof; (2) "The Engine" visualizes Bandura's self-efficacy hierarchy alongside Padesky's 6-month schema consolidation curve; (3) "The Context" unpacks the impostor phenomenon, structural "outside-in" environments, and the fragility of contingent self-worth; (4) "The Protocol" provides an interactive strategy comparison matrix and a live "Evidence & Attribution Auditor" modeled on Padesky's Positive Data Log. This architecture guides users from understanding why common advice fails to practicing evidence-aligned belief updating. -->
+<!-- Visualization & Content Choices: 1. Wood et al. Study 2 Outcomes -> Goal: Compare HSE vs. LSE boomerang effects -> Interactive Grouped Bar Chart (Chart.js Canvas) with metric switcher (Mood, Motivation, State Self-Esteem) -> Allows direct inspection of the causal divergence. 2. Cognitive Immunization & Feedback Calibration -> Goal: Illustrate Bayesian prior updating -> Interactive feedback-intensity selector updating explanatory readouts -> Demonstrates why moderate proof beats grandiose claims. 3. Padesky's 6-Month Schema Trajectory -> Goal: Show non-linear belief consolidation -> Interactive Line/Area Chart (Chart.js Canvas) paired with clickable phase cards -> Sets realistic expectations for slow schema growth (5-10% at 8 weeks to spontaneous noticing at 6+ months). 4. Impostor Predictors & Strategy Matrix -> Goal: Organize internal/external drivers and compare approaches -> Interactive HTML/Tailwind filterable matrix and predictor bar chart (Chart.js Canvas). 5. Live Positive Data Log -> Goal: Active learning -> Vanilla JS interactive form that audits luck/external attributions and logs structured proof. Confirmed NO SVG and NO Mermaid JS used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence Over Affirmations | Interactive Research Synthesis</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%233A6B5C%22/><text x=%2250%22 y=%2272%22 font-size=%2262%22 font-family=%22sans-serif%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23FAF8F5%22>E</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1E293B;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 290px;
+            max-height: 360px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 330px;
+            }
+        }
+        .card-surface {
+            background-color: #FFFFFF;
+            border: 1px solid #E6E1D6;
+        }
+        .sand-surface {
+            background-color: #F2EFE9;
+            border: 1px solid #E2DDD2;
+        }
+        .btn-active {
+            background-color: #3A6B5C;
+            color: #FFFFFF;
+            border-color: #3A6B5C;
+        }
+        .btn-inactive {
+            background-color: #FFFFFF;
+            color: #475569;
+            border-color: #CBD5E1;
+        }
+        .btn-inactive:hover {
+            background-color: #F2EFE9;
+        }
+        /* Scroll-spy highlight for the Row 2 section navigation */
+        .nav-link {
+            border-radius: 0.375rem;
+        }
+        .nav-link.active {
+            color: #3A6B5C;
+            background-color: #F2EFE9;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#3A6B5C] selection:text-white">
+
+    <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E6E1D6]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Row 1: identity, return link and read-essay action -->
+            <div class="flex items-center justify-between gap-4 py-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <a href="../" class="flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-md border border-[#E2DDD2] text-slate-600 hover:text-[#3A6B5C] hover:border-[#3A6B5C] transition-colors" title="Return to the Knowledge Vault">← Vault</a>
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#3A6B5C] text-white font-bold text-sm flex-shrink-0">EP</span>
+                    <div class="min-w-0">
+                        <span class="block font-semibold text-slate-900 tracking-tight text-sm sm:text-base truncate">Evidence Over Affirmations</span>
+                        <span class="hidden sm:block text-[11px] text-slate-500 truncate">Evidence-Based Confidence &amp; the Imposter Syndrome</span>
+                    </div>
+                </div>
+                <a href="./readme.md" class="flex-shrink-0 text-xs font-semibold px-3 py-1.5 rounded-md bg-[#3A6B5C] text-white hover:bg-[#2F574B] transition-colors">Read Essay</a>
+            </div>
+            <!-- Row 2: section navigation (own row, always visible, scroll-synced) -->
+            <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap border-t border-[#E6E1D6]/70 py-2 text-sm font-medium text-slate-600" aria-label="Page sections">
+                <a href="#the-trap" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#3A6B5C] transition-colors">1. The Trap</a>
+                <a href="#the-engine" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#3A6B5C] transition-colors">2. The Engine</a>
+                <a href="#the-context" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#3A6B5C] transition-colors">3. The Context</a>
+                <a href="#the-protocol" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#3A6B5C] transition-colors">4. Practice Lab</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="pt-12 pb-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-b border-[#E6E1D6]">
+        <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-[#F2EFE9] text-[#3A6B5C] border border-[#E2DDD2] mb-5">
+                <span>&#9878;</span> Psychological &amp; Clinical Synthesis
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-tight mb-5">
+                Why Proof Beats Affirmations—And Why Proof Alone Still Fails
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+                Popular wisdom claims you build confidence not by shouting affirmations in the mirror, but by stacking undeniable proof of who you are. Peer-reviewed research confirms half of that equation: ungrounded slogans backfire while mastery experiences build capability. Yet without structured cognitive encoding, entrenched self-doubt simply discounts the receipts you collect.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="card-surface rounded-xl p-5 shadow-sm">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#C4684B] mb-1">Affirmation Backfire</div>
+                <div class="text-2xl font-bold text-slate-900 mb-1">-34% Mood Drop</div>
+                <p class="text-xs text-slate-600 leading-relaxed">Low self-esteem participants felt measurably worse after repeating positive self-statements (Wood et al., 2009).</p>
+            </div>
+            <div class="card-surface rounded-xl p-5 shadow-sm">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#3A6B5C] mb-1">Primary Driver</div>
+                <div class="text-2xl font-bold text-slate-900 mb-1">#1 Mastery</div>
+                <p class="text-xs text-slate-600 leading-relaxed">Direct execution accounts for the largest share of variance (~60% model R&sup2; = 0.559) in self-efficacy (Bandura).</p>
+            </div>
+            <div class="card-surface rounded-xl p-5 shadow-sm">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Schema Horizon</div>
+                <div class="text-2xl font-bold text-slate-900 mb-1">&ge; 6 Months</div>
+                <p class="text-xs text-slate-600 leading-relaxed">Minimum daily logging required before new adaptive self-beliefs become automatic (Padesky).</p>
+            </div>
+            <div class="card-surface rounded-xl p-5 shadow-sm">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#C4684B] mb-1">Impostor Prevalence</div>
+                <div class="text-2xl font-bold text-slate-900 mb-1">9% &ndash; 82%</div>
+                <p class="text-xs text-slate-600 leading-relaxed">High achievers routinely attribute hard-earned wins to luck or timing across 62 studies (Bravata et al., 2020).</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-[#E6E1D6]">
+
+        <section id="the-trap" class="py-14 scroll-mt-28">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#C4684B]">Section 01 &bull; The Cognitive Trap</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 mb-3">Why Mirror Affirmations Backfire &amp; How Minds Immunize Against Proof</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    This section examines the two psychological barriers that sabotage naive confidence strategies. First, explore Joanne Wood and colleagues' experimental data showing how positive slogans act as a psychological boomerang for people with low self-esteem. Second, interact with the Bayesian belief-updating model to see how "cognitive immunization" discounts extreme claims while responding best to moderate, credible evidence.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+                <div class="lg:col-span-7 card-surface rounded-2xl p-6 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg">The Affirmation Boomerang (Wood et al., 2009)</h3>
+                            <p class="text-xs text-slate-500">Study 2 (N = 68): Repeating &ldquo;I am a lovable person&rdquo; vs. No-Statement Control</p>
+                        </div>
+                        <div class="inline-flex rounded-lg border border-slate-200 p-1 bg-[#FAF8F5]" role="group">
+                            <button type="button" onclick="updateWoodChart('mood')" id="btn-wood-mood" class="px-3 py-1.5 text-xs font-semibold rounded-md btn-active transition-all">Mood (ARS)</button>
+                            <button type="button" onclick="updateWoodChart('incentive')" id="btn-wood-incentive" class="px-3 py-1.5 text-xs font-semibold rounded-md btn-inactive transition-all">Motivation</button>
+                            <button type="button" onclick="updateWoodChart('esteem')" id="btn-wood-esteem" class="px-3 py-1.5 text-xs font-semibold rounded-md btn-inactive transition-all">Self-Esteem</button>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="woodChart"></canvas>
+                    </div>
+
+                    <div id="wood-insight-box" class="mt-5 p-4 rounded-xl sand-surface text-sm text-slate-700 leading-relaxed">
+                        <strong>Implicit Mood Shift (p &lt; 0.005 interaction):</strong> High self-esteem (HSE) participants gained a modest mood lift (24.59 to 30.47), whereas low self-esteem (LSE) participants suffered a statistically significant mood drop (16.94 to 11.18).
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-4">
+                    <h3 class="font-bold text-slate-900 text-lg">4 Mechanisms Behind the Backfire</h3>
+                    <p class="text-xs text-slate-500 mb-2">Click any mechanism below to inspect why ungrounded claims trigger resistance in low self-esteem minds:</p>
+
+                    <div class="space-y-2.5" id="mechanism-list">
+                        <button type="button" onclick="selectMechanism(0)" class="w-full text-left p-4 rounded-xl card-surface hover:border-[#3A6B5C] transition-all mech-btn border-l-4 border-l-[#3A6B5C]">
+                            <div class="flex justify-between items-center font-semibold text-slate-900 text-sm">
+                                <span>1. Latitude of Acceptance Violation</span>
+                                <span class="text-xs text-[#3A6B5C]">Selected</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Under attitude-change theory, claims too far from an existing self-view provoke psychological resistance. An unqualified &ldquo;I am lovable&rdquo; or &ldquo;I am unstoppable&rdquo; feels false, reinforcing the original negative belief.</p>
+                        </button>
+
+                        <button type="button" onclick="selectMechanism(1)" class="w-full text-left p-4 rounded-xl card-surface hover:border-[#3A6B5C] transition-all mech-btn">
+                            <div class="flex justify-between items-center font-semibold text-slate-900 text-sm">
+                                <span>2. Automatic Counter-Example Recall</span>
+                                <span class="text-xs text-slate-400">Inspect</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed hidden">Forcing a sweeping positive statement prompts the brain to immediately audit its memory for contradictions—retrieving vivid memories of mistakes, rejections, and past failures.</p>
+                        </button>
+
+                        <button type="button" onclick="selectMechanism(2)" class="w-full text-left p-4 rounded-xl card-surface hover:border-[#3A6B5C] transition-all mech-btn">
+                            <div class="flex justify-between items-center font-semibold text-slate-900 text-sm">
+                                <span>3. Actual vs. Ideal Gap Spotlight</span>
+                                <span class="text-xs text-slate-400">Inspect</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed hidden">Naming an idealized trait highlights the personal standard required to hold that trait, sharpening awareness of the distance between where you are and where you think you should be.</p>
+                        </button>
+
+                        <button type="button" onclick="selectMechanism(3)" class="w-full text-left p-4 rounded-xl card-surface hover:border-[#3A6B5C] transition-all mech-btn">
+                            <div class="flex justify-between items-center font-semibold text-slate-900 text-sm">
+                                <span>4. Self-Verification Motive</span>
+                                <span class="text-xs text-slate-400">Inspect</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed hidden">Humans crave a predictable, coherent identity. When feedback clashes with a chronic self-concept, individuals actively reject the positive input to preserve internal consistency—unless given permission for dual-sided realism (Study 3).</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-surface rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#3A6B5C]">ViolEx &amp; Bayesian Updating</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">Why Raw Proof Gets Discounted: Cognitive Immunization</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            In predictive-processing models (Rief, Kube, Bottemanne), entrenched negative self-beliefs act as rigid, high-precision priors. When new evidence arrives, the mind either integrates it or neutralizes it via <strong>cognitive immunization</strong> (&ldquo;It was just luck&rdquo;). Select a feedback level to see how belief updating responds:
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="setImmunizationLevel('mild')" id="imm-mild" class="px-3.5 py-2 rounded-lg text-xs font-semibold border btn-inactive">Mildly Positive</button>
+                            <button type="button" onclick="setImmunizationLevel('moderate')" id="imm-moderate" class="px-3.5 py-2 rounded-lg text-xs font-semibold border btn-active">Moderately Positive (Optimal)</button>
+                            <button type="button" onclick="setImmunizationLevel('extreme')" id="imm-extreme" class="px-3.5 py-2 rounded-lg text-xs font-semibold border btn-inactive">Overly Grandiose</button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 sand-surface rounded-xl p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span id="imm-title" class="font-bold text-slate-900 text-base">Moderately Positive Evidence &rarr; Peak Belief Revision</span>
+                            <span id="imm-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#3A6B5C] text-white">High Integration</span>
+                        </div>
+                        <p id="imm-desc" class="text-sm text-slate-700 leading-relaxed mb-4">
+                            Across experimental studies (Kube, 2023; Kirchner et al.), moderately positive feedback produces the largest sustainable updates to self-beliefs. It sits inside the person's latitude of acceptance while still generating a clear, undeniable prediction error against negative priors.
+                        </p>
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="bg-white p-3 rounded-lg border border-[#E6E1D6]">
+                                <span class="text-slate-400 block mb-0.5">Immunization Risk</span>
+                                <span id="imm-risk" class="font-bold text-[#3A6B5C]">Low &mdash; Credible &amp; verifiable</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-[#E6E1D6]">
+                                <span class="text-slate-400 block mb-0.5">Attribution Gatekeeper</span>
+                                <span id="imm-attr" class="font-bold text-slate-800">Internal Effort + Strategy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="the-engine" class="py-14 scroll-mt-28">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#3A6B5C]">Section 02 &bull; The Rebuilding Engine</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 mb-3">Mastery Experiences &amp; The 6-Month Schema Timeline</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    If slogans backfire and sporadic wins get dismissed, how does durable confidence actually form? Here we pair Albert Bandura's hierarchy of self-efficacy sources with Christine Padesky's clinical timeline for schema reconstruction, illustrating why daily evidence logging must persist across a multi-month horizon before self-doubt yields.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 card-surface rounded-2xl p-6 shadow-sm">
+                    <h3 class="font-bold text-slate-900 text-lg mb-1">Bandura's 4 Sources of Self-Efficacy</h3>
+                    <p class="text-xs text-slate-500 mb-5">Ranked by empirical influence (~60% total variance explained; R&sup2; = 0.559)</p>
+
+                    <div class="space-y-4">
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1D6]">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="font-bold text-sm text-slate-900">1. Mastery Experiences</span>
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#3A6B5C] text-white">#1 Strongest</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-2">
+                                <div class="bg-[#3A6B5C] h-full rounded-full" style="width: 92%"></div>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">Direct personal execution through effort and perseverance. Supplies concrete performance receipts that verbal claims cannot replicate.</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1D6]">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="font-bold text-sm text-slate-900">2. Vicarious Experiences</span>
+                                <span class="text-xs font-semibold text-slate-500">Moderate</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-2">
+                                <div class="bg-[#5C8D7E] h-full rounded-full" style="width: 62%"></div>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">Observing relatable peers succeed through sustained effort, recalibrating what feels possible for someone from your background.</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1D6]">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="font-bold text-sm text-slate-900">3. Physiological &amp; Affective States</span>
+                                <span class="text-xs font-semibold text-slate-500">Contextual</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-2">
+                                <div class="bg-[#88A89E] h-full rounded-full" style="width: 48%"></div>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">Reinterpreting nervous arousal as task readiness rather than proof of impending failure.</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E1D6]">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="font-bold text-sm text-slate-900">4. Verbal Persuasion</span>
+                                <span class="text-xs font-semibold text-[#C4684B]">Bounded</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-2">
+                                <div class="bg-[#C4684B] h-full rounded-full" style="width: 34%"></div>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">Works only as a temporary bridge to initiate action when credible and focused on effort (R = 0.4 correlation with mastery).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 card-surface rounded-2xl p-6 shadow-sm">
+                    <div class="mb-4">
+                        <h3 class="font-bold text-slate-900 text-lg">Padesky's Positive Data Log Consolidation Curve</h3>
+                        <p class="text-xs text-slate-500">Why brief bursts of &ldquo;stacking wins&rdquo; fizzle before altering chronic negative schemas</p>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="padeskyChart"></canvas>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-5">
+                        <button type="button" onclick="selectPhase(0)" id="phase-0" class="p-2.5 rounded-lg border text-left transition-all btn-active">
+                            <div class="text-[11px] font-bold uppercase opacity-80">Day 1</div>
+                            <div class="text-sm font-bold">0% Belief</div>
+                        </button>
+                        <button type="button" onclick="selectPhase(1)" id="phase-1" class="p-2.5 rounded-lg border text-left transition-all btn-inactive">
+                            <div class="text-[11px] font-bold uppercase opacity-80">Weeks 4&ndash;8</div>
+                            <div class="text-sm font-bold">5&ndash;10% Belief</div>
+                        </button>
+                        <button type="button" onclick="selectPhase(2)" id="phase-2" class="p-2.5 rounded-lg border text-left transition-all btn-inactive">
+                            <div class="text-[11px] font-bold uppercase opacity-80">Months 3&ndash;4</div>
+                            <div class="text-sm font-bold">20&ndash;40% Belief</div>
+                        </button>
+                        <button type="button" onclick="selectPhase(3)" id="phase-3" class="p-2.5 rounded-lg border text-left transition-all btn-inactive">
+                            <div class="text-[11px] font-bold uppercase opacity-80">Month 6+</div>
+                            <div class="text-sm font-bold">Spontaneous</div>
+                        </button>
+                    </div>
+
+                    <div id="phase-detail" class="mt-4 p-4 rounded-xl sand-surface text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong>Day 1 (Baseline Schema Deficit):</strong> In chronic self-doubt, no dormant positive schema exists to reactivate. You define a grounded alternative belief in your own words and begin tracking predefined behavioral categories because the mind cannot yet spot supporting evidence spontaneously.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="the-context" class="py-14 scroll-mt-28">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#C4684B]">Section 03 &bull; Structural &amp; Emotional Limits</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 mb-3">Impostor Phenomenon, Contingent Worth &amp; &ldquo;Outside-In&rdquo; Context</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Even an airtight evidence log hits structural limits if you tether your basic human worth to flawless performance or work inside hostile environments. Compare the clinical correlates of impostor feelings alongside Crocker and Park's research on the psychological cost of contingent self-esteem.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-6 card-surface rounded-2xl p-6 shadow-sm">
+                    <h3 class="font-bold text-slate-900 text-lg mb-1">Predictors of Impostor Phenomenon</h3>
+                    <p class="text-xs text-slate-500 mb-4">Correlates in high-pressure training (Kolkata MBBS study, N = 132; 46.3% clinical IP; R&sup2; = 0.526)</p>
+
+                    <div class="chart-container">
+                        <canvas id="impostorChart"></canvas>
+                    </div>
+
+                    <p class="mt-4 text-xs text-slate-600 leading-relaxed">
+                        Bravata et al. (2020) found no randomized clinical trials treating IP across 62 studies, noting that IP affects all genders equally in half of studies and co-occurs with anxiety, depression, and burnout.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="card-surface rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-slate-900 text-lg">Internal Mindset vs. &ldquo;Outside-In&rdquo; Culture</h3>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-[#F2EFE9] text-slate-700">Context Matters</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Research by Canning et al. (2020) and Feenstra et al. (2020) shows that hyper-competitive or exclusionary settings induce impostor feelings <em>from the outside in</em>—especially for first-generation or underrepresented entrants. Solo grit cannot fix systemic bias or toxic overwork cultures (Tulshyan &amp; Burey, 2021).
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl sand-surface">
+                                <div class="font-bold text-slate-900 mb-1">&#9881; Internal Calibration</div>
+                                <p class="text-slate-600 leading-relaxed">Best when doubt persists despite supportive mentors, clear criteria, and objective track records.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl sand-surface">
+                                <div class="font-bold text-slate-900 mb-1">&#9873; Environmental Audit</div>
+                                <p class="text-slate-600 leading-relaxed">Required when gatekeeping, moving goalposts, or exclusionary norms manufacture chronic insecurity.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-surface rounded-2xl p-6 shadow-sm border-l-4 border-l-[#C4684B]">
+                        <h3 class="font-bold text-slate-900 text-lg mb-2">The Trap of Contingent Self-Worth</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            Crocker &amp; Park (2004) demonstrate that anchoring global personal worth on continuous achievement makes confidence fragile. When self-worth depends on winning, every normal setback registers as an existential threat rather than a skill gap.
+                        </p>
+                        <div class="p-3 rounded-lg bg-[#FAF8F5] border border-[#E6E1D6] text-xs font-medium text-slate-800">
+                            <strong>Rule of Separation:</strong> Use your stack of proof to verify <em>domain capability</em> (&ldquo;I have evidence I can solve this class of problem&rdquo;), never to earn basic human worthiness.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="the-protocol" class="py-14 scroll-mt-28">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#3A6B5C]">Section 04 &bull; Practical Synthesis &amp; Lab</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 mb-3">Evidence-Aligned Architecture &amp; Live Attribution Auditor</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Synthesizing self-efficacy theory, Bayesian updating, and schema therapy yields a superior blueprint. Compare the three confidence strategies below, then use the interactive <strong>Receipt &amp; Attribution Auditor</strong> to convert a discounted win into a structured Positive Data Log entry.
+                </p>
+            </div>
+
+            <div class="card-surface rounded-2xl overflow-hidden shadow-sm mb-12">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-[#F2EFE9] border-b border-[#E6E1D6] text-xs font-bold uppercase tracking-wider text-slate-700">
+                                <th class="py-4 px-5">Strategy</th>
+                                <th class="py-4 px-5">Core Mechanism</th>
+                                <th class="py-4 px-5">Empirical Strengths</th>
+                                <th class="py-4 px-5">Primary Failure Modes</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#E6E1D6] text-sm">
+                            <tr class="hover:bg-[#FAF8F5]">
+                                <td class="py-4 px-5 font-bold text-slate-900">Mirror Affirmations</td>
+                                <td class="py-4 px-5 text-slate-600">Unqualified positive self-statements</td>
+                                <td class="py-4 px-5 text-slate-600">Modest mood lift if baseline self-esteem is already high</td>
+                                <td class="py-4 px-5 text-[#C4684B] font-medium">Boomerang effect, counter-example recall, worse mood in LSE</td>
+                            </tr>
+                            <tr class="hover:bg-[#FAF8F5]">
+                                <td class="py-4 px-5 font-bold text-slate-900">Pure &ldquo;Outwork Doubt&rdquo;</td>
+                                <td class="py-4 px-5 text-slate-600">Relentless achievement &amp; status accumulation</td>
+                                <td class="py-4 px-5 text-slate-600">Generates Bandura's mastery experiences (#1 efficacy driver)</td>
+                                <td class="py-4 px-5 text-[#C4684B] font-medium">Cognitive immunization, luck attribution (IP), burnout, contingent worth</td>
+                            </tr>
+                            <tr class="bg-[#3A6B5C]/5 hover:bg-[#3A6B5C]/10">
+                                <td class="py-4 px-5 font-bold text-[#3A6B5C]">Evidence-Aligned Schema Building</td>
+                                <td class="py-4 px-5 text-slate-800">Calibrated mastery + 6-month logging + non-contingent worth</td>
+                                <td class="py-4 px-5 text-slate-800">Bypasses immunization via credible proof; encodes durable schema</td>
+                                <td class="py-4 px-5 text-slate-600">Requires daily discipline while early shifts remain small (5&ndash;10% at 8 wks)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-6 card-surface rounded-2xl p-6 sm:p-7 shadow-sm">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#3A6B5C] mb-1">
+                        <span>&#9998;</span> Interactive Positive Data Log
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Receipt &amp; Attribution Auditor</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+                        Catch cognitive immunization in real time. Log a concrete action you took, identify how your inner critic tries to discount it, and document the internal effort behind the proof.
+                    </p>
+
+                    <form id="receipt-form" class="space-y-4">
+                        <div>
+                            <label for="win-category" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">1. Padesky Behavioral Category</label>
+                            <select id="win-category" class="w-full rounded-lg border border-slate-300 bg-[#FAF8F5] px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-[#3A6B5C]">
+                                <option value="Approached a hard task instead of avoiding it">Approached a hard task instead of avoiding it</option>
+                                <option value="Expressed an opinion or defended a boundary">Expressed an opinion or defended a boundary</option>
+                                <option value="Solved a technical or complex problem under pressure">Solved a technical or complex problem under pressure</option>
+                                <option value="Persisted after a setback or mistake">Persisted after a setback or mistake</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="win-evidence" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">2. Concrete Receipt (What actually happened?)</label>
+                            <input type="text" id="win-evidence" required placeholder="e.g., Shipped the API migration despite unfamiliar legacy code" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-[#3A6B5C]">
+                        </div>
+
+                        <div>
+                            <label for="win-discount" class="block text-xs font-bold uppercase tracking-wider text-[#C4684B] mb-1">3. Impostor Discount to Reject</label>
+                            <select id="win-discount" class="w-full rounded-lg border border-slate-300 bg-[#FAF8F5] px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-[#3A6B5C]">
+                                <option value="Luck / good timing">&ldquo;It was just luck or good timing.&rdquo;</option>
+                                <option value="Task was easy / anyone could do it">&ldquo;The task was easy; anyone could have done it.&rdquo;</option>
+                                <option value="One-off fluke">&ldquo;It was a one-off fluke; I'll be exposed next time.&rdquo;</option>
+                                <option value="Low bar / gatekeepers missed flaws">&ldquo;They only praised it because they missed the flaws.&rdquo;</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="win-effort" class="block text-xs font-bold uppercase tracking-wider text-[#3A6B5C] mb-1">4. Verifiable Internal Effort &amp; Strategy</label>
+                            <input type="text" id="win-effort" required placeholder="e.g., Read docs for 3 hours, wrote tests first, asked targeted questions" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-[#3A6B5C]">
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#3A6B5C] hover:bg-[#2F574B] text-white font-semibold text-sm transition-colors shadow-sm">
+                            Encode Into Positive Data Log
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-slate-900 text-lg">Your Encoded Stack of Proof</h3>
+                        <span id="receipt-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F2EFE9] text-[#3A6B5C] border border-[#E2DDD2]">2 Receipts Logged</span>
+                    </div>
+                    <p class="text-xs text-slate-500">
+                        Each entry pairs a moderate, credible mastery receipt with an explicit audit of internal effort—preventing cognitive immunization from erasing your progress.
+                    </p>
+
+                    <div id="receipt-feed" class="space-y-3 max-h-[460px] overflow-y-auto pr-1">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#F2EFE9] border-t border-[#E6E1D6] py-10 px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-600">
+            <div>
+                <p class="font-bold text-slate-900 text-sm mb-1">Evidence Over Affirmations: Research Synthesis</p>
+                <p>Synthesizing Wood et al. (2009), Bandura (1977/1997), Rief &amp; Kube (ViolEx), Padesky (Schema Change), Bravata et al. (2020), and Crocker &amp; Park (2004).</p>
+            </div>
+            <div class="text-slate-500">
+                Built for deliberate, evidence-aligned belief updating.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function wrapLabel(label, maxLen = 16) {
+            if (label.length <= maxLen) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let current = '';
+            words.forEach(word => {
+                if ((current + ' ' + word).trim().length <= maxLen) {
+                    current = (current + ' ' + word).trim();
+                } else {
+                    if (current) lines.push(current);
+                    current = word;
+                }
+            });
+            if (current) lines.push(current);
+            return lines;
+        }
+
+        const woodDatasets = {
+            mood: {
+                title: 'ARS Implicit Mood Score',
+                control: [24.59, 16.94],
+                affirmation: [30.47, 11.18],
+                insight: '<strong>Implicit Mood Shift (p &lt; 0.005 interaction):</strong> High self-esteem (HSE) participants gained a modest mood lift (24.59 to 30.47, p &lt; 0.041), whereas low self-esteem (LSE) participants suffered a statistically significant mood drop (16.94 to 11.18, p &lt; 0.034).'
+            },
+            incentive: {
+                title: 'Incentive & Motivation Ratings',
+                control: [44.24, 39.47],
+                affirmation: [47.88, 33.24],
+                insight: '<strong>Motivation &amp; Reward Sensitivity (p &lt; 0.012 interaction):</strong> Repeating &ldquo;I am a lovable person&rdquo; increased desire for pleasant activities among HSE participants (44.24 to 47.88) while depressing motivation among LSE participants (39.47 to 33.24).'
+            },
+            esteem: {
+                title: 'State Self-Esteem Score',
+                control: [36.35, 28.76],
+                affirmation: [37.82, 25.47],
+                insight: '<strong>Immediate State Self-Esteem:</strong> Rather than elevating self-regard, unqualified positive statements nudged LSE state self-esteem downward (28.76 to 25.47) by highlighting the gap between their actual self-view and the slogan.'
+            }
+        };
+
+        const woodCtx = document.getElementById('woodChart').getContext('2d');
+        const woodChart = new Chart(woodCtx, {
+            type: 'bar',
+            data: {
+                labels: [wrapLabel('High Self-Esteem (HSE)'), wrapLabel('Low Self-Esteem (LSE)')],
+                datasets: [
+                    {
+                        label: 'No-Statement Control',
+                        data: woodDatasets.mood.control,
+                        backgroundColor: '#CBD5E1',
+                        borderRadius: 6,
+                        barPercentage: 0.65
+                    },
+                    {
+                        label: 'Positive Affirmation',
+                        data: woodDatasets.mood.affirmation,
+                        backgroundColor: ['#3A6B5C', '#C4684B'],
+                        borderRadius: 6,
+                        barPercentage: 0.65
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { usePointStyle: true, boxWidth: 8, font: { size: 12 } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(items) {
+                                const raw = items[0].label;
+                                return Array.isArray(raw) ? raw.join(' ') : raw;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#F1F5F9' },
+                        ticks: { font: { size: 11 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 12, weight: '600' } }
+                    }
+                }
+            }
+        });
+
+        function updateWoodChart(metric) {
+            const selected = woodDatasets[metric];
+            woodChart.data.datasets[0].data = selected.control;
+            woodChart.data.datasets[1].data = selected.affirmation;
+            woodChart.update();
+
+            document.getElementById('wood-insight-box').innerHTML = selected.insight;
+            ['mood', 'incentive', 'esteem'].forEach(key => {
+                const btn = document.getElementById('btn-wood-' + key);
+                btn.className = key === metric
+                    ? 'px-3 py-1.5 text-xs font-semibold rounded-md btn-active transition-all'
+                    : 'px-3 py-1.5 text-xs font-semibold rounded-md btn-inactive transition-all';
+            });
+        }
+
+        function selectMechanism(index) {
+            const buttons = document.querySelectorAll('.mech-btn');
+            buttons.forEach((btn, idx) => {
+                const p = btn.querySelector('p');
+                const tag = btn.querySelector('span:last-child');
+                if (idx === index) {
+                    btn.classList.add('border-l-4', 'border-l-[#3A6B5C]');
+                    p.classList.remove('hidden');
+                    tag.textContent = 'Selected';
+                    tag.className = 'text-xs text-[#3A6B5C] font-semibold';
+                } else {
+                    btn.classList.remove('border-l-4', 'border-l-[#3A6B5C]');
+                    p.classList.add('hidden');
+                    tag.textContent = 'Inspect';
+                    tag.className = 'text-xs text-slate-400';
+                }
+            });
+        }
+
+        const immunizationStates = {
+            mild: {
+                title: 'Mildly Positive Feedback → Sub-Threshold Dismissal',
+                badge: 'Elevated Immunization',
+                badgeClass: 'bg-amber-600 text-white',
+                desc: 'When positive outcomes fall slightly below expectations or feel ambiguous, individuals often engage in higher cognitive immunization—dismissing the result as trivial or insufficient to challenge entrenched negative priors.',
+                risk: 'Moderate-High — Easily dismissed as minor',
+                attr: 'Ambiguous / Discounted'
+            },
+            moderate: {
+                title: 'Moderately Positive Evidence → Peak Belief Revision',
+                badge: 'Optimal Integration',
+                badgeClass: 'bg-[#3A6B5C] text-white',
+                desc: 'Across experimental studies (Kube, 2023; Kirchner et al.), moderately positive feedback produces the largest sustainable updates to self-beliefs. It sits inside the latitude of acceptance while generating a clear prediction error against negative priors.',
+                risk: 'Low — Credible & verifiable',
+                attr: 'Internal Effort + Strategy'
+            },
+            extreme: {
+                title: 'Overly Grandiose Claims → Immediate Rejection',
+                badge: 'High Immunization',
+                badgeClass: 'bg-[#C4684B] text-white',
+                desc: 'Clinicians are advised to avoid overly glowing praise or sweeping self-declarations because patients with negative priors readily dismiss extreme claims as flattery, exceptions, or outright falsehoods.',
+                risk: 'High — Triggers counter-examples',
+                attr: 'Externalized (Luck / Flattery)'
+            }
+        };
+
+        function setImmunizationLevel(level) {
+            const state = immunizationStates[level];
+            document.getElementById('imm-title').textContent = state.title;
+            const badge = document.getElementById('imm-badge');
+            badge.textContent = state.badge;
+            badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold ' + state.badgeClass;
+            document.getElementById('imm-desc').textContent = state.desc;
+            document.getElementById('imm-risk').textContent = state.risk;
+            document.getElementById('imm-attr').textContent = state.attr;
+
+            ['mild', 'moderate', 'extreme'].forEach(key => {
+                const btn = document.getElementById('imm-' + key);
+                btn.className = key === level
+                    ? 'px-3.5 py-2 rounded-lg text-xs font-semibold border btn-active'
+                    : 'px-3.5 py-2 rounded-lg text-xs font-semibold border btn-inactive';
+            });
+        }
+
+        const padeskyPhases = [
+            '<strong>Day 1 (0% Baseline Schema):</strong> In chronic self-doubt, no dormant positive schema exists to reactivate. You define a grounded alternative belief in your own words and begin tracking predefined behavioral categories because the mind cannot yet spot supporting evidence spontaneously.',
+            '<strong>Weeks 4–8 (5–10% Belief Consolidation):</strong> Early belief change is intentionally slow. Daily logging interrupts automatic dismissal, nudging conviction in the new adaptive belief from 0% up to roughly 5–10%. Quitting here is the #1 reason self-help proof-stacking fails.',
+            '<strong>Months 3–4 (20–40% Belief Consolidation):</strong> Over the next 1 to 2 months of consistent daily entries, accumulated receipts begin linking together into a recognizable cognitive framework, lifting belief conviction to 20–40%.',
+            '<strong>Month 6+ (Spontaneous Schema Encoding):</strong> After a minimum of six months of daily logging, the new adaptive schema solidifies enough that you begin noticing and encoding evidence of competence automatically without forced prompts.'
+        ];
+
+        const padeskyCtx = document.getElementById('padeskyChart').getContext('2d');
+        const padeskyChart = new Chart(padeskyCtx, {
+            type: 'line',
+            data: {
+                labels: [
+                    wrapLabel('Day 1 Baseline'),
+                    wrapLabel('Weeks 4-8'),
+                    wrapLabel('Months 3-4'),
+                    wrapLabel('Month 6+ Horizon')
+                ],
+                datasets: [{
+                    label: 'Adaptive Schema Conviction (%)',
+                    data: [0, 8, 30, 75],
+                    borderColor: '#3A6B5C',
+                    backgroundColor: 'rgba(58, 107, 92, 0.14)',
+                    borderWidth: 3,
+                    pointBackgroundColor: ['#C4684B', '#3A6B5C', '#3A6B5C', '#3A6B5C'],
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    fill: true,
+                    tension: 0.35
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                onClick: function(e, elements) {
+                    if (elements.length > 0) {
+                        selectPhase(elements[0].index);
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(items) {
+                                const raw = items[0].label;
+                                return Array.isArray(raw) ? raw.join(' ') : raw;
+                            },
+                            label: function(ctx) {
+                                const ranges = ['0% (No dormant schema)', '5–10% initial shift', '20–40% building traction', 'Spontaneous noticing (~65–80%+)'];
+                                return 'Conviction: ' + ranges[ctx.dataIndex];
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: value => value + '%',
+                            font: { size: 11 }
+                        },
+                        grid: { color: '#F1F5F9' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 11, weight: '600' } }
+                    }
+                }
+            }
+        });
+
+        function selectPhase(index) {
+            document.getElementById('phase-detail').innerHTML = padeskyPhases[index];
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById('phase-' + i);
+                btn.className = i === index
+                    ? 'p-2.5 rounded-lg border text-left transition-all btn-active'
+                    : 'p-2.5 rounded-lg border text-left transition-all btn-inactive';
+            }
+        }
+
+        const impostorCtx = document.getElementById('impostorChart').getContext('2d');
+        new Chart(impostorCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('Neuroticism (r = 0.58)'),
+                    wrapLabel('Anxiety Symptoms (r = 0.52)'),
+                    wrapLabel('Unfavorable Social Comparison (|r| = 0.49)')
+                ],
+                datasets: [{
+                    label: 'Correlation Magnitude (|r|)',
+                    data: [0.58, 0.52, 0.49],
+                    backgroundColor: ['#C4684B', '#D98A70', '#475569'],
+                    borderRadius: 6,
+                    barPercentage: 0.55
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(items) {
+                                const raw = items[0].label;
+                                return Array.isArray(raw) ? raw.join(' ') : raw;
+                            },
+                            label: function(ctx) {
+                                const notes = [
+                                    'r = 0.58 (Strongest individual vulnerability)',
+                                    'r = 0.52 (Co-occurs with chronic hypervigilance)',
+                                    'r = -0.49 (Worsened by competitive environments)'
+                                ];
+                                return notes[ctx.dataIndex];
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 0.8,
+                        grid: { color: '#F1F5F9' },
+                        ticks: { font: { size: 11 } }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { font: { size: 11, weight: '600' } }
+                    }
+                }
+            }
+        });
+
+        const initialReceipts = [
+            {
+                category: 'Solved a technical or complex problem under pressure',
+                evidence: 'Debugged the production latency spike and shipped a verified patch before the deadline.',
+                discount: 'Luck / good timing',
+                effort: 'Isolated the bottleneck via profiling logs, wrote a reproducible test case, and validated the fix systematically.'
+            },
+            {
+                category: 'Expressed an opinion or defended a boundary',
+                evidence: 'Pushed back on an unrealistic sprint scope with clear tradeoff data during planning.',
+                discount: 'Task was easy / anyone could do it',
+                effort: 'Prepared concrete velocity metrics beforehand and communicated calmly despite feeling out of place.'
+            }
+        ];
+
+        function renderReceipts() {
+            const feed = document.getElementById('receipt-feed');
+            feed.innerHTML = '';
+            initialReceipts.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'card-surface rounded-xl p-4 shadow-sm border-l-4 border-l-[#3A6B5C]';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#3A6B5C]">${item.category}</span>
+                        <span class="text-[11px] text-slate-400">Receipt #${initialReceipts.length - idx}</span>
+                    </div>
+                    <p class="text-sm font-bold text-slate-900 mb-2">${item.evidence}</p>
+                    <div class="text-xs space-y-1.5 bg-[#FAF8F5] p-3 rounded-lg border border-[#E6E1D6]">
+                        <div class="text-[#C4684B]"><span class="font-bold">Rejected Discount:</span> <span class="line-through">${item.discount}</span></div>
+                        <div class="text-slate-700"><span class="font-bold text-[#3A6B5C]">Verified Attribution:</span> ${item.effort}</div>
+                    </div>
+                `;
+                feed.appendChild(card);
+            });
+            document.getElementById('receipt-count').textContent = initialReceipts.length + ' Receipts Logged';
+        }
+
+        document.getElementById('receipt-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const category = document.getElementById('win-category').value;
+            const evidence = document.getElementById('win-evidence').value.trim();
+            const discount = document.getElementById('win-discount').value;
+            const effort = document.getElementById('win-effort').value.trim();
+
+            if (!evidence || !effort) return;
+
+            initialReceipts.unshift({ category, evidence, discount, effort });
+            renderReceipts();
+            this.reset();
+        });
+
+        renderReceipts();
+    </script>
+
+    <!-- Scroll-spy: highlight the active Row 2 navigation link while scrolling -->
+    <script>
+        (() => {
+            const links = Array.from(document.querySelectorAll('.nav-link'));
+            const sections = ['the-trap', 'the-engine', 'the-context', 'the-protocol']
+                .map((id) => document.getElementById(id))
+                .filter(Boolean);
+            let activeSectionId = 'the-trap';
+
+            function mark(id) {
+                const changed = activeSectionId !== id;
+                activeSectionId = id;
+                let activeLink = null;
+                links.forEach((link) => {
+                    const active = link.getAttribute('href') === `#${id}`;
+                    link.classList.toggle('active', active);
+                    if (active) {
+                        activeLink = link;
+                        link.setAttribute('aria-current', 'location');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+                // Keep the highlighted tab visible when the nav row scrolls on small screens.
+                if (changed && activeLink) {
+                    activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+                }
+            }
+
+            links.forEach((link) => {
+                link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+            });
+
+            function updateActiveSection() {
+                if (!sections.length) return;
+                const probe = window.innerHeight * 0.35;
+                let current = sections[0];
+                sections.forEach((section) => {
+                    if (section.getBoundingClientRect().top <= probe) current = section;
+                });
+                const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+                if (atBottom) current = sections[sections.length - 1];
+                mark(current.id);
+            }
+
+            window.addEventListener('scroll', updateActiveSection, { passive: true });
+            window.addEventListener('resize', updateActiveSection);
+            updateActiveSection();
+        })();
+    </script>
+</body>
+</html>

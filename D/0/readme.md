@@ -220,6 +220,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Evidence-Based Confidence & Imposter Syndrome](./evidence_based_confidence_n_imposter_syndrome/)
+**Evidence Over Affirmations** — why ungrounded mirror affirmations backfire (implicit mood dropping from 16.94 to 11.18 in low self-esteem), why mastery experiences remain the strongest source of self-efficacy (≈60% of modeled variance), and why accumulated proof still gets discounted without structured encoding. Synthesizes Wood et al. (2009), Bandura's four efficacy sources, Rief & Kube's cognitive-immunization and violEx model of belief updating, Padesky's six-month Positive Data Log, Bravata et al.'s 62-study impostor-phenomenon review (9–82% prevalence), and Crocker & Park on the psychological cost of contingent self-worth.
+
+- 📝 [The Full Report](./evidence_based_confidence_n_imposter_syndrome/readme.md) — the long-form essay with 48 cited sources. (`readme.md`)
+- 🧠 [Interactive Infographic](./evidence_based_confidence_n_imposter_syndrome/index.html) — the complete warm editorial four-stage portal: Wood et al. affirmation-boomerang chart, Bayesian cognitive-immunization simulator, Bandura self-efficacy hierarchy, Padesky six-month schema-consolidation curve, impostor-predictor chart, contingent-worth panels, a three-strategy comparison matrix and a live Positive Data Log "Receipt & Attribution Auditor". (`index.html`)
+
+---
+
 ### 📁 [Fear & Courage](./fear_n_courage/)
 **The Architecture of Courage** — a cognitive, rhetorical, and clinical analysis of fear, acceptance, and the punctuation of emotion: how a single comma becomes "a pause and a permission," how affect labeling inhibits the amygdala, and how ACT and DBT dismantle experiential avoidance. Synthesizes literary phenomenology, Adorno's philosophy of punctuation, affective neuroscience (Damasio, Lieberman), and third-wave cognitive-behavioral paradigms.
 
