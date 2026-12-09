@@ -17,6 +17,7 @@ All about me: [krishnakanthb13](https://krishnakanthb13.github.io/)
 	- **0**: [Ground Zero](https://krishnakanthb13.github.io/D/0/) — Knowledge Vault
 		- [Aimlessness & Goals](https://krishnakanthb13.github.io/D/0/aimlessness_n_goals/) — The Psychology of Aimlessness and Goal-Directed Behavior
 		- [The Art of Being Chill](https://krishnakanthb13.github.io/D/0/art_of_being_chill/) — Relaxed Intensity & Regulatory Flexibility
+		- [Belief Confirmation](https://krishnakanthb13.github.io/D/0/belief_confirmation/) — Fact-Checking the Brain's Belief Engine
 		- [Breadcrumb Method](https://krishnakanthb13.github.io/D/0/breadcrumb_method/) - The Architecture of Micro-Progress
 		- [Bubble & Idea](https://krishnakanthb13.github.io/D/0/bubble_n_idea/) - The Architecture of the Spiral
 		- [Calves as Second Heart](https://krishnakanthb13.github.io/D/0/calves_as_second_heart/) - The Neurocardiology of the Calf
@@ -234,6 +235,9 @@ All about me: [krishnakanthb13](https://krishnakanthb13.github.io/)
 	- [The Art of Being Chill](https://krishnakanthb13.github.io/D/0/art_of_being_chill/): Relaxed Intensity & Regulatory Flexibility — why genuine composure is internal margin under pressure rather than apathy, traced through Itutu, Stoicism, Buddhism, Daoism, affective neuroscience and the counterfeits of calm.
 		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/art_of_being_chill/): Three-pillar selector, lineage comparator, regulation charts, 100 BPM flooding simulator, counterfeits diagnostic, cyclic-sigh pacer & third-person reframe generator.
 		- [The Full Report](https://krishnakanthb13.github.io/D/0/art_of_being_chill/readme.md): Long-form research essay with 86 cited sources.
+	- [Belief Confirmation](https://krishnakanthb13.github.io/D/0/belief_confirmation/): Fact-Checking the Brain's Belief Engine — why confirmation bias is real but not absolute, how negative schemas and interpersonal victimhood manufacture self-fulfilling rejection loops, and why beliefs change through indirect control and roughly 12 weeks of neuroplasticity rather than willpower.
+		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/belief_confirmation/): Four-stage synthesis with a claim-vs-science verdict matrix, metacognitive confidence simulator and learning-rate chart, TIV victimhood chart, three-profile ambiguity explorer, 12-week CBT neuroplasticity chart and five belief-design levers.
+		- [The Full Report](https://krishnakanthb13.github.io/D/0/belief_confirmation/readme.md): Long-form research essay with 35 cited sources.
 	- [Breadcrumb Method](https://krishnakanthb13.github.io/D/0/breadcrumb_method/): The Architecture of Micro-Progress — why daunting goals become tractable when sliced into five-minute markers, traced from the Progress Principle and reward prediction error to multi-step UX, dark-pattern ethics and Schema.org markup.
 		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/breadcrumb_method/): Five-tab dashboard with a 7-catalyst explorer, RPE simulator, conversion wizard, India tax progressive-disclosure walkthrough, JSON-LD/SERP builder, dark-pattern matrix, task deconstructor & sprint timer.
 		- [The Full Report](https://krishnakanthb13.github.io/D/0/breadcrumb_method/readme.md): Long-form research essay with 73 cited sources.

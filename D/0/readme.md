@@ -91,6 +91,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Belief Confirmation](./belief_confirmation/)
+**Fact-Checking the Brain's Belief Engine** — why the brain weights confirming evidence more heavily and how negative schemas manufacture self-fulfilling rejection loops, then why beliefs cannot be discarded by sheer willpower and instead change indirectly through attention, hypothesis testing, and roughly 12 weeks of neuroplasticity.
+
+- 📝 [The Full Report](./belief_confirmation/readme.md) — the long-form essay with 35 cited sources. (`readme.md`)
+- 🔮 [Interactive Infographic](./belief_confirmation/index.html) — the warm stone & amber interactive page: claim-vs-science verdict matrix, metacognitive confidence slider driving a learning-rate chart, TIV victimhood chart and three-profile ambiguity explorer, and a 12-week CBT neuroplasticity chart paired with five evidence-based belief-design levers. (`index.html`)
+
+---
+
 ### 📁 [Breadcrumb Method](./breadcrumb_method/)
 **The Architecture of Micro-Progress** — why daunting goals become tractable when sliced into five-minute markers. Traces the breadcrumb method from Amabile & Kramer's Progress Principle and the asymmetry of setbacks through amygdala threat detection, vmPFC effort valuation, dopaminergic reward prediction error and Altmann & Trafton's resumption lag, then into multi-step form CRO, India's Form 16/AIS tax-filing flow, Nielsen's breadcrumb heuristics, dark-pattern ethics and Schema.org `BreadcrumbList` markup.
 
