@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counterfeit Comforts: An Evidence-Based Audit</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+  <meta name="description" content="An interactive evidence audit of nine modern coping aphorisms — pornography, alcohol, drugs, scrolling, fast food, luxury, smoking, notifications and social media — tested against neuroscience, psychology and public health research.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* Scroll-spy highlight for the Row 2 section navigation */
+    .nav-link {
+      border-radius: 0.375rem;
+      transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-link.active {
+      color: #0F766E;
+      background-color: #F0FDFA;
+      box-shadow: inset 0 -2px 0 0 #B45309;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 390px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-slate-900">
+  <a href="#verdict" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:px-3 focus:py-2 focus:rounded-lg focus:bg-teal-800 focus:text-white focus:text-sm focus:font-semibold">Skip to content</a>
+  <!-- Chosen Palette: Warm Alabaster & Sage Audit (Background: #FAF8F5, Cards: #FFFFFF, Primary Text: #1E293B, Illusion/Risk Accent: #B45309 Amber-700, Reality/Nuance Accent: #0F766E Teal-700) -->
+  <!-- Application Structure Plan: Designed as an interactive Evidence Audit Workbench divided into five thematic exploration modules: (1) Executive Verdict & Three Analytical Distortions, (2) The 9-Claim Interactive Audit Matrix with domain filters and a side-by-side Illusion vs. Reality & Nuance inspector, (3) The Shared Neurobiological & Commercial Engine featuring an interactive 3-stage addiction/habit cycle stepper, (4) Empirical Quantitative Explorer powered by Chart.js across materialism, attention fragmentation, and structural/stigma metrics, and (5) Evidence-Based Countermeasures comparing individual friction against structural policy alongside a 4-week recovery timeline. This non-linear, task-oriented architecture allows users to test each viral aphorism against clinical evidence rather than passively reading linear prose. -->
+  <!-- Visualization & Content Choices: (1) 9 Claims Matrix -> Goal: Compare & Organize -> Interactive filterable grid + dynamic detail panel -> Allows rapid comparison of marketed promises, neural mechanisms, and counter-evidence -> HTML/Tailwind/JS. (2) Shared Neurobiological Cycle -> Goal: Change/Process -> Interactive 3-stage stepper -> Clarifies dopamine downregulation, hyperkatifeia, and CDoH -> HTML/Tailwind/JS. (3) Materialism Correlations -> Goal: Compare -> Horizontal Bar Chart -> Visualizes Dittmar et al. (2014) effect sizes across positive and negative well-being outcomes -> Chart.js Canvas. (4) Attention Fragmentation -> Goal: Inform/Compare -> Bar Chart -> Contrasts screen focus (47s), interruption intervals (3.1m), and recovery cost (23.25m) -> Chart.js Canvas. (5) Structural & Stigma Barriers -> Goal: Inform -> Grouped/Horizontal Bar Chart -> Highlights clinical stigma percentages and structural UPF/youth metrics -> Chart.js Canvas. (6) Recovery Timeline -> Goal: Change -> Interactive 4-week slider/selector -> Shows Day 1-3 withdrawal peak vs. Week 4 homeostasis -> HTML/Tailwind/JS. -->
+  <!-- CONFIRMATION: NO in-page SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Row 1: identity, return link and actions -->
+      <div class="flex items-center justify-between gap-3 py-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="../" class="flex-shrink-0 text-stone-500 hover:text-teal-800 transition-colors text-xs font-semibold px-2.5 py-1 rounded bg-white border border-stone-200" title="Return to the Knowledge Vault">← Vault</a>
+          <span class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-lg bg-teal-800 text-amber-100 text-base font-bold" aria-hidden="true">⚖️</span>
+          <div class="min-w-0">
+            <span class="font-bold text-slate-900 tracking-tight text-base sm:text-lg block leading-none truncate">Counterfeit Comforts</span>
+            <span class="text-[11px] uppercase tracking-wider text-stone-500 font-medium">Empirical Audit Workbench</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="./readme.md" class="inline-flex text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2 rounded-lg bg-white border border-stone-200 text-teal-800 hover:bg-stone-100 transition-colors">
+            <span class="hidden sm:inline">Read Essay</span>
+            <span class="sm:hidden">Essay</span>
+          </a>
+          <a href="#matrix" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg bg-teal-800 text-white hover:bg-teal-900 transition-colors">
+            Explore Claims
+          </a>
+        </div>
+      </div>
+      <!-- Row 2: section navigation (own row, scroll-synced active highlighting) -->
+      <nav class="flex items-center gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap border-t border-stone-200/80 py-2 text-sm font-medium text-slate-600" aria-label="Page sections">
+        <a href="#verdict" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-teal-800">Core Verdict</a>
+        <a href="#matrix" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-teal-800">9-Claim Audit</a>
+        <a href="#engine" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-teal-800">Shared Engine</a>
+        <a href="#data" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-teal-800">Quantitative Data</a>
+        <a href="#countermeasures" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-teal-800">Countermeasures</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+    <section id="verdict" class="space-y-8 scroll-mt-32">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold uppercase tracking-wide mb-4">
+          <span>🔬</span> Neuroscience, Psychology &amp; Public Health Synthesis
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight max-w-4xl">
+          Do Nine Modern Coping Aphorisms Hold Up to Empirical Science?
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
+          A widely circulated nine-part maxim equates pornography with loneliness, alcohol with escape, drugs with numbness, scrolling with distraction, fast food with poison, luxury with emptiness, smoking with addiction, notifications with control, and social media with validation. Evaluated against peer-reviewed evidence, the maxim accurately identifies a <strong class="text-slate-900 font-semibold">"false-promise gap"</strong> where engineered stimuli hijack reward circuitry for fleeting relief while deepening underlying deficits. Yet treating these equations as literal, universal truths introduces <strong class="text-teal-800 font-semibold">three analytical distortions</strong>.
+        </p>
+
+        <div class="mt-8 pt-8 border-t border-stone-100">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-stone-500">Interactive Check: Three Analytical Distortions to Avoid</h2>
+            <span class="text-xs text-stone-500">Click any distortion card below to inspect the clinical caveat</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="distortion-cards">
+            <button type="button" onclick="selectDistortion(0)" class="distortion-btn text-left p-5 rounded-xl border-2 border-teal-700 bg-teal-50/50 transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Distortion 01</span>
+                <span class="text-lg">🔄</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">Bidirectional Loops &amp; Adaptive Uses</h3>
+              <p class="text-xs text-slate-600 mt-1">Collapsing complex feedback loops into one-way moral binaries.</p>
+            </button>
+            <button type="button" onclick="selectDistortion(1)" class="distortion-btn text-left p-5 rounded-xl border border-stone-200 bg-stone-50/70 hover:border-stone-300 transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Distortion 02</span>
+                <span class="text-lg">🏙️</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">Structural &amp; Economic Constraints</h3>
+              <p class="text-xs text-slate-600 mt-1">Reducing systemic inequality to a mere pursuit of "pleasure."</p>
+            </button>
+            <button type="button" onclick="selectDistortion(2)" class="distortion-btn text-left p-5 rounded-xl border border-stone-200 bg-stone-50/70 hover:border-stone-300 transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Distortion 03</span>
+                <span class="text-lg">🩺</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">Moral Stigma as a Barrier to Care</h3>
+              <p class="text-xs text-slate-600 mt-1">Framing compulsive dependence as personal gullibility or weakness.</p>
+            </button>
+          </div>
+          <div id="distortion-detail" class="mt-4 p-5 rounded-xl bg-stone-100/80 border border-stone-200 text-sm text-slate-700 leading-relaxed" role="status" aria-live="polite">
+            <strong class="text-slate-900">Clinical Reality — Bidirectional Loops &amp; Adaptive Uses:</strong> Pre-existing distress (loneliness, trauma, emotion-regulation difficulties) frequently precedes compulsive use rather than solely resulting from it. Furthermore, non-compulsive engagement can serve adaptive functions—such as couples using shared media to enhance relational intimacy, or isolated LGBT youth finding vital peer support online (96% report positive mental health effects alongside 88% reporting harms).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="matrix" class="space-y-6 scroll-mt-32">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Section 01 &bull; Domain-by-Domain Audit</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Nine Claims Under the Microscope</h2>
+        <p class="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+          This interactive audit workbench lets you examine each of the nine aphorisms individually. Filter by behavioral category and select any claim to compare its <strong>marketed promise</strong> against its <strong>empirical mechanism</strong>, key statistical findings, and essential counter-evidence.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2" id="domain-filters">
+        <button type="button" onclick="filterClaims('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-colors">
+          All 9 Claims
+        </button>
+        <button type="button" onclick="filterClaims('intimacy')" data-filter="intimacy" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition-colors">
+          💬 Intimacy &amp; Social
+        </button>
+        <button type="button" onclick="filterClaims('chemical')" data-filter="chemical" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition-colors">
+          🧪 Chemical Escape Loops
+        </button>
+        <button type="button" onclick="filterClaims('attention')" data-filter="attention" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition-colors">
+          📱 Attention &amp; Cognition
+        </button>
+        <button type="button" onclick="filterClaims('metabolic')" data-filter="metabolic" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition-colors">
+          🍔 Metabolic &amp; Status
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5" id="claims-list"></div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm lg:sticky lg:top-32" id="claim-inspector" aria-live="polite">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-100">
+            <div class="flex items-center gap-3">
+              <span id="insp-icon" class="text-3xl">📱</span>
+              <div>
+                <span id="insp-domain" class="text-xs font-bold uppercase tracking-wider text-teal-800">Intimacy &amp; Social Belonging</span>
+                <h3 id="insp-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">Porn = loneliness sold as sex</h3>
+              </div>
+            </div>
+            <span id="insp-certainty" class="px-3 py-1 rounded-full text-xs font-semibold bg-stone-100 text-slate-700 border border-stone-200">
+              Evidence: Bidirectional / Mediated
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80">
+              <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 mb-1.5">
+                <span>🎭</span> Sold As (Marketed Promise)
+              </div>
+              <p id="insp-promise" class="text-sm text-slate-800 font-medium leading-relaxed"></p>
+            </div>
+            <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200/80">
+              <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-800 mb-1.5">
+                <span>🔬</span> Empirical Mechanism
+              </div>
+              <p id="insp-mechanism" class="text-sm text-slate-800 font-medium leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div class="mt-5 p-4 rounded-xl bg-slate-900 text-white">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Key Empirical Benchmark</div>
+            <p id="insp-stat" class="text-sm sm:text-base font-semibold leading-snug"></p>
+          </div>
+
+          <div class="mt-5 space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">Critical Nuance &amp; Counter-Evidence</h4>
+            <p id="insp-nuance" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="engine" class="space-y-6 scroll-mt-32">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Section 02 &bull; Convergent Mechanisms</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">The Shared Engine: Brain, Pain, and Commerce</h2>
+        <p class="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+          Across substances, ultra-processed foods, and algorithmic feeds, human vulnerability converges on an evolutionary mismatch—an "old brain in a new environment." Explore the three-stage neurobiological adaptation cycle below alongside the psychological and commercial forces that sustain it.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+          <button type="button" onclick="selectCycleStage(0)" class="cycle-btn p-4 rounded-xl border-2 border-amber-600 bg-amber-50/60 text-left transition-all">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Stage 01</div>
+            <div class="font-bold text-slate-900 text-base mt-0.5">⚡ Binge &amp; Acute Surge</div>
+            <div class="text-xs text-slate-600 mt-1">Supranormal dopamine spike in VTA &amp; nucleus accumbens</div>
+          </button>
+          <button type="button" onclick="selectCycleStage(1)" class="cycle-btn p-4 rounded-xl border border-stone-200 bg-stone-50 text-left hover:border-stone-300 transition-all">
+            <div class="text-xs font-bold uppercase tracking-wider text-stone-500">Stage 02</div>
+            <div class="font-bold text-slate-900 text-base mt-0.5">📉 Withdrawal &amp; Hyperkatifeia</div>
+            <div class="text-xs text-slate-600 mt-1">D2 receptor downregulation &amp; elevated negative baseline</div>
+          </button>
+          <button type="button" onclick="selectCycleStage(2)" class="cycle-btn p-4 rounded-xl border border-stone-200 bg-stone-50 text-left hover:border-stone-300 transition-all">
+            <div class="text-xs font-bold uppercase tracking-wider text-stone-500">Stage 03</div>
+            <div class="font-bold text-slate-900 text-base mt-0.5">🔁 Preoccupation &amp; Relief Chasing</div>
+            <div class="text-xs text-slate-600 mt-1">Cue-triggered craving just to stave off distress</div>
+          </button>
+        </div>
+
+        <div id="cycle-detail" class="p-5 sm:p-6 rounded-xl bg-stone-50 border border-stone-200" role="status" aria-live="polite">
+          <h3 class="font-bold text-lg text-slate-900">Stage 1: Supranormal Reward Hijacking</h3>
+          <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+            Mesolimbic dopamine pathways evolved to reinforce survival necessities like food, reproduction, and social bonding. Industrial chemistry, "bliss-point" food formulations, and variable-ratio digital algorithms deliver concentrated stimuli that trigger unnaturally large dopamine surges—overriding natural satiety and stopping cues.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 pt-6 border-t border-stone-100">
+          <div class="p-5 rounded-xl bg-white border border-stone-200">
+            <div class="flex items-center gap-2 text-teal-800 font-bold text-sm uppercase tracking-wider mb-2">
+              <span>🧠</span> Self-Medication Hypothesis (Khantzian)
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Rather than chasing pure euphoria, distressed individuals often select specific agents to regulate painful internal states—such as alexithymia (present in <strong>45%–67%</strong> of alcohol use disorder subjects), trauma, or emotional numbness. Opiates mute disorganizing rage, whereas stimulants counter depressive lethargy—demonstrating why calling all drugs "numbness" oversimplifies distinct pharmacological motives.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-white border border-stone-200">
+            <div class="flex items-center gap-2 text-amber-800 font-bold text-sm uppercase tracking-wider mb-2">
+              <span>🏭</span> Commercial Determinants of Health (The Lancet)
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Neural and emotional vulnerabilities are systematically monetized by commercial actors across tobacco, alcohol, ultra-processed foods, and attention platforms. Through product engineering, targeted advertising, and regulatory lobbying, industries optimize architectures for repeat consumption—making willpower-only narratives scientifically incomplete.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="data" class="space-y-6 scroll-mt-32">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Section 03 &bull; Quantitative Synthesis</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Empirical Evidence in Numbers</h2>
+        <p class="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+          Select a dataset below to visualize key quantitative findings from the source report—ranging from meta-analytic correlations on materialism to workplace attention fragmentation and structural barriers in health and youth media.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap gap-2 pb-6 border-b border-stone-100">
+          <button type="button" onclick="switchChart('materialism')" id="tab-materialism" class="chart-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-800 text-white transition-colors">
+            💎 Materialism &amp; Well-Being (r)
+          </button>
+          <button type="button" onclick="switchChart('attention')" id="tab-attention" class="chart-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition-colors">
+            ⏱️ Workplace Attention Fragmentation
+          </button>
+          <button type="button" onclick="switchChart('structural')" id="tab-structural" class="chart-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition-colors">
+            📊 Structural &amp; Stigma Rates (%)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-6">
+          <div class="lg:col-span-8">
+            <div class="chart-container">
+              <canvas id="evidenceChart"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-4 space-y-4 bg-stone-50 p-5 rounded-xl border border-stone-200">
+            <span id="chart-badge" class="inline-block px-2.5 py-1 rounded bg-teal-100 text-teal-900 text-xs font-bold uppercase tracking-wide">
+              Dittmar et al. (2014) Meta-Analysis
+            </span>
+            <h3 id="chart-title" class="text-lg font-bold text-slate-900">
+              Materialism Erodes Flourishing Incrementally
+            </h3>
+            <p id="chart-desc" class="text-sm text-slate-600 leading-relaxed">
+              Across 753 effect sizes (259 samples), prioritizing luxury and status correlates modestly with lower overall well-being (r = -0.15) and life satisfaction (r = -0.13), while showing stronger ties to compulsive buying (r = 0.44), risky health behaviors (r = 0.29), and negative self-image (r = 0.28).
+            </p>
+            <div class="pt-3 border-t border-stone-200 text-xs text-slate-500" id="chart-takeaway">
+              <strong>Takeaway:</strong> Luxury consumption is driven by compensatory need-deficit rather than total life collapse; intrinsic values buffer the risk.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="countermeasures" class="space-y-6 scroll-mt-32">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Section 04 &bull; Actionable Interventions</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Evidence-Based Countermeasures &amp; Recovery</h2>
+        <p class="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+          Because counterfeit comforts exploit both neural reward adaptation and commercial environment design, effective solutions pair <strong>non-judgmental individual friction</strong> with <strong>structural policy reform</strong>. Use the controls below to compare intervention levels and inspect the neurochemical recalibration timeline.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-900">Dual-Level Intervention Matrix</h3>
+            <div class="inline-flex rounded-lg bg-stone-100 p-1">
+              <button type="button" onclick="toggleIntervention('individual')" id="btn-indiv" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all">
+                Individual &amp; Clinical
+              </button>
+              <button type="button" onclick="toggleIntervention('structural')" id="btn-struct" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                Structural &amp; Policy
+              </button>
+            </div>
+          </div>
+
+          <div id="intervention-content" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Neurochemical Homeostasis</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Interactive 4-Week Recalibration Timeline</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Select a milestone during early abstinence or digital/dietary reset to see how brain reward thresholds recover when supranormal stimulation pauses.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="selectTimeline(0)" class="time-btn p-3 rounded-xl border-2 border-amber-600 bg-amber-50/70 text-center transition-all">
+              <div class="text-xs font-bold text-amber-800">Days 1–3</div>
+              <div class="text-xs font-semibold text-slate-900 mt-0.5">Acute Peak</div>
+            </button>
+            <button type="button" onclick="selectTimeline(1)" class="time-btn p-3 rounded-xl border border-stone-200 bg-stone-50 text-center hover:border-stone-300 transition-all">
+              <div class="text-xs font-bold text-stone-500">Weeks 2–3</div>
+              <div class="text-xs font-semibold text-slate-900 mt-0.5">Adaptation</div>
+            </button>
+            <button type="button" onclick="selectTimeline(2)" class="time-btn p-3 rounded-xl border border-stone-200 bg-stone-50 text-center hover:border-stone-300 transition-all">
+              <div class="text-xs font-bold text-stone-500">Week 4+</div>
+              <div class="text-xs font-semibold text-slate-900 mt-0.5">Homeostasis</div>
+            </button>
+          </div>
+
+          <div id="timeline-detail" class="p-5 rounded-xl bg-teal-900 text-white space-y-2" role="status" aria-live="polite">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Days 1–3: Withdrawal &amp; Hyperkatifeia Peak</span>
+              <span class="text-xs bg-teal-800 px-2 py-0.5 rounded">High Friction Phase</span>
+            </div>
+            <p class="text-sm text-teal-50 leading-relaxed">
+              Withdrawal symptoms—irritability, disrupted sleep, anxiety, and low mood—typically peak within the first 72 hours as downregulated D2 receptors and blunted baseline dopamine confront the absence of supranormal spikes. Environmental friction (silencing alerts, removing cues) is critical here because willpower alone is depleted.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+      <div>
+        <strong class="text-slate-700">Counterfeit Comforts:</strong> Synthesized from peer-reviewed neuroscience, behavioral psychology, and public health research.
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <span>Designed for interactive exploration &amp; non-stigmatizing clinical literacy.</span>
+        <span class="hidden sm:inline text-stone-300">•</span>
+        <a href="../" class="text-teal-800 hover:underline">← Back to the Knowledge Vault</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const distortions = [
+      {
+        title: "Clinical Reality — Bidirectional Loops & Adaptive Uses:",
+        body: "Pre-existing distress (loneliness, trauma, emotion-regulation difficulties) frequently precedes compulsive use rather than solely resulting from it. Furthermore, non-compulsive engagement can serve adaptive functions—such as couples using shared media to enhance relational intimacy, or isolated LGBT youth finding vital peer support online (96% report positive mental health effects alongside 88% reporting harms)."
+      },
+      {
+        title: "Clinical Reality — Structural & Economic Constraints:",
+        body: "Reducing behaviors like fast-food consumption purely to a pursuit of 'pleasure' obscures structural realities. Low-income neighborhoods are 2.3 times more likely to have fast-food outlets within a 5-to-10-minute walk, food-desert residence carries a 1.58-fold higher hazard ratio for cardiovascular events, and the lowest-SES households purchase 140.7g more ultra-processed food per capita daily than the highest tier."
+      },
+      {
+        title: "Clinical Reality — Moral Stigma as a Barrier to Care:",
+        body: "Framing substance dependence and behavioral compulsions as personal gullibility reinforces moral stigma—present among 20% to 51% of health professionals across 19 reviewed studies. In clinical samples, 70% of participants report shame and embarrassment, 40% anticipate clinician stigma, and 21% of untreated adults with substance use disorders cite stigma as a direct reason for avoiding care."
+      }
+    ];
+
+    function selectDistortion(index) {
+      const buttons = document.querySelectorAll('.distortion-btn');
+      buttons.forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = "distortion-btn text-left p-5 rounded-xl border-2 border-teal-700 bg-teal-50/50 transition-all";
+          btn.querySelector('span').className = "text-xs font-bold uppercase tracking-wider text-teal-800";
+        } else {
+          btn.className = "distortion-btn text-left p-5 rounded-xl border border-stone-200 bg-stone-50/70 hover:border-stone-300 transition-all";
+          btn.querySelector('span').className = "text-xs font-bold uppercase tracking-wider text-stone-500";
+        }
+      });
+      const detail = document.getElementById('distortion-detail');
+      detail.innerHTML = `<strong class="text-slate-900">${distortions[index].title}</strong> ${distortions[index].body}`;
+    }
+
+    const claimsData = [
+      {
+        id: 0,
+        domain: "intimacy",
+        domainLabel: "Intimacy & Social Belonging",
+        icon: "💬",
+        title: "Porn = loneliness sold as sex",
+        certainty: "Bidirectional / Mediated",
+        promise: "Sexual gratification, simulated intimacy, or parasocial connection with content creators.",
+        mechanism: "Recursive loop mediated by emotion-regulation difficulties: loneliness drives solitary coping, which in turn displaces real relational intimacy and deepens isolation.",
+        stat: "83.6% of participants in a 2024 empirical sample viewed pornography alone; 17.4% interacted with creators, yet creator interaction failed to buffer loneliness.",
+        nuance: "Not all use reflects loneliness: moderate or shared viewing can enhance sexual quality for couples, and nationally representative longitudinal data during COVID-19 lockdowns showed problematic pornography use actually trended downward among men."
+      },
+      {
+        id: 1,
+        domain: "chemical",
+        domainLabel: "Chemical Escape Loops",
+        icon: "🥃",
+        title: "Alcohol = escape sold as fun",
+        certainty: "Strong Longitudinal / Sleep Links",
+        promise: "Social bonding, identity expression, relaxation, and stress relief.",
+        mechanism: "Ethanol acutely potentiates inhibitory GABAA receptors, but clearance disrupts REM sleep and elevates next-day negative affect ('hangxiety'), commonly linked to GABA/glutamate rebound and cortisol.",
+        stat: "20%–40% of people treated for anxiety disorders also have alcohol use disorder; frequent year-1 hangovers predict AUD at years 7 and 11 independent of total intake.",
+        nuance: "A 2026 systematic review across 22 studies (6,152 participants) confirmed hangover-anxiety links, especially in people prone to rumination, but noted studies are largely observational and rarely measure GABA/glutamate rebound directly."
+      },
+      {
+        id: 2,
+        domain: "chemical",
+        domainLabel: "Chemical Escape Loops",
+        icon: "💊",
+        title: "Drugs = numbness sold as peace",
+        certainty: "Well-Characterized Allostasis",
+        promise: "Relief from unbearable dysphoria, trauma, disorganizing rage, or emotional pain.",
+        mechanism: "Prolonged exposure elevates brain reward thresholds (allostasis) and induces hyperkatifeia—a chronic negative emotional baseline whenever the drug is absent.",
+        stat: "Alexithymia (difficulty identifying/processing emotions) is documented in 45% to 67% of alcohol/substance use clinical samples.",
+        nuance: "Calling all drugs 'numbness' oversimplifies pharmacology: Khantzian's clinical observations show opiates mute rage, whereas stimulants like cocaine are sought to counter depressive lethargy and emotional flatness."
+      },
+      {
+        id: 3,
+        domain: "attention",
+        domainLabel: "Attention & Cognition",
+        icon: "📱",
+        title: "Scrolling = distraction sold as rest",
+        certainty: "Strong Behavioral & Sleep Evidence",
+        promise: "Effortless downtime, passive decompression, and mental recovery.",
+        mechanism: "Infinite scroll (invented 2006), autoplay, and variable-ratio reward feeds eliminate natural stopping cues, shortening sleep and increasing daytime fatigue.",
+        stat: "Doomscrolling negative news lowers mindfulness and elevates secondary traumatic stress while displacing restorative rest.",
+        nuance: "Harm concentrates in passive, engineered loops and heavy daily duration rather than active, intentional, or time-bounded digital leisure."
+      },
+      {
+        id: 4,
+        domain: "metabolic",
+        domainLabel: "Metabolic & Status Seeking",
+        icon: "🍔",
+        title: "Fast food = poison sold as pleasure",
+        certainty: "45 Meta-Analyses / Structural",
+        promise: "Hyper-palatable convenience, sensory reward, and affordable calorie density.",
+        mechanism: "'Bliss point' fat-sugar-salt formulations override sensory satiety and trigger gut-brain glucose dopamine spikes; UPFs link to elevated risk across 32+ health parameters.",
+        stat: "Ultra-processed foods (NOVA Group 4) account for 53% of calories eaten by U.S. adults aged 19+.",
+        nuance: "Cookies do not act identically to cocaine in the brain, and framing intake purely as 'pleasure' ignores structural inequity: low-income areas have 2.3x higher fast-food density and food deserts carry a 1.58x cardiovascular hazard ratio."
+      },
+      {
+        id: 5,
+        domain: "metabolic",
+        domainLabel: "Metabolic & Status Seeking",
+        icon: "💎",
+        title: "Luxury = emptiness sold as purpose",
+        certainty: "Modest Meta-Analytic Correlation",
+        promise: "Social status, personal worth, identity validation, and lasting happiness.",
+        mechanism: "Compensatory consumption triggered by feelings of powerlessness attempts to patch unmet psychological needs for autonomy, competence, and relatedness.",
+        stat: "Across 753 effect sizes (Dittmar et al., 2014), materialism correlates negatively with well-being (r = -0.15) and strongly with compulsive buying (r = 0.44).",
+        nuance: "The overall correlation with life satisfaction is small (r = -0.13), showing that materialism erodes flourishing incrementally rather than uniformly, and intrinsic values buffer the risk."
+      },
+      {
+        id: 6,
+        domain: "chemical",
+        domainLabel: "Chemical Escape Loops",
+        icon: "🚬",
+        title: "Smoking = addiction sold as relaxation",
+        certainty: "Gold-Standard Psychopharmacology",
+        promise: "Calming nerves, break-time relief, and acute stress reduction.",
+        mechanism: "Deprivation reversal (Parrott): nicotine withdrawal creates irritability and stress between cigarettes; smoking merely reverses the withdrawal caused by the previous cigarette.",
+        stat: "A pack-a-day smoker doses roughly 200 puffs daily just to maintain receptor saturation; initiating smoking prospectively increases baseline stress and depression.",
+        nuance: "Despite a century of marketing ('healthy nerves'), smokers report higher daily stress than non-smokers, and stress levels drop significantly after successful cessation."
+      },
+      {
+        id: 7,
+        domain: "attention",
+        domainLabel: "Attention & Cognition",
+        icon: "🔔",
+        title: "Notifications = control sold as importance",
+        certainty: "Strong Observational & Lab Data",
+        promise: "Real-time relevance, responsiveness, and command over work and social life.",
+        mechanism: "Frequent alerts induce Sophie Leroy's 'attention residue,' forcing cognitive task-switching that degrades working memory and doubles error rates.",
+        stat: "Screen focus averages 47 seconds; workers are interrupted every 3m 5s (amid ~117 emails & 153 Teams messages/day) and take 23m 15s to fully refocus.",
+        nuance: "Approximately 44% of workplace interruptions are self-generated checking reflexes rather than external demands, showing how external alerts become internalized habits."
+      },
+      {
+        id: 8,
+        domain: "intimacy",
+        domainLabel: "Intimacy & Social Belonging",
+        icon: "❤️",
+        title: "Social media = validation sold as friendship",
+        certainty: "Dual-Effect / Youth Paradox",
+        promise: "Social connectedness, community belonging, and peer approval.",
+        mechanism: "Algorithmic feeds and quantified metrics (likes, streaks) exploit adolescent reward sensitivity and FOMO, driving upward social comparison and depressive symptoms.",
+        stat: "Teens spending 5+ hrs/day on social media show a 66% higher likelihood of a suicide risk factor vs. 1-hr users; 57% of internet-addiction help-seekers have anxiety/depression.",
+        nuance: "Provides vital safe spaces for marginalized youth: in national survey data, 96% of LGBT youth reported positive mental health effects from social media, even as 88% reported harms."
+      }
+    ];
+
+    let activeDomain = 'all';
+    let selectedClaimId = 0;
+
+    function renderClaimsList() {
+      const container = document.getElementById('claims-list');
+      const filtered = activeDomain === 'all'
+        ? claimsData
+        : claimsData.filter(c => c.domain === activeDomain);
+
+      if (!filtered.some(c => c.id === selectedClaimId) && filtered.length > 0) {
+        selectedClaimId = filtered[0].id;
+      }
+
+      container.innerHTML = filtered.map(claim => {
+        const isSelected = claim.id === selectedClaimId;
+        return `
+          <button type="button" onclick="selectClaim(${claim.id})"
+            class="w-full text-left p-4 rounded-xl border transition-all flex items-center justify-between gap-3 ${
+              isSelected
+                ? 'bg-teal-900 text-white border-teal-900 shadow-sm'
+                : 'bg-white text-slate-800 border-stone-200 hover:border-teal-600'
+            }">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-xl shrink-0">${claim.icon}</span>
+              <div class="truncate">
+                <div class="font-bold text-sm truncate">${claim.title}</div>
+                <div class="text-xs truncate ${isSelected ? 'text-teal-200' : 'text-stone-500'}">${claim.domainLabel}</div>
+              </div>
+            </div>
+            <span class="text-xs font-bold shrink-0 ${isSelected ? 'text-amber-300' : 'text-stone-400'}">&rarr;</span>
+          </button>
+        `;
+      }).join('');
+
+      updateInspector();
+    }
+
+    function filterClaims(domain) {
+      activeDomain = domain;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === domain;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.className = "filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-colors";
+        } else {
+          btn.className = "filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition-colors";
+        }
+      });
+      renderClaimsList();
+    }
+
+    function selectClaim(id) {
+      selectedClaimId = id;
+      renderClaimsList();
+    }
+
+    function updateInspector() {
+      const claim = claimsData.find(c => c.id === selectedClaimId);
+      if (!claim) return;
+      document.getElementById('insp-icon').textContent = claim.icon;
+      document.getElementById('insp-domain').textContent = claim.domainLabel;
+      document.getElementById('insp-title').textContent = claim.title;
+      document.getElementById('insp-certainty').textContent = `Evidence: ${claim.certainty}`;
+      document.getElementById('insp-promise').textContent = claim.promise;
+      document.getElementById('insp-mechanism').textContent = claim.mechanism;
+      document.getElementById('insp-stat').textContent = claim.stat;
+      document.getElementById('insp-nuance').textContent = claim.nuance;
+    }
+
+    const cycleStages = [
+      {
+        title: "Stage 1: Supranormal Reward Hijacking",
+        body: "Mesolimbic dopamine pathways evolved to reinforce survival necessities like food, reproduction, and social bonding. Industrial chemistry, 'bliss-point' food formulations, and variable-ratio digital algorithms deliver concentrated stimuli that trigger unnaturally large dopamine surges—overriding natural satiety and stopping cues."
+      },
+      {
+        title: "Stage 2: Homeostatic Downregulation & Hyperkatifeia",
+        body: "To protect against chronic overstimulation, the brain downregulates dopamine D2 receptors and dampens baseline signaling. Ordinary rewards (sharing a meal, conversation, nature) lose salience, while George Koob's 'hyperkatifeia' sets in—a chronic negative emotional baseline of irritability, anxiety, and dysphoria whenever the stimulus is absent."
+      },
+      {
+        title: "Stage 3: Preoccupation & Relief-Chasing Loops",
+        body: "Motivation shifts from positive reinforcement ('liking' or fun) to negative reinforcement (escaping withdrawal distress). Conditioned environmental cues and self-generated reflexes (such as 44% of workplace screen checks) trigger automatic preoccupation just to feel temporarily normal."
+      }
+    ];
+
+    function selectCycleStage(index) {
+      const buttons = document.querySelectorAll('.cycle-btn');
+      buttons.forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = "cycle-btn p-4 rounded-xl border-2 border-amber-600 bg-amber-50/60 text-left transition-all";
+          btn.querySelector('div').className = "text-xs font-bold uppercase tracking-wider text-amber-800";
+        } else {
+          btn.className = "cycle-btn p-4 rounded-xl border border-stone-200 bg-stone-50 text-left hover:border-stone-300 transition-all";
+          btn.querySelector('div').className = "text-xs font-bold uppercase tracking-wider text-stone-500";
+        }
+      });
+      const detail = document.getElementById('cycle-detail');
+      detail.innerHTML = `<h3 class="font-bold text-lg text-slate-900">${cycleStages[index].title}</h3><p class="text-sm text-slate-700 mt-2 leading-relaxed">${cycleStages[index].body}</p>`;
+    }
+
+    function wrapLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(word => {
+        if ((current + ' ' + word).trim().length <= maxLen) {
+          current = (current + ' ' + word).trim();
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const chartConfigs = {
+      materialism: {
+        badge: "Dittmar et al. (2014) Meta-Analysis",
+        title: "Materialism Erodes Flourishing Incrementally",
+        desc: "Across 753 effect sizes (259 samples), prioritizing luxury and status correlates modestly with lower overall well-being (r = -0.15) and life satisfaction (r = -0.13), while showing stronger ties to compulsive buying (r = 0.44), risky health behaviors (r = 0.29), and negative self-image (r = 0.28).",
+        takeaway: "Takeaway: Luxury consumption is driven by compensatory need-deficit rather than total life collapse; intrinsic values buffer the risk.",
+        type: 'bar',
+        labels: [
+          "Compulsive Consumption",
+          "Risky Health Behaviors",
+          "Negative Self-Image",
+          "Depression Symptoms",
+          "Anxiety Symptoms",
+          "Life Satisfaction",
+          "Overall Well-Being",
+          "Subjective Well-Being",
+          "Positive Affect"
+        ].map(l => wrapLabel(l, 16)),
+        datasets: [{
+          label: "Correlation Coefficient (r)",
+          data: [0.44, 0.29, 0.28, 0.19, 0.17, -0.13, -0.15, -0.19, -0.23],
+          backgroundColor: [
+            '#B45309', '#B45309', '#B45309', '#D97706', '#D97706',
+            '#0F766E', '#0F766E', '#0F766E', '#0F766E'
+          ],
+          borderRadius: 6
+        }],
+        options: {
+          indexAxis: 'y',
+          scales: {
+            x: {
+              min: -0.35,
+              max: 0.55,
+              grid: { color: '#E7E5E4' },
+              title: { display: true, text: 'Pearson Correlation (r)', color: '#475569', font: { size: 11, weight: 'bold' } }
+            },
+            y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      },
+      attention: {
+        badge: "Gloria Mark & Microsoft Workforce Data",
+        title: "The High Time Cost of Digital Interruptions",
+        desc: "Observational workplace studies show average single-screen focus has shrunk to 47 seconds, with interruptions occurring every 3.08 minutes and requiring 23.25 minutes to fully regain deep focus—often detouring through 2.26 unrelated tasks.",
+        takeaway: "Takeaway: Notifications masquerade as control, yet 44% of interruptions are self-generated checking reflexes.",
+        type: 'bar',
+        labels: [
+          "Avg Single-Screen Focus",
+          "Time Between Interruptions",
+          "Full Refocus Recovery Time"
+        ].map(l => wrapLabel(l, 16)),
+        datasets: [{
+          label: "Minutes",
+          data: [0.78, 3.08, 23.25],
+          backgroundColor: ['#0F766E', '#D97706', '#B45309'],
+          borderRadius: 8
+        }],
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: '#E7E5E4' },
+              title: { display: true, text: 'Duration in Minutes (47s = 0.78m)', color: '#475569', font: { size: 11, weight: 'bold' } }
+            },
+            x: { grid: { display: false }, ticks: { font: { size: 12, weight: 'bold' } } }
+          }
+        }
+      },
+      structural: {
+        badge: "Public Health, Youth & Clinical Stigma",
+        title: "Structural Drivers & Barriers to Care (%)",
+        desc: "Data across public health reviews reveals both structural exposure and social paradoxes: 96% of LGBT youth report positive social media support (while 88% report harms), 70% of clinical drug-use samples feel shame, and 53% of U.S. adult calories come from ultra-processed foods.",
+        takeaway: "Takeaway: Effective public health policy must address both environmental exposure and clinical stigma.",
+        type: 'bar',
+        labels: [
+          "LGBT Youth: Positive Social Media",
+          "LGBT Youth: Social Media Harms",
+          "Clinical Sample: Shame & Embarrassment",
+          "5s Pause App: Usage Reduction",
+          "U.S. Adult Diet: UPF Share",
+          "Clinical Sample: Anticipated Stigma",
+          "Untreated SUD: Stigma Deterred Care"
+        ].map(l => wrapLabel(l, 16)),
+        datasets: [{
+          label: "Percentage (%)",
+          data: [96, 88, 70, 67, 53, 40, 21],
+          backgroundColor: [
+            '#0F766E', '#D97706', '#B45309', '#0F766E', '#D97706', '#B45309', '#991B1B'
+          ],
+          borderRadius: 6
+        }],
+        options: {
+          indexAxis: 'y',
+          scales: {
+            x: {
+              min: 0,
+              max: 105,
+              grid: { color: '#E7E5E4' },
+              title: { display: true, text: 'Reported Percentage (%)', color: '#475569', font: { size: 11, weight: 'bold' } }
+            },
+            y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      }
+    };
+
+    let chartInstance = null;
+
+    function switchChart(key) {
+      document.querySelectorAll('.chart-tab').forEach(tab => {
+        tab.setAttribute('aria-pressed', 'false');
+        tab.className = "chart-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition-colors";
+      });
+      const activeTab = document.getElementById(`tab-${key}`);
+      activeTab.setAttribute('aria-pressed', 'true');
+      activeTab.className = "chart-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-800 text-white transition-colors";
+
+      const cfg = chartConfigs[key];
+      document.getElementById('chart-badge').textContent = cfg.badge;
+      document.getElementById('chart-title').textContent = cfg.title;
+      document.getElementById('chart-desc').textContent = cfg.desc;
+      document.getElementById('chart-takeaway').innerHTML = `<strong>${cfg.takeaway.split(':')[0]}:</strong>${cfg.takeaway.split(':')[1]}`;
+
+      const ctx = document.getElementById('evidenceChart').getContext('2d');
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: cfg.type,
+        data: {
+          labels: cfg.labels,
+          datasets: cfg.datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          ...cfg.options,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#1E293B',
+              padding: 12,
+              titleFont: { size: 13, weight: 'bold' },
+              bodyFont: { size: 12 },
+              callbacks: {
+                title: function(items) {
+                  const raw = items[0].label;
+                  return Array.isArray(raw) ? raw.join(' ') : raw;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    const interventions = {
+      individual: [
+        {
+          icon: "⏸️",
+          title: "Insert Micro-Friction Before Reflexes",
+          desc: "Adding a 5-second breathing pause before opening social media reduced usage by 67% across 220,000 One Sec app users. Batching messages and silencing non-essential notifications protects deep work from 23-minute recovery losses."
+        },
+        {
+          icon: "🧭",
+          title: "Build Emotion-Regulation & Distress Tolerance",
+          desc: "Because emotion dysregulation mediates loneliness and compulsive habits, evidence-based therapies (CBT, ACT, Motivational Interviewing) treat underlying affective pain and co-occurring anxiety/depression simultaneously."
+        },
+        {
+          icon: "🌱",
+          title: "Shift Toward Intrinsic Values & Social Support",
+          desc: "Cultivating intrinsic goals (community, mastery, prosocial connection) buffers against materialistic emptiness and restores sensitivity to natural, everyday rewards."
+        }
+      ],
+      structural: [
+        {
+          icon: "🛡️",
+          title: "Regulate Predatory Digital Design for Minors",
+          desc: "The U.S. Surgeon General, WHO, and EU Digital Services Act advocate restricting infinite scroll, autoplay, and algorithmic reward notifications for youth to prevent sleep loss and compulsive loops."
+        },
+        {
+          icon: "🏷️",
+          title: "Mandate Clear Health Warnings & Marketing Curbs",
+          desc: "Curbing predatory marketing across tobacco, alcohol, and UPFs works: in a peer-reviewed Yukon natural experiment, enhanced alcohol cancer warning labels reduced per-capita sales by ~6.3%."
+        },
+        {
+          icon: "🥗",
+          title: "Reform Food Subsidies & Neighborhood Zoning",
+          desc: "Addressing the 2.3x fast-food outlet density in low-income areas requires agricultural subsidy reform, healthy food zoning, and accessible civic spaces so whole foods and real community are viable across all income tiers."
+        }
+      ]
+    };
+
+    function toggleIntervention(type) {
+      const btnIndiv = document.getElementById('btn-indiv');
+      const btnStruct = document.getElementById('btn-struct');
+      if (type === 'individual') {
+        btnIndiv.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all";
+        btnStruct.className = "px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all";
+      } else {
+        btnStruct.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all";
+        btnIndiv.className = "px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all";
+      }
+
+      const container = document.getElementById('intervention-content');
+      container.innerHTML = interventions[type].map(item => `
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3.5">
+          <span class="text-2xl shrink-0 mt-0.5">${item.icon}</span>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900">${item.title}</h4>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const timelineStages = [
+      {
+        label: "Days 1–3: Withdrawal & Hyperkatifeia Peak",
+        badge: "High Friction Phase",
+        bg: "bg-teal-900",
+        body: "Withdrawal symptoms—irritability, disrupted sleep, anxiety, and low mood—typically peak within the first 72 hours as downregulated D2 receptors and blunted baseline dopamine confront the absence of supranormal spikes. Environmental friction (silencing alerts, removing cues) is critical here because willpower alone is depleted."
+      },
+      {
+        label: "Weeks 2–3: Receptor Upregulation & Craving Decay",
+        badge: "Recalibration Phase",
+        bg: "bg-teal-800",
+        body: "Acute physical and digital agitation subsides as sleep architecture begins stabilizing. Cue-induced cravings still occur during stress or boredom, making alternative emotion-regulation skills and non-judgmental social support essential to prevent relapse."
+      },
+      {
+        label: "Week 4+: Natural Reward Homeostasis Restored",
+        badge: "Salience Recovery",
+        bg: "bg-emerald-900",
+        body: "By week four, baseline mood and dopamine receptor availability improve markedly. Ordinary, low-stimulus rewards—conversation, whole foods, deep reading, and genuine friendship—regain emotional salience without needing supranormal artificial spikes."
+      }
+    ];
+
+    function selectTimeline(index) {
+      const buttons = document.querySelectorAll('.time-btn');
+      buttons.forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = "time-btn p-3 rounded-xl border-2 border-amber-600 bg-amber-50/70 text-center transition-all";
+          btn.querySelector('div').className = "text-xs font-bold text-amber-800";
+        } else {
+          btn.className = "time-btn p-3 rounded-xl border border-stone-200 bg-stone-50 text-center hover:border-stone-300 transition-all";
+          btn.querySelector('div').className = "text-xs font-bold text-stone-500";
+        }
+      });
+      const stage = timelineStages[index];
+      const detail = document.getElementById('timeline-detail');
+      detail.className = `p-5 rounded-xl ${stage.bg} text-white space-y-2 transition-colors`;
+      detail.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">${stage.label}</span>
+          <span class="text-xs bg-black/20 px-2 py-0.5 rounded shrink-0">${stage.badge}</span>
+        </div>
+        <p class="text-sm text-teal-50 leading-relaxed">${stage.body}</p>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.filter === activeDomain ? 'true' : 'false');
+      });
+      renderClaimsList();
+      switchChart('materialism');
+      toggleIntervention('individual');
+    });
+  </script>
+
+  <!-- Scroll-spy: highlight the active Row 2 navigation link while scrolling -->
+  <script>
+    (() => {
+      const links = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = ['verdict', 'matrix', 'engine', 'data', 'countermeasures']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      let activeSectionId = 'verdict';
+
+      function mark(id) {
+        const changed = activeSectionId !== id;
+        activeSectionId = id;
+        let activeLink = null;
+        links.forEach((link) => {
+          const active = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('active', active);
+          if (active) {
+            activeLink = link;
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        // Keep the highlighted tab visible when the nav row scrolls on small screens.
+        if (changed && activeLink) {
+          activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+      }
+
+      links.forEach((link) => {
+        link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+      });
+
+      function updateActiveSection() {
+        if (!sections.length) return;
+        const probe = window.innerHeight * 0.35;
+        let current = sections[0];
+        sections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= probe) current = section;
+        });
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) current = sections[sections.length - 1];
+        mark(current.id);
+      }
+
+      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      window.addEventListener('resize', updateActiveSection);
+      updateActiveSection();
+    })();
+  </script>
+</body>
+</html>

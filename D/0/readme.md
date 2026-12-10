@@ -389,6 +389,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Modern Vices & Marketing Illusions](./modern_vices_n_marketing_illusions/)
+**Counterfeit Comforts: An Evidence-Based Audit of Nine Modern Coping Aphorisms** — why the viral maxim equating pornography with loneliness, alcohol with escape, drugs with numbness, scrolling with distraction, fast food with poison, luxury with emptiness, smoking with addiction, notifications with control, and social media with validation identifies a real "false-promise gap," yet still introduces three analytical distortions: one-way moral binaries over bidirectional loops, structural and economic constraints reduced to pleasure-seeking, and moral stigma that deters care. Audits all nine claims against neuroscience, behavioral psychology and public health research, then pairs individual friction with structural countermeasures.
+
+- 📝 [The Full Report](./modern_vices_n_marketing_illusions/readme.md) — the long-form essay with 79 cited sources. (`readme.md`)
+- ⚖️ [Interactive Infographic](./modern_vices_n_marketing_illusions/index.html) — the warm alabaster & sage evidence audit workbench: three-distortion selector, filterable nine-claim matrix with a sold-as / mechanism / benchmark / counter-evidence inspector, three-stage addiction-cycle stepper, Chart.js materialism, attention-fragmentation and structural-stigma datasets, dual-level intervention matrix, and a four-week neurochemical recovery timeline. (`index.html`)
+
+---
+
 ### 📁 [Neuroplasticity & Procrastination](./neuroplasticity_n_procrastination/)
 **The Neuroscience of Action and Avoidance** — deconstructs the high-stakes productivity rhetoric ("skip one day and you wire your brain for avoidance," "only a karmic reckoning of willpower works") against empirical neuroscience: habit formation is asymptotic (median 66 days, Lally 2010), procrastination is an amygdala-driven emotional-regulation failure rather than a character flaw, and sleep is a mechanical prerequisite for prefrontal control. Synthesizes experience-dependent neuroplasticity, Schlüter et al.'s 2018 amygdala/dACC imaging, Schultz's reward prediction error, Loewenstein's hot-cold empathy gap, and Inzlicht's process model of self-control.
 
