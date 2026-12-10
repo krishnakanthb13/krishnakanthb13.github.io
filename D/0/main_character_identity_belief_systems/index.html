@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Main Character Energy: Identity-Based Belief Systems</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎭</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        sandstone: '#FAF8F5',
+        warmcard: '#FFFFFF',
+        charcoal: '#1F2937',
+        mutedink: '#4B5563',
+        sage: '#2C5E54',
+        sagelight: '#EBF3F1',
+        terracotta: '#C86D51',
+        terralight: '#FDF2EE',
+        sandborder: '#E7E2DA'
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['Georgia', 'Cambria', 'Times New Roman', 'serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+body {
+  background-color: #FAF8F5;
+  color: #1F2937;
+  overflow-x: clip;
+}
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+  height: 300px;
+  max-height: 400px;
+}
+@media (min-width: 768px) {
+  .chart-container {
+    height: 350px;
+  }
+}
+.tab-active {
+  background-color: #2C5E54;
+  color: #FFFFFF;
+  border-color: #2C5E54;
+}
+.tab-inactive {
+  background-color: #FFFFFF;
+  color: #4B5563;
+  border-color: #E7E2DA;
+}
+.tab-inactive:hover {
+  background-color: #EBF3F1;
+  color: #2C5E54;
+}
+.nav-link {
+  border-radius: 0.375rem;
+}
+.nav-link.active {
+  color: #2C5E54;
+  background-color: #EBF3F1;
+  font-weight: 600;
+}
+:focus-visible {
+  outline: 2px solid #2C5E54;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+<!-- Chosen Palette: Warm Sandstone & Botanical Sage -->
+<!-- Application Structure Plan: The SPA is architected into four interactive, task-oriented modules plus a live Script Architect, intentionally reorganizing the linear research report into a progressive learning and design workflow: (1) Narrative Identity Compass to distinguish authentic self-authorship from ego performance and side-character passivity; (2) The Disbelief Bridge Lab to address why forced affirmations fail and let users test cognitive defusion and value-anchoring; (3) Empirical Gap & When-Then Architect combining quantitative meta-analytic visualizations with an interactive 5-step habit-cue generator; and (4) The 66-Day Curve & Lapse Simulator allowing users to model habit automaticity over time and simulate single-miss resilience versus the abstinence violation effect. This structure moves the user smoothly from conceptual clarity to psychological troubleshooting, practical habit engineering, and long-term maintenance. -->
+<!-- Visualization & Content Choices: 1. Narrative Mode Matrix -> Goal: Compare -> Interactive 3-mode selector cards with dynamic attribute breakdown -> Allows side-by-side exploration of Side Character, Main Character Syndrome, and Self-Authored Protagonist without dense table clutter -> Vanilla JS + Tailwind. 2. Psychological Bridge Explorer -> Goal: Inform & Organize -> Interactive 4-step bridge cards + Skepticism Reframer toggle -> Demonstrates why fake-it-till-you-make-it backfires (Wood et al.) and how outside-in action works (Bem, Steele) -> Vanilla JS + HTML/CSS. 3. Intention-Behavior Gap & Bedtime Procrastination Factors -> Goal: Compare & Relationships -> Interactive multi-dataset Bar Chart (Chart.js Canvas) with toggle between Meta-Analytic Effect Sizes (Sheeran, Gollwitzer) and Sleep Procrastination Correlates (Hill et al.) -> Visually proves why vague intentions fail and implementation intentions succeed -> Chart.js Canvas (no SVG). 4. 66-Day Habit Automaticity Trajectory -> Goal: Change -> Interactive Asymptotic Line Chart (Chart.js Canvas) with habit-type presets (Drinking 59d, Eating 65d, Median 66d, Exercise 91d) and a Lapse Simulation toggle (Resilient Recovery vs. Abstinence Violation Collapse) -> Teaches Lally et al. (2010) findings and Marlatt & Gordon's lapse framing interactively -> Chart.js Canvas (no SVG). -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="antialiased selection:bg-sage selection:text-white">
+
+<header class="sticky top-0 z-50 bg-sandstone/95 backdrop-blur border-b border-sandborder">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Row 1: identity and return link -->
+    <div class="flex items-center justify-between gap-3 py-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../" class="flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded bg-warmcard border border-sandborder text-mutedink hover:text-sage hover:border-sage/40 transition-colors" title="Return to the Knowledge Vault">← Vault</a>
+        <span class="text-xl" aria-hidden="true">🎭</span>
+        <div class="min-w-0">
+          <span class="block font-serif font-bold text-base sm:text-lg tracking-tight text-charcoal truncate">Protagonist Architecture</span>
+          <span class="block text-[11px] text-mutedink truncate">Main Character Identity &amp; Belief Systems</span>
+        </div>
+      </div>
+      <a href="./readme.md" class="flex-shrink-0 text-xs font-semibold text-sage hover:text-terracotta transition-colors">Full Report ↗</a>
+    </div>
+    <!-- Row 2: section navigation (own row, scroll-synced active highlighting) -->
+    <nav id="section-nav" class="flex items-center gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap border-t border-sandborder py-2.5 text-sm font-medium text-mutedink" aria-label="Page sections">
+      <a href="#overview" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-sage transition-colors">Overview</a>
+      <a href="#narrative-compass" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-sage transition-colors">1. Narrative Compass</a>
+      <a href="#disbelief-lab" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-sage transition-colors">2. Disbelief Bridge</a>
+      <a href="#when-then-architect" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-sage transition-colors">3. When-Then Builder</a>
+      <a href="#habit-curve" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-sage transition-colors">4. 66-Day Curve</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+  <section id="overview" class="bg-warmcard border border-sandborder rounded-2xl p-6 sm:p-10 shadow-sm scroll-mt-28">
+    <div class="max-w-3xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sagelight text-sage text-xs font-semibold uppercase tracking-wider">
+        <span>Behavioral &amp; Narrative Science Synthesis</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-tight">
+        Designing Main Character Energy Through Identity-Based Belief Systems
+      </h1>
+      <p class="text-base sm:text-lg text-mutedink leading-relaxed">
+        Claiming "main character energy" in your own life is not about forcing yourself to repeat optimistic mantras you do not yet believe. Psychological research shows that sustainable self-authorship rests on four structural pillars: <strong class="text-charcoal">self-authored values</strong>, <strong class="text-charcoal">agency balanced with communion</strong>, <strong class="text-charcoal">outside-in behavioral proof</strong>, and <strong class="text-charcoal">situation-specific "when-then" rules</strong>.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8 pt-8 border-t border-sandborder">
+      <div class="p-4 rounded-xl bg-sandstone border border-sandborder">
+        <div class="text-xs font-semibold uppercase tracking-wider text-sage mb-1">Intention Gap</div>
+        <div class="text-2xl font-bold text-charcoal">47%</div>
+        <p class="text-xs text-mutedink mt-1">Median rate of "inclined abstainers" who fail to act on sincere intentions alone (Sheeran).</p>
+      </div>
+      <div class="p-4 rounded-xl bg-sandstone border border-sandborder">
+        <div class="text-xs font-semibold uppercase tracking-wider text-sage mb-1">When-Then Boost</div>
+        <div class="text-2xl font-bold text-charcoal">d = 0.65</div>
+        <p class="text-xs text-mutedink mt-1">Medium-to-large effect size on goal attainment from implementation intentions (Gollwitzer &amp; Sheeran).</p>
+      </div>
+      <div class="p-4 rounded-xl bg-sandstone border border-sandborder">
+        <div class="text-xs font-semibold uppercase tracking-wider text-sage mb-1">Habit Automaticity</div>
+        <div class="text-2xl font-bold text-charcoal">66 Days</div>
+        <p class="text-xs text-mutedink mt-1">Median time to reach 95% automaticity plateau—not 21 days (Lally et al., 2010).</p>
+      </div>
+      <div class="p-4 rounded-xl bg-sandstone border border-sandborder">
+        <div class="text-xs font-semibold uppercase tracking-wider text-sage mb-1">Single-Slip Impact</div>
+        <div class="text-2xl font-bold text-charcoal">&lt; 0.5 pts</div>
+        <p class="text-xs text-mutedink mt-1">Negligible dent in habit automaticity from missing one day—if you resume at the next cue.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="narrative-compass" class="space-y-6 scroll-mt-28">
+    <div class="max-w-3xl space-y-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Module 01 &bull; Identity Architecture</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Authentic Main Character Energy vs. Performative Ego</h2>
+      <p class="text-sm sm:text-base text-mutedink leading-relaxed">
+        Dan McAdams's Narrative Identity Theory and Marcia Baxter Magolda's Self-Authorship research reveal why some life stories create resilience while others trigger burnout or narcissism. Explore the three narrative modes below to compare how each shapes your internal compass, relationships, and response to setbacks.
+      </p>
+    </div>
+
+    <div class="bg-warmcard border border-sandborder rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row gap-3" id="narrative-tabs">
+        <button type="button" data-mode="side" aria-pressed="false" class="narrative-btn flex-1 text-left p-4 rounded-xl border transition cursor-pointer tab-inactive">
+          <div class="text-xs font-bold uppercase tracking-wider opacity-75">Mode A</div>
+          <div class="font-bold text-base mt-0.5">Side Character Distortion</div>
+          <div class="text-xs mt-1 opacity-85">Passive compliance &amp; external formulas</div>
+        </button>
+        <button type="button" data-mode="ego" aria-pressed="false" class="narrative-btn flex-1 text-left p-4 rounded-xl border transition cursor-pointer tab-inactive">
+          <div class="text-xs font-bold uppercase tracking-wider opacity-75">Mode B</div>
+          <div class="font-bold text-base mt-0.5">Main Character Syndrome</div>
+          <div class="text-xs mt-1 opacity-85">Curated ego &amp; performative wellness</div>
+        </button>
+        <button type="button" data-mode="protagonist" aria-pressed="true" class="narrative-btn flex-1 text-left p-4 rounded-xl border transition cursor-pointer tab-active">
+          <div class="text-xs font-bold uppercase tracking-wider opacity-75">Mode C &bull; Target</div>
+          <div class="font-bold text-base mt-0.5">Self-Authored Protagonist</div>
+          <div class="text-xs mt-1 opacity-85">Agency + Communion grounded in values</div>
+        </button>
+      </div>
+
+      <div id="narrative-detail-panel" class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2" aria-live="polite">
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-sandstone border border-sandborder">
+            <div class="text-xs font-bold uppercase tracking-wider text-sage mb-1">Core Locus of Identity</div>
+            <p id="nd-locus" class="text-sm text-charcoal leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-sandstone border border-sandborder">
+            <div class="text-xs font-bold uppercase tracking-wider text-sage mb-1">Treatment of Others (Agency vs. Communion)</div>
+            <p id="nd-others" class="text-sm text-charcoal leading-relaxed"></p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-sandstone border border-sandborder">
+            <div class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1">Response to Setbacks &amp; Friction</div>
+            <p id="nd-setbacks" class="text-sm text-charcoal leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-sagelight border border-sage/20">
+            <div class="text-xs font-bold uppercase tracking-wider text-sage mb-1">Long-Term Psychological Outcome</div>
+            <p id="nd-outcome" class="text-sm text-charcoal font-medium leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-sandstone border border-sandborder rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-charcoal">ACT Distinction: Values vs. Goals</div>
+          <p class="text-xs sm:text-sm text-mutedink">
+            <strong class="text-charcoal">Values</strong> are a compass heading (<em>"investing in my cognitive clarity and health"</em>). <strong class="text-charcoal">Goals</strong> are finite checkpoints (<em>"in bed by 10:30 PM"</em>). Anchoring your story to values prevents a single missed target from feeling like identity failure.
+          </p>
+        </div>
+        <span class="shrink-0 px-3 py-1.5 rounded-lg bg-warmcard border border-sandborder text-xs font-semibold text-sage">Compass &gt; Checkpoint</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="disbelief-lab" class="space-y-6 scroll-mt-28">
+    <div class="max-w-3xl space-y-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Module 02 &bull; Overcoming Internal Resistance</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Solving the "I Don't Believe It Yet" Problem</h2>
+      <p class="text-sm sm:text-base text-mutedink leading-relaxed">
+        When you write an unlived claim like <em>"I always wind down early for 7 hours of sleep,"</em> your brain pushes back. Joanne Wood et al. (2009) proved that repeating positive self-statements you doubt backfires, triggering internal rebuttal (Self-Verification Theory). Test the 4-part psychological bridge below to turn skepticism into earned belief.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bg-warmcard border border-sandborder rounded-2xl p-6 shadow-sm space-y-4">
+        <h3 class="font-serif text-lg font-bold text-charcoal">The 4-Part Evidence Bridge (Click Each Step)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="bridge-steps">
+          <button type="button" data-step="0" aria-pressed="true" class="bridge-btn text-left p-4 rounded-xl border transition cursor-pointer tab-active">
+            <div class="text-xs font-bold uppercase tracking-wider opacity-75">Step 1 &bull; Steele (1988)</div>
+            <div class="font-bold text-sm mt-1">Affirm an Already-True Value</div>
+          </button>
+          <button type="button" data-step="1" aria-pressed="false" class="bridge-btn text-left p-4 rounded-xl border transition cursor-pointer tab-inactive">
+            <div class="text-xs font-bold uppercase tracking-wider opacity-75">Step 2 &bull; ACT Framework</div>
+            <div class="font-bold text-sm mt-1">Defuse From the Disbelief</div>
+          </button>
+          <button type="button" data-step="2" aria-pressed="false" class="bridge-btn text-left p-4 rounded-xl border transition cursor-pointer tab-inactive">
+            <div class="text-xs font-bold uppercase tracking-wider opacity-75">Step 3 &bull; Bem (1972)</div>
+            <div class="font-bold text-sm mt-1">Act From the "Outside In"</div>
+          </button>
+          <button type="button" data-step="3" aria-pressed="false" class="bridge-btn text-left p-4 rounded-xl border transition cursor-pointer tab-inactive">
+            <div class="text-xs font-bold uppercase tracking-wider opacity-75">Step 4 &bull; Berkman (2017)</div>
+            <div class="font-bold text-sm mt-1">Build Subjective Value</div>
+          </button>
+        </div>
+
+        <div class="p-5 rounded-xl bg-sandstone border border-sandborder space-y-2" aria-live="polite">
+          <div id="bridge-title" class="font-bold text-base text-sage"></div>
+          <p id="bridge-desc" class="text-sm text-charcoal leading-relaxed"></p>
+          <div id="bridge-evidence" class="text-xs text-mutedink pt-2 border-t border-sandborder font-medium"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-warmcard border border-sandborder rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-5">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-terralight text-terracotta text-xs font-bold">
+            <span>Interactive Script Reframer</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-charcoal">Why "Fake It Till You Make It" Boomerangs</h3>
+          <p class="text-xs sm:text-sm text-mutedink">
+            Select a scenario below to compare a discrepant affirmation (which provokes self-verification pushback) against an honest, value-anchored experiment.
+          </p>
+          <select id="reframe-select" aria-label="Choose a scenario to compare" class="w-full p-2.5 rounded-lg border border-sandborder bg-sandstone text-sm font-medium text-charcoal focus:outline-none focus:border-sage">
+            <option value="sleep">Scenario 1: Winding Down for Sleep</option>
+            <option value="boundaries">Scenario 2: Protecting Personal Time</option>
+            <option value="exercise">Scenario 3: Morning Physical Activation</option>
+          </select>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-xl bg-terralight/70 border border-terracotta/30">
+            <div class="text-xs font-bold uppercase tracking-wider text-terracotta">&#10007; Discrepant Claim (Triggers Doubt)</div>
+            <p id="reframe-bad" class="text-sm text-charcoal mt-1 italic"></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sagelight border border-sage/30">
+            <div class="text-xs font-bold uppercase tracking-wider text-sage">&#10003; Value-Anchored Experiment (Builds Proof)</div>
+            <p id="reframe-good" class="text-sm text-charcoal mt-1 font-medium"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="when-then-architect" class="space-y-6 scroll-mt-28">
+    <div class="max-w-3xl space-y-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Module 03 &bull; Behavioral Engineering</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Bridging the Intention Gap with "When-Then" Plans</h2>
+      <p class="text-sm sm:text-base text-mutedink leading-relaxed">
+        Saying <em>"I'm going to try to get to bed earlier"</em> leaves a massive gap between intention and action. Below, inspect the meta-analytic evidence comparing vague intentions against Peter Gollwitzer's implementation intentions, then use the 5-Step Architect to build your own cue-driven protagonist script.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 bg-warmcard border border-sandborder rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-serif text-lg font-bold text-charcoal">Empirical Evidence Explorer</h3>
+            <div class="inline-flex rounded-lg border border-sandborder p-0.5 bg-sandstone text-xs">
+              <button type="button" id="chart1-mode-effect" aria-pressed="true" class="px-2.5 py-1 rounded-md font-semibold bg-sage text-white transition cursor-pointer">Effect Sizes (d)</button>
+              <button type="button" id="chart1-mode-sleep" aria-pressed="false" class="px-2.5 py-1 rounded-md font-semibold text-mutedink hover:text-charcoal transition cursor-pointer">Sleep Factors (z)</button>
+            </div>
+          </div>
+          <p id="chart1-caption" class="text-xs sm:text-sm text-mutedink">
+            Comparing the weak behavioral payoff of boosting goal intentions alone (Webb &amp; Sheeran, 2006) against the strong impact of "When-Then" implementation intentions and Values Affirmation + Behavioral Activation (VABA).
+          </p>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="evidenceChart" role="img" aria-label="Bar chart comparing effect sizes of intention boosts, implementation intentions, and values affirmation plus action"></canvas>
+        </div>
+
+        <div id="chart1-takeaway" class="p-3.5 rounded-xl bg-sandstone border border-sandborder text-xs text-mutedink">
+          <strong class="text-charcoal">Key Takeaway:</strong> Goal intentions explain only 28% of behavioral variance on average. Linking a specific situational trigger to an immediate action delegates initiation to the environment.
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-warmcard border border-sandborder rounded-2xl p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-charcoal">5-Step "When-Then" Script Architect</h3>
+            <p class="text-xs text-mutedink">Customize the inputs or load a domain preset to generate your belief script.</p>
+          </div>
+          <div class="flex gap-1.5 text-xs">
+            <button type="button" data-preset="sleep" class="preset-btn px-2.5 py-1 rounded-md bg-sagelight text-sage font-semibold hover:bg-sage hover:text-white transition cursor-pointer">Sleep</button>
+            <button type="button" data-preset="boundaries" class="preset-btn px-2.5 py-1 rounded-md bg-sandstone text-charcoal font-semibold hover:bg-sage hover:text-white transition cursor-pointer">Boundaries</button>
+            <button type="button" data-preset="activation" class="preset-btn px-2.5 py-1 rounded-md bg-sandstone text-charcoal font-semibold hover:bg-sage hover:text-white transition cursor-pointer">Activation</button>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-sm">
+          <div>
+            <label for="input-value" class="block text-xs font-bold uppercase tracking-wider text-sage mb-1">1. Already-True Core Value</label>
+            <input id="input-value" type="text" class="w-full p-2.5 rounded-lg border border-sandborder bg-sandstone text-charcoal focus:outline-none focus:border-sage" value="I protect my health and cognitive sharpness so I can perform well in my business and life">
+          </div>
+          <div>
+            <label for="input-trigger" class="block text-xs font-bold uppercase tracking-wider text-terracotta mb-1">2. Exact Derailment Cue ("When...")</label>
+            <input id="input-trigger" type="text" class="w-full p-2.5 rounded-lg border border-sandborder bg-sandstone text-charcoal focus:outline-none focus:border-sage" value="my 10:00 PM wind-down alarm rings on weeknights">
+          </div>
+          <div>
+            <label for="input-action" class="block text-xs font-bold uppercase tracking-wider text-sage mb-1">3. Low-Floor Opening Move ("Then I will...")</label>
+            <input id="input-action" type="text" class="w-full p-2.5 rounded-lg border border-sandborder bg-sandstone text-charcoal focus:outline-none focus:border-sage" value="plug my phone in outside the bedroom and read two pages of a book">
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-sagelight/80 border border-sage/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-sage">Your Identity-Anchored Protagonist Script</span>
+            <button type="button" id="copy-script-btn" class="text-xs font-semibold px-2.5 py-1 rounded bg-sage text-white hover:opacity-90 transition cursor-pointer">Copy Script</button>
+          </div>
+          <p id="generated-script" class="text-sm text-charcoal leading-relaxed font-medium" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="habit-curve" class="space-y-6 scroll-mt-28">
+    <div class="max-w-3xl space-y-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Module 04 &bull; Longitudinal Resilience</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Protecting Your Story Over the 66-Day Curve</h2>
+      <p class="text-sm sm:text-base text-mutedink leading-relaxed">
+        Phillippa Lally et al. (2010) demonstrated that habit automaticity follows an asymptotic curve with a median plateau of <strong class="text-charcoal">66 days</strong> (spanning 18 to 254 days). The greatest threat to your story is not a single late night—it is the <strong class="text-charcoal">Abstinence Violation Effect</strong> ("what-the-hell" thinking) that turns one slip into total abandonment.
+      </p>
+    </div>
+
+    <div class="bg-warmcard border border-sandborder rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-sandborder">
+        <div class="space-y-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-sage">Select Habit Complexity Trajectory</div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" data-habit="drinking" aria-pressed="false" class="habit-curve-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer tab-inactive">Simple Hydration (59d)</button>
+            <button type="button" data-habit="median" aria-pressed="true" class="habit-curve-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer tab-active">Overall Median (66d)</button>
+            <button type="button" data-habit="exercise" aria-pressed="false" class="habit-curve-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer tab-inactive">Exercise Routine (91d)</button>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-terracotta">Simulate a Day-25 Lapse</div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" id="sim-normal" aria-pressed="true" class="lapse-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer tab-active">Unbroken Trajectory</button>
+            <button type="button" id="sim-resilient" aria-pressed="false" class="lapse-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer tab-inactive">1 Miss + Redemption Reset</button>
+            <button type="button" id="sim-collapse" aria-pressed="false" class="lapse-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer tab-inactive">Abstinence Violation Spiral</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7">
+          <div class="chart-container">
+            <canvas id="habitCurveChart" role="img" aria-label="Line chart of habit automaticity over 90 days under unbroken, resilient, or abstinence-violation scenarios"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div id="lapse-insight-box" class="p-5 rounded-xl bg-sandstone border border-sandborder space-y-2" aria-live="polite">
+            <div id="lapse-insight-title" class="font-bold text-base text-sage">Asymptotic Growth &amp; 80–85% Consistency</div>
+            <p id="lapse-insight-text" class="text-sm text-charcoal leading-relaxed">
+              Automaticity rises steeply during the first 3 weeks and then flattens as the behavior stabilizes in a consistent context. Aiming for 80–85% adherence over a rolling 30-day window builds durable self-schema integration without fragile perfectionism.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-terralight/60 border border-terracotta/25 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-terracotta">Self-Compassion &amp; Redemption Framing (Breines &amp; Chen, 2012)</div>
+            <p class="text-xs sm:text-sm text-charcoal leading-relaxed">
+              Treating a late night with self-compassion rather than harsh self-criticism makes weaknesses feel <em>changeable</em> and increases motivation to improve. Write a 1-line redemption frame: <em class="font-medium">"I stayed up late for a hard deadline; tonight at 10:00 PM I reset the cue."</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-sandborder bg-warmcard mt-16 py-8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedink">
+    <div>
+      Synthesized from research by McAdams, Baxter Magolda, Steele, Wood, Bem, Gollwitzer, Sheeran, Lally, and Breines &amp; Chen.
+    </div>
+    <div class="font-medium text-charcoal">
+      Identity-Based Belief Systems &bull; Interactive Guide
+    </div>
+  </div>
+</footer>
+
+<script>
+const narrativeData = {
+  side: {
+    locus: "External formulas and social expectations; identity is shaped by pleasing others, shrinking personal needs, and avoiding conflict.",
+    others: "Over-accommodates everyone else's plot; erases personal boundaries to stay liked or safe, leading to low perceived agency.",
+    setbacks: "Interprets difficulty or friction as permanent proof of personal inadequacy; withdraws or remains passive.",
+    outcome: "Chronic under-pursuit of personal goals, hidden resentment, and feeling like a passive bystander in your own life."
+  },
+  ego: {
+    locus: "External validation and curated aesthetic performance ('if I look healed and disciplined online, I am healed').",
+    others: "Treats other people as background props or supporting cast; lacks genuine mutual empathy and craves admiration.",
+    setbacks: "Denies uncomfortable facts, blames external circumstances, or spirals into shame when the highlight reel breaks down.",
+    outcome: "Fragile self-esteem, relationship imbalance, and emotional burnout once performative energy runs out."
+  },
+  protagonist: {
+    locus: "Internal foundation grounded in freely chosen values, honest self-efficacy, and cumulative behavioral proof.",
+    others: "Balances high personal agency (self-mastery, responsibility) with deep communion (mutual care, honest boundaries, dialogue).",
+    setbacks: "Uses redemptive framing (turning an off-night or failure into actionable learning) and adjusts environmental cues without self-attack.",
+    outcome: "Higher psychological well-being, sustained habit automaticity, and genuine identity integration."
+  }
+};
+
+const bridgeData = [
+  {
+    title: "1. Affirm an Already-True Value (Self-Affirmation Theory)",
+    desc: "Instead of forcing yourself to claim 'I always sleep 7 hours,' affirm a value you already recognize as unambiguously true: 'I care deeply about my business, sharp judgment, and long-term stamina.' Protecting global self-integrity lowers defensiveness so you can act on health data without feeling threatened.",
+    evidence: "Evidence: In a trial combining Values Affirmation with Behavioral Activation (VABA), writing 6–8 sentences on a core value + 1 small action boosted 24-hour activation significantly (d = 0.65)."
+  },
+  {
+    title: "2. Defuse From Skeptical Thoughts (ACT Cognitive Defusion)",
+    desc: "Do not waste energy debating your inner skeptic ('I don't believe I'll follow through'). Treat disbelief as passing mental noise: 'I notice I'm having the thought that I won't wind down on time.' You can execute a physical bedtime cue right alongside healthy skepticism.",
+    evidence: "Evidence: Acceptance and Commitment Therapy shows that stepping back from thoughts rather than arguing with them prevents cognitive fusion and preserves behavioral flexibility."
+  },
+  {
+    title: "3. Act From the 'Outside In' (Self-Perception & Behavioral Activation)",
+    desc: "Daryl Bem's Self-Perception Theory reverses folk wisdom: when internal beliefs are weak or ambiguous, you infer who you are by watching your own freely chosen actions. Schedule a small, concrete evening wind-down first—your observed follow-through will update your belief.",
+    evidence: "Evidence: Bandura's Self-Efficacy Theory ranks direct mastery experiences as the strongest source of self-belief—far stronger than verbal persuasion or pep talks."
+  },
+  {
+    title: "4. Accumulate Subjective Value (Identity-Value Model)",
+    desc: "Each time you honor a small wind-down cue in a stable context, your brain links the routine to your valued identity. Over time, winding down gains higher subjective value relative to late-night scrolling, reducing your reliance on raw willpower.",
+    evidence: "Evidence: Verplanken & Sui (2019) demonstrate that habits tied to central values integrate into your core self-concept and self-esteem."
+  }
+];
+
+const reframeScenarios = {
+  sleep: {
+    bad: "\"I am an effortless early sleeper who always gets 7 hours of restful sleep every night.\"",
+    good: "\"Because I value cognitive sharpness for my work, I am practicing winding down at 10:00 PM so my actions match my priorities.\""
+  },
+  boundaries: {
+    bad: "\"I am completely fearless and never care what anyone thinks when I say no.\"",
+    good: "\"Because I value self-loyalty and sustainable energy, when asked for extra hours I pause for one breath before committing.\""
+  },
+  exercise: {
+    bad: "\"I love intense morning workouts and always wake up bursting with motivation.\"",
+    good: "\"Because I value physical resilience, when I finish my morning coffee at 7:30 AM I put on my shoes for a 10-minute walk regardless of mood.\""
+  }
+};
+
+function wrapLabel(label) {
+  if (label.length <= 16) return label;
+  const words = label.split(' ');
+  const lines = [];
+  let current = '';
+  words.forEach(word => {
+    if ((current + ' ' + word).trim().length <= 16) {
+      current = (current + ' ' + word).trim();
+    } else {
+      if (current) lines.push(current);
+      current = word;
+    }
+  });
+  if (current) lines.push(current);
+  return lines;
+}
+
+const commonTooltipConfig = {
+  backgroundColor: '#1F2937',
+  titleFont: { family: 'Inter, sans-serif', size: 13 },
+  bodyFont: { family: 'Inter, sans-serif', size: 12 },
+  padding: 10,
+  cornerRadius: 8
+};
+
+const narrativeBtns = document.querySelectorAll('.narrative-btn');
+function setNarrativeMode(mode) {
+  narrativeBtns.forEach(btn => {
+    const isActive = btn.dataset.mode === mode;
+    btn.setAttribute('aria-pressed', String(isActive));
+    if (isActive) {
+      btn.classList.remove('tab-inactive');
+      btn.classList.add('tab-active');
+    } else {
+      btn.classList.remove('tab-active');
+      btn.classList.add('tab-inactive');
+    }
+  });
+  const d = narrativeData[mode];
+  document.getElementById('nd-locus').textContent = d.locus;
+  document.getElementById('nd-others').textContent = d.others;
+  document.getElementById('nd-setbacks').textContent = d.setbacks;
+  document.getElementById('nd-outcome').textContent = d.outcome;
+}
+narrativeBtns.forEach(btn => btn.addEventListener('click', () => setNarrativeMode(btn.dataset.mode)));
+setNarrativeMode('protagonist');
+
+const bridgeBtns = document.querySelectorAll('.bridge-btn');
+function setBridgeStep(idx) {
+  bridgeBtns.forEach(btn => {
+    const isActive = Number(btn.dataset.step) === idx;
+    btn.setAttribute('aria-pressed', String(isActive));
+    if (isActive) {
+      btn.classList.remove('tab-inactive');
+      btn.classList.add('tab-active');
+    } else {
+      btn.classList.remove('tab-active');
+      btn.classList.add('tab-inactive');
+    }
+  });
+  const step = bridgeData[idx];
+  document.getElementById('bridge-title').textContent = step.title;
+  document.getElementById('bridge-desc').textContent = step.desc;
+  document.getElementById('bridge-evidence').textContent = step.evidence;
+}
+bridgeBtns.forEach(btn => btn.addEventListener('click', () => setBridgeStep(Number(btn.dataset.step))));
+setBridgeStep(0);
+
+const reframeSelect = document.getElementById('reframe-select');
+function updateReframe() {
+  const item = reframeScenarios[reframeSelect.value];
+  document.getElementById('reframe-bad').textContent = item.bad;
+  document.getElementById('reframe-good').textContent = item.good;
+}
+reframeSelect.addEventListener('change', updateReframe);
+updateReframe();
+
+const presets = {
+  sleep: {
+    value: "I protect my health and cognitive sharpness so I can perform well in my business and life",
+    trigger: "my 10:00 PM wind-down alarm rings on weeknights",
+    action: "plug my phone in outside the bedroom and read two pages of a book"
+  },
+  boundaries: {
+    value: "I honor self-loyalty and protect deep focus for the commitments that matter most",
+    trigger: "someone asks for my Saturday or late-evening hours",
+    action: "pause for one breath and ask 'Who am I leaving behind?' before giving an answer"
+  },
+  activation: {
+    value: "I build physical stamina and resilience through steady daily action",
+    trigger: "I finish my morning coffee at 7:30 AM",
+    action: "put on my walking shoes and step outside for 10 minutes regardless of my mood"
+  }
+};
+
+const inputVal = document.getElementById('input-value');
+const inputTrig = document.getElementById('input-trigger');
+const inputAct = document.getElementById('input-action');
+const genScript = document.getElementById('generated-script');
+
+function stripTrailingPunctuation(value) {
+  return value.replace(/[.\s]+$/, '');
+}
+
+function lowerLeadingWord(value) {
+  if (/^I(?:['’]|\s|$)/.test(value)) return value;
+  return value.charAt(0).toLowerCase() + value.slice(1);
+}
+
+function updateGeneratedScript() {
+  const v = stripTrailingPunctuation(inputVal.value.trim()) || "I prioritize my health and focus";
+  const t = stripTrailingPunctuation(inputTrig.value.trim()) || "my 10:00 PM alarm rings";
+  const a = stripTrailingPunctuation(inputAct.value.trim()) || "begin my wind-down routine";
+  genScript.textContent = `"Because ${lowerLeadingWord(v)}, I am practicing consistent follow-through. When ${t}, then I will ${a}."`;
+}
+
+[inputVal, inputTrig, inputAct].forEach(el => el.addEventListener('input', updateGeneratedScript));
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = presets[btn.dataset.preset];
+    inputVal.value = p.value;
+    inputTrig.value = p.trigger;
+    inputAct.value = p.action;
+    updateGeneratedScript();
+  });
+});
+document.getElementById('copy-script-btn').addEventListener('click', async function() {
+  const text = genScript.textContent;
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    copied = true;
+  } catch (err) {
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.setAttribute('readonly', '');
+    helper.style.position = 'fixed';
+    helper.style.opacity = '0';
+    document.body.appendChild(helper);
+    helper.select();
+    try {
+      copied = document.execCommand('copy');
+    } catch (fallbackErr) {
+      copied = false;
+    }
+    document.body.removeChild(helper);
+  }
+  const button = this;
+  const original = button.textContent;
+  button.textContent = copied ? "Copied!" : "Copy failed";
+  setTimeout(() => { button.textContent = original; }, 1500);
+});
+updateGeneratedScript();
+
+const ctx1 = document.getElementById('evidenceChart').getContext('2d');
+const effectDataset = {
+  labels: [
+    'Intention Boost -> Behavior Change (Webb 2006)',
+    '2024 If-Then Meta-Analysis Upper Range',
+    'Implementation Intentions Goal Attainment (2006)',
+    'Values Affirmation + Action (VABA Trial)'
+  ].map(wrapLabel),
+  datasets: [{
+    label: "Cohen's d Effect Size",
+    data: [0.36, 0.66, 0.65, 0.65],
+    backgroundColor: ['#C86D51', '#2C5E54', '#2C5E54', '#4A7C72'],
+    borderRadius: 6
+  }]
+};
+
+const sleepDataset = {
+  labels: [
+    'Evening Chronotype Link',
+    'Daytime Fatigue Link',
+    'Shorter Sleep Duration',
+    'Poorer Sleep Quality',
+    'Lower Self-Control'
+  ].map(wrapLabel),
+  datasets: [{
+    label: "Correlation with Bedtime Procrastination (Fisher's z)",
+    data: [0.43, 0.31, -0.31, -0.35, -0.39],
+    backgroundColor: ['#C86D51', '#C86D51', '#2C5E54', '#2C5E54', '#2C5E54'],
+    borderRadius: 6
+  }]
+};
+
+let evidenceChart = new Chart(ctx1, {
+  type: 'bar',
+  data: effectDataset,
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    indexAxis: 'y',
+    plugins: {
+      legend: { display: false },
+      tooltip: commonTooltipConfig
+    },
+    scales: {
+      x: {
+        grid: { color: '#E7E2DA' },
+        ticks: { color: '#4B5563', font: { size: 11 } },
+        suggestedMin: 0,
+        suggestedMax: 0.8
+      },
+      y: {
+        grid: { display: false },
+        ticks: { color: '#1F2937', font: { size: 11, weight: '500' } }
+      }
+    }
+  }
+});
+
+const btnModeEffect = document.getElementById('chart1-mode-effect');
+const btnModeSleep = document.getElementById('chart1-mode-sleep');
+btnModeEffect.addEventListener('click', () => {
+  btnModeEffect.setAttribute('aria-pressed', 'true');
+  btnModeSleep.setAttribute('aria-pressed', 'false');
+  btnModeEffect.className = 'px-2.5 py-1 rounded-md font-semibold bg-sage text-white transition cursor-pointer';
+  btnModeSleep.className = 'px-2.5 py-1 rounded-md font-semibold text-mutedink hover:text-charcoal transition cursor-pointer';
+  document.getElementById('chart1-caption').textContent = 'Comparing the weak behavioral payoff of boosting goal intentions alone (Webb & Sheeran, 2006) against the strong impact of "When-Then" implementation intentions and Values Affirmation + Behavioral Activation (VABA).';
+  document.getElementById('chart1-takeaway').innerHTML = '<strong class="text-charcoal">Key Takeaway:</strong> Goal intentions explain only 28% of behavioral variance on average. Linking a specific situational trigger to an immediate action delegates initiation to the environment.';
+  evidenceChart.data = effectDataset;
+  evidenceChart.options.scales.x.suggestedMin = 0;
+  evidenceChart.options.scales.x.suggestedMax = 0.8;
+  evidenceChart.update();
+});
+
+btnModeSleep.addEventListener('click', () => {
+  btnModeSleep.setAttribute('aria-pressed', 'true');
+  btnModeEffect.setAttribute('aria-pressed', 'false');
+  btnModeSleep.className = 'px-2.5 py-1 rounded-md font-semibold bg-sage text-white transition cursor-pointer';
+  btnModeEffect.className = 'px-2.5 py-1 rounded-md font-semibold text-mutedink hover:text-charcoal transition cursor-pointer';
+  document.getElementById('chart1-caption').textContent = 'Meta-analytic correlates of bedtime procrastination across 43 studies (Hill et al., 2022), showing why evening wind-down cues must specifically counter low evening self-control and night-owl drift.';
+  document.getElementById('chart1-takeaway').innerHTML = '<strong class="text-charcoal">Key Takeaway:</strong> Bedtime procrastination correlates strongly with lower evening self-control (z = -0.39) and evening chronotype (z = 0.43), making pre-committed "When-Then" rules essential.';
+  evidenceChart.data = sleepDataset;
+  evidenceChart.options.scales.x.suggestedMin = -0.5;
+  evidenceChart.options.scales.x.suggestedMax = 0.5;
+  evidenceChart.update();
+});
+
+const days = Array.from({ length: 19 }, (_, i) => i * 5);
+let selectedHabit = 'median';
+let selectedLapse = 'normal';
+
+function generateCurvePoints(habitType, lapseMode) {
+  const targetDay = habitType === 'drinking' ? 59 : habitType === 'exercise' ? 91 : 66;
+  const k = 3 / targetDay;
+  return days.map(day => {
+    let base = 95 * (1 - Math.exp(-k * day));
+    if (lapseMode === 'resilient' && day >= 25) {
+      if (day === 25) base -= 3;
+      else base = 95 * (1 - Math.exp(-k * (day - 1)));
+    } else if (lapseMode === 'collapse' && day >= 25) {
+      const peakAt25 = 95 * (1 - Math.exp(-k * 25));
+      base = Math.max(8, peakAt25 * Math.exp(-0.045 * (day - 25)));
+    }
+    return Number(base.toFixed(1));
+  });
+}
+
+const ctx2 = document.getElementById('habitCurveChart').getContext('2d');
+let habitCurveChart = new Chart(ctx2, {
+  type: 'line',
+  data: {
+    labels: days.map(d => `Day ${d}`),
+    datasets: [{
+      label: 'Habit Automaticity (%)',
+      data: generateCurvePoints('median', 'normal'),
+      borderColor: '#2C5E54',
+      backgroundColor: 'rgba(44, 94, 84, 0.12)',
+      borderWidth: 3,
+      pointRadius: 3,
+      pointHoverRadius: 6,
+      fill: true,
+      tension: 0.35
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: commonTooltipConfig
+    },
+    scales: {
+      y: {
+        min: 0,
+        max: 100,
+        grid: { color: '#E7E2DA' },
+        ticks: {
+          color: '#4B5563',
+          callback: value => value + '%'
+        }
+      },
+      x: {
+        grid: { display: false },
+        ticks: { color: '#4B5563', maxTicksLimit: 10 }
+      }
+    }
+  }
+});
+
+const lapseInsights = {
+  normal: {
+    title: "Asymptotic Growth & 80–85% Consistency",
+    text: "Automaticity rises steeply during the first 3 weeks and then flattens as the behavior stabilizes in a consistent context. Aiming for 80–85% adherence over a rolling 30-day window builds durable self-schema integration without fragile perfectionism."
+  },
+  resilient: {
+    title: "Single-Miss Resilience (Lally et al., 2010)",
+    text: "Missing a single opportunity around Day 25 barely dents automaticity (about 3 percentage points, under 0.5 SRHI points) as long as you resume at the very next cue. Your protagonist identity stays intact because one off-night is treated as data, not a character verdict."
+  },
+  collapse: {
+    title: "The Abstinence Violation Collapse",
+    text: "When your identity rule demands rigid perfection ('I am disciplined only if I never slip'), one late night at Day 25 triggers guilt and 'what-the-hell' abandonment—erasing weeks of neural and behavioral momentum."
+  }
+};
+
+function updateHabitChart() {
+  habitCurveChart.data.datasets[0].data = generateCurvePoints(selectedHabit, selectedLapse);
+  habitCurveChart.data.datasets[0].borderColor = selectedLapse === 'collapse' ? '#C86D51' : '#2C5E54';
+  habitCurveChart.data.datasets[0].backgroundColor = selectedLapse === 'collapse' ? 'rgba(200, 109, 81, 0.12)' : 'rgba(44, 94, 84, 0.12)';
+  habitCurveChart.update();
+
+  const info = lapseInsights[selectedLapse];
+  const titleEl = document.getElementById('lapse-insight-title');
+  titleEl.textContent = info.title;
+  titleEl.className = selectedLapse === 'collapse' ? 'font-bold text-base text-terracotta' : 'font-bold text-base text-sage';
+  document.getElementById('lapse-insight-text').textContent = info.text;
+}
+
+document.querySelectorAll('.habit-curve-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.habit-curve-btn').forEach(b => {
+      const isActive = b === btn;
+      b.setAttribute('aria-pressed', String(isActive));
+      b.classList.remove(isActive ? 'tab-inactive' : 'tab-active');
+      b.classList.add(isActive ? 'tab-active' : 'tab-inactive');
+    });
+    selectedHabit = btn.dataset.habit;
+    updateHabitChart();
+  });
+});
+
+document.querySelectorAll('.lapse-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.lapse-btn').forEach(b => {
+      const isActive = b === btn;
+      b.setAttribute('aria-pressed', String(isActive));
+      b.classList.remove(isActive ? 'tab-inactive' : 'tab-active');
+      b.classList.add(isActive ? 'tab-active' : 'tab-inactive');
+    });
+    selectedLapse = btn.id.replace('sim-', '');
+    updateHabitChart();
+  });
+});
+</script>
+
+<script>
+  // Scroll-spy: highlight the active Row 2 navigation link while scrolling
+  (() => {
+    const links = Array.from(document.querySelectorAll('#section-nav a[href^="#"]'));
+    const sections = links
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+    const header = document.querySelector('header');
+    let queued = false;
+    let activeId = null;
+
+    function markActive(id, reveal) {
+      const changed = activeId !== id;
+      activeId = id;
+      let activeLink = null;
+      links.forEach(link => {
+        const active = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('active', active);
+        if (active) {
+          activeLink = link;
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+      // Keep the highlighted tab visible when the nav row scrolls on small screens.
+      if (changed && reveal && activeLink) {
+        activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+      }
+    }
+
+    function updateActiveSection() {
+      queued = false;
+      if (!sections.length) return;
+      const offset = (header ? header.offsetHeight : 0) + 24;
+      let current = sections[0];
+      sections.forEach(section => {
+        if (section.getBoundingClientRect().top <= offset) current = section;
+      });
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) current = sections[sections.length - 1];
+      markActive(current.id, true);
+    }
+
+    function queueUpdate() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(updateActiveSection);
+    }
+
+    links.forEach(link => {
+      link.addEventListener('click', () => markActive(link.getAttribute('href').slice(1), true));
+    });
+
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', queueUpdate);
+    window.addEventListener('hashchange', queueUpdate);
+    updateActiveSection();
+  })();
+</script>
+</body>
+</html>

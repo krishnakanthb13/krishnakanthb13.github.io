@@ -373,6 +373,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Main Character Identity Belief Systems](./main_character_identity_belief_systems/)
+**Designing Main Character Energy Through Identity-Based Belief Systems** — why claiming protagonist status works only when a life story is anchored in self-authored values, agency balanced with communion, outside-in behavioral proof, and situation-specific "when-then" plans. Separates authentic self-authorship from side-character passivity and performative main-character syndrome, then builds a four-part bridge from Steele's self-affirmation and ACT cognitive defusion through Bem's self-perception to Berkman's identity-value model, pairs Gollwitzer's implementation intentions with Lally's 66-day automaticity curve, and treats lapses through the abstinence-violation effect and Breines & Chen's self-compassion research.
+
+- 📝 [The Full Report](./main_character_identity_belief_systems/readme.md) — the long-form essay with 74 cited sources. (`readme.md`)
+- 🎭 [Interactive Infographic](./main_character_identity_belief_systems/index.html) — the warm sandstone & botanical-sage interactive page: four progressive modules with a three-mode narrative-identity compass, four-step disbelief bridge and scenario reframer, Chart.js effect-size / bedtime-procrastination explorer, 5-step "when-then" script architect with clipboard copy, and a 66-day habit automaticity and lapse simulator. (`index.html`)
+
+---
+
 ### 📁 [Masculinity & Action](./masculinity_n_action/)
 **From Performance to Praxis: The Dialectic of Act Like a Man, Be a Man, and Act to Be** — why three imperatives that sound interchangeable encode three competing theories of identity and action: mimetic performance (the Man Box, Pleck's strain paradigm, precarious manhood), ontological character (Marcus Aurelius, Epictetus, Sartre, classical moral agency), and generative praxis (Aristotelian habituation, William James, Bem's self-perception theory, Behavioral Activation, Oyserman's identity-based motivation).
 
