@@ -228,6 +228,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Evaluating Six Self-Improvement Pillars](./evaluating_six_self_improvement_pillars/)
+**Auditing the Six-Pillar Reset** — why the six-line manifesto's direction holds (strip out passive stimulation, load your body, eat whole food, train through resistance, bet on your own leverage, eliminate excuses) but its popular explanations are frequently wrong and two slogans will actively sabotage you if followed literally. Weighs resistance training's moderate antidepressant effect (Δ = 0.66, NNT = 4) and If-Then implementation intentions (d = 0.65) against collapsed ego depletion (d = 0.62 → 0.04), the 14-day sleep-restriction adaptation trap, shame collapsing corrective action from 69% to 23%, and the real 59–66-day habit timeline.
+
+- 📝 [The Full Report](./evaluating_six_self_improvement_pillars/readme.md) — the long-form essay with 120 cited sources. (`readme.md`)
+- ⚖️ [Interactive Infographic](./evaluating_six_self_improvement_pillars/index.html) — the complete warm stone & sage interactive page: a filterable six-pillar clinical audit matrix (popular myth vs. validated mechanism vs. primary failure mode), Chart.js effect-size and 14-day sleep-trap labs, a guilt-vs-shame corrective-action chart, a Fatigue-vs-Friction triage tool with a shame-free If-Then (WOOP) script generator, and a 90-day bundled playbook with a five-rule readiness tracker. (`index.html`)
+
+---
+
 ### 📁 [Evidence-Based Confidence & Imposter Syndrome](./evidence_based_confidence_n_imposter_syndrome/)
 **Evidence Over Affirmations** — why ungrounded mirror affirmations backfire (implicit mood dropping from 16.94 to 11.18 in low self-esteem), why mastery experiences remain the strongest source of self-efficacy (≈60% of modeled variance), and why accumulated proof still gets discounted without structured encoding. Synthesizes Wood et al. (2009), Bandura's four efficacy sources, Rief & Kube's cognitive-immunization and violEx model of belief updating, Padesky's six-month Positive Data Log, Bravata et al.'s 62-study impostor-phenomenon review (9–82% prevalence), and Crocker & Park on the psychological cost of contingent self-worth.
 

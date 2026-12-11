@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A peer-reviewed audit of the six-pillar self-improvement manifesto: filterable pillar matrix, effect-size and sleep-debt charts, fatigue-vs-friction triage with If-Then scripts, and a 90-day bundled playbook." />
+  <title>Auditing the Six-Pillar Reset | Interactive Science Synthesis</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+  <!-- Chosen Palette: Warm Stone & Sage Clinical Minimalism (#FAF8F5 warm sandstone background, #FFFFFF crisp card surfaces, #1C1917 deep charcoal ink, #2D6A4F sage emerald for validated mechanisms, #B45309 warm amber for caution/failure modes, #334155 slate for analytical benchmarks) -->
+  <!-- Application Structure Plan: Designed as a four-stage interactive synthesis rather than a linear essay: (1) Executive Benchmark Overview establishing the meta-analytic baseline, (2) Interactive Six-Pillar Clinical Audit Matrix allowing users to filter by empirical verdict and inspect Myth vs. Validated Mechanism vs. Failure Mode for each manifesto line, (3) Quantitative Evidence Lab featuring interactive Chart.js canvases comparing effect sizes, sleep-debt neurobehavioral decay, habit timelines, and shame-vs-guilt probabilities, and (4) Applied Execution Tools including a Fatigue vs. Friction Triage Diagnostic with dynamic If-Then script generation and a 90-Day Bundled Wave Playbook. This architecture transforms passive reading into active self-auditing and protocol design. -->
+  <!-- Visualization & Content Choices:
+       1. Six-Pillar Audit Explorer -> Organize & Compare -> Filterable Interactive Card Grid + Detail Dossier -> Click/Filter -> Lets users contrast popular bro-science explanations against peer-reviewed mechanisms without wall-of-text fatigue -> Vanilla JS + Tailwind Grid.
+       2. Quantitative Evidence Lab (Chart 1) -> Compare & Change -> Interactive Bar/Line Canvas (Chart.js) toggling between Meta-Analytic Effect Sizes (Cohen's d / Delta across interventions) and 14-Day Sleep Restriction vs. Subjective Adaptation Plateau -> Button toggle + dynamic takeaway update -> Visually proves why willpower myths fail while lifting and implementation intentions work -> Chart.js (Canvas, no SVG).
+       3. Quantitative Evidence Lab (Chart 2) -> Change & Inform -> Interactive Line/Bar Canvas (Chart.js) toggling between 9-Month Self-Monitoring Decay & Habit Automaticity Window (59-66d median) and Adaptive Guilt (69%) vs. Maladaptive Shame (23%) Action Probability -> Button toggle + dynamic takeaway update -> Clarifies realistic timelines and psychological framing -> Chart.js (Canvas, no SVG).
+       4. Fatigue vs. Friction Triage & WOOP Generator -> Inform & Decide -> Interactive State Selector + Dynamic Output Panel -> Toggle inputs -> Operationalizes the critical boundary between motivational friction (push through) and physiological sleep/overtraining debt (deload) -> Vanilla JS + Tailwind.
+       5. 90-Day Bundled Execution Playbook -> Organize & Action -> Phase Tabs (Days 1-30, 31-60, 61-90) + Interactive 5-Rule Readiness Tracker -> Tab click & checkbox toggles -> Translates multiple health behavior change (MHBC) science into a paced rollout -> Vanilla JS + Tailwind. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    .tab-active {
+      background-color: #1C1917;
+      color: #FAF8F5;
+      border-color: #1C1917;
+    }
+    .pillar-active {
+      border-color: #2D6A4F;
+      background-color: #F4F9F6;
+      box-shadow: 0 4px 14px rgba(45, 106, 79, 0.10);
+    }
+    .nav-link {
+      border-radius: 0.375rem;
+    }
+    .nav-link.active {
+      color: #2D6A4F;
+      background-color: rgba(45, 106, 79, 0.12);
+      box-shadow: inset 0 -2px 0 #2D6A4F;
+    }
+    .nav-row::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-row {
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Row 1: identity, return link and read-essay action -->
+      <div class="flex items-center justify-between gap-4 py-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="../" class="flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-stone-600 hover:text-[#2D6A4F] hover:border-[#2D6A4F]/40 transition-colors" title="Return to the D/0 Knowledge Vault">&larr; Vault</a>
+          <span class="inline-flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-lg bg-[#2D6A4F] text-white font-bold text-sm">6P</span>
+          <span class="min-w-0">
+            <span class="font-bold text-stone-900 tracking-tight text-sm sm:text-base block leading-tight truncate">Six-Pillar Reset Audit</span>
+            <span class="hidden sm:block text-xs text-stone-500 truncate">Evidence-Based Behavioral &amp; Clinical Synthesis</span>
+          </span>
+        </div>
+        <a href="./readme.md" class="flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#2D6A4F]/10 border border-[#2D6A4F]/30 text-[#2D6A4F] hover:bg-[#2D6A4F]/20 transition-colors" title="Read the full essay">📝 Read Essay</a>
+      </div>
+      <!-- Row 2: section navigation (own row, scroll-synced active highlighting) -->
+      <nav class="nav-row flex items-center gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap border-t border-stone-200/70 py-2 text-sm font-medium text-stone-600" aria-label="Page sections">
+        <a href="#overview" class="nav-link active flex-shrink-0 px-2.5 py-1 hover:text-[#2D6A4F] transition-colors" aria-current="location">Overview</a>
+        <a href="#audit-matrix" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#2D6A4F] transition-colors">1. Pillar Audit</a>
+        <a href="#evidence-lab" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#2D6A4F] transition-colors">2. Data Lab</a>
+        <a href="#triage-tool" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#2D6A4F] transition-colors">3. Fatigue Triage</a>
+        <a href="#playbook" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#2D6A4F] transition-colors">4. 90-Day Playbook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <section id="overview" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm scroll-mt-28">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold uppercase tracking-wider mb-4">
+          <span>Peer-Reviewed Audit</span>
+          <span>•</span>
+          <span>Neuroscience, Psychiatry &amp; Behavioral Science</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight leading-tight mb-4">
+          What Science Actually Backs—and Where Self-Improvement Slogans Backfire
+        </h1>
+        <p class="text-stone-600 text-base sm:text-lg leading-relaxed mb-6">
+          The six-line manifesto captures the core thesis of high-agency personal change: strip out passive stimulation, load your body, eat whole food, train through resistance, bet on your own leverage, and eliminate excuses. Measured against clinical trials and meta-analyses, <strong class="text-stone-900">the overarching direction holds up—but popular "dopamine detox" and "willpower muscle" explanations are frequently wrong, and two slogans will actively sabotage you if followed literally.</strong>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-stone-100">
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200/80">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Resistance Training</div>
+          <div class="text-2xl font-extrabold text-emerald-800">NNT = 4</div>
+          <p class="text-xs text-stone-600 mt-1">Number Needed to Treat for depressive symptom reduction (Δ = 0.66; 33 RCTs), with confidence rising via early neural gains.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200/80">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Ego Depletion Myth</div>
+          <div class="text-2xl font-extrabold text-stone-800">d = 0.62 → 0.04</div>
+          <p class="text-xs text-stone-600 mt-1">Classic "willpower muscle" depletion collapsed in multi-lab replications. Environment and pre-commitment beat grit.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200/80">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Shame vs. Guilt Gap</div>
+          <div class="text-2xl font-extrabold text-amber-700">23% vs. 69%</div>
+          <p class="text-xs text-stone-600 mt-1">Predicted probability of corrective goal action under identity shame (23%) vs. behavioral accountability (69%).</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200/80">
+          <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Real Habit Timeline</div>
+          <div class="text-2xl font-extrabold text-stone-800">59–66 Days</div>
+          <p class="text-xs text-stone-600 mt-1">Meta-analytic median time for health habits to automate (mean 106–154 days), refuting the popular 21-day myth.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="audit-matrix" class="space-y-6 scroll-mt-28">
+      <div class="max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">1. The Six-Pillar Empirical Audit Matrix</h2>
+        <p class="text-stone-600 mt-2 leading-relaxed">
+          Each manifesto line pairs a high-leverage habit with a promised psychological or biological reward. Use the verdict filters below and <strong class="text-stone-900">select any pillar card</strong> to inspect the full clinical dossier: what popular internet lore gets wrong, the validated mechanism that actually drives results, the primary failure mode, and how to execute it safely.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter pillars by verdict">
+        <button type="button" data-filter="all" aria-pressed="true" class="filter-btn tab-active px-3.5 py-1.5 rounded-lg border border-stone-300 text-xs sm:text-sm font-medium transition">All Six Pillars (6)</button>
+        <button type="button" data-filter="strong" aria-pressed="false" class="filter-btn bg-white text-stone-700 hover:bg-stone-100 px-3.5 py-1.5 rounded-lg border border-stone-300 text-xs sm:text-sm font-medium transition">Strongly / Moderately Supported (2)</button>
+        <button type="button" data-filter="conditional" aria-pressed="false" class="filter-btn bg-white text-stone-700 hover:bg-stone-100 px-3.5 py-1.5 rounded-lg border border-stone-300 text-xs sm:text-sm font-medium transition">Conditionally True (2)</button>
+        <button type="button" data-filter="caution" aria-pressed="false" class="filter-btn bg-white text-stone-700 hover:bg-stone-100 px-3.5 py-1.5 rounded-lg border border-stone-300 text-xs sm:text-sm font-medium transition">High-Risk / Split Verdict (2)</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="pillar-cards" class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3"></div>
+
+        <div id="pillar-detail" class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm lg:sticky lg:top-32" aria-live="polite">
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence-lab" class="space-y-6 scroll-mt-28">
+      <div class="max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">2. Quantitative Evidence Lab</h2>
+        <p class="text-stone-600 mt-2 leading-relaxed">
+          Behavioral intuition often misjudges which strategies produce measurable change and how biology responds over weeks. Explore the two interactive data modules below—switching views inside each chart card—to compare meta-analytic effect sizes, observe the 14-day sleep-restriction adaptation trap, and track habit automaticity against self-monitoring decay.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">Module A • Mechanisms &amp; Sleep Debt</span>
+              <div class="inline-flex rounded-lg border border-stone-200 p-0.5 bg-stone-50 text-xs">
+                <button type="button" id="btn-chart1-effects" aria-pressed="true" class="px-2.5 py-1 rounded-md bg-stone-900 text-white font-medium transition">Effect Sizes (d / Δ)</button>
+                <button type="button" id="btn-chart1-sleep" aria-pressed="false" class="px-2.5 py-1 rounded-md text-stone-700 hover:text-stone-900 font-medium transition">14-Day Sleep Trap</button>
+              </div>
+            </div>
+            <h3 id="chart1-title" class="text-lg font-bold text-stone-900 mb-1">Meta-Analytic Effect Sizes Across Interventions</h3>
+            <p id="chart1-desc" class="text-xs sm:text-sm text-stone-600 mb-4">
+              Comparing standardized mean differences (Cohen's d or Δ): structural pre-commitment (If-Then plans) and resistance training outperform passive feedback and debunked ego-depletion models.
+            </p>
+          </div>
+
+          <div class="chart-container my-2">
+            <canvas id="chartPrimary" role="img" aria-label="Chart comparing meta-analytic effect sizes, or 14 days of sleep restriction versus subjective sleepiness"></canvas>
+          </div>
+
+          <div id="chart1-takeaway" class="mt-4 p-3.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-xs sm:text-sm text-stone-700">
+            <strong class="text-stone-900">Key Takeaway:</strong> Implementation intentions (d = 0.65) and resistance training for depression (Δ = 0.66) deliver medium-to-large effects, whereas replicated ego depletion (d = 0.04) and unguided feedback (g = 0.05) are virtually zero.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">Module B • Adherence &amp; Accountability</span>
+              <div class="inline-flex rounded-lg border border-stone-200 p-0.5 bg-stone-50 text-xs">
+                <button type="button" id="btn-chart2-decay" aria-pressed="true" class="px-2.5 py-1 rounded-md bg-stone-900 text-white font-medium transition">Tracking &amp; Habits</button>
+                <button type="button" id="btn-chart2-shame" aria-pressed="false" class="px-2.5 py-1 rounded-md text-stone-700 hover:text-stone-900 font-medium transition">Guilt vs. Shame</button>
+              </div>
+            </div>
+            <h3 id="chart2-title" class="text-lg font-bold text-stone-900 mb-1">9-Month Tracking Decay vs. Habit Automaticity</h3>
+            <p id="chart2-desc" class="text-xs sm:text-sm text-stone-600 mb-4">
+              Even in coached clinical trials (Make Better Choices 2), daily logging falls steadily over 9 months—making low-friction physical logs vital past the 59–66 day habit median.
+            </p>
+          </div>
+
+          <div class="chart-container my-2">
+            <canvas id="chartSecondary" role="img" aria-label="Chart of nine-month self-monitoring decay, or adaptive guilt versus maladaptive shame action probabilities"></canvas>
+          </div>
+
+          <div id="chart2-takeaway" class="mt-4 p-3.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-xs sm:text-sm text-stone-700">
+            <strong class="text-stone-900">Key Takeaway:</strong> Daily self-monitoring drops from 96.3% at baseline to 54.6% by month 9. Keep logging under 5 seconds on paper and cap active habits at 1–3 so automaticity locks in around Day 66.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="triage-tool" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6 scroll-mt-28">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold uppercase tracking-wider mb-2">
+          <span>Interactive Diagnostic • Pillars 4 &amp; 6</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">3. Fatigue vs. Friction Triage &amp; Shame-Free WOOP Builder</h2>
+        <p class="text-stone-600 mt-2 leading-relaxed">
+          "Show Up Tired" works when "tired" means ordinary mental inertia—and backfires when it masks cumulative sleep restriction (&lt;7 hours) or nonfunctional overreaching (&gt;14–21 days of performance decline). Configure your current physiological indicators and select your #1 recurring excuse below to generate an evidence-based triage decision and a pre-committed <strong class="text-stone-900">If-Then script (d = 0.65)</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-5 space-y-4 bg-[#FAF8F5] p-5 rounded-xl border border-stone-200">
+          <div>
+            <label for="sleep-select" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">1. Recent Nightly Sleep Opportunity</label>
+            <select id="sleep-select" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-none focus:border-stone-900">
+              <option value="good">7.5 – 8.5+ hours (Restorative baseline)</option>
+              <option value="borderline">6.5 – 7.4 hours (Mild restriction)</option>
+              <option value="debt">6.0 hours or less for multiple nights (Cumulative debt)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="perf-select" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">2. Training &amp; Cognitive Trend (Last 14–21 Days)</label>
+            <select id="perf-select" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-none focus:border-stone-900">
+              <option value="stable">Stable or progressing—just feeling sluggish today</option>
+              <option value="dip_short">Short 2–5 day dip after heavy work or training block</option>
+              <option value="dip_long">Persistent decline &gt;14–21 days + mood/sleep disruption</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="excuse-select" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">3. Primary Friction / Excuse Trigger</label>
+            <select id="excuse-select" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:outline-none focus:border-stone-900">
+              <option value="gym">Exhausted after work ("I'll skip lifting today")</option>
+              <option value="screen">Late-night boredom/stress in bed ("Just 10 mins scrolling")</option>
+              <option value="food">Afternoon energy crash ("Grab an energy drink / UPF snack")</option>
+              <option value="career">Overwhelmed by daily tasks ("No time to build my skill")</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="triage-output" class="lg:col-span-7 flex flex-col justify-between p-6 rounded-xl border-2 border-emerald-700/30 bg-emerald-50/40" aria-live="polite">
+        </div>
+      </div>
+    </section>
+
+    <section id="playbook" class="space-y-6 scroll-mt-28">
+      <div class="max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">4. The 90-Day Bundled Execution Playbook</h2>
+        <p class="text-stone-600 mt-2 leading-relaxed">
+          Multiple health behavior change (MHBC) trials show that launching all six changes on Monday causes cognitive overload, whereas changing one isolated micro-habit misses natural behavioral synergy. The optimal design deploys <strong class="text-stone-900">2–3 mutually reinforcing habits per 30-day wave</strong>, anchored by a low-friction "bad-day floor" so momentum survives stressful weeks past Day 66.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="90-Day Playbook Phases">
+        <button type="button" role="tab" aria-selected="true" aria-controls="phase-panel" data-phase="0" class="phase-btn tab-active px-4 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm font-semibold transition">
+          Phase 1: Days 1–30 • Biological Foundation
+        </button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="phase-panel" data-phase="1" class="phase-btn bg-white text-stone-700 hover:bg-stone-100 px-4 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm font-semibold transition">
+          Phase 2: Days 31–60 • Cognitive Fuel Upgrade
+        </button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="phase-panel" data-phase="2" class="phase-btn bg-white text-stone-700 hover:bg-stone-100 px-4 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm font-semibold transition">
+          Phase 3: Days 61–90 • Autonomy &amp; Leverage
+        </button>
+      </div>
+
+      <div id="phase-panel" role="tabpanel" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm" aria-live="polite">
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-stone-900">Five Operational Rules to Carry You Past Day 66</h3>
+            <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Check off the structural safeguards you have installed in your environment today.</p>
+          </div>
+          <div class="text-right">
+            <span id="rules-score" class="text-sm font-bold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200" aria-live="polite">0 / 5 Installed</span>
+          </div>
+        </div>
+        <div id="rules-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500">
+      <div>
+        <p class="font-semibold text-stone-700">Auditing the Six-Pillar Reset • Interactive Evidence Synthesis</p>
+        <p class="mt-1">Grounded in peer-reviewed trials across exercise psychiatry, sleep physiology, nutritional epidemiology, and behavioral science.</p>
+        <p class="mt-2"><a href="../" class="font-semibold text-[#2D6A4F] hover:underline">&larr; Knowledge Vault</a> <span aria-hidden="true">•</span> <a href="./readme.md" class="font-semibold text-[#2D6A4F] hover:underline">📝 Read the Full Essay</a></p>
+      </div>
+      <p class="sm:text-right max-w-md">
+        Informational synthesis only. Not a substitute for professional medical, psychiatric, or nutritional diagnosis and care.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const pillarsData = [
+      {
+        id: "porn",
+        number: "01",
+        slogan: "Quit Porn. Energy Back.",
+        verdict: "Conditionally True",
+        verdictCategory: "conditional",
+        badgeTone: "amber",
+        icon: "⚡",
+        shortSummary: "Mechanism misattributed—energy returns via sleep & time recovery, not dopamine tank refills.",
+        myth: "Pornography 'fries dopamine receptors' and ejaculation directly drains bodily vitality (mirroring historic culture-bound dhat beliefs). A 7-day RCT of 176 regular users found no generalized physical withdrawal syndrome across abstainers.",
+        mechanism: "Reclaiming sleep lost to bedtime procrastination (insomnia carries 2.35x higher odds of problematic use in young heterosexual men), eliminating post-use 'brain fog' and 100–200+ minute binge time sinks, and escaping the 1-in-9 failure rate of using porn to regulate negative mood.",
+        failureMode: "Relying on white-knuckle willpower or mythologized biological recovery countdowns while leaving chronic sleep debt, late-night screen habits, or underlying depression untreated.",
+        protocol: "Target environmental cues and emotional functions: enforce a strict bedroom phone curfew at night, interrupt late-night isolation routines, and substitute active stress relief. If compulsive loss of control persists, pursue CBT or ACT."
+      },
+      {
+        id: "lift",
+        number: "02",
+        slogan: "Lift Heavy. Confidence Back.",
+        verdict: "Strongly Supported",
+        verdictCategory: "strong",
+        badgeTone: "emerald",
+        icon: "🏋️",
+        shortSummary: "Most robustly validated pillar: moderate antidepressant effect (NNT = 4) and rapid neural strength gains.",
+        myth: "Lifting permanently elevates resting baseline serum testosterone or requires marathon 90-minute gym sessions and visible hypertrophy before psychological confidence arrives.",
+        mechanism: "Moderate antidepressant (Δ = 0.66 in 33 RCTs; Δ = 0.54 across 80 RCTs in 2026) and anxiolytic (Δ = 0.31) effects, endocrine myokine signaling (lowering myostatin SMD −1.31), and early neural motor-unit adaptations that drive measurable load gains weeks before mirror changes.",
+        failureMode: "All-or-nothing perfectionism—skipping training entirely during busy weeks instead of scaling down to minimum effective doses.",
+        protocol: "Train 2–4x/week; sessions ≤30 minutes yield strong mental health benefits. When time-crunched, use the validated minimum effective dose: 1 hard set of 6–12 reps at 70–85% 1RM per main lift, 2–3x/week."
+      },
+      {
+        id: "food",
+        number: "03",
+        slogan: "Eat Real Food. Focus Back.",
+        verdict: "Moderately Supported",
+        verdictCategory: "strong",
+        badgeTone: "emerald",
+        icon: "🥗",
+        shortSummary: "Strongest via metabolic stability, gut–brain SCFAs, and cutting liquid UPFs & hyperpalatable overeating.",
+        myth: "Swapping one isolated refined sugar for another produces instant overnight cognitive leaps, or every observational UPF study proves direct causation in healthy adults (some 10-year cohorts like LASA found null total-UPF associations).",
+        mechanism: "Halting UPF-driven passive overconsumption (demonstrated in Kevin Hall's NIH inpatient crossover RCT), flattening postprandial glucose swings via intact fiber/protein matrices, and feeding gut microbiota that produce neuroprotective short-chain fatty acids (butyrate).",
+        failureMode: "Rigid 'clean eating' obsession that triggers restriction-binge cycles while ignoring the specific highest-offense cognitive categories.",
+        protocol: "Eliminate high-leverage cognitive offenders first—energy drinks, sugar-sweetened beverages, ultra-processed meats, and industrial fat-plus-sugar snacks—and anchor meals in intact protein, fibrous plants, legumes, nuts, and olive oil."
+      },
+      {
+        id: "tired",
+        number: "04",
+        slogan: "Show Up Tired. Discipline Back.",
+        verdict: "Split Verdict (High Risk)",
+        verdictCategory: "caution",
+        badgeTone: "rose",
+        icon: "🔋",
+        shortSummary: "Works for low motivation; destroys cognition and hormones if applied to chronic sleep debt.",
+        myth: "Chronic sleep restriction can be 'toughed out' through grit, or weekend catch-up sleep erases weekday sleep loss.",
+        mechanism: "Showing up despite ordinary low enthusiasm builds habit automaticity (median 59–66 days) and perseverance of effort. Conversely, restricting sleep to 6h/night for 14 days produces vigilance deficits equal to 2 nights of total sleep deprivation—while subjective sleepiness plateaus into an illusion of adaptation.",
+        failureMode: "Confusing physiological fatigue with laziness, triggering nonfunctional overreaching (affecting ~33% of recreational and 60% of elite runners) or multi-month overtraining syndrome.",
+        protocol: "Push through low motivation with a 15–30 minute minimum dose ONLY when sleep (7.5–8.5h) and multi-week performance trends are intact. Treat >14–21 day dips as biological debt requiring deloading and sleep."
+      },
+      {
+        id: "bet",
+        number: "05",
+        slogan: "Bet On Yourself. Freedom Back.",
+        verdict: "Conditionally Supported",
+        verdictCategory: "conditional",
+        badgeTone: "amber",
+        icon: "🧭",
+        shortSummary: "Internal locus of control boosts wages & satisfaction, but quitting stability prematurely backfires.",
+        myth: "Impulsively quitting a steady job for self-employment guarantees permanent happiness and autonomy.",
+        mechanism: "Internal locus of control correlates with higher job satisfaction (r = 0.32), job performance (r = 0.22), regular physical activity, and proactive investment in general, transferable skills that raise hourly wages (18.7 vs. 14.9 units for non-participants).",
+        failureMode: "Cliff-jumping without savings or validation: longitudinal data show self-employment's mental health 'honeymoon effect' wears off by year 4, with zero physical health benefit and severe stress under necessity entrepreneurship.",
+        protocol: "Practice asymmetric leverage: invest aggressively in portable skills, negotiate autonomy inside your current role, validate side ventures alongside cash flow, and maintain trusted peer buffers."
+      },
+      {
+        id: "excuses",
+        number: "06",
+        slogan: "Drop the Excuses. Results. Back.",
+        verdict: "True Only Without Shame",
+        verdictCategory: "caution",
+        badgeTone: "rose",
+        icon: "🎯",
+        shortSummary: "Behavioral accountability drives 69% follow-through; identity shame collapses action to 23%.",
+        myth: "Harsh self-humiliation and all-or-nothing streak perfectionism forge toughness and consistency.",
+        mechanism: "Adaptive guilt (targeting a specific, controllable action) yields a 69% predicted probability of corrective goal-consistent choice, amplified by pre-committed If-Then plans (d = 0.65) and physical progress tracking (d = 0.40).",
+        failureMode: "Maladaptive shame ('I am weak/broken', correlated r = −0.64 with self-esteem), which drops corrective action to 23% and turns a single missed workout into a multi-week spiral.",
+        protocol: "Replace self-attack with objective post-mortems, pre-write one 'If [obstacle], then I will [minimum action]' script per habit, log physically in <5 seconds, and obey 'never miss twice'."
+      }
+    ];
+
+    const phasesData = [
+      {
+        title: "Phase 1: Days 1–30 — Biological Foundation",
+        subtitle: "Target sleep architecture, circadian energy, and rapid antidepressant/neural momentum first.",
+        rationale: "Morning practices build stronger habit automaticity, and protecting sleep simultaneously removes late-night porn cues while preventing the 6-hour sleep-debt vigilance crash.",
+        habits: [
+          {
+            name: "Resistance Training 2–3x / Week",
+            detail: "Schedule in a consistent morning slot where feasible; focus on compound progressive loading.",
+            floor: "1 hard set of 6–12 reps per main lift (≤30 min total)."
+          },
+          {
+            name: "Bedroom Phone Curfew",
+            detail: "Device docks outside the bedroom 30–60 minutes before lights out to eliminate bedtime procrastination and late-night binge cues.",
+            floor: "Phone placed across the room on airplane mode before getting into bed."
+          },
+          {
+            name: "Protected ~8-Hour Sleep Opportunity",
+            detail: "Keep cumulative daily wakefulness under ~15.8 hours to prevent progressive attention lapses.",
+            floor: "Fixed wake time + lights out at least 7.5 hours prior."
+          }
+        ],
+        payoff: "Moderate antidepressant & anxiolytic uplift (NNT = 4), rapid neural strength gains, and immediate recovery of hours lost to late-night screen scrolling."
+      },
+      {
+        title: "Phase 2: Days 31–60 — Cognitive Fuel Upgrade",
+        subtitle: "Maintain Phase 1 as it approaches the 59–66 day automaticity zone while upgrading glycemic and gut-brain fuel.",
+        rationale: "Introducing nutritional structure after sleep and training stabilize avoids the dietary-restriction energy dip observed in sequential-diet-first trials.",
+        habits: [
+          {
+            name: "Eliminate Liquid UPFs",
+            detail: "Cut energy drinks and sugar-sweetened beverages—among the strongest dietary correlates of poorer youth/adult attention.",
+            floor: "Replace any sweetened/energy drink with water, sparkling water, or unsweetened tea/coffee."
+          },
+          {
+            name: "Whole-Food Meal Anchors",
+            detail: "Build daily meals around intact protein, fibrous vegetables, legumes, olive oil, nuts, and slow-digesting whole carbohydrates.",
+            floor: "Swap ultra-processed snacks for whole fruit, nuts, eggs, or plain yogurt."
+          }
+        ],
+        payoff: "Reduced passive calorie overconsumption, smoother postprandial blood glucose, lower dietary inflammation, and steadier afternoon executive focus."
+      },
+      {
+        title: "Phase 3: Days 61–90 — Autonomy & Leverage",
+        subtitle: "Channel reclaimed time, energy, and focus into portable career equity and structured self-audits.",
+        rationale: "With biological habits automating past Day 60, cognitive bandwidth opens for high-agency skill compounding without premature financial cliff-jumping.",
+        habits: [
+          {
+            name: "Weekly Transferable Skill Block",
+            detail: "Dedicate protected weekly deep-work hours to portable, market-valued skills or a validated side project.",
+            floor: "One focused 25-minute sprint on your core leverage skill."
+          },
+          {
+            name: "Weekly WOOP & Fatigue Audit",
+            detail: "Review 14–21 day performance/sleep trends to separate friction from debt, and refine If-Then scripts without shame.",
+            floor: "Write one objective sentence logging the week's main friction point and its If-Then fix."
+          }
+        ],
+        payoff: "Compounding internal locus of control, higher wage-building human capital, and earned autonomy protected by financial stability."
+      }
+    ];
+
+    const operationalRules = [
+      {
+        id: "r1",
+        title: "Track 1–3 habits physically in under 5 seconds",
+        desc: "Physical logs beat mental tracking (d = 0.40); fast frictionless checks resist the 3-month app decay."
+      },
+      {
+        id: "r2",
+        title: "Pre-write one 'If-Then' script per pillar's #1 excuse",
+        desc: "Implementation intentions (d = 0.65) automate corrective action before evening willpower fades."
+      },
+      {
+        id: "r3",
+        title: "Replace streak perfectionism with 'never miss twice'",
+        desc: "Missing one day does not break automaticity; shame over a broken streak cuts recovery to 23%."
+      },
+      {
+        id: "r4",
+        title: "Anchor priority habits in the morning window",
+        desc: "Meta-analytic habit data show morning practices achieve significantly higher automaticity."
+      },
+      {
+        id: "r5",
+        title: "Run a biweekly sleep & performance fatigue audit",
+        desc: "Push through low motivation; deload and sleep if performance dips >14–21 days or sleep falls <7h."
+      }
+    ];
+
+    let activePillarId = "porn";
+    let activeFilter = "all";
+    let chartPrimaryInstance = null;
+    let chartSecondaryInstance = null;
+    let chart1Mode = "effects";
+    let chart2Mode = "decay";
+
+    function wrapLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(" ");
+      const lines = [];
+      let current = "";
+      words.forEach((word) => {
+        if ((current + " " + word).trim().length <= maxLen) {
+          current = (current + " " + word).trim();
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function getBadgeClasses(tone) {
+      if (tone === "emerald") return "bg-emerald-50 text-emerald-900 border-emerald-200";
+      if (tone === "rose") return "bg-orange-50 text-orange-900 border-orange-200";
+      return "bg-amber-50 text-amber-900 border-amber-200";
+    }
+
+    function renderPillarCards() {
+      const container = document.getElementById("pillar-cards");
+      const filtered = activeFilter === "all"
+        ? pillarsData
+        : pillarsData.filter((p) => p.verdictCategory === activeFilter);
+
+      if (!filtered.some((p) => p.id === activePillarId) && filtered.length > 0) {
+        activePillarId = filtered[0].id;
+      }
+
+      container.innerHTML = filtered.map((p) => {
+        const isSelected = p.id === activePillarId;
+        return `
+          <button type="button" data-id="${p.id}" aria-pressed="${isSelected}" class="pillar-card text-left w-full p-4 rounded-xl border transition bg-white hover:border-stone-400 ${isSelected ? "pillar-active border-emerald-700" : "border-stone-200"}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-bold text-stone-400">${p.icon} PILLAR ${p.number}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${getBadgeClasses(p.badgeTone)}">${p.verdict}</span>
+            </div>
+            <div class="font-bold text-stone-900 text-base">${p.slogan}</div>
+            <p class="text-xs text-stone-600 mt-1 line-clamp-2">${p.shortSummary}</p>
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".pillar-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePillarId = btn.getAttribute("data-id");
+          renderPillarCards();
+          renderPillarDetail();
+        });
+      });
+    }
+
+    function renderPillarDetail() {
+      const p = pillarsData.find((item) => item.id === activePillarId) || pillarsData[0];
+      const detail = document.getElementById("pillar-detail");
+      detail.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-400">Clinical Audit Dossier • Pillar ${p.number}</span>
+            <h3 class="text-2xl font-extrabold text-stone-900 mt-0.5">${p.icon} ${p.slogan}</h3>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full border ${getBadgeClasses(p.badgeTone)}">${p.verdict}</span>
+        </div>
+
+        <div class="space-y-4 mt-5 text-sm leading-relaxed">
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">⚠️ What Popular Lore Gets Wrong</div>
+            <p class="text-stone-700">${p.myth}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1">✓ Real Validated Mechanism</div>
+            <p class="text-stone-800">${p.mechanism}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">🚨 Primary Failure Mode</div>
+            <p class="text-stone-800">${p.failureMode}</p>
+          </div>
+
+          <div class="pt-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-stone-900 mb-1">→ Evidence-Based Protocol</div>
+            <p class="text-stone-700">${p.protocol}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function initFilterButtons() {
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach((b) => {
+            b.classList.remove("tab-active");
+            b.classList.add("bg-white", "text-stone-700");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("tab-active");
+          btn.classList.remove("bg-white", "text-stone-700");
+          btn.setAttribute("aria-pressed", "true");
+          renderPillarCards();
+          renderPillarDetail();
+        });
+      });
+    }
+
+    function buildChartPrimary() {
+      const ctx = document.getElementById("chartPrimary").getContext("2d");
+      if (chartPrimaryInstance) {
+        chartPrimaryInstance.destroy();
+      }
+
+      if (chart1Mode === "effects") {
+        document.getElementById("chart1-title").textContent = "Meta-Analytic Effect Sizes Across Interventions";
+        document.getElementById("chart1-desc").textContent = "Standardized effect sizes (Cohen's d or Δ): pre-committed If-Then plans and resistance training outperform unguided feedback and debunked ego-depletion models.";
+        document.getElementById("chart1-takeaway").innerHTML = `<strong class="text-stone-900">Key Takeaway:</strong> Implementation intentions (d = 0.65) and resistance training for depression (Δ = 0.66) deliver medium-to-large effects, whereas replicated ego depletion (d = 0.04) and unguided feedback (g = 0.05) are virtually zero.`;
+
+        const rawLabels = [
+          "Lifting for Depression (33 RCTs)",
+          "If-Then Plans (MCII / WOOP)",
+          "Lifting vs Inactive (80 RCTs)",
+          "Physical Progress Tracking",
+          "Lifting for Anxiety",
+          "Unguided Feedback Alone",
+          "Ego Depletion (Multi-Lab Rep.)"
+        ];
+        chartPrimaryInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: rawLabels.map((l) => wrapLabel(l, 16)),
+            datasets: [{
+              label: "Effect Size (Cohen's d / Δ)",
+              data: [0.66, 0.65, 0.54, 0.40, 0.31, 0.05, 0.04],
+              backgroundColor: [
+                "#2D6A4F",
+                "#2D6A4F",
+                "#40916C",
+                "#52B788",
+                "#74C69D",
+                "#CBD5E1",
+                "#CBD5E1"
+              ],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: (items) => items[0].label.replaceAll(",", " "),
+                  label: (context) => ` Effect Size: ${context.parsed.x.toFixed(2)} (Medium ≈ 0.50)`
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 0.80,
+                grid: { color: "#F1F5F9" },
+                ticks: { font: { size: 11 }, color: "#57534E" }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { font: { size: 11 }, color: "#1C1917" }
+              }
+            }
+          }
+        });
+      } else {
+        document.getElementById("chart1-title").textContent = "14-Day Sleep Restriction (6h/Night): Objective Lapses vs. Subjective Feeling";
+        document.getElementById("chart1-desc").textContent = "Van Dongen et al. (2003): Objective attention lapses climb steadily toward 2 nights of total sleep deprivation, while subjective sleepiness plateaus—creating an illusion of adaptation.";
+        document.getElementById("chart1-takeaway").innerHTML = `<strong class="text-stone-900">Key Takeaway:</strong> Chronically under-slept "grinders" feel as though they have adapted after Day 4, even as objective cognitive vigilance deteriorates continuously through Day 14.`;
+
+        const days = ["Day 1", "Day 3", "Day 5", "Day 7", "Day 10", "Day 14"];
+        chartPrimaryInstance = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: days,
+            datasets: [
+              {
+                label: "Objective Vigilance Deficit (Index)",
+                data: [12, 28, 45, 62, 81, 100],
+                borderColor: "#B45309",
+                backgroundColor: "rgba(180, 83, 9, 0.12)",
+                fill: true,
+                tension: 0.3,
+                borderWidth: 2.5
+              },
+              {
+                label: "Subjective Sleepiness Rating (Plateau)",
+                data: [22, 42, 48, 50, 52, 53],
+                borderColor: "#475569",
+                borderDash: [5, 5],
+                tension: 0.3,
+                borderWidth: 2.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { boxWidth: 12, font: { size: 11 } }
+              },
+              tooltip: {
+                callbacks: {
+                  label: (context) => ` ${context.dataset.label}: ${context.parsed.y}% of max strain`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 110,
+                grid: { color: "#F1F5F9" },
+                ticks: { font: { size: 11 }, color: "#57534E" }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 11 }, color: "#1C1917" }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function buildChartSecondary() {
+      const ctx = document.getElementById("chartSecondary").getContext("2d");
+      if (chartSecondaryInstance) {
+        chartSecondaryInstance.destroy();
+      }
+
+      if (chart2Mode === "decay") {
+        document.getElementById("chart2-title").textContent = "9-Month Self-Monitoring Decay Curve (Clinical Trial Data)";
+        document.getElementById("chart2-desc").textContent = "Make Better Choices 2 (Spring et al., 2018): Even with coaching and incentives, daily tracking adherence declines steadily—requiring ultra-fast logs past the 59–66 day habit median.";
+        document.getElementById("chart2-takeaway").innerHTML = `<strong class="text-stone-900">Key Takeaway:</strong> Daily self-monitoring drops from 96.3% at baseline to 54.6% by month 9. Keep logging under 5 seconds on paper and cap active habits at 1–3 so automaticity locks in around Day 66.`;
+
+        chartSecondaryInstance = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: ["Baseline", "Month 3 (~Day 90)", "Month 6", "Month 9"],
+            datasets: [{
+              label: "Daily Tracking Adherence (%)",
+              data: [96.3, 72.3, 63.5, 54.6],
+              borderColor: "#2D6A4F",
+              backgroundColor: "rgba(45, 106, 79, 0.14)",
+              fill: true,
+              tension: 0.25,
+              pointRadius: 5,
+              pointBackgroundColor: "#2D6A4F",
+              borderWidth: 2.5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (context) => ` Daily Adherence: ${context.parsed.y}%`
+                }
+              }
+            },
+            scales: {
+              y: {
+                min: 30,
+                max: 105,
+                grid: { color: "#F1F5F9" },
+                ticks: {
+                  callback: (val) => val + "%",
+                  font: { size: 11 },
+                  color: "#57534E"
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 11 }, color: "#1C1917" }
+              }
+            }
+          }
+        });
+      } else {
+        document.getElementById("chart2-title").textContent = "Corrective Goal Action: Adaptive Guilt vs. Identity Shame";
+        document.getElementById("chart2-desc").textContent = "Experimental choice modeling: Separating controllable behavioral accountability ('I missed my lift because I didn't pack my bag') from global self-attack ('I am weak').";
+        document.getElementById("chart2-takeaway").innerHTML = `<strong class="text-stone-900">Key Takeaway:</strong> Shame (correlated r = −0.64 with self-esteem) cuts corrective follow-through by two-thirds—from 69% down to 23%—causing streak-breaking spirals.`;
+
+        const labels = ["Adaptive Guilt (Behavioral Accountability)", "Maladaptive Shame (Identity Self-Attack)"];
+        chartSecondaryInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: labels.map((l) => wrapLabel(l, 18)),
+            datasets: [{
+              label: "Predicted Corrective Action Probability (%)",
+              data: [69, 23],
+              backgroundColor: ["#2D6A4F", "#C2410C"],
+              borderRadius: 8,
+              barPercentage: 0.55
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: (items) => items[0].label.replaceAll(",", " "),
+                  label: (context) => ` Corrective Action Probability: ${context.parsed.y}%`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 85,
+                grid: { color: "#F1F5F9" },
+                ticks: {
+                  callback: (val) => val + "%",
+                  font: { size: 11 },
+                  color: "#57534E"
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 11 }, color: "#1C1917" }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function initChartToggles() {
+      const b1Eff = document.getElementById("btn-chart1-effects");
+      const b1Slp = document.getElementById("btn-chart1-sleep");
+      b1Eff.addEventListener("click", () => {
+        chart1Mode = "effects";
+        b1Eff.className = "px-2.5 py-1 rounded-md bg-stone-900 text-white font-medium transition";
+        b1Slp.className = "px-2.5 py-1 rounded-md text-stone-700 hover:text-stone-900 font-medium transition";
+        b1Eff.setAttribute("aria-pressed", "true");
+        b1Slp.setAttribute("aria-pressed", "false");
+        buildChartPrimary();
+      });
+      b1Slp.addEventListener("click", () => {
+        chart1Mode = "sleep";
+        b1Slp.className = "px-2.5 py-1 rounded-md bg-stone-900 text-white font-medium transition";
+        b1Eff.className = "px-2.5 py-1 rounded-md text-stone-700 hover:text-stone-900 font-medium transition";
+        b1Slp.setAttribute("aria-pressed", "true");
+        b1Eff.setAttribute("aria-pressed", "false");
+        buildChartPrimary();
+      });
+
+      const b2Dec = document.getElementById("btn-chart2-decay");
+      const b2Shm = document.getElementById("btn-chart2-shame");
+      b2Dec.addEventListener("click", () => {
+        chart2Mode = "decay";
+        b2Dec.className = "px-2.5 py-1 rounded-md bg-stone-900 text-white font-medium transition";
+        b2Shm.className = "px-2.5 py-1 rounded-md text-stone-700 hover:text-stone-900 font-medium transition";
+        b2Dec.setAttribute("aria-pressed", "true");
+        b2Shm.setAttribute("aria-pressed", "false");
+        buildChartSecondary();
+      });
+      b2Shm.addEventListener("click", () => {
+        chart2Mode = "shame";
+        b2Shm.className = "px-2.5 py-1 rounded-md bg-stone-900 text-white font-medium transition";
+        b2Dec.className = "px-2.5 py-1 rounded-md text-stone-700 hover:text-stone-900 font-medium transition";
+        b2Shm.setAttribute("aria-pressed", "true");
+        b2Dec.setAttribute("aria-pressed", "false");
+        buildChartSecondary();
+      });
+    }
+
+    function updateTriage() {
+      const sleep = document.getElementById("sleep-select").value;
+      const perf = document.getElementById("perf-select").value;
+      const excuse = document.getElementById("excuse-select").value;
+      const output = document.getElementById("triage-output");
+
+      const scripts = {
+        gym: {
+          ifPart: "If I get home drained after work and feel like skipping my lift,",
+          thenPart: "then I will perform just 1 hard set of 6–12 reps per main lift (≤20 minutes) before sitting on the couch."
+        },
+        screen: {
+          ifPart: "If I feel bored, restless, or stressed in bed after 10:00 p.m.,",
+          thenPart: "then I will leave my phone charging outside the bedroom and read a physical book for 10 minutes."
+        },
+        food: {
+          ifPart: "If I hit an afternoon slump and crave an energy drink or sugary snack,",
+          thenPart: "then I will drink 500 ml of water and eat a pre-packed whole-food snack (nuts, yogurt, or boiled eggs) first."
+        },
+        career: {
+          ifPart: "If daily tasks overwhelm my calendar and threaten my skill block,",
+          thenPart: "then I will lock in one uninterrupted 25-minute sprint on my core transferable skill before opening email."
+        }
+      };
+
+      const isDebt = sleep === "debt" || perf === "dip_long";
+      const isCaution = !isDebt && (sleep === "borderline" || perf === "dip_short");
+
+      let verdictBadge = "";
+      let verdictTitle = "";
+      let verdictBody = "";
+      let boxStyle = "";
+
+      if (isDebt) {
+        boxStyle = "border-orange-700/40 bg-orange-50/60";
+        verdictBadge = `<span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-orange-100 text-orange-950 border border-orange-300">🛑 Physiological Debt Detected — Deload &amp; Recover</span>`;
+        verdictTitle = "Do NOT Grind Through Biological Fatigue";
+        verdictBody = "Multi-night sleep restriction (≤6h) or performance dips lasting >14–21 days reflect neurobehavioral and endocrine strain, not laziness. Pushing harder risks nonfunctional overreaching. Real discipline today means protecting an 8+ hour sleep window, reducing training volume by 40–50%, and eating adequate whole-food calories.";
+      } else if (isCaution) {
+        boxStyle = "border-amber-600/40 bg-amber-50/50";
+        verdictBadge = `<span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-100 text-amber-950 border border-amber-300">⚠️ Mixed Signal — Execute Minimum Effective Dose</span>`;
+        verdictTitle = "Cap Effort at Your Floor &amp; Prioritize Tonight's Sleep";
+        verdictBody = "You have mild sleep debt or short-term functional fatigue. Keep your habit identity alive using the minimum effective dose (15–20 minutes, 1 hard set) without adding extra volume, and enforce an early bedroom phone curfew tonight.";
+      } else {
+        boxStyle = "border-emerald-700/30 bg-emerald-50/40";
+        verdictBadge = `<span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-950 border border-emerald-300">✓ Motivational Friction Only — Show Up Now</span>`;
+        verdictTitle = "Your Biology Is Intact: Overcome Inertia via Pre-Commitment";
+        verdictBody = "With solid sleep and stable multi-week performance, feeling sluggish is ordinary psychological friction. Showing up today strengthens habit automaticity (median 59–66 days) without risking overtraining.";
+      }
+
+      output.className = `lg:col-span-7 flex flex-col justify-between p-6 rounded-xl border-2 transition ${boxStyle}`;
+      output.innerHTML = `
+        <div>
+          <div class="mb-3">${verdictBadge}</div>
+          <h3 class="text-xl font-extrabold text-stone-900 mb-2">${verdictTitle}</h3>
+          <p class="text-sm text-stone-700 leading-relaxed mb-5">${verdictBody}</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-white border border-stone-200 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Shame-Free If-Then Implementation Script (d = 0.65)</div>
+          <p class="text-sm font-medium text-stone-900">
+            "<span class="text-stone-600">${scripts[excuse].ifPart}</span> <strong class="text-emerald-900">${scripts[excuse].thenPart}</strong>"
+          </p>
+          <p class="text-xs text-stone-500 mt-2">
+            If you miss a session, log the structural friction objectively (adaptive guilt = 69% recovery) and obey "never miss twice."
+          </p>
+        </div>
+      `;
+    }
+
+    function initTriage() {
+      ["sleep-select", "perf-select", "excuse-select"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", updateTriage);
+      });
+      updateTriage();
+    }
+
+    function renderPhase(idx) {
+      const phase = phasesData[idx];
+      const panel = document.getElementById("phase-panel");
+      panel.innerHTML = `
+        <div class="pb-4 border-b border-stone-100">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900">${phase.title}</h3>
+          <p class="text-sm text-stone-600 mt-1">${phase.subtitle}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+          ${phase.habits.map((h, i) => `
+            <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">Active Habit 0${i + 1}</div>
+                <h4 class="font-bold text-stone-900 text-base mb-2">${h.name}</h4>
+                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">${h.detail}</p>
+              </div>
+              <div class="pt-3 border-t border-stone-200/80">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">Bad-Day Minimum Floor</span>
+                <span class="text-xs text-stone-800 font-medium">${h.floor}</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200/80 text-xs sm:text-sm">
+            <strong class="text-stone-900 block mb-1">Why This Sequence Works:</strong>
+            <span class="text-stone-600">${phase.rationale}</span>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80 text-xs sm:text-sm">
+            <strong class="text-emerald-950 block mb-1">Primary Evidence-Backed Payoff:</strong>
+            <span class="text-emerald-900">${phase.payoff}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function initPlaybook() {
+      document.querySelectorAll(".phase-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-phase"));
+          document.querySelectorAll(".phase-btn").forEach((b) => {
+            b.classList.remove("tab-active");
+            b.classList.add("bg-white", "text-stone-700");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("tab-active");
+          btn.classList.remove("bg-white", "text-stone-700");
+          btn.setAttribute("aria-selected", "true");
+          renderPhase(idx);
+        });
+      });
+      renderPhase(0);
+
+      const rulesList = document.getElementById("rules-list");
+      rulesList.innerHTML = operationalRules.map((r) => `
+        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-stone-200 bg-[#FAF8F5] hover:border-stone-300 cursor-pointer transition">
+          <input type="checkbox" class="rule-check mt-1 h-4 w-4 rounded border-stone-300 text-emerald-700 focus:ring-emerald-600" />
+          <div>
+            <div class="text-sm font-bold text-stone-900">${r.title}</div>
+            <div class="text-xs text-stone-600 mt-0.5">${r.desc}</div>
+          </div>
+        </label>
+      `).join("");
+
+      const checks = rulesList.querySelectorAll(".rule-check");
+      const scoreEl = document.getElementById("rules-score");
+      checks.forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const count = Array.from(checks).filter((c) => c.checked).length;
+          scoreEl.textContent = `${count} / 5 Installed`;
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderPillarCards();
+      renderPillarDetail();
+      initFilterButtons();
+      buildChartPrimary();
+      buildChartSecondary();
+      initChartToggles();
+      initTriage();
+      initPlaybook();
+    });
+  </script>
+
+  <!-- Scroll-spy: highlight the active Row 2 navigation link while scrolling -->
+  <script>
+    (() => {
+      const links = Array.from(document.querySelectorAll(".nav-link"));
+      const sections = ["overview", "audit-matrix", "evidence-lab", "triage-tool", "playbook"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      let activeSectionId = "overview";
+
+      function mark(id) {
+        const changed = activeSectionId !== id;
+        activeSectionId = id;
+        let activeLink = null;
+        links.forEach((link) => {
+          const active = link.getAttribute("href") === `#${id}`;
+          link.classList.toggle("active", active);
+          if (active) {
+            activeLink = link;
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+        if (changed && activeLink) {
+          activeLink.scrollIntoView({ block: "nearest", inline: "center" });
+        }
+      }
+
+      links.forEach((link) => {
+        link.addEventListener("click", () => mark(link.getAttribute("href").slice(1)));
+      });
+
+      function updateActiveSection() {
+        if (!sections.length) return;
+        const probe = window.innerHeight * 0.35;
+        let current = sections[0];
+        sections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= probe) current = section;
+        });
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) current = sections[sections.length - 1];
+        mark(current.id);
+      }
+
+      window.addEventListener("scroll", updateActiveSection, { passive: true });
+      window.addEventListener("resize", updateActiveSection);
+      updateActiveSection();
+    })();
+  </script>
+</body>
+</html>
