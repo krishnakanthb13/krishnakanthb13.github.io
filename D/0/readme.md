@@ -469,6 +469,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Relationship Timing & Breakup Closure](./relationship_timing_n_breakup_closure/)
+**What Your Unsent Message Gets Right About "Wrong Time"** — why "bad timing" often blurs a personal choice into an external force, masking decisions about priorities, willingness to compromise and emotional investment. Distinguishes commitment level from commitment readiness — when readiness is low, even genuine affection fails to keep someone anchored during strain, and low readiness strips away the behavioral brakes against exit and neglect. Maps the four drivers behind a "wrong time" exit (readiness bottleneck, priority/alternative mismatch, attachment avoidance, destiny-belief fragility), contrasts dyadic coping and growth beliefs against destiny beliefs, explains the counterfactual rumination trap, and makes the case for treating the four lines as an unsent letter whose boundary stands without the ex's reply.
+
+- 📝 [The Full Report](./relationship_timing_n_breakup_closure/readme.md) — the long-form essay with 47 cited sources. (`readme.md`)
+- ⏳ [Interactive Infographic](./relationship_timing_n_breakup_closure/index.html) — the complete warm stone & terracotta interactive page: four-part guided journey with a clickable 4-driver "wrong time" decoder, commitment-restraint chart (Exit -0.70 vs -0.34, Neglect -0.40 vs -0.13), dyadic-coping/growth-vs-destiny chart switcher (correlation vs. investment-variance views), unsent-letter cognitive reframer with seal-as-unsent-closure vault, five-step recovery checklist and future-partner readiness filter. (`index.html`)
+
+---
+
 ### 📁 [Respond vs. React](./respond_vs_react/)
 **The Interstitial Pause** — why volitional maturity is not the eradication of emotion but the cultivation of a temporal and epistemic gap between raw affect and motor output. Synthesizes dual-process neurobiology (amygdala/ventral striatum vs. ACC/dlPFC/vlPFC), Gross's emotion-regulation model, Stoic *synkatathesis*, Buddhist *sati*, Rollo May's existential pause, Lieberman's affect-labeling findings, the 90-second neurochemical window, physiological-sigh breathwork, and the ACT Choice Point—then treats the storm-versus-compass artwork as a cognitive prime for real-world self-regulation.
 

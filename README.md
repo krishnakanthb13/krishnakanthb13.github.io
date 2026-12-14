@@ -64,6 +64,7 @@ All about me: [krishnakanthb13](https://krishnakanthb13.github.io/)
 		- [Receiving Paradox](https://krishnakanthb13.github.io/D/0/receiving_paradox/) — The Caregiver's Dilemma
 		- [Rejection Dynamics](https://krishnakanthb13.github.io/D/0/rejection_dynamics/) — The Architecture of Rejection
 		- [Relationship Seesaw](https://krishnakanthb13.github.io/D/0/relationship_seesaw/) — The Architecture of Adversarial Courtship
+		- [Relationship Timing & Breakup Closure](https://krishnakanthb13.github.io/D/0/relationship_timing_n_breakup_closure/) — What Your Unsent Message Gets Right About "Wrong Time"
 		- [Respond vs. React](https://krishnakanthb13.github.io/D/0/respond_vs_react/) — The Interstitial Pause
 		- [Self-Blame Cycles](https://krishnakanthb13.github.io/D/0/self_blame_cycles/) — The Architecture of Self-Blame as a Locus of Control
 		- [Sisyphus](https://krishnakanthb13.github.io/D/0/sisyphus/) — The Modern Paradigm of Absurdity
@@ -382,6 +383,9 @@ All about me: [krishnakanthb13](https://krishnakanthb13.github.io/)
 	- [Relationship Seesaw](https://krishnakanthb13.github.io/D/0/relationship_seesaw/): The Architecture of Adversarial Courtship — why the internet's three zero-sum "seesaws" (value/comfort, leverage/cooperation, sex/purpose) mix real relational findings with paranoid bookkeeping, and what attachment science, interdependence theory and self-determination theory prescribe instead.
 		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/relationship_seesaw/): Three-stage genealogy explorer, Buss 37-culture vs. adversarial-distortion chart, three live seesaw calibration labs with outcome meters, Rusbult-vs-SDT matrices, hyper-vigilant accountant paradox chart & adversarial-rule translator.
 		- [The Full Report](https://krishnakanthb13.github.io/D/0/relationship_seesaw/readme.md): Long-form research essay with 49 cited sources.
+	- [Relationship Timing & Breakup Closure](https://krishnakanthb13.github.io/D/0/relationship_timing_n_breakup_closure/): What Your Unsent Message Gets Right About "Wrong Time" — why "bad timing" often blurs a personal choice into an external force, how low commitment readiness strips away the brakes against exit and neglect, and why keeping the note unsent beats re-trying the breakup.
+		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/relationship_timing_n_breakup_closure/): Four-driver "wrong time" decoder, commitment-restraint chart, dyadic-coping/growth-vs-destiny correlation & investment-variance chart switcher, unsent-letter cognitive reframer & seal vault, and a five-step recovery checklist with future-partner readiness filter.
+		- [The Full Report](https://krishnakanthb13.github.io/D/0/relationship_timing_n_breakup_closure/readme.md): Long-form research essay with 47 cited sources.
 	- [Respond vs. React](https://krishnakanthb13.github.io/D/0/respond_vs_react/): The Interstitial Pause — why volitional maturity is not the eradication of emotion but the deliberate cultivation of a temporal and epistemic gap between raw affect and motor output.
 		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/respond_vs_react/): Five-module tabbed portal with a dual-process radar/bar chart, Stoic–Buddhist–existential pause explorer, semiotic iconography cards, 90-second physiological-sigh timer, affect-labeling neural calculator, ACT Choice Point matrix & three-step volitional choice simulator.
 		- [The Full Report](https://krishnakanthb13.github.io/D/0/respond_vs_react/readme.md): Long-form research essay with 54 cited sources.
