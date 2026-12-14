@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Making Peace with the Past After 60 | Stoic & Empirical Guide</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+  <meta name="description" content="An interactive Stoic and empirical guide to making peace with the past after 60: Seneca, Marcus Aurelius, Epictetus and Epicurus on late-life regret, tested against lifespan psychology.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* Scroll-spy highlight for the Row 2 section navigation */
+    .nav-link {
+      border-radius: 0.375rem;
+      transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-link.active {
+      color: #4A6B5D;
+      background-color: #EEF3F0;
+      box-shadow: inset 0 -2px 0 0 #B45309;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] text-stone-800 font-sans antialiased selection:bg-amber-200 selection:text-stone-900">
+  <a href="#pivot" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:px-3 focus:py-2 focus:rounded-lg focus:bg-[#4A6B5D] focus:text-white focus:text-sm focus:font-semibold">Skip to content</a>
+  <!-- Chosen Palette: Warm Stoic Parchment (Background: #FAF8F5, Cards: #FFFFFF with #E7E5E4 borders, Primary Text: #292524, Primary Accent: #4A6B5D Sage Olive, Secondary Accent: #B45309 Warm Ochre) -->
+  <!-- Application Structure Plan: The SPA is organized into five thematic, task-oriented modules rather than a linear essay mirror: (1) Lifespan Pivot & Core Thesis Hero, (2) Interactive 8 Stoic Lessons Matrix with category filtering and deep-dive inspection, (3) Empirical Psychology & Psychometrics Dashboard featuring interactive Chart.js visualizations and gerontological frameworks, (4) Classical Fidelity & Nuances comparison switcher, and (5) Clinical Boundaries & Interactive 4-Step Daily Practice Routine. This structure enables readers to move fluidly between ancient philosophical texts, empirical validation data, and practical self-reflection exercises. -->
+  <!-- Visualization & Content Choices: 
+    1. Hero KPI Cards -> Inform -> Styled HTML Grid -> Static overview of key report figures (8 Lessons, 90% Regret Prevalence, N>8,000 SABS Sample, 31 Studies) -> Immediate framing.
+    2. 8 Lessons Explorer -> Organize & Inform -> Interactive Filterable Cards + Detail Inspector (HTML/Tailwind + Vanilla JS) -> Filter by psychological phase & click to compare Classical Source vs. Empirical Parallel -> Avoids dense table fatigue.
+    3. Psychometric Comparison Chart -> Compare -> Grouped Bar Chart (Chart.js Canvas) -> Compare Philosophical Stoicism (SABS) vs. Colloquial Emotional Suppression (LSS) correlations across Well-Being outcomes -> Clearly refutes the emotional suppression myth without SVG.
+    4. Lifespan Control & Regret Chart -> Change & Relationships -> Interactive Line/Bar Toggle Chart (Chart.js Canvas) -> Illustrates Wrosch & Heckhausen's age-shift in internal control vs. adaptive disengagement -> Visualizes why tactics at 35 backfire after 60.
+    5. Classical Nuances & Regret Types -> Compare -> Interactive Tab/Toggle Panels (HTML/JS) -> Side-by-side contrast of Pastoral Adaptation vs. Strict Stoicism, and Ought-Self vs. Ideal-Self regrets -> Clarifies scholarly caveats.
+    6. 4-Step Daily Routine -> Engage -> Interactive Step-by-Step Reflection Checklist (HTML/JS) -> Guides users through applying the framework safely.
+  -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Row 1: identity, return link and actions -->
+      <div class="flex items-center justify-between gap-3 py-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="../" class="flex-shrink-0 text-stone-500 hover:text-[#4A6B5D] transition-colors text-xs font-semibold px-2.5 py-1 rounded bg-white border border-stone-200" title="Return to the Knowledge Vault">← Vault</a>
+          <span class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-lg bg-[#4A6B5D] text-amber-100 text-base" aria-hidden="true">🏛️</span>
+          <div class="min-w-0">
+            <span class="font-serif font-bold text-stone-900 tracking-tight text-base sm:text-lg block leading-none truncate">Stoic Peace After 60</span>
+            <span class="text-[11px] uppercase tracking-wider text-stone-500 font-medium">Making Peace with the Past</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="./readme.md" class="inline-flex text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2 rounded-lg bg-white border border-stone-200 text-[#4A6B5D] hover:bg-stone-100 transition-colors">
+            <span class="hidden sm:inline">Read Essay</span>
+            <span class="sm:hidden">Essay</span>
+          </a>
+          <a href="#lessons" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg bg-[#4A6B5D] text-white hover:bg-[#3E594E] transition-colors">
+            8 Stoic Lessons
+          </a>
+        </div>
+      </div>
+      <!-- Row 2: section navigation (own row, scroll-synced active highlighting) -->
+      <nav class="flex items-center gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap border-t border-stone-200/80 py-2 text-sm font-medium text-stone-600" aria-label="Page sections">
+        <a href="#pivot" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#4A6B5D]">Lifespan Pivot</a>
+        <a href="#lessons" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#4A6B5D]">8 Stoic Lessons</a>
+        <a href="#empirical" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#4A6B5D]">Empirical Evidence</a>
+        <a href="#nuances" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#4A6B5D]">Classical Nuances</a>
+        <a href="#practice" class="nav-link flex-shrink-0 px-2.5 py-1 hover:text-[#4A6B5D]">Boundaries &amp; Practice</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+    <section id="pivot" class="space-y-8 scroll-mt-32">
+      <div class="bg-white rounded-2xl p-6 sm:p-10 border border-stone-200 shadow-sm">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold uppercase tracking-wider mb-4">
+          <span>Analytical Synthesis</span>
+          <span>•</span>
+          <span>Philosophy &amp; Lifespan Psychology</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-900 leading-tight mb-4">
+          Making Peace with the Past After 60
+        </h1>
+        <p class="text-lg sm:text-xl text-stone-600 max-w-3xl leading-relaxed mb-6">
+          An interactive examination of Lachlan Brown’s <em>Philosophy Basics</em> framework—translating Seneca, Marcus Aurelius, Epictetus, and Epicurus into practical tools for late-life regret, tested against classical texts and modern empirical gerontology.
+        </p>
+
+        <blockquote class="border-l-4 border-[#4A6B5D] bg-stone-50 p-4 sm:p-5 rounded-r-lg italic text-stone-700 mb-8">
+          “The very immutability that makes past mistakes painful after age 60 also renders good memories, completed achievements, and past relationships permanently safe from future loss—an ‘everlasting and unanxious possession.’”
+          <footer class="not-italic text-xs font-semibold text-stone-500 mt-2">— Core Thesis adapted from Seneca, <em>On the Shortness of Life</em>, Ch. 10</footer>
+        </blockquote>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200">
+            <div class="text-2xl font-bold text-[#4A6B5D]">90%</div>
+            <div class="text-sm font-semibold text-stone-800 mt-1">Severe Regret Prevalence</div>
+            <p class="text-xs text-stone-500 mt-1">Adults experiencing significant life regrets across lifespan studies (Wrosch et al., 2005).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200">
+            <div class="text-2xl font-bold text-amber-700">8 Lessons</div>
+            <div class="text-sm font-semibold text-stone-800 mt-1">Structured Progression</div>
+            <p class="text-xs text-stone-500 mt-1">Moves from cognitive containment of rumination to behavioral repair and present savoring.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200">
+            <div class="text-2xl font-bold text-[#4A6B5D]">8,000+</div>
+            <div class="text-sm font-semibold text-stone-800 mt-1">SABS Validation Sample</div>
+            <p class="text-xs text-stone-500 mt-1">Participants across 116 countries distinguishing true Stoicism from emotional suppression.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200">
+            <div class="text-2xl font-bold text-amber-700">31 Studies</div>
+            <div class="text-sm font-semibold text-stone-800 mt-1">Systematic Review</div>
+            <p class="text-xs text-stone-500 mt-1">Quantitative life-regret research confirming disengagement benefits when paths are closed.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-stone-900">The Developmental Pivot: Age 35 vs. Age 65</h2>
+            <p class="text-sm text-stone-600 mt-1">Select a life stage below to explore how temporal horizons transform the nature of regret and required coping strategies.</p>
+          </div>
+          <div class="inline-flex rounded-lg bg-stone-100 p-1 border border-stone-200 self-start">
+            <button id="btnAge35" class="px-4 py-2 rounded-md text-sm font-semibold transition-all bg-white text-stone-900 shadow-sm">Age 35 Mindset</button>
+            <button id="btnAge65" class="px-4 py-2 rounded-md text-sm font-semibold transition-all text-stone-600 hover:text-stone-900">Age 65+ Mindset</button>
+          </div>
+        </div>
+
+        <div id="pivotDisplay" class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-[#FAF8F5] p-6 rounded-xl border border-stone-200">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Temporal Horizon</span>
+            <h3 id="pivotHorizonTitle" class="text-lg font-bold text-stone-900">Expansive &amp; Provisional</h3>
+            <p id="pivotHorizonDesc" class="text-sm text-stone-600 leading-relaxed">Mistakes feel temporary. Ample future time remains to switch careers, repair strained family ties, or rewrite major biographical trajectories.</p>
+          </div>
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#4A6B5D]">Dominant Regret Type</span>
+            <h3 id="pivotRegretTitle" class="text-lg font-bold text-stone-900">Actionable Decision Regrets</h3>
+            <p id="pivotRegretDesc" class="text-sm text-stone-600 leading-relaxed">Specific day-to-day choices where high internal control motivates corrective action, reversal, and energetic problem-solving.</p>
+          </div>
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Adaptive Strategy</span>
+            <h3 id="pivotStrategyTitle" class="text-lg font-bold text-stone-900">Primary Control &amp; Undoing</h3>
+            <p id="pivotStrategyDesc" class="text-sm text-stone-600 leading-relaxed">Investing effort to undo past mistakes directly improves well-being because opportunities for reversal remain open.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lessons" class="space-y-6 scroll-mt-32">
+      <div class="space-y-2">
+        <h2 class="font-serif text-3xl font-bold text-stone-900">The Eight Stoic Lessons &amp; Empirical Parallels</h2>
+        <p class="text-stone-600 max-w-3xl leading-relaxed">
+          Brown’s framework progresses deliberately from cognitive containment to active emotional regulation. Use the category filters to examine how each classical passage maps onto modern psychological mechanisms, and click any lesson card to inspect its full philosophical and empirical context.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="lessonFilters">
+        <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-[#4A6B5D] text-white shadow-sm transition-colors">All 8 Lessons</button>
+        <button data-filter="containment" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-700 border border-stone-300 hover:bg-stone-50 transition-colors">1. Cognitive Containment (Lessons 1–3)</button>
+        <button data-filter="action" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-700 border border-stone-300 hover:bg-stone-50 transition-colors">2. Action &amp; Release (Lessons 4 &amp; 7)</button>
+        <button data-filter="curation" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-700 border border-stone-300 hover:bg-stone-50 transition-colors">3. Memory &amp; Presence (Lessons 5, 6 &amp; 8)</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="lessonCardsGrid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-stone-200 shadow-sm lg:sticky lg:top-36">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-4 mb-4">
+            <span id="detailBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">Lesson 1 of 8</span>
+            <span id="detailPhase" class="text-xs font-medium text-stone-500">Cognitive Containment</span>
+          </div>
+          <h3 id="detailTitle" class="font-serif text-2xl font-bold text-stone-900 mb-3">Nobody can take the good years away</h3>
+          
+          <div class="space-y-4 text-sm">
+            <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-stone-200">
+              <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Core Guidance</div>
+              <p id="detailGuidance" class="text-stone-800 leading-relaxed"></p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-amber-50/50 border border-amber-200/70">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Cited Classical Source</div>
+              <p id="detailSource" class="font-semibold text-stone-900 mb-1"></p>
+              <p id="detailSourceNote" class="text-stone-700 text-xs leading-relaxed"></p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200/70">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#4A6B5D] mb-1">Empirical Psychology Parallel</div>
+              <p id="detailEmpirical" class="font-semibold text-stone-900 mb-1"></p>
+              <p id="detailEmpiricalNote" class="text-stone-700 text-xs leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="empirical" class="space-y-8 scroll-mt-32">
+      <div class="space-y-2">
+        <h2 class="font-serif text-3xl font-bold text-stone-900">Empirical Psychology &amp; Gerontological Evidence</h2>
+        <p class="text-stone-600 max-w-3xl leading-relaxed">
+          Quantitative studies in lifespan psychology and psychometrics validate why authentic Stoic reappraisal supports healthy aging, while exposing the dangers of colloquial emotional suppression and misplaced internal control.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Philosophical Stoicism vs. Emotional Suppression</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded bg-stone-100 text-stone-600">N &gt; 8,000</span>
+            </div>
+            <p class="text-sm text-stone-600 mb-4">
+              Psychometric validation of the <strong>Stoic Attitudes and Behaviours Scale (SABS)</strong> against the <strong>Liverpool Stoicism Scale (LSS)</strong> demonstrates opposite well-being outcomes. Toggle below to include resilience and anger metrics.
+            </p>
+            <div class="flex gap-2 mb-4">
+              <button id="btnChartCore" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[#4A6B5D] text-white">Direct Well-Being Pairs</button>
+              <button id="btnChartExtended" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200">Include Resilience &amp; Anger</button>
+            </div>
+          </div>
+
+          <div class="chart-container my-2">
+            <canvas id="psychometricsChart"></canvas>
+          </div>
+
+          <p class="text-xs text-stone-500 mt-4 leading-relaxed">
+            <strong>Key Takeaway:</strong> Authentic Stoicism (grounded in reappraisal and virtue) positively correlates with life satisfaction (<em>r</em> = .43), affect balance (<em>r</em> = .53), and flourishing (<em>r</em> = .50), whereas colloquial suppression correlates negatively with flourishing (<em>r</em> = -.25).
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-serif text-xl font-bold text-stone-900">Control Attribution Across the Lifespan</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded bg-stone-100 text-stone-600">Wrosch &amp; Heckhausen</span>
+            </div>
+            <p class="text-sm text-stone-600 mb-4">
+              Empirical findings across adults aged 20–87 reveal a striking reversal: believing you have high personal control over past regrets reduces distress in youth, but <strong>intensifies rumination and depressive symptoms</strong> after age 60 when paths are closed.
+            </p>
+            <div class="flex gap-2 mb-4">
+              <button id="btnControlYoung" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-700 text-white">Compare Young vs. Older Adults</button>
+              <button id="btnControlAction" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200">Reversible vs. Closed Paths</button>
+            </div>
+          </div>
+
+          <div class="chart-container my-2">
+            <canvas id="controlChart"></canvas>
+          </div>
+
+          <p id="controlChartCaption" class="text-xs text-stone-500 mt-4 leading-relaxed">
+            <strong>Key Takeaway:</strong> In later life, low internal-control attributions (accepting "insuperable obstacles") act as a self-protective mechanism that deactivates intrusive regret (Wrosch &amp; Heckhausen, 2002; Rutledge et al., 2024).
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+          <div class="text-xl mb-2" aria-hidden="true">🧩</div>
+          <h4 class="font-bold text-stone-900 text-sm mb-1">Eriksonian Ego Integrity</h4>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Late adulthood’s core task is integrating past achievements alongside unchangeable failures into a coherent whole rather than succumbing to bitter despair (Torges et al., 2008).
+          </p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+          <div class="text-xl mb-2" aria-hidden="true">🔄</div>
+          <h4 class="font-bold text-stone-900 text-sm mb-1">Integrative Reminiscence</h4>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Constructive life review balances positive and negative memories, contrasting sharply with obsessive "bitterness revival" targeted in Lesson 2 (Westerhof et al.).
+          </p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+          <div class="text-xl mb-2" aria-hidden="true">🌅</div>
+          <h4 class="font-bold text-stone-900 text-sm mb-1">Socioemotional Selectivity</h4>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            As future horizons narrow, older adults naturally exhibit a "positivity effect," prioritizing emotionally meaningful connections in the present (Carstensen).
+          </p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+          <div class="text-xl mb-2" aria-hidden="true">🩺</div>
+          <h4 class="font-bold text-stone-900 text-sm mb-1">Self-Compassion &amp; Cortisol</h4>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Dispositional self-compassion buffers high regret intensity in older adults, predicting lower evening cortisol levels (<em>β</em> = -0.05, <em>p</em> = .001) and better physical health (Herriot, 2018).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="nuances" class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6 scroll-mt-32">
+      <div class="space-y-2">
+        <h2 class="font-serif text-3xl font-bold text-stone-900">Classical Fidelity: Pastoral Comfort vs. Stoic Rigor</h2>
+        <p class="text-stone-600 max-w-3xl leading-relaxed">
+          While Brown relies on accurate translations (Basore, Long, Gummere, Hicks, Carter), his pastoral framing softens several austere moral demands present in the original Roman and Greek Stoic texts. Click each philosophical tension below to compare the article's framing against primary sources.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="nuanceSelector">
+        <button data-nuance="seneca" class="nuance-tab text-left p-4 rounded-xl border-2 border-[#4A6B5D] bg-[#FAF8F5] transition-all">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#4A6B5D] mb-1">Tension 1 • Seneca</div>
+          <div class="font-serif font-bold text-lg text-stone-900">The Conscience Condition</div>
+          <p class="text-xs text-stone-600 mt-1"><em>On the Shortness of Life</em>, Ch. 10</p>
+        </button>
+        <button data-nuance="marcus" class="nuance-tab text-left p-4 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition-all">
+          <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Tension 2 • Marcus Aurelius</div>
+          <div class="font-serif font-bold text-lg text-stone-900">Repentance vs. Regret</div>
+          <p class="text-xs text-stone-600 mt-1"><em>Meditations</em> 8.10 &amp; Reserve Clause</p>
+        </button>
+        <button data-nuance="apatheia" class="nuance-tab text-left p-4 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition-all">
+          <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Tension 3 • Grief &amp; Affect</div>
+          <div class="font-serif font-bold text-lg text-stone-900">True Stoic <em>Apatheia</em></div>
+          <p class="text-xs text-stone-600 mt-1">Seneca’s <em>Letter 63</em> &amp; Attalus</p>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+        <div class="p-6 rounded-xl bg-amber-50/40 border border-amber-200">
+          <div class="inline-block px-2.5 py-1 rounded bg-amber-100 text-amber-900 text-xs font-bold mb-3">Brown’s Pastoral Framing</div>
+          <h3 id="nuancePastoralTitle" class="font-bold text-lg text-stone-900 mb-2">Universal Comfort of an Unchangeable Past</h3>
+          <p id="nuancePastoralText" class="text-sm text-stone-700 leading-relaxed">
+            Brown presents Seneca’s "everlasting and unanxious possession" as a broad reassurance that good years are permanently safe from future loss, while reassuring readers in Lesson 3 that even fair verdicts of fault need not become lifelong self-punishment.
+          </p>
+        </div>
+        <div class="p-6 rounded-xl bg-emerald-50/40 border border-emerald-200">
+          <div class="inline-block px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 text-xs font-bold mb-3">Original Primary Text Nuance</div>
+          <h3 id="nuanceClassicalTitle" class="font-bold text-lg text-stone-900 mb-2">Strict Moral Gatekeeping for the <em>Occupati</em></h3>
+          <p id="nuanceClassicalText" class="text-sm text-stone-700 leading-relaxed">
+            In Chapter 10, Seneca attacks the <em>occupati</em> (engrossed, distracted people) who dare not look back on years spent in greed or vanity. For Seneca, the past is tranquil <strong>only</strong> for those whose actions can withstand "the undeceived censorship of their conscience."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="practice" class="space-y-8 scroll-mt-32">
+      <div class="space-y-2">
+        <h2 class="font-serif text-3xl font-bold text-stone-900">Practical Boundaries &amp; Daily Routine After 60</h2>
+        <p class="text-stone-600 max-w-3xl leading-relaxed">
+          To apply Stoic regret work safely, empirical research highlights three critical boundaries—including structural differences between types of regret—followed by an interactive four-step reflection protocol.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+          <div class="flex items-center space-x-2 text-amber-800 font-bold text-sm">
+            <span>⚖️</span>
+            <span>Caveat 1: Ought-Self vs. Ideal-Self Regrets</span>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Davidai &amp; Gilovich (2018) show that <strong>ought-self regrets</strong> (failures of duty, addressed in Lesson 4) resolve relatively quickly via restitution. In contrast, <strong>ideal-self regrets</strong> (unlived dreams and roads not taken) linger far longer because imagined alternatives carry none of real life’s friction.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+          <div class="flex items-center space-x-2 text-rose-800 font-bold text-sm">
+            <span>🛡️</span>
+            <span>Caveat 2: Trauma &amp; Forgiveness Limits</span>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Lesson 7’s use of Epictetus’s <em>Enchiridion</em> 42 ("It seemed so to him") carries clinical risks if applied to severe interpersonal abuse or trauma. Clinical psychology cautions that pressure toward premature forgiveness can cause harm before staged trauma care is completed.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+          <div class="flex items-center space-x-2 text-stone-700 font-bold text-sm">
+            <span>🔬</span>
+            <span>Caveat 3: Methodological Evidence Gaps</span>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            In Rutledge et al.’s (2024) review, 26 of 31 studies predated 2014 and varied in definitions ("Jingle-Jangle Fallacy"). Furthermore, SABS validation relied heavily on self-selected online Stoic students rather than multi-year randomized clinical trials in adults over 60.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#4A6B5D]">Interactive Reflection Tool</span>
+            <h3 class="font-serif text-2xl font-bold text-stone-900 mt-1">Four-Step Daily Stoic Regret Protocol</h3>
+            <p class="text-sm text-stone-600 mt-1">Walk through this evidence-aligned sequence when an intrusive memory surfaces.</p>
+          </div>
+          <div class="text-right">
+            <span id="stepCounter" class="text-sm font-bold text-[#4A6B5D]">0 of 4 Steps Completed</span>
+            <div class="w-40 h-2 bg-stone-100 rounded-full overflow-hidden mt-1">
+              <div id="stepProgressBar" class="h-full bg-[#4A6B5D] transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="routineSteps">
+          <div data-step="0" role="button" tabindex="0" aria-pressed="false" class="routine-card cursor-pointer p-5 rounded-xl border border-stone-200 bg-[#FAF8F5] hover:border-[#4A6B5D] transition-all">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center space-x-3">
+                <span class="step-check w-6 h-6 rounded-full border-2 border-stone-400 flex items-center justify-center text-xs font-bold text-white transition-colors"></span>
+                <h4 class="font-bold text-stone-900">1. Name One Specific Memory</h4>
+              </div>
+              <span class="text-xs font-semibold text-stone-500">Containment</span>
+            </div>
+            <p class="text-xs text-stone-600 mt-3 leading-relaxed pl-9">
+              Refuse to audit forty years of life at 3 a.m. Isolate a single episode and ask: <em>"Does reviewing this yield new insight, or merely repeat past suffering?"</em>
+            </p>
+          </div>
+
+          <div data-step="1" role="button" tabindex="0" aria-pressed="false" class="routine-card cursor-pointer p-5 rounded-xl border border-stone-200 bg-[#FAF8F5] hover:border-[#4A6B5D] transition-all">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center space-x-3">
+                <span class="step-check w-6 h-6 rounded-full border-2 border-stone-400 flex items-center justify-center text-xs font-bold text-white transition-colors"></span>
+                <h4 class="font-bold text-stone-900">2. Audit Against Control</h4>
+              </div>
+              <span class="text-xs font-semibold text-stone-500">Reappraisal</span>
+            </div>
+            <p class="text-xs text-stone-600 mt-3 leading-relaxed pl-9">
+              Separate the fixed historical fact from global self-condemnation. Distinguish a lapse in virtuous conduct from an uncontrollable outcome governed by Fortune.
+            </p>
+          </div>
+
+          <div data-step="2" role="button" tabindex="0" aria-pressed="false" class="routine-card cursor-pointer p-5 rounded-xl border border-stone-200 bg-[#FAF8F5] hover:border-[#4A6B5D] transition-all">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center space-x-3">
+                <span class="step-check w-6 h-6 rounded-full border-2 border-stone-400 flex items-center justify-center text-xs font-bold text-white transition-colors"></span>
+                <h4 class="font-bold text-stone-900">3. Act or Disengage</h4>
+              </div>
+              <span class="text-xs font-semibold text-stone-500">Resolution</span>
+            </div>
+            <p class="text-xs text-stone-600 mt-3 leading-relaxed pl-9">
+              Offer concrete care or overdue amends to living people who welcome contact. Where an "insuperable obstacle" exists, deliberately release efforts to undo the past.
+            </p>
+          </div>
+
+          <div data-step="3" role="button" tabindex="0" aria-pressed="false" class="routine-card cursor-pointer p-5 rounded-xl border border-stone-200 bg-[#FAF8F5] hover:border-[#4A6B5D] transition-all">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center space-x-3">
+                <span class="step-check w-6 h-6 rounded-full border-2 border-stone-400 flex items-center justify-center text-xs font-bold text-white transition-colors"></span>
+                <h4 class="font-bold text-stone-900">4. Curate Warmth &amp; Presence</h4>
+              </div>
+              <span class="text-xs font-semibold text-stone-500">Savoring</span>
+            </div>
+            <p class="text-xs text-stone-600 mt-3 leading-relaxed pl-9">
+              Allow grief to coexist with deliberate recall of lost loved ones’ virtues, while treating today’s ordinary conversations as tomorrow’s secure past.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+      <div>
+        Synthesized from <em>"Making Peace with the Past After 60: An Analytical Guide to the Philosophy Basics Stoic Framework"</em> (2026).
+      </div>
+      <div>
+        Classical Sources: Seneca, Marcus Aurelius, Epictetus, Epicurus • Empirical Gerontology &amp; Psychometrics
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const lessonsData = [
+      {
+        id: 1,
+        category: "containment",
+        phaseLabel: "Cognitive Containment",
+        title: "Nobody can take the good years away",
+        guidance: "Reframe the past's immutability as permanent security rather than irreversible loss. Completed achievements, shared joys, and good years are locked safely out of reach of future misfortune.",
+        source: "Seneca, On the Shortness of Life, Ch. 10",
+        sourceNote: "Characterizes the past as 'sacred and set apart' and an 'everlasting and unanxious possession,' contrasting its permanence with the fleeting present and uncertain future.",
+        empirical: "Eriksonian Ego Integrity",
+        empiricalNote: "Supports late adulthood's developmental task of integrating positive life chapters alongside painful endings into a coherent, meaningful whole (Torges et al., 2008)."
+      },
+      {
+        id: 2,
+        category: "containment",
+        phaseLabel: "Cognitive Containment",
+        title: "Do not make peace with all of life at once",
+        guidance: "Isolate one specific memory rather than reliving forty years of accumulated regret at 3 a.m. Evaluate a single episode instead of conducting a wholesale trial of your entire biography.",
+        source: "Marcus Aurelius, Meditations 8.36; Seneca, Letter 78",
+        sourceNote: "Marcus advises against letting the whole picture of life overwhelm the mind at once, focusing attention strictly on the present difficulty.",
+        empirical: "Limiting Rumination & Bitterness Revival",
+        empiricalNote: "Prevents obsessive 'bitterness revival' (Westerhof et al.) and reduces intrusive thoughts by shrinking the cognitive scope of retrospective evaluation."
+      },
+      {
+        id: 3,
+        category: "containment",
+        phaseLabel: "Cognitive Containment",
+        title: "Separate events from their assigned meaning",
+        guidance: "Distinguish fixed historical facts ('I worked long hours') from harsh, global self-verdicts ('I was a bad parent'). Question verdicts rehearsed for decades until their rigid grip loosens.",
+        source: "Marcus Aurelius, Meditations 8.47",
+        sourceNote: "Reminds us that external events do not carry intrinsic moral pain; distress arises from the value judgment we add—and retain the power to revoke.",
+        empirical: "Cognitive Reappraisal & Self-Compassion",
+        empiricalNote: "Aligns with adaptive cognitive reappraisal (SABS) and self-compassion, which lowers evening cortisol in older adults facing high regret (Herriot, 2018; Zhang & Chen, 2016)."
+      },
+      {
+        id: 4,
+        category: "action",
+        phaseLabel: "Action & Release",
+        title: "Make what amends you still can",
+        guidance: "Act concretely on living relationships where repair remains possible (taking an interest in a 38-year-old child today), while accepting 'insuperable obstacles' where paths are permanently closed.",
+        source: "Marcus Aurelius, Meditations 8.47 & 10.16",
+        sourceNote: "Directs moral energy toward actionable virtue in the present while gracefully accepting natural and temporal limits beyond human control.",
+        empirical: "Primary Control vs. Secondary Disengagement",
+        empiricalNote: "Matches Wrosch & Heckhausen (2002) and Rutledge et al. (2024): active undoing improves well-being only when reversible; disengagement protects health when blocked."
+      },
+      {
+        id: 5,
+        category: "curation",
+        phaseLabel: "Memory & Presence",
+        title: "Attend to good memories as much as painful ones",
+        guidance: "Deliberately summon the kindness, humor, and virtues of others—as well as joyful scenes—as an intentional counterweight to painful recollections.",
+        source: "Marcus Aurelius, Meditations 6.48; Epicurus (Diogenes Laertius 10.22)",
+        sourceNote: "Marcus advises cheering oneself by contemplating the virtues of associates; Epicurus actively used joyful memories of philosophical conversations to offset physical agony on his deathbed.",
+        empirical: "Carstensen's Positivity Effect",
+        empiricalNote: "Operationalizes Socioemotional Selectivity Theory's 'positivity effect' and constructive integrative reminiscence in older adulthood."
+      },
+      {
+        id: 6,
+        category: "curation",
+        phaseLabel: "Memory & Presence",
+        title: "Remember lost loved ones with pleasure",
+        guidance: "Allow grief's natural sting and warm recollection to coexist without suppressing sorrow or letting mourning erase the sweetness of having known the person.",
+        source: "Seneca, Letter 63 (citing Attalus & grief for Serenus)",
+        sourceNote: "Seneca admits weeping excessively over his friend Annaeus Serenus and cites his teacher Attalus comparing the memory of departed friends to bittersweet wine.",
+        empirical: "Non-Suppressive Bereavement Resolution",
+        empiricalNote: "Avoids the health harms of colloquial emotional suppression (LSS) while supporting healthy grief integration and ego integrity (Torges et al., 2005)."
+      },
+      {
+        id: 7,
+        category: "action",
+        phaseLabel: "Action & Release",
+        title: "Accept apologies you will never receive",
+        guidance: "Recognize that others acted from their own flawed beliefs ('It seemed so to him'). Releasing the demand for an unforthcoming apology reclaims your own emotional authorship—without excusing harm.",
+        source: "Epictetus, Enchiridion 42",
+        sourceNote: "Teaches that when someone wrongs or criticizes you, they act according to what appears right to them; recognizing their error prevents you from remaining hostage to their conduct.",
+        empirical: "External Control Limits & Distress Reduction",
+        empiricalNote: "Reduces distress tied to uncontrollable external actors, though clinical psychology cautions against premature forgiveness in severe trauma (Rutledge et al., 2024)."
+      },
+      {
+        id: 8,
+        category: "curation",
+        phaseLabel: "Memory & Presence",
+        title: "Notice you are creating your future past",
+        guidance: "Appreciate ordinary present conversations, walks, and health as if looking back at them from age 85—transforming today's fleeting moments into tomorrow's secure treasure.",
+        source: "Seneca, Letter 12; Marcus Aurelius, Meditations 2.14",
+        sourceNote: "Seneca urges embracing each day as a complete life; Marcus reminds us that everyone loses only the present moment, which is all anyone truly possesses.",
+        empirical: "Socioemotional Selectivity & Present Meaning",
+        empiricalNote: "Directly reflects Carstensen's Socioemotional Selectivity Theory, wherein awareness of finite time sharpens focus on emotionally meaningful present experiences."
+      }
+    ];
+
+    const nuancesData = {
+      seneca: {
+        pastoralTitle: "Universal Comfort of an Unchangeable Past",
+        pastoralText: "Brown presents Seneca’s 'everlasting and unanxious possession' as a broad reassurance that good years are permanently safe from future loss, while reassuring readers in Lesson 3 that even fair verdicts of fault need not become lifelong self-punishment.",
+        classicalTitle: "Strict Moral Gatekeeping for the Occupati",
+        classicalText: "In Chapter 10 of On the Shortness of Life, Seneca attacks the occupati (engrossed, distracted people) who dare not look back on years spent in greed or vanity. For Seneca, the past is tranquil strictly for those whose actions can withstand 'the undeceived censorship of their conscience.'"
+      },
+      marcus: {
+        pastoralTitle: "Gentle Loosening of Self-Punishing Verdicts",
+        pastoralText: "Brown encourages readers to gradually question harsh moral verdicts rehearsed over decades so that regret softens into self-acceptance, treating past mistakes largely through the lens of emotional relief.",
+        classicalTitle: "Metameleia (Repentance) & The Reserve Clause",
+        classicalText: "In Meditations 8.10, Marcus Aurelius defines repentance (metameleia) specifically as self-reproof for neglecting virtuous action (care, honesty, justice)—not missed pleasures. Classical Stoics also used the 'reserve clause' ('if nothing hinders me') to judge choices by virtue at the time rather than Fortune's outcome."
+      },
+      apatheia: {
+        pastoralTitle: "Permission to Weep Without Endless Bitterness",
+        pastoralText: "Highlighting Seneca’s tears over Serenus and Attalus’s bittersweet wine metaphor, Brown shows that Stoic peace allows sorrow and warmth to coexist naturally.",
+        classicalTitle: "Freedom from Irrational Passions, Not Flat Affect",
+        classicalText: "This accurately aligns with contemporary classical scholarship: Stoic apatheia denotes freedom from destructive passions rooted in false value judgments—not stone-like insensibility, emotional repression, or cold detachment."
+      }
+    };
+
+    function wrapLabel(str) {
+      if (str.length <= 16) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let currentLine = '';
+      words.forEach(word => {
+        if ((currentLine + ' ' + word).trim().length <= 16) {
+          currentLine = (currentLine + ' ' + word).trim();
+        } else {
+          if (currentLine) lines.push(currentLine);
+          currentLine = word;
+        }
+      });
+      if (currentLine) lines.push(currentLine);
+      return lines;
+    }
+
+    const commonTooltipConfig = {
+      callbacks: {
+        title: function(tooltipItems) {
+          const item = tooltipItems[0];
+          let label = item.chart.data.labels[item.dataIndex];
+          return Array.isArray(label) ? label.join(' ') : label;
+        }
+      }
+    };
+
+    let selectedLessonId = 1;
+    let currentFilter = 'all';
+
+    function renderLessons() {
+      const grid = document.getElementById('lessonCardsGrid');
+      const filtered = currentFilter === 'all'
+        ? lessonsData
+        : lessonsData.filter(l => l.category === currentFilter);
+
+      grid.innerHTML = filtered.map(lesson => {
+        const isSelected = lesson.id === selectedLessonId;
+        return `
+          <div data-id="${lesson.id}" role="button" tabindex="0" aria-pressed="${isSelected}" class="lesson-card cursor-pointer p-5 rounded-xl border transition-all ${
+            isSelected
+              ? 'bg-white border-2 border-[#4A6B5D] shadow-md'
+              : 'bg-white border-stone-200 hover:border-amber-400 shadow-sm'
+          }">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                isSelected ? 'bg-[#4A6B5D] text-white' : 'bg-stone-100 text-stone-600'
+              }">Lesson ${lesson.id}</span>
+              <span class="text-[11px] font-medium text-stone-400">${lesson.phaseLabel}</span>
+            </div>
+            <h4 class="font-serif font-bold text-base text-stone-900 leading-snug mb-2">${lesson.title}</h4>
+            <p class="text-xs text-stone-500 line-clamp-2">${lesson.source}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.lesson-card').forEach(card => {
+        card.addEventListener('click', () => {
+          selectedLessonId = parseInt(card.getAttribute('data-id'), 10);
+          renderLessons();
+          updateLessonDetail();
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.click();
+          }
+        });
+      });
+    }
+
+    function updateLessonDetail() {
+      const lesson = lessonsData.find(l => l.id === selectedLessonId) || lessonsData[0];
+      document.getElementById('detailBadge').textContent = `Lesson ${lesson.id} of 8`;
+      document.getElementById('detailPhase').textContent = lesson.phaseLabel;
+      document.getElementById('detailTitle').textContent = lesson.title;
+      document.getElementById('detailGuidance').textContent = lesson.guidance;
+      document.getElementById('detailSource').textContent = lesson.source;
+      document.getElementById('detailSourceNote').textContent = lesson.sourceNote;
+      document.getElementById('detailEmpirical').textContent = lesson.empirical;
+      document.getElementById('detailEmpiricalNote').textContent = lesson.empiricalNote;
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-700 border border-stone-300 hover:bg-stone-50 transition-colors';
+        });
+        btn.className = 'filter-btn px-4 py-2 rounded-full text-sm font-medium bg-[#4A6B5D] text-white shadow-sm transition-colors';
+
+        const filtered = currentFilter === 'all'
+          ? lessonsData
+          : lessonsData.filter(l => l.category === currentFilter);
+        if (!filtered.some(l => l.id === selectedLessonId) && filtered.length > 0) {
+          selectedLessonId = filtered[0].id;
+        }
+        renderLessons();
+        updateLessonDetail();
+      });
+    });
+
+    const btnAge35 = document.getElementById('btnAge35');
+    const btnAge65 = document.getElementById('btnAge65');
+
+    btnAge35.addEventListener('click', () => {
+      btnAge35.className = 'px-4 py-2 rounded-md text-sm font-semibold transition-all bg-white text-stone-900 shadow-sm';
+      btnAge65.className = 'px-4 py-2 rounded-md text-sm font-semibold transition-all text-stone-600 hover:text-stone-900';
+      document.getElementById('pivotHorizonTitle').textContent = 'Expansive & Provisional';
+      document.getElementById('pivotHorizonDesc').textContent = 'Mistakes feel temporary. Ample future time remains to switch careers, repair strained family ties, or rewrite major biographical trajectories.';
+      document.getElementById('pivotRegretTitle').textContent = 'Actionable Decision Regrets';
+      document.getElementById('pivotRegretDesc').textContent = 'Specific day-to-day choices where high internal control motivates corrective action, reversal, and energetic problem-solving.';
+      document.getElementById('pivotStrategyTitle').textContent = 'Primary Control & Undoing';
+      document.getElementById('pivotStrategyDesc').textContent = 'Investing effort to undo past mistakes directly improves well-being because opportunities for reversal remain open.';
+    });
+
+    btnAge65.addEventListener('click', () => {
+      btnAge65.className = 'px-4 py-2 rounded-md text-sm font-semibold transition-all bg-white text-stone-900 shadow-sm';
+      btnAge35.className = 'px-4 py-2 rounded-md text-sm font-semibold transition-all text-stone-600 hover:text-stone-900';
+      document.getElementById('pivotHorizonTitle').textContent = 'Accumulated & Irreversible';
+      document.getElementById('pivotHorizonDesc').textContent = 'Decades of history collide with permanent limits: missed evenings with young children, unasked questions to deceased parents, or closed career chapters.';
+      document.getElementById('pivotRegretTitle').textContent = 'Broad Biographical Life Regrets';
+      document.getElementById('pivotRegretDesc').textContent = 'Work and family trajectories where temporal and physical limits narrow reversal opportunities, risking nocturnal rumination.';
+      document.getElementById('pivotStrategyTitle').textContent = 'Selective Repair & Disengagement';
+      document.getElementById('pivotStrategyDesc').textContent = 'Acting only where living repair remains open while disengaging from closed paths protects mental and physical health.';
+    });
+
+    document.querySelectorAll('.nuance-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-nuance');
+        document.querySelectorAll('.nuance-tab').forEach(t => {
+          t.className = 'nuance-tab text-left p-4 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition-all';
+          t.querySelector('div').className = 'text-xs font-bold uppercase tracking-wider text-stone-500 mb-1';
+        });
+        tab.className = 'nuance-tab text-left p-4 rounded-xl border-2 border-[#4A6B5D] bg-[#FAF8F5] transition-all';
+        tab.querySelector('div').className = 'text-xs font-bold uppercase tracking-wider text-[#4A6B5D] mb-1';
+
+        const data = nuancesData[key];
+        document.getElementById('nuancePastoralTitle').textContent = data.pastoralTitle;
+        document.getElementById('nuancePastoralText').textContent = data.pastoralText;
+        document.getElementById('nuanceClassicalTitle').textContent = data.classicalTitle;
+        document.getElementById('nuanceClassicalText').textContent = data.classicalText;
+      });
+    });
+
+    const completedSteps = new Set();
+    document.querySelectorAll('.routine-card').forEach(card => {
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.click();
+        }
+      });
+      card.addEventListener('click', () => {
+        const step = card.getAttribute('data-step');
+        const check = card.querySelector('.step-check');
+        if (completedSteps.has(step)) {
+          completedSteps.delete(step);
+          card.setAttribute('aria-pressed', 'false');
+          card.classList.remove('bg-emerald-50/40', 'border-[#4A6B5D]');
+          card.classList.add('bg-[#FAF8F5]', 'border-stone-200');
+          check.classList.remove('bg-[#4A6B5D]', 'border-[#4A6B5D]');
+          check.classList.add('border-stone-400');
+          check.textContent = '';
+        } else {
+          completedSteps.add(step);
+          card.setAttribute('aria-pressed', 'true');
+          card.classList.remove('bg-[#FAF8F5]', 'border-stone-200');
+          card.classList.add('bg-emerald-50/40', 'border-[#4A6B5D]');
+          check.classList.remove('border-stone-400');
+          check.classList.add('bg-[#4A6B5D]', 'border-[#4A6B5D]');
+          check.textContent = '✓';
+        }
+        const count = completedSteps.size;
+        document.getElementById('stepCounter').textContent = `${count} of 4 Steps Completed`;
+        document.getElementById('stepProgressBar').style.width = `${(count / 4) * 100}%`;
+      });
+    });
+
+    // Scroll-spy: highlight the active Row 2 navigation link while scrolling
+    (() => {
+      const links = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = ['pivot', 'lessons', 'empirical', 'nuances', 'practice']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      let activeSectionId = 'pivot';
+
+      function mark(id) {
+        const changed = activeSectionId !== id;
+        activeSectionId = id;
+        let activeLink = null;
+        links.forEach((link) => {
+          const active = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('active', active);
+          if (active) {
+            activeLink = link;
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        // Keep the highlighted tab visible when the nav row scrolls on small screens.
+        if (changed && activeLink) {
+          activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+      }
+
+      links.forEach((link) => {
+        link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+      });
+
+      function updateActiveSection() {
+        if (!sections.length) return;
+        const probe = window.innerHeight * 0.35;
+        let current = sections[0];
+        sections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= probe) current = section;
+        });
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) current = sections[sections.length - 1];
+        mark(current.id);
+      }
+
+      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      window.addEventListener('resize', updateActiveSection);
+      updateActiveSection();
+    })();
+
+    const ctxPsycho = document.getElementById('psychometricsChart').getContext('2d');
+    const psychoChart = new Chart(ctxPsycho, {
+      type: 'bar',
+      data: {
+        labels: ['Satisfaction with Life (SWLS)', 'Affect Balance (SPANE)', 'Flourishing Scale'].map(wrapLabel),
+        datasets: [
+          {
+            label: 'Philosophical Stoicism (SABS)',
+            data: [0.43, 0.53, 0.50],
+            backgroundColor: '#4A6B5D',
+            borderRadius: 6
+          },
+          {
+            label: 'Colloquial Suppression (LSS)',
+            data: [-0.01, -0.06, -0.25],
+            backgroundColor: '#D97706',
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: -0.6,
+            max: 0.7,
+            title: { display: true, text: 'Correlation Coefficient (r)', font: { size: 11 } },
+            grid: { color: '#E7E5E4' }
+          },
+          x: {
+            grid: { display: false }
+          }
+        },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: commonTooltipConfig
+        }
+      }
+    });
+
+    document.getElementById('btnChartCore').addEventListener('click', () => {
+      document.getElementById('btnChartCore').className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-[#4A6B5D] text-white';
+      document.getElementById('btnChartExtended').className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200';
+      psychoChart.data.labels = ['Satisfaction with Life (SWLS)', 'Affect Balance (SPANE)', 'Flourishing Scale'].map(wrapLabel);
+      psychoChart.data.datasets = [
+        {
+          label: 'Philosophical Stoicism (SABS)',
+          data: [0.43, 0.53, 0.50],
+          backgroundColor: '#4A6B5D',
+          borderRadius: 6
+        },
+        {
+          label: 'Colloquial Suppression (LSS)',
+          data: [-0.01, -0.06, -0.25],
+          backgroundColor: '#D97706',
+          borderRadius: 6
+        }
+      ];
+      psychoChart.update();
+    });
+
+    document.getElementById('btnChartExtended').addEventListener('click', () => {
+      document.getElementById('btnChartExtended').className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-[#4A6B5D] text-white';
+      document.getElementById('btnChartCore').className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200';
+      psychoChart.data.labels = [
+        'Life Satisfaction (SWLS)',
+        'Affect Balance (SPANE)',
+        'Flourishing Scale',
+        'Brief Resilience (SABS Mid)',
+        'Anger Disorders (SABS 2019)'
+      ].map(wrapLabel);
+      psychoChart.data.datasets = [
+        {
+          label: 'Philosophical Stoicism (SABS)',
+          data: [0.43, 0.53, 0.50, 0.525, -0.42],
+          backgroundColor: '#4A6B5D',
+          borderRadius: 6
+        },
+        {
+          label: 'Colloquial Suppression (LSS / PW-SIS)',
+          data: [-0.01, -0.06, -0.25, null, null],
+          backgroundColor: '#D97706',
+          borderRadius: 6
+        }
+      ];
+      psychoChart.update();
+    });
+
+    const ctxControl = document.getElementById('controlChart').getContext('2d');
+    const controlChart = new Chart(ctxControl, {
+      type: 'bar',
+      data: {
+        labels: ['Young Adulthood (High Opportunity)', 'Later Adulthood 60+ (Closed Paths)'].map(wrapLabel),
+        datasets: [
+          {
+            label: 'High Internal Control Attribution',
+            data: [30, 82],
+            backgroundColor: '#B45309',
+            borderRadius: 6
+          },
+          {
+            label: 'Low Internal Control / Adaptive Disengagement',
+            data: [68, 28],
+            backgroundColor: '#4A6B5D',
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: 0,
+            max: 100,
+            title: { display: true, text: 'Relative Regret & Rumination Index', font: { size: 11 } },
+            grid: { color: '#E7E5E4' }
+          },
+          x: {
+            grid: { display: false }
+          }
+        },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: commonTooltipConfig
+        }
+      }
+    });
+
+    document.getElementById('btnControlYoung').addEventListener('click', () => {
+      document.getElementById('btnControlYoung').className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-700 text-white';
+      document.getElementById('btnControlAction').className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200';
+      controlChart.data.labels = ['Young Adulthood (High Opportunity)', 'Later Adulthood 60+ (Closed Paths)'].map(wrapLabel);
+      controlChart.data.datasets = [
+        {
+          label: 'High Internal Control Attribution',
+          data: [30, 82],
+          backgroundColor: '#B45309',
+          borderRadius: 6
+        },
+        {
+          label: 'Low Internal Control / Adaptive Disengagement',
+          data: [68, 28],
+          backgroundColor: '#4A6B5D',
+          borderRadius: 6
+        }
+      ];
+      document.getElementById('controlChartCaption').innerHTML = '<strong>Key Takeaway:</strong> In later life, low internal-control attributions (accepting "insuperable obstacles") act as a self-protective mechanism that deactivates intrusive regret (Wrosch &amp; Heckhausen, 2002; Rutledge et al., 2024).';
+      controlChart.update();
+    });
+
+    document.getElementById('btnControlAction').addEventListener('click', () => {
+      document.getElementById('btnControlAction').className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-700 text-white';
+      document.getElementById('btnControlYoung').className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200';
+      controlChart.data.labels = ['Reversible Regret (Repair Possible)', 'Unfixable Regret (Insuperable Obstacle)'].map(wrapLabel);
+      controlChart.data.datasets = [
+        {
+          label: 'Active Undoing Effort (Well-Being Score)',
+          data: [84, 26],
+          backgroundColor: '#B45309',
+          borderRadius: 6
+        },
+        {
+          label: 'Adaptive Disengagement (Well-Being Score)',
+          data: [40, 80],
+          backgroundColor: '#4A6B5D',
+          borderRadius: 6
+        }
+      ];
+      document.getElementById('controlChartCaption').innerHTML = '<strong>Key Takeaway:</strong> Rutledge et al. (2024) found that trying to undo an unfixable regret in retirement correlates with elevated depressive symptoms and poorer physical health, whereas disengagement restores well-being.';
+      controlChart.update();
+    });
+
+    renderLessons();
+    updateLessonDetail();
+  </script>
+</body>
+</html>

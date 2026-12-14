@@ -493,6 +493,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Stoicism & Late-Life Regret](./stoicism_n_late_life_regret/)
+**Making Peace with the Past After 60** — why the very immutability that makes past mistakes painful after age 60 also renders good memories, completed achievements, and past relationships permanently safe from future loss. Translates Lachlan Brown's *Philosophy Basics* framework — Seneca's "everlasting and unanxious possession," Marcus Aurelius, Epictetus, and Epicurus across eight structured lessons — into practical tools for late-life regret, then tests them against primary classical texts and modern empirical gerontology: Wrosch & Heckhausen's lifespan control reversal, Eriksonian ego integrity, Carstensen's socioemotional selectivity and positivity effect, and the SABS-vs-suppression psychometrics separating philosophical Stoicism from colloquial emotional suppression.
+
+- 📝 [The Full Report](./stoicism_n_late_life_regret/readme.md) — the long-form essay with 29 cited sources. (`readme.md`)
+- 🏛️ [Interactive Infographic](./stoicism_n_late_life_regret/index.html) — the warm parchment & sage-olive interactive page: Age 35 vs. 65 lifespan-pivot toggle, filterable 8-lesson explorer with a classical-source vs. empirical-parallel inspector, Chart.js SABS-vs-suppression psychometrics and lifespan-control reversal labs, pastoral-vs-primary-text nuance switcher, and a four-step daily regret protocol. (`index.html`)
+
+---
+
 ### 📁 [Sunk Cost Fallacy](./sunk_cost_fallacy/)
 **The Psychology and Economics of Sunk Costs** — why unrecoverable past investments should have zero bearing on future decisions, and why the mind instead treats them as an ongoing obligation. Synthesizes Thaler's mental accounting and Kahneman–Tversky loss aversion with Arkes & Blumer's waste aversion, Staw's escalation of commitment, Charnov's Marginal Value Theorem and Sweis et al.'s cross-species wait-phase evidence, Flyvbjerg's Iron Law of megaprojects, aviation plan-continuation bias, the disposition effect, demographic variance, and the quitting frameworks of Duke, Teller, Grove, and real-options theory.
 
