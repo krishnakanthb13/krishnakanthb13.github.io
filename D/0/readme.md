@@ -12,6 +12,10 @@
            "link rel=icon" line right after its title tag. Copy the
            favicon line from D/0/index.html's head and restyle it to
            match the page's own palette (one emoji or one colored char).
+         - HEADER: confirm the page follows the two-row sticky-header
+           standard in D/0/index.html STEP 7 (Row 1 = back link, title
+           and read-essay action; Row 2 = section nav on its own row,
+           always visible and horizontally scrollable on mobile).
 
      STEP 1 — SCAN: List every subfolder of D/0/ (ignore hidden/dot
          folders). Inside each subfolder, list every *.html and *.md
@@ -313,6 +317,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 - 📝 [The Full Report](./infidelity_n_betrayal/readme.md) — the long-form essay with 44 cited sources. (`readme.md`)
 - 💔 [Interactive Infographic](./infidelity_n_betrayal/index.html) — the complete warm slate & muted crimson interactive page: a five-module tabbed portal spanning the calculus of avoidance, typology & personality, moral disengagement, epistemic trauma & PISD, and therapeutic repair—with a cost & friction asymmetry bar chart, self-reported drivers filter, Bandura's eight-mechanism explorer, Janoff-Bulman shattered-assumptions toggle, PISD severity radar, somatic domain map, and a radical-transparency repair checklist. (`index.html`)
+
+---
+
+### 📁 [Intrusive Daydreams & Emotional Overload](./intrusive_daydreams_n_emotional_overload/)
+**Oscillating Wealth and Poverty Daydreams Under Heavy Work Output** — why rising income and heavy output trigger alternating fantasies of reckless wealth and catastrophic poverty that convert into urgent action items and leak into real work. Traces prolonged cognitive control fatiguing the Executive Control Network while sparing reward circuitry (Gergelyfi et al.), Holmes's imagery amplification, Zeigarnik open loops, prospective-memory commission errors and thought–action fusion, Wegner's ironic-process rebound under load, and sleep-debt prefrontal–amygdala uncoupling (+60%) producing "wired" surges or vlPAG defensive silence—then dissects Klontz money scripts, loss aversion, impostor phenomenon and money dysmorphia before closing with cognitive offloading, affect labeling, autonomic recovery guardrails and a bipolar/medical-mimic differential triage.
+
+- 📝 [The Full Report](./intrusive_daydreams_n_emotional_overload/readme.md) — the long-form essay with 183 cited sources. (`readme.md`)
+- 🌗 [Interactive Infographic](./intrusive_daydreams_n_emotional_overload/index.html) — the complete warm stone & clinical slate interactive page: five-pillar dashboard with a four-stage symptom-cascade explorer, rested-vs-fatigued brain-network toggle, five action-leakage mechanisms, Chart.js thought-suppression paradox chart and sleep-debt autonomic simulator, dual-pole money-script matrix, two-lane cooling-off vault offloader, affect-labeling decoder, and a seven-candidate differential & red-flag triage explorer. (`index.html`)
 
 ---
 

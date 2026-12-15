@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oscillating Wealth & Poverty Daydreams: Interactive Clinical & Neurocognitive Explorer</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌗</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAF8F5;
+            color: #292524;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Merriweather', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 340px;
+            }
+        }
+        /* Active-tab highlight for the Row 2 section navigation */
+        .nav-link {
+            border-radius: 9999px;
+        }
+        .nav-pill.active,
+        .nav-link.active {
+            background-color: #2C5282;
+            color: #FFFFFF;
+            box-shadow: 0 2px 4px rgba(44, 82, 130, 0.2);
+        }
+        .no-scrollbar {
+            scrollbar-width: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid #2C5282;
+            outline-offset: 2px;
+        }
+        .tab-btn.active {
+            border-bottom: 3px solid #2C5282;
+            color: #2C5282;
+            font-weight: 600;
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+<!-- Chosen Palette: Warm Stone & Clinical Slate (Background: #FAF8F5 Warm Alabaster, Cards: #FFFFFF, Primary Text: #292524 Warm Charcoal, Primary Accent: #2C5282 Deep Slate Blue, Secondary Accent: #319795 Muted Teal, Warm Highlight: #C05621 Terracotta Amber) -->
+
+<!-- Application Structure Plan: The application translates the dense, multi-disciplinary clinical research report into a 5-pillar interactive dashboard ("Executive Synthesis", "Neurocognitive Loop", "White-Knuckling & Physiology", "Financial Psychology", "Countermeasures & Triage"). Rather than a linear wall of academic text, this architecture organizes the content by user comprehension needs: (1) understanding the core mechanism visually, (2) exploring why suppression backfires via interactive empirical charts, (3) dissecting how rising income triggers dual wealth/poverty poles via an interactive Money Script Matrix, (4) practicing evidence-based interventions via an interactive Cognitive Offloading & Affect Labeling Simulator, and (5) screening clinical differentials and red flags via an interactive Triage & Differential Explorer. -->
+
+<!-- Visualization & Content Choices:
+1. Neurocognitive Circuitry & Action Leakage (Interactive Flow Diagram + Toggle): Goal: Organize & Inform -> Method: HTML/CSS interactive node-and-pathway diagram with clickable stages (Heavy Work Fatigue -> DMN/Reward Dissociation -> Imagery Amplification -> Zeigarnik/TAF Action Conversion -> Work Leakage) -> Justification: Clarifies complex neuroimaging (Gergelyfi et al., 2021) and cognitive leakage mechanisms without SVG.
+2. Thought Suppression Paradox Chart (Chart.js Grouped Bar Chart): Goal: Compare -> Method: Interactive Chart.js Canvas visualization comparing effect sizes (d+) across Low Load Suppression (-1.10), High Load Ironic Enhancement (+0.45), Post-Suppression Rebound (+0.19 to +0.30), and Trained Brief Think/No-Think Forgetting (-0.65) -> Justification: Visually proves why "white-knuckling" under heavy work fails based on Wang et al. (2020) and Mamat & Anderson (2023).
+3. Window of Tolerance & Sleep Deprivation Reactivity (Chart.js Multi-Axis/Line Simulation + Interactive Slider): Goal: Change & Relationships -> Method: Interactive slider for "Work Load & Sleep Debt" dynamically updating a Chart.js curve showing Prefrontal Braking vs. Amygdala Reactivity (+60% spike per Yoo et al., 2007) and Mesolimbic Reward Sensitization, mapping zones of Hyperarousal ("Weird Energy Surges") and Dorsal/vlPAG Freeze ("Breakdown & Silence") -> Justification: Connects somatic symptoms directly to autonomic neurobiology.
+4. Financial Destabilization Matrix (Interactive Filterable Grid): Goal: Organize & Compare -> Method: HTML/Tailwind interactive cards for Klontz Money Scripts, Loss Aversion, Impostorism, and Money Dysmorphia with pole toggles (Wealth/Spending vs. Poverty/Homelessness) -> Justification: Shows how a single rapid-income trigger activates opposite extremes simultaneously.
+5. Interactive Countermeasure Workbench & Clinical Triage Checklist: Goal: Inform & Action -> Method: Interactive "Cooling-Off Vault & Affect Labeler" tool + interactive Differential Diagnosis & Red-Flag Self-Check -> Justification: Translates clinical protocols (Masicampo & Baumeister, Lieberman rVLPFC labeling, Albulescu break thresholds, ICD-11/Bipolar/Thyroid rule-outs) into immediate hands-on utility. -->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Layout Convention: the sticky header uses TWO rows — Row 1 = back-to-Vault link, page title/subtitle and a read-essay action; Row 2 = section navigation on its own row (always visible at every width, scrolls horizontally on small screens, with active-tab highlighting). This page's sections are JS-switched tabs, so Row 2 holds buttons that carry the standard "nav-link" class and aria-current state instead of scroll-spy anchors. -->
+    <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Row 1: back link + brand + page action -->
+            <div class="flex items-center justify-between gap-3 py-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <a href="../" class="shrink-0 text-stone-600 hover:text-[#2C5282] transition-colors text-xs font-semibold px-2.5 py-1 rounded bg-white border border-stone-200 whitespace-nowrap" title="Return to the D/0 Knowledge Vault">← Vault</a>
+                    <div class="w-9 h-9 shrink-0 rounded-lg bg-[#2C5282] text-white flex items-center justify-center font-bold text-lg shadow-sm" aria-hidden="true">
+                        &#9878;
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="text-base sm:text-lg font-bold text-stone-900 leading-tight truncate">Oscillating Wealth &amp; Poverty Daydreams</h1>
+                        <p class="text-xs text-stone-500 truncate">Neurocognitive Mechanisms, Financial Scripts &amp; Clinical Triage</p>
+                    </div>
+                </div>
+                <a href="./readme.md" class="shrink-0 text-xs font-semibold px-3 py-2 rounded-lg bg-[#2C5282] hover:bg-blue-900 text-white transition whitespace-nowrap" title="Read the full long-form report">📄 <span class="hidden sm:inline">Read Essay</span><span class="sm:hidden">Essay</span></a>
+            </div>
+            <!-- Row 2: section navigation (own row, always visible, scrolls horizontally on small screens) -->
+            <nav id="section-nav" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-stone-200/80 py-2 no-scrollbar" aria-label="Page sections">
+                <button type="button" onclick="switchSection('overview')" id="nav-overview" class="nav-link nav-pill active shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition" aria-current="location">1. Synthesis</button>
+                <button type="button" onclick="switchSection('neuro')" id="nav-neuro" class="nav-link nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">2. Brain &amp; Leakage</button>
+                <button type="button" onclick="switchSection('physiology')" id="nav-physiology" class="nav-link nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">3. White-Knuckling</button>
+                <button type="button" onclick="switchSection('finance')" id="nav-finance" class="nav-link nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">4. Money Scripts</button>
+                <button type="button" onclick="switchSection('action')" id="nav-action" class="nav-link nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">5. Protocol &amp; Triage</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- SECTION 1: EXECUTIVE SYNTHESIS -->
+        <section id="sec-overview" class="space-y-8 fade-in scroll-mt-28">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/90 shadow-sm">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#2C5282] text-xs font-semibold mb-4">
+                    <span>&#128269;</span> Research Synthesis &amp; Core Architecture
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mb-4 leading-snug">
+                    Why High Output and Rising Income Trigger Polarized Fantasies, "Action Leakage," and Autonomic Crashes
+                </h2>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+                    This interactive research explorer synthesizes neuroimaging, cognitive psychology, behavioral economics, and clinical psychiatry to explain a distinct symptom cluster: oscillating daydreams of extreme wealth and catastrophic poverty that solidify into urgent mental "to-do" lists, leak into real work, and culminate in "wired" energy surges or sudden silence. Use the navigation bar above or the interactive pathway cards below to examine each mechanism and test evidence-based countermeasures.
+                </p>
+
+                <!-- Key Empirical Metrics Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+                    <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">DMN vs. Reward Split</div>
+                        <div class="text-2xl font-bold text-[#2C5282]">90 Min</div>
+                        <p class="text-xs text-stone-600 mt-1">Heavy cognitive control depresses task networks and boosts Default Mode Network (DMN) intrusions while sparing reward sensitivity (Gergelyfi et al., 2021).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Prospective Memory Leak</div>
+                        <div class="text-2xl font-bold text-[#319795]">~25% / 48h</div>
+                        <p class="text-xs text-stone-600 mt-1">Cancelled or unexecuted intentions spontaneously fire on work cues (~25% commission rate) and stay accessible for 48+ hours (Scullin et al.).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Sleep Debt Reactivity</div>
+                        <div class="text-2xl font-bold text-[#C05621]">+60%</div>
+                        <p class="text-xs text-stone-600 mt-1">Prefrontal–amygdala uncoupling expands amygdala activation volume 3x and sensitizes mesolimbic reward circuits (Yoo et al., 2007; Gujar et al., 2011).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Bipolar Diagnostic Delay</div>
+                        <div class="text-2xl font-bold text-stone-800">8–10 Yrs</div>
+                        <p class="text-xs text-stone-600 mt-1">BAS hypersensitivity triggered by career/income spikes often masquerades as productivity, delaying accurate differential evaluation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive 4-Stage Chain Explorer -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/90 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-stone-900">The Four-Stage Symptom Cascade</h3>
+                        <p class="text-sm text-stone-600">Click any stage below to inspect how normal daydreaming escalates into physical and occupational strain.</p>
+                    </div>
+                    <span class="text-xs font-medium text-[#2C5282] bg-blue-50 px-3 py-1 rounded-full self-start sm:self-auto">Interactive Model</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
+                    <button onclick="selectCascadeStep(0)" id="cascade-btn-0" class="text-left p-4 rounded-xl border-2 border-[#2C5282] bg-blue-50/40 transition">
+                        <div class="text-xs font-bold text-[#2C5282] mb-1">STAGE 01</div>
+                        <div class="font-bold text-stone-900 text-sm">Neural &amp; Financial Trigger</div>
+                        <div class="text-xs text-stone-500 mt-1">ECN fatigue + rapid income shock</div>
+                    </button>
+                    <button onclick="selectCascadeStep(1)" id="cascade-btn-1" class="text-left p-4 rounded-xl border border-stone-200 hover:border-stone-300 bg-white transition">
+                        <div class="text-xs font-bold text-stone-400 mb-1">STAGE 02</div>
+                        <div class="font-bold text-stone-900 text-sm">Imagery &amp; Action Conversion</div>
+                        <div class="text-xs text-stone-500 mt-1">Zeigarnik loops &amp; implemental bias</div>
+                    </button>
+                    <button onclick="selectCascadeStep(2)" id="cascade-btn-2" class="text-left p-4 rounded-xl border border-stone-200 hover:border-stone-300 bg-white transition">
+                        <div class="text-xs font-bold text-stone-400 mb-1">STAGE 03</div>
+                        <div class="font-bold text-stone-900 text-sm">The White-Knuckling Trap</div>
+                        <div class="text-xs text-stone-500 mt-1">Ironic rebound under high load</div>
+                    </button>
+                    <button onclick="selectCascadeStep(3)" id="cascade-btn-3" class="text-left p-4 rounded-xl border border-stone-200 hover:border-stone-300 bg-white transition">
+                        <div class="text-xs font-bold text-stone-400 mb-1">STAGE 04</div>
+                        <div class="font-bold text-stone-900 text-sm">Autonomic Overflow</div>
+                        <div class="text-xs text-stone-500 mt-1">Wired surges vs. vlPAG silence</div>
+                    </button>
+                </div>
+
+                <div id="cascade-detail" class="p-5 sm:p-6 rounded-xl bg-[#FAF8F5] border border-stone-200/90">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: NEUROCOGNITIVE ARCHITECTURE & ACTION LEAKAGE -->
+        <section id="sec-neuro" class="hidden space-y-8 fade-in scroll-mt-28">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/90 shadow-sm">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-[#319795] text-xs font-semibold mb-3">
+                    <span>&#129504;</span> Section 2: Neurocognitive Architecture
+                </div>
+                <h2 class="text-2xl font-bold text-stone-900 mb-3">How Fantasies Convert into Actionable Items That Leak into Real Work</h2>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+                    Spontaneous mind wandering occupies 30%–50% of waking consciousness via the Default Mode Network (DMN). Normally, the Salience Network suppresses the DMN when the Executive Control Network (ECN) engages in hard work. During prolonged output sprints, ECN control fatigues while subcortical reward circuits remain fully sensitized—allowing vivid imagery to hijack your practiced execution habits.
+                </p>
+
+                <!-- Interactive Brain Network Toggle -->
+                <div class="mb-8">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h3 class="text-base font-bold text-stone-900">Compare Network States: Rested Focus vs. Fatigued High-Income Sprint</h3>
+                        <div class="inline-flex rounded-lg bg-stone-100 p-1 border border-stone-200">
+                            <button onclick="setBrainState('rested')" id="brain-btn-rested" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-[#2C5282] shadow-sm transition">Rested Work State</button>
+                            <button onclick="setBrainState('fatigued')" id="brain-btn-fatigued" class="px-3 py-1.5 rounded-md text-xs font-semibold text-stone-600 hover:text-stone-900 transition">Fatigued High-Output Sprint</button>
+                        </div>
+                    </div>
+
+                    <div id="brain-state-display" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- 5 Mechanisms of Action Conversion -->
+                <h3 class="text-lg font-bold text-stone-900 mb-2">Why Daydreams Become Urgent "To-Do" Lists</h3>
+                <p class="text-sm text-stone-600 mb-4">Select each cognitive mechanism below to see how passive mental cinema turns into intrusive behavioral commands during your workday.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-5 space-y-2" id="leakage-list">
+                        <!-- Populated via JS -->
+                    </div>
+                    <div class="lg:col-span-7 bg-[#FAF8F5] rounded-xl p-6 border border-stone-200 flex flex-col justify-between" id="leakage-detail">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THE WHITE-KNUCKLING TRAP & AUTONOMIC PHYSIOLOGY -->
+        <section id="sec-physiology" class="hidden space-y-8 fade-in scroll-mt-28">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/90 shadow-sm">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-[#C05621] text-xs font-semibold mb-3">
+                    <span>&#9889;</span> Section 3: Suppression Paradox &amp; Autonomic Oscillation
+                </div>
+                <h2 class="text-2xl font-bold text-stone-900 mb-3">Why White-Knuckling Backfires and Triggers Energy Surges or Silence</h2>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+                    Trying to forcibly banish intrusive wealth or poverty fantasies recruits Daniel Wegner's Ironic Process system: an effortful conscious search for distractors paired with an automatic background monitor scanning for the forbidden thought. Under heavy work load, the conscious distractor fails while the vigilant monitor stays active—causing immediate rebound, sympathetic strain, and swings outside your autonomic Window of Tolerance.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                    <!-- Chart 1: Thought Suppression Meta-Analytic Comparison -->
+                    <div class="bg-[#FAF8F5] rounded-xl p-5 border border-stone-200/90 flex flex-col">
+                        <div class="mb-3">
+                            <h3 class="text-base font-bold text-stone-900">The Thought Suppression Paradox (Effect Size d+)</h3>
+                            <p class="text-xs text-stone-600 mt-1">
+                                Negative values indicate successful thought reduction; positive values indicate increased intrusive thoughts (Wang et al., 2020; Magee et al., 2012; Mamat &amp; Anderson, 2023).
+                            </p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="suppressionChart"></canvas>
+                        </div>
+                        <div class="mt-4 p-3 bg-white rounded-lg border border-stone-200 text-xs text-stone-600">
+                            <strong class="text-stone-900">Key Takeaway:</strong> While brief (&lt;1 min), low-load trained direct suppression induces forgetting (<em>d</em> = -0.65), ad-hoc "white-knuckling" under high cognitive load flips into <strong>immediate ironic enhancement</strong> and emotional exhaustion.
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Interactive Window of Tolerance & Sleep Debt Simulator -->
+                    <div class="bg-[#FAF8F5] rounded-xl p-5 border border-stone-200/90 flex flex-col">
+                        <div class="mb-3">
+                            <h3 class="text-base font-bold text-stone-900">Interactive Autonomic &amp; Sleep Debt Simulator</h3>
+                            <p class="text-xs text-stone-600 mt-1">
+                                Adjust cumulative work strain &amp; sleep curtailment to see how prefrontal braking collapses while amygdala (+60%) and reward sensitivity spike.
+                            </p>
+                        </div>
+
+                        <div class="mb-4 bg-white p-3.5 rounded-lg border border-stone-200">
+                            <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
+                                <label for="strainSlider" class="text-stone-700">Work Intensity &amp; Sleep Debt Level:</label>
+                                <span id="load-label" class="px-2 py-0.5 rounded bg-blue-100 text-[#2C5282]">Moderate Strain (7h sleep)</span>
+                            </div>
+                            <input type="range" id="strainSlider" min="1" max="5" value="2" class="w-full accent-[#2C5282] cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-stone-400 mt-1">
+                                <span>1: Rested</span>
+                                <span>2: Focused</span>
+                                <span>3: Overloaded</span>
+                                <span>4: Sleep-Deprived</span>
+                                <span>5: Saturation Crash</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="autonomicChart"></canvas>
+                        </div>
+
+                        <div id="autonomic-readout" class="mt-4 p-3 bg-white rounded-lg border border-stone-200 text-xs text-stone-700">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: RAPID FINANCIAL GAINS AS A PSYCHOLOGICAL SHOCK -->
+        <section id="sec-finance" class="hidden space-y-8 fade-in scroll-mt-28">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/90 shadow-sm">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#2C5282] text-xs font-semibold mb-3">
+                    <span>&#128176;</span> Section 4: Financial Psychology &amp; Identity Lag
+                </div>
+                <h2 class="text-2xl font-bold text-stone-900 mb-3">Why Rising Income Triggers Both Reckless Wealth and Homelessness Fantasies</h2>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+                    Empirical windfall research (Lindqvist et al., 2020) demonstrates that rapid financial gains improve long-term life evaluation (+0.037 SD) without automatically stabilizing day-to-day emotional affect. When earnings rise faster than childhood-encoded nervous-system conditioning can update, a single financial breakthrough activates opposite survival templates simultaneously.
+                </p>
+
+                <!-- Pole Filter Controls -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200 mb-6">
+                    <div class="text-sm font-semibold text-stone-800">Inspect Dual-Pole Activation by Mechanism:</div>
+                    <div class="flex gap-2">
+                        <button onclick="filterMoneyPole('all')" id="pole-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2C5282] text-white transition">Show Both Poles</button>
+                        <button onclick="filterMoneyPole('wealth')" id="pole-wealth" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Wealth / Spending Pole</button>
+                        <button onclick="filterMoneyPole('poverty')" id="pole-poverty" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Poverty / Ruin Pole</button>
+                    </div>
+                </div>
+
+                <!-- 4 Financial Mechanisms Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="money-scripts-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: COUNTERMEASURES & CLINICAL DIFFERENTIAL TRIAGE -->
+        <section id="sec-action" class="hidden space-y-8 fade-in scroll-mt-28">
+            <!-- Sub-navigation for Section 5 -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/90 shadow-sm">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-[#319795] text-xs font-semibold mb-3">
+                    <span>&#128736;</span> Section 5: Evidence-Based Protocol &amp; Clinical Differential
+                </div>
+                <h2 class="text-2xl font-bold text-stone-900 mb-3">Replacing White-Knuckling with Structured Offloading &amp; Clinical Triage</h2>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+                    Because oscillating wealth/poverty daydreams, action leakage, and energy surges sit at a transdiagnostic crossroads, effective management pairs immediate cognitive/autonomic tools with clear clinical guardrails to rule out bipolar spectrum vulnerability, sleep disorders, or endocrine mimics like hyperthyroidism.
+                </p>
+
+                <div class="flex border-b border-stone-200 mb-6 gap-6 overflow-x-auto whitespace-nowrap no-scrollbar" role="tablist" aria-label="Protocol and triage tools">
+                    <button type="button" role="tab" aria-selected="true" aria-controls="panel-workbench" onclick="switchActionTab('workbench')" id="tab-workbench" class="tab-btn active pb-3 text-sm transition">A. Interactive Countermeasure Workbench</button>
+                    <button type="button" role="tab" aria-selected="false" aria-controls="panel-differential" onclick="switchActionTab('differential')" id="tab-differential" class="tab-btn pb-3 text-sm text-stone-500 hover:text-stone-800 transition">B. Differential Diagnosis Explorer</button>
+                    <button type="button" role="tab" aria-selected="false" aria-controls="panel-redflags" onclick="switchActionTab('redflags')" id="tab-redflags" class="tab-btn pb-3 text-sm text-stone-500 hover:text-stone-800 transition">C. Warning Signs &amp; Workup Checklist</button>
+                </div>
+
+                <!-- TAB A: INTERACTIVE WORKBENCH -->
+                <div id="panel-workbench" class="space-y-6" role="tabpanel" aria-labelledby="tab-workbench">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Tool 1: Cooling-Off Vault & Ready-to-Resume Offloader -->
+                        <div class="bg-[#FAF8F5] rounded-xl p-5 border border-stone-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-bold text-stone-900 text-base">1. Two-Lane Cognitive Offloader</h3>
+                                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-blue-100 text-[#2C5282]">Masicampo &amp; Baumeister (2011)</span>
+                            </div>
+                            <p class="text-xs text-stone-600 mb-4">
+                                Close the Zeigarnik open loop without fighting it. Park fantasy-born urges into an earnest scheduled review slot, and log a "Ready-to-Resume" work anchor to eliminate attention residue.
+                            </p>
+
+                            <div class="space-y-3">
+                                <div>
+                                    <label for="workAnchorInput" class="block text-xs font-semibold text-stone-700 mb-1">Current Real Work Anchor (Ready-to-Resume Note):</label>
+                                    <input type="text" id="workAnchorInput" placeholder="e.g., Drafting Q3 client deliverable, section 2..." class="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-[#2C5282]">
+                                </div>
+                                <div>
+                                    <label for="vaultInput" class="block text-xs font-semibold text-stone-700 mb-1">Intrusive Fantasy Action Item to Quarantine:</label>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="vaultInput" placeholder="e.g., Price luxury watch OR liquidate savings out of panic..." class="flex-1 px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-[#2C5282]">
+                                        <button onclick="addToVault()" class="px-3 py-2 rounded-lg bg-[#2C5282] text-white text-xs font-semibold hover:bg-blue-900 transition whitespace-nowrap">Park to Sat 10 AM</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <div class="text-xs font-semibold text-stone-500 uppercase tracking-wider mb-2">Quarantined Items (72-Hour Cooling-Off Vault)</div>
+                                <ul id="vaultList" class="space-y-1.5 text-xs">
+                                    <li class="p-2.5 rounded-lg bg-white border border-stone-200 flex justify-between items-center text-stone-600">
+                                        <span><em>Example:</em> "Research buying a second property right now"</span>
+                                        <span class="text-[11px] font-semibold text-[#319795] bg-teal-50 px-2 py-0.5 rounded">Parked: Sat 10:00 AM</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tool 2: Affect Labeling & ACT Defusion Generator -->
+                        <div class="bg-[#FAF8F5] rounded-xl p-5 border border-stone-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-bold text-stone-900 text-base">2. Affect Labeling &amp; Defusion Decoder</h3>
+                                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-teal-100 text-[#319795]">rVLPFC Down-Regulation</span>
+                            </div>
+                            <p class="text-xs text-stone-600 mb-4">
+                                Select the daydream pole currently intruding to generate a concise affect label (dampening amygdala reactivity) and an evidence-based somatic/visual reset.
+                            </p>
+
+                            <div class="grid grid-cols-2 gap-2 mb-4">
+                                <button onclick="setDecoderState('wealth')" id="dec-wealth" class="p-2.5 rounded-lg border-2 border-[#2C5282] bg-white text-xs font-bold text-[#2C5282] text-left">
+                                    &#128142; "Filthy Rich / Spend" Urge
+                                </button>
+                                <button onclick="setDecoderState('poverty')" id="dec-poverty" class="p-2.5 rounded-lg border border-stone-200 bg-white text-xs font-bold text-stone-700 text-left">
+                                    &#127783; "On the Streets / Ruin" Dread
+                                </button>
+                                <button onclick="setDecoderState('wired')" id="dec-wired" class="p-2.5 rounded-lg border border-stone-200 bg-white text-xs font-bold text-stone-700 text-left">
+                                    &#9889; "Weird Energy Surge"
+                                </button>
+                                <button onclick="setDecoderState('silence')" id="dec-silence" class="p-2.5 rounded-lg border border-stone-200 bg-white text-xs font-bold text-stone-700 text-left">
+                                    &#129482; "Breakdown / Sudden Silence"
+                                </button>
+                            </div>
+
+                            <div id="decoder-output" class="p-4 rounded-lg bg-white border border-stone-200 space-y-2.5 text-xs">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Break & Recovery Science Summary -->
+                    <div class="bg-[#FAF8F5] rounded-xl p-5 border border-stone-200">
+                        <h3 class="font-bold text-stone-900 text-sm mb-3">Evidence-Based Recovery Guardrails (Albulescu et al., 2022; Kang &amp; Kurtzberg, 2019; Balban et al., 2023)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                            <div class="p-3.5 bg-white rounded-lg border border-stone-200">
+                                <div class="font-bold text-[#2C5282] mb-1">Breaks &gt;10 Minutes Without Phones</div>
+                                <p class="text-stone-600">Micro-breaks (&lt;10m) boost vigor (<em>d</em> = 0.36) but do <strong>not</strong> restore heavy cognitive performance (<em>d</em> = -0.09). Cell phone breaks leave cognitive depletion as high as no break at all (M = 330.49 vs. 355.68).</p>
+                            </div>
+                            <div class="p-3.5 bg-white rounded-lg border border-stone-200">
+                                <div class="font-bold text-[#319795] mb-1">5-Min Daily Cyclic Sighing</div>
+                                <p class="text-stone-600">Two consecutive nasal inhales followed by an extended slow mouth exhale for 5 min/day lowers resting respiratory rate and boosts daily positive affect (+1.89 pts) more effectively than passive mindfulness.</p>
+                            </div>
+                            <div class="p-3.5 bg-white rounded-lg border border-stone-200">
+                                <div class="font-bold text-[#C05621] mb-1">7–9h Sleep &amp; Social Rhythm Anchors</div>
+                                <p class="text-stone-600">Consistent wake/sleep anchor times (IPSRT) preserve REM sleep's low-noradrenaline emotional stripping and prevent sleep-loss triggers of hypomanic or mixed mood surges.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB B: DIFFERENTIAL DIAGNOSIS EXPLORER -->
+                <div id="panel-differential" class="hidden space-y-4" role="tabpanel" aria-labelledby="tab-differential">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                        <p class="text-xs sm:text-sm text-stone-600">
+                            WHO ICD-11 (QD85) defines burnout strictly as an occupational phenomenon and requires ruling out mood, anxiety, neurodevelopmental, and medical conditions first. Filter by clinical domain:
+                        </p>
+                        <select id="diffFilter" onchange="renderDifferential()" aria-label="Filter differential candidates" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-xs font-semibold text-stone-800">
+                            <option value="all">All 7 Differential Candidates</option>
+                            <option value="high-priority">High-Priority Mood &amp; Medical Rule-Outs</option>
+                            <option value="cognitive">Cognitive / Attentional / Dissociative</option>
+                            <option value="stress">Occupational &amp; Sleep Strain</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="differential-grid">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- TAB C: RED FLAGS & WORKUP CHECKLIST -->
+                <div id="panel-redflags" class="hidden space-y-6" role="tabpanel" aria-labelledby="tab-redflags">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-5 rounded-xl bg-red-50/70 border border-red-200">
+                            <div class="flex items-center gap-2 text-red-800 font-bold text-sm mb-3">
+                                <span>&#128680;</span> Immediate / Same-Day Urgent Evaluation Flags
+                            </div>
+                            <ul class="space-y-2.5 text-xs text-red-950">
+                                <li class="flex items-start gap-2"><span class="font-bold">1.</span><span><strong>Loss of Reality Testing:</strong> Wealth or ruin fantasies take on literal delusional conviction, hallucinations, or severe disorganization.</span></li>
+                                <li class="flex items-start gap-2"><span class="font-bold">2.</span><span><strong>Suicidal Ideation or Self-Harm Urges:</strong> Recurrent thoughts of death or hopelessness during breakdown/silence crashes.</span></li>
+                                <li class="flex items-start gap-2"><span class="font-bold">3.</span><span><strong>Acute Manic Escalation:</strong> Multiple consecutive nights with 0–3 hours of sleep while feeling unusually wired, grandiose, or pressured.</span></li>
+                                <li class="flex items-start gap-2"><span class="font-bold">4.</span><span><strong>High-Consequence Impulsive Enactment:</strong> Fantasies crossing into actual unrestrained buying sprees, reckless wagers, or erratic career resignations.</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200">
+                            <div class="flex items-center gap-2 text-amber-900 font-bold text-sm mb-3">
+                                <span>&#9888;&#65039;</span> Thresholds for Scheduled Outpatient Evaluation
+                            </div>
+                            <ul class="space-y-2.5 text-xs text-amber-950">
+                                <li class="flex items-start gap-2"><span class="font-bold">1.</span><span><strong>&ge;4 Consecutive Days of Elevated/Irritable Energy:</strong> Distinct period of abnormally increased energy/activity, racing thoughts, and decreased <em>need</em> for sleep.</span></li>
+                                <li class="flex items-start gap-2"><span class="font-bold">2.</span><span><strong>&gt;2 Weeks of Breakdown/Shutdown:</strong> Persistent depressive numbness, anhedonia, or severe sleep disruption impairing work or relationships.</span></li>
+                                <li class="flex items-start gap-2"><span class="font-bold">3.</span><span><strong>Refractory Work Leakage:</strong> Compulsive fantasy action urges continuing despite 3–4 weeks of cognitive offloading and sleep stabilization.</span></li>
+                                <li class="flex items-start gap-2"><span class="font-bold">4.</span><span><strong>Somatic Hyperarousal Clues:</strong> Palpitations, heat intolerance, fine hand tremor, unintended weight loss, or resting tachycardia.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-[#FAF8F5] border border-stone-200">
+                        <h3 class="font-bold text-stone-900 text-sm mb-3">Comprehensive Clinical Workup Preparation</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-stone-700">
+                            <div class="p-3.5 bg-white rounded-lg border border-stone-200">
+                                <div class="font-bold text-stone-900 mb-1">1. Primary Care &amp; Lab Rule-Outs</div>
+                                <p>Request targeted labs: <strong>TSH, Free T3, Free T4</strong> (hyperthyroidism/Graves' mimic), <strong>Vitamin B12</strong>, metabolic panel, plus a full audit of caffeine, stimulants, supplements, and corticosteroids.</p>
+                            </div>
+                            <div class="p-3.5 bg-white rounded-lg border border-stone-200">
+                                <div class="font-bold text-stone-900 mb-1">2. 14-to-28-Day Prospective Log</div>
+                                <p>Track daily: sleep hours, subjective restedness, energy surges, daydream intensity, work hours, and silence/breakdown episodes (more accurate than retrospective recall).</p>
+                            </div>
+                            <div class="p-3.5 bg-white rounded-lg border border-stone-200">
+                                <div class="font-bold text-stone-900 mb-1">3. Structured Diagnostic Interview</div>
+                                <p>Use screens (MDQ, HCL-32, ASRS, MEWS, MDS-16) alongside a structured interview (SCID-5). Avoid unopposed antidepressants or stimulants until bipolar spectrum vulnerability is evaluated.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-stone-200 bg-white mt-12 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-stone-500">
+            <div>Educational synthesis of neurocognitive, behavioral, and psychiatric research. Not a substitute for medical diagnosis.</div>
+            <div>Key Citations: Gergelyfi (2021) &bull; Wang (2020) &bull; Yoo (2007) &bull; Masicampo &amp; Baumeister (2011) &bull; Alloy (BAS Model) &bull; ICD-11</div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
+            <a href="../" class="text-[#2C5282] hover:underline font-medium">← Back to the D/0 Knowledge Vault</a>
+            <a href="./readme.md" class="text-[#2C5282] hover:underline font-medium">📄 Read the Full Report</a>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA STORES ---
+        const cascadeData = [
+            {
+                title: "Stage 01: Neural Fatigue Meets Rapid Income Destabilization",
+                badge: "Gergelyfi et al. (2021) & Financial Psychology",
+                summary: "Prolonged high-output cognitive work selectively fatigues the task-positive Executive Control Network (ECN) and boosts Default Mode Network (DMN) self-referential mind wandering, while leaving subcortical reward circuitry completely unfatigued. Simultaneously, rapid income growth outpaces childhood money scripts, raising perceived stakes of loss while activating reward pursuit.",
+                evidence: "fMRI after 90 min of high cognitive control shows hypoactive task regions, elevated DMN connectivity, and preserved reward reactivity."
+            },
+            {
+                title: "Stage 02: Vivid Mental Imagery Converts Fantasies into Action Items",
+                badge: "Holmes Imagery Model & Masicampo/Baumeister (2011)",
+                summary: "Visual mental imagery acts as an emotional and motivational amplifier, engaging perceptual and limbic regions as if extreme wealth or homelessness were happening now. Because high-output workers operate in an 'implemental mindset,' the brain automatically stamps these vivid simulations into concrete to-do items, locking them into active background memory via the Zeigarnik effect.",
+                evidence: "Cancelled or unexecuted intentions fire automatically on environmental cues (~25% prospective memory commission rate; Scullin et al., 2012)."
+            },
+            {
+                title: "Stage 03: The White-Knuckling Trap Triggers Ironic Rebound",
+                badge: "Wegner (1994) & Wang et al. (2020) Meta-Analysis",
+                summary: "Trying to forcibly resist fantasy-driven urges during active work recruits Wegner's Ironic Process: conscious distractor search collapses under heavy work load while the automatic threat monitor continues scanning for the forbidden thought. Late-stage expressive suppression further elevates sympathetic cardiovascular arousal and depletes executive braking.",
+                evidence: "Under cognitive load, thought suppression flips from reducing thoughts (d = -1.10) to immediate ironic enhancement and post-suppression rebound."
+            },
+            {
+                title: "Stage 04: Autonomic Saturation Causes 'Wired' Surges or Sudden Silence",
+                badge: "Siegel Window of Tolerance & Roelofs Defensive Cascade",
+                summary: "Cumulative workload, suppression strain, and sleep curtailment uncouple medial prefrontal braking from the amygdala (+60% reactivity) and sensitize mesolimbic reward circuits—producing eerie 'wired-and-tired' bursts of mental/physical energy. When saturation peaks, the nervous system either overflows into tearful breakdowns or slams on the ventrolateral PAG brake, causing high-tension defensive freeze (abrupt silence and blankness).",
+                evidence: "Dresden Burnout Study (N=410) confirms emotional exhaustion erodes vagal HRV braking both at rest and under acute stress."
+            }
+        ];
+
+        const brainStates = {
+            rested: [
+                {
+                    network: "Salience Network (Insula / ACC)",
+                    status: "Active Dynamic Gating",
+                    color: "border-teal-500 bg-teal-50/40",
+                    badgeColor: "text-[#319795]",
+                    desc: "Cleanly detects external task priorities, suppresses internal mind-wandering, and routes executive control toward real deliverables."
+                },
+                {
+                    network: "Executive Control Network (ECN)",
+                    status: "High Top-Down Braking",
+                    color: "border-blue-600 bg-blue-50/40",
+                    badgeColor: "text-[#2C5282]",
+                    desc: "Frontoparietal circuits maintain working memory focus, evaluate realistic risk, and inhibit impulsive fantasy-driven tangents."
+                },
+                {
+                    network: "Default Mode & Reward Circuits",
+                    status: "Quiet / Regulated",
+                    color: "border-stone-300 bg-[#FAF8F5]",
+                    badgeColor: "text-stone-600",
+                    desc: "DMN self-referential simulation stays offline during tasks; reward circuitry responds proportionally to real-world milestones."
+                }
+            ],
+            fatigued: [
+                {
+                    network: "Salience Network (Insula / ACC)",
+                    status: "Gating Breakdown & Threat Bias",
+                    color: "border-orange-500 bg-orange-50/40",
+                    badgeColor: "text-[#C05621]",
+                    desc: "Fails to suppress DMN intrusions during active work; flags financial uncertainty and status shifts as acute survival emergencies."
+                },
+                {
+                    network: "Executive Control Network (ECN)",
+                    status: "Hypoactive & Depleted",
+                    color: "border-red-400 bg-red-50/40",
+                    badgeColor: "text-red-700",
+                    desc: "Task-related frontoparietal activity drops after prolonged cognitive control, weakening impulse override and working-memory shielding."
+                },
+                {
+                    network: "Default Mode & Reward Circuits",
+                    status: "Hyper-Connected & Unfatigued",
+                    color: "border-purple-500 bg-purple-50/40",
+                    badgeColor: "text-purple-800",
+                    desc: "DMN narrative generation bleeds directly onto active tasks while unfatigued reward networks amplify grandiose wealth and spending simulations."
+                }
+            ]
+        };
+
+        const leakageMechanisms = [
+            {
+                id: "zeigarnik",
+                title: "1. The Zeigarnik Open-Loop Effect",
+                citation: "Masicampo & Baumeister (2011) — 5 Experiments",
+                mechanism: "Once a daydream attaches to a concrete behavioral hook ('check if I can afford X' or 'hedge all savings now'), the brain registers an unfulfilled goal. Background processing stays active and selectively impairs executive functions (fluid reasoning, impulse control) on unrelated work tasks.",
+                fix: "Formulate an earnest, specific plan ('when, where, and how' you will review it—e.g., Saturday at 10 AM), which quiets background intrusions as effectively as completing the task."
+            },
+            {
+                id: "prospective",
+                title: "2. Prospective Memory Commission Errors",
+                citation: "Scullin, Bugg, & McDaniel (2012, 2013)",
+                mechanism: "Even after you consciously cancel a daydream impulse as unrealistic, ~25% of individuals spontaneously retrieve and execute finished intentions when encountering a relevant cue (such as opening a bank tab, invoice, or spreadsheet). Unexecuted intentions remain highly accessible for at least 48 hours.",
+                fix: "Externalize the impulse into a physical 'Cooling-Off Vault' note rather than relying on silent mental cancellation."
+            },
+            {
+                id: "implemental",
+                title: "3. Implemental Mindset Spillover",
+                citation: "Peter Gollwitzer's Action Phases Model",
+                mechanism: "High-output professionals spend hours in an 'implemental mindset' tuned to specify when, where, and how to execute. Under fatigue, this practiced execution machinery colonizes daydream content, converting abstract fears or wishes into immediate operational checklists.",
+                fix: "Label the thought as 'simulation mode, not execution mode' before engaging operational planning."
+            },
+            {
+                id: "taf",
+                title: "4. Thought–Action Fusion (TAF)",
+                citation: "Shafran et al. (1996); Precuneus Upper-Beta EEG",
+                mechanism: "Elevated upper-beta (19–30 Hz) activity in the precuneus blurs the boundary between imagining an event and causing or enacting it. A homelessness image feels like an imminent forecast requiring defensive action, while a spending urge feels dangerously close to happening unless policed.",
+                fix: "Use ACT cognitive defusion ('I am noticing my mind running the homelessness script') to restore separation between thought and reality."
+            },
+            {
+                id: "residue",
+                title: "5. Attention Residue & Micro-Switching",
+                citation: "Leroy (2009); Van Zoonen & Scharp (2025)",
+                mechanism: "Every brief mental tug-of-war with a fantasy action item forces an unclosed internal task switch. Lingering cognitive activation ('attention residue') splits working memory, slows task performance, and directly drives end-of-day exhaustion.",
+                fix: "Write a 1-line 'Ready-to-Resume' work note detailing your exact physical next step whenever an intrusion pulls you off track."
+            }
+        ];
+
+        const moneyMechanisms = [
+            {
+                name: "Unconscious Money Scripts (KMSI-R)",
+                source: "Brad & Ted Klontz (Formed before age 10)",
+                wealthPole: "Money Worship ('more money solves everything') & Money Status ('net worth = self-worth') fuel grandiose fantasies of buying immediate relief, prestige, and escape.",
+                povertyPole: "Money Vigilance (chronic watchfulness for disaster) & Money Avoidance (guilt that wealth is undeserved) generate vivid ruin and homelessness imagery.",
+                risk: "Compulsive overwork alternating with unconscious self-sabotage or impulsive 'release valve' spending."
+            },
+            {
+                name: "Loss Aversion & Shifting Reference Points",
+                source: "Prospect Theory / Behavioral Economics",
+                wealthPole: "Rapid income spikes trigger transient overconfidence and an upward recalibration of expected lifestyle and risk capacity.",
+                povertyPole: "Because losses hurt ~2x as much as equivalent gains feel good, ratcheting up your baseline widens the perceived 'distance to fall'—making routine dips feel existential.",
+                risk: "Obsessive balance checking ('ticker shock'), decision paralysis, or panicked portfolio hedging."
+            },
+            {
+                name: "Impostor Phenomenon & Survivor Guilt",
+                source: "Bravata et al. (2020) Review (62 studies, N=14,161)",
+                wealthPole: "'Super-heroism' and overcompensation fantasies—proving legitimacy through extreme output or conspicuous markers of success.",
+                povertyPole: "Conviction that rising earnings stem from luck or fraudulence and that imminent exposure will collapse your career and livelihood.",
+                risk: "Refusing basic self-care ('financial impostor syndrome') while overworking unsustainably to outrun perceived exposure."
+            },
+            {
+                name: "Money Dysmorphia & 'Bag Lady Syndrome'",
+                source: "Financial Counseling Construct / 2013 Allianz Survey",
+                wealthPole: "Compensatory escape fantasies ('retail therapy' or limitless wealth) used to numb persistent underlying scarcity dread.",
+                povertyPole: "Vivid '3 a.m. panic' imagery of ending up broke and socially isolated—even among high earners ($200k+ income brackets).",
+                risk: "Chasing an unreachable safety floor through burnout-inducing work sprints."
+            }
+        ];
+
+        const differentialData = [
+            {
+                name: "Bipolar Spectrum (BD-II, Cyclothymia, Mixed Features)",
+                category: "high-priority",
+                tag: "High-Priority Rule-Out",
+                tagClass: "bg-red-100 text-red-800",
+                overlap: "BAS hypersensitivity triggered by rising income/goal striving; elated imagery amplification; spending urges; wired energy surges; mixed-feature despair/silence.",
+                differentiator: "Distinct ≥4-day episodes of elevated/irritable mood PLUS abnormally increased energy/activity, true decreased NEED for sleep (feeling rested after 3 hours), pressured speech, or family history."
+            },
+            {
+                name: "Medical & Substance Mimics (Hyperthyroidism / Stimulants)",
+                category: "high-priority",
+                tag: "Medical Rule-Out",
+                tagClass: "bg-red-100 text-red-800",
+                overlap: "Weird surges of physical/mental energy, agitation, insomnia, racing thoughts, labile mood, palpitations, episodic dread.",
+                differentiator: "Somatic signs: unintended weight loss, heat intolerance, fine tremor, sweating, resting tachycardia, high-dose caffeine/stimulants, or corticosteroids. Requires TSH/Free T3/Free T4 panel."
+            },
+            {
+                name: "Chronic Sleep Deprivation & Circadian Misalignment",
+                category: "stress",
+                tag: "Autonomic / Sleep",
+                tagClass: "bg-amber-100 text-amber-800",
+                overlap: "+60% amygdala hyperreactivity, affective lability, amplified mesolimbic reward bias ('wired energy surges'), and weak prefrontal braking.",
+                differentiator: "Resolves substantially after 1–2 weeks of regular 7–9h sleep; person feels exhausted/sleep-deprived rather than genuinely rested on minimal sleep."
+            },
+            {
+                name: "Chronic Stress, Allostatic Overload & Burnout (ICD-11 QD85)",
+                category: "stress",
+                tag: "Occupational",
+                tagClass: "bg-amber-100 text-amber-800",
+                overlap: "Heavy work output, fatigue-related DMN intrusions, lower vagal HRV, tearful breakdowns, and defensive shutdown/silence.",
+                differentiator: "Tracks workplace load and improves with real detachment; lacks autonomous ≥4-day hypomanic surges or decreased need for sleep."
+            },
+            {
+                name: "Adult ADHD / Excessive Spontaneous Mind Wandering",
+                category: "cognitive",
+                tag: "Neurodevelopmental",
+                tagClass: "bg-blue-100 text-blue-800",
+                overlap: "Constant involuntary thoughts leaking into work, executive friction, impulsive urges, cycling between hyperfocus and exhaustion.",
+                differentiator: "Childhood onset across multiple life domains; thoughts are typically rapid and fragmented rather than cohesive movie-like narratives."
+            },
+            {
+                name: "OCD Spectrum & Generalized Anxiety (GAD)",
+                category: "cognitive",
+                tag: "Anxiety / TAF",
+                tagClass: "bg-blue-100 text-blue-800",
+                overlap: "Catastrophic homelessness imagery, Thought–Action Fusion (TAF), urgent defensive 'action items,' and severe distress from white-knuckling.",
+                differentiator: "Intrusions feel predominantly ego-dystonic (unwanted, fear-driven) rather than elated/rewarding; lacks sustained high-energy hypomanic surges."
+            },
+            {
+                name: "Maladaptive Daydreaming (MD) & Dissociative Absorption",
+                category: "cognitive",
+                tag: "Dissociative Construct",
+                tagClass: "bg-blue-100 text-blue-800",
+                overlap: "Strong emotional attachment to vivid fantasy storylines, urge to resume interrupted daydreams, occupational impairment, distress when resisting.",
+                differentiator: "Elaborate, immersive storylines used deliberately for emotional escape/compensation (often paired with music/pacing); distinct from ADHD (only ~20% overlap)."
+            }
+        ];
+
+        const decoderPresets = {
+            wealth: {
+                label: "\"I am noticing my mind running the 'Limitless Wealth' script—this is reward excitement and a craving for autonomy, not a real financial task.\"",
+                neuroAction: "Affect labeling engages right ventrolateral prefrontal cortex (rVLPFC) to dampen limbic arousal. Park any spending idea into your Saturday 10 AM vault.",
+                somaticReset: "Shift from elated achievement imagery to calm, low-arousal sensory grounding (e.g., noticing physical contact with your chair and floor for 60 seconds)."
+            },
+            poverty: {
+                label: "\"I am noticing my mind running the 'Homelessness / Ruin' script—this is loss-aversion threat anxiety from rising stakes, not a real forecast.\"",
+                neuroAction: "Separates Thought–Action Fusion (precuneus beta spike) from objective reality. Do not check bank balances or make defensive trades while fused.",
+                somaticReset: "Perform 2–3 physiological sighs (double nasal inhale + long slow mouth exhale) to activate vagal braking, followed by a 10+ minute screen-free walk."
+            },
+            wired: {
+                label: "\"My nervous system is in sympathetic hyperarousal from cognitive overload and sleep debt—this 'wired' surge is adrenaline, not sustainable capacity.\"",
+                neuroAction: "Do not launch new projects or major financial decisions during a wired surge. Write a 1-line Ready-to-Resume note and step away from screens.",
+                somaticReset: "5 minutes of cyclic sighing (Balban et al., 2023) and strict protection of a 7–9 hour sleep window tonight. Log this surge for clinical review if it persists."
+            },
+            silence: {
+                label: "\"My system has hit autonomic saturation and triggered a protective vlPAG freeze brake—going silent is a circuit breaker, not personal failure.\"",
+                neuroAction: "Stop trying to force cognitive output or self-critique. Lower all non-essential task load for the next 30–60 minutes.",
+                somaticReset: "Gentle physical up-regulation restores engagement better than passive isolation: stand up, splash cold water on your face, and orient to 5 objects in the room."
+            }
+        };
+
+        // --- NAVIGATION & INTERACTION LOGIC ---
+        function switchSection(sectionId) {
+            ['overview', 'neuro', 'physiology', 'finance', 'action'].forEach(id => {
+                document.getElementById('sec-' + id).classList.add('hidden');
+                const btn = document.getElementById('nav-' + id);
+                btn.classList.remove('active');
+                btn.removeAttribute('aria-current');
+            });
+            const section = document.getElementById('sec-' + sectionId);
+            section.classList.remove('hidden');
+            const activeBtn = document.getElementById('nav-' + sectionId);
+            activeBtn.classList.add('active');
+            activeBtn.setAttribute('aria-current', 'location');
+
+            // Bring the newly shown section below the two-row sticky header
+            // (scroll-mt-28 on each section supplies the offset), and keep
+            // the active Row 2 tab visible inside the horizontally
+            // scrolling nav row on small screens.
+            section.scrollIntoView({ block: 'start' });
+            activeBtn.scrollIntoView({ block: 'nearest', inline: 'center' });
+
+            if (sectionId === 'physiology') {
+                initCharts();
+            }
+        }
+
+        function selectCascadeStep(index) {
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById('cascade-btn-' + i);
+                if (i === index) {
+                    btn.className = "text-left p-4 rounded-xl border-2 border-[#2C5282] bg-blue-50/40 transition";
+                    btn.querySelector('div:first-child').className = "text-xs font-bold text-[#2C5282] mb-1";
+                } else {
+                    btn.className = "text-left p-4 rounded-xl border border-stone-200 hover:border-stone-300 bg-white transition";
+                    btn.querySelector('div:first-child').className = "text-xs font-bold text-stone-400 mb-1";
+                }
+            }
+            const item = cascadeData[index];
+            document.getElementById('cascade-detail').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h4 class="font-bold text-stone-900 text-base">${item.title}</h4>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white border border-stone-200 text-[#2C5282]">${item.badge}</span>
+                </div>
+                <p class="text-sm text-stone-700 leading-relaxed mb-3">${item.summary}</p>
+                <div class="p-3 rounded-lg bg-white border border-stone-200/90 text-xs text-stone-600">
+                    <strong class="text-stone-900">Empirical Anchor:</strong> ${item.evidence}
+                </div>
+            `;
+        }
+
+        function setBrainState(state) {
+            const restedBtn = document.getElementById('brain-btn-rested');
+            const fatiguedBtn = document.getElementById('brain-btn-fatigued');
+            if (state === 'rested') {
+                restedBtn.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-[#2C5282] shadow-sm transition";
+                fatiguedBtn.className = "px-3 py-1.5 rounded-md text-xs font-semibold text-stone-600 hover:text-stone-900 transition";
+            } else {
+                fatiguedBtn.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-[#C05621] shadow-sm transition";
+                restedBtn.className = "px-3 py-1.5 rounded-md text-xs font-semibold text-stone-600 hover:text-stone-900 transition";
+            }
+
+            const cards = brainStates[state].map(item => `
+                <div class="p-4 rounded-xl border-l-4 ${item.color} border border-stone-200/80">
+                    <div class="text-xs font-bold uppercase tracking-wider ${item.badgeColor} mb-1">${item.status}</div>
+                    <div class="font-bold text-stone-900 text-sm mb-2">${item.network}</div>
+                    <p class="text-xs text-stone-600 leading-relaxed">${item.desc}</p>
+                </div>
+            `).join('');
+            document.getElementById('brain-state-display').innerHTML = cards;
+        }
+
+        function selectLeakage(index) {
+            const listHtml = leakageMechanisms.map((m, i) => `
+                <button onclick="selectLeakage(${i})" class="w-full text-left p-3.5 rounded-xl border transition ${i === index ? 'border-[#2C5282] bg-blue-50/50 font-semibold text-[#2C5282]' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'} text-xs sm:text-sm">
+                    ${m.title}
+                </button>
+            `).join('');
+            document.getElementById('leakage-list').innerHTML = listHtml;
+
+            const selected = leakageMechanisms[index];
+            document.getElementById('leakage-detail').innerHTML = `
+                <div>
+                    <div class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded bg-white border border-stone-200 text-stone-500 mb-2">${selected.citation}</div>
+                    <h4 class="font-bold text-stone-900 text-base mb-3">${selected.title}</h4>
+                    <p class="text-sm text-stone-700 leading-relaxed mb-4">${selected.mechanism}</p>
+                </div>
+                <div class="p-4 rounded-lg bg-white border border-teal-200 text-xs text-stone-700">
+                    <strong class="text-[#319795] block mb-1">Targeted Countermeasure:</strong>
+                    ${selected.fix}
+                </div>
+            `;
+        }
+
+        function filterMoneyPole(pole) {
+            ['all', 'wealth', 'poverty'].forEach(p => {
+                const btn = document.getElementById('pole-' + p);
+                btn.className = p === pole
+                    ? "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2C5282] text-white transition"
+                    : "px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition";
+            });
+
+            const gridHtml = moneyMechanisms.map(m => `
+                <div class="p-5 rounded-xl bg-[#FAF8F5] border border-stone-200 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="text-[11px] font-semibold text-stone-500 mb-1">${m.source}</div>
+                        <h3 class="font-bold text-stone-900 text-base mb-3">${m.name}</h3>
+                        <div class="space-y-2.5">
+                            ${(pole === 'all' || pole === 'wealth') ? `
+                            <div class="p-3 rounded-lg bg-white border-l-4 border-[#319795] text-xs">
+                                <span class="font-bold text-[#319795] block mb-0.5">Extreme Wealth / Reckless Spending Pole:</span>
+                                <span class="text-stone-700">${m.wealthPole}</span>
+                            </div>` : ''}
+                            ${(pole === 'all' || pole === 'poverty') ? `
+                            <div class="p-3 rounded-lg bg-white border-l-4 border-[#C05621] text-xs">
+                                <span class="font-bold text-[#C05621] block mb-0.5">Extreme Poverty / Homelessness Pole:</span>
+                                <span class="text-stone-700">${m.povertyPole}</span>
+                            </div>` : ''}
+                        </div>
+                    </div>
+                    <div class="text-xs text-stone-600 pt-2 border-t border-stone-200/80">
+                        <strong class="text-stone-800">Work &amp; Financial Leakage Risk:</strong> ${m.risk}
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('money-scripts-grid').innerHTML = gridHtml;
+        }
+
+        function switchActionTab(tab) {
+            ['workbench', 'differential', 'redflags'].forEach(t => {
+                document.getElementById('panel-' + t).classList.add('hidden');
+                const btn = document.getElementById('tab-' + t);
+                btn.classList.remove('active', 'text-stone-900');
+                btn.classList.add('text-stone-500');
+                btn.setAttribute('aria-selected', 'false');
+            });
+            document.getElementById('panel-' + tab).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tab);
+            activeBtn.classList.add('active');
+            activeBtn.classList.remove('text-stone-500');
+            activeBtn.setAttribute('aria-selected', 'true');
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+
+        function addToVault() {
+            const input = document.getElementById('vaultInput');
+            const val = input.value.trim();
+            if (!val) return;
+            const anchor = document.getElementById('workAnchorInput').value.trim();
+            const list = document.getElementById('vaultList');
+            const li = document.createElement('li');
+            li.className = "p-2.5 rounded-lg bg-white border border-stone-200 flex justify-between items-center text-stone-700 fade-in";
+            li.innerHTML = `
+                <span>"${escapeHtml(val)}" ${anchor ? `<em class="text-stone-400">(Returned to: ${escapeHtml(anchor)})</em>` : ''}</span>
+                <span class="text-[11px] font-semibold text-[#319795] bg-teal-50 px-2 py-0.5 rounded whitespace-nowrap ml-2">Parked: Sat 10:00 AM</span>
+            `;
+            list.prepend(li);
+            input.value = '';
+        }
+
+        document.getElementById('vaultInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') addToVault();
+        });
+
+        function setDecoderState(key) {
+            ['wealth', 'poverty', 'wired', 'silence'].forEach(k => {
+                const btn = document.getElementById('dec-' + k);
+                btn.className = k === key
+                    ? "p-2.5 rounded-lg border-2 border-[#2C5282] bg-white text-xs font-bold text-[#2C5282] text-left transition"
+                    : "p-2.5 rounded-lg border border-stone-200 bg-white text-xs font-bold text-stone-700 hover:bg-stone-50 text-left transition";
+            });
+            const data = decoderPresets[key];
+            document.getElementById('decoder-output').innerHTML = `
+                <div>
+                    <span class="font-bold text-[#2C5282] uppercase tracking-wider text-[11px]">Step 1: Affect Label (Say Silently or Write)</span>
+                    <p class="text-stone-900 font-medium mt-0.5 italic">${data.label}</p>
+                </div>
+                <div class="pt-2 border-t border-stone-100">
+                    <span class="font-bold text-[#319795] uppercase tracking-wider text-[11px]">Step 2: Cognitive Mechanism</span>
+                    <p class="text-stone-600 mt-0.5">${data.neuroAction}</p>
+                </div>
+                <div class="pt-2 border-t border-stone-100">
+                    <span class="font-bold text-[#C05621] uppercase tracking-wider text-[11px]">Step 3: Physiological Reset</span>
+                    <p class="text-stone-600 mt-0.5">${data.somaticReset}</p>
+                </div>
+            `;
+        }
+
+        function renderDifferential() {
+            const filter = document.getElementById('diffFilter').value;
+            const filtered = filter === 'all' ? differentialData : differentialData.filter(d => d.category === filter);
+            document.getElementById('differential-grid').innerHTML = filtered.map(d => `
+                <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <h4 class="font-bold text-stone-900 text-sm">${d.name}</h4>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${d.tagClass}">${d.tag}</span>
+                    </div>
+                    <p class="text-xs text-stone-600"><strong class="text-stone-800">Why It Overlaps:</strong> ${d.overlap}</p>
+                    <p class="text-xs text-stone-700 bg-white p-2.5 rounded-lg border border-stone-200/80"><strong class="text-[#2C5282]">Key Differentiating Clues:</strong> ${d.differentiator}</p>
+                </div>
+            `).join('');
+        }
+
+        // --- CHARTS (Chart.js Canvas) ---
+        let chartsInitialized = false;
+        let autonomicChartInstance = null;
+
+        function initCharts() {
+            if (chartsInitialized) return;
+            if (typeof Chart === 'undefined') return; // CDN failed to load; retry on next visit to this section
+            chartsInitialized = true;
+
+            const ctx1 = document.getElementById('suppressionChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        ['Low-Load', 'Suppression', '(Wang 2020)'],
+                        ['Trained Brief', 'Think/No-Think', '(Mamat 2023)'],
+                        ['Post-Suppression', 'Rebound', '(Magee 2012)'],
+                        ['High-Load', 'White-Knuckling', '(Wang 2020)']
+                    ],
+                    datasets: [{
+                        label: 'Effect Size on Intrusive Thoughts (d+)',
+                        data: [-1.10, -0.65, 0.22, 0.45],
+                        backgroundColor: ['#319795', '#2C5282', '#DD6B20', '#C53030'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    const val = ctx.raw;
+                                    return val < 0
+                                        ? `Reduction in intrusions: d = ${val} (Adaptive)`
+                                        : `Increase in intrusions: d = +${val} (Backfire)`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: -1.4,
+                            max: 0.8,
+                            grid: { color: '#E7E5E4' },
+                            title: { display: true, text: 'Effect Size (Negative = Fewer Thoughts)', font: { size: 11 } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+
+            const ctx2 = document.getElementById('autonomicChart').getContext('2d');
+            autonomicChartInstance = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['Prefrontal Braking', 'Amygdala Threat', 'Reward Sensitivity', 'Vagal HRV Brake'],
+                    datasets: [{
+                        label: 'Relative Activation (%)',
+                        data: [85, 45, 50, 80],
+                        backgroundColor: ['#2C5282', '#C05621', '#D69E2E', '#319795'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 120,
+                            grid: { color: '#E7E5E4' },
+                            title: { display: true, text: 'Normalized Circuit Activity (%)', font: { size: 11 } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+
+            updateAutonomicSimulation(2);
+            document.getElementById('strainSlider').addEventListener('input', (e) => {
+                updateAutonomicSimulation(parseInt(e.target.value, 10));
+            });
+        }
+
+        function updateAutonomicSimulation(level) {
+            const profiles = {
+                1: {
+                    label: "1: Rested & Detached (8h sleep)",
+                    values: [95, 35, 45, 90],
+                    text: "<strong>Inside Window of Tolerance:</strong> Strong medial prefrontal braking keeps DMN daydreams from converting into urgent work leaks. Parasympathetic vagal tone is intact."
+                },
+                2: {
+                    label: "2: Moderate Strain (7h sleep)",
+                    values: [80, 50, 60, 75],
+                    text: "<strong>Early Drift:</strong> Prolonged cognitive focus starts fatiguing ECN gating; occasional wealth/poverty thoughts appear but can be offloaded cleanly."
+                },
+                3: {
+                    label: "3: Heavy Work & Suppression (6h sleep)",
+                    values: [55, 75, 82, 52],
+                    text: "<strong>Hyperarousal Edge:</strong> White-knuckling under load triggers ironic thought rebound. Action items leak into work; sympathetic cardiovascular tension rises."
+                },
+                4: {
+                    label: "4: Severe Sleep Debt (<5h sleep)",
+                    values: [35, 98, 105, 35],
+                    text: "<strong>'Weird Energy Surge' Zone:</strong> Prefrontal-amygdala uncoupling (+60% amygdala reactivity; Yoo et al.) plus mesolimbic reward sensitization creates wired, restless energy and urgent spending/hedging impulses."
+                },
+                5: {
+                    label: "5: Allostatic Saturation Crash",
+                    values: [20, 105, 40, 22],
+                    text: "<strong>Breakdown or Defensive Silence (vlPAG Freeze):</strong> Exhausted autonomic braking triggers either acute emotional overflow (tearful breakdown) or high-tension dorsal/vlPAG freeze (sudden silence and mental blankness)."
+                }
+            };
+
+            const p = profiles[level];
+            document.getElementById('load-label').textContent = p.label;
+            document.getElementById('autonomic-readout').innerHTML = p.text;
+
+            if (autonomicChartInstance) {
+                autonomicChartInstance.data.datasets[0].data = p.values;
+                autonomicChartInstance.update();
+            }
+        }
+
+        // --- INITIALIZE DEFAULT VIEWS ---
+        selectCascadeStep(0);
+        setBrainState('rested');
+        selectLeakage(0);
+        filterMoneyPole('all');
+        setDecoderState('wealth');
+        renderDifferential();
+    </script>
+</body>
+</html>

@@ -45,6 +45,7 @@ All about me: [krishnakanthb13](https://krishnakanthb13.github.io/)
 		- [Humility Critique](https://krishnakanthb13.github.io/D/0/humility_critique/) — Confident Humility: Why "Never Be Humble" Went Viral
 		- [Identity Habit Formation](https://krishnakanthb13.github.io/D/0/identity_habit_formation/) — The Architecture of Self-Transformation
 		- [Infidelity & Betrayal](https://krishnakanthb13.github.io/D/0/infidelity_n_betrayal/) — The Epistemology of Deception
+		- [Intrusive Daydreams & Emotional Overload](https://krishnakanthb13.github.io/D/0/intrusive_daydreams_n_emotional_overload/) — Oscillating Wealth & Poverty Daydreams
 		- [Keeper of Perspective](https://krishnakanthb13.github.io/D/0/keeper_of_perspective/) — The Architecture of Psychological Equilibrium
 		- [Kindness & Boundaries](https://krishnakanthb13.github.io/D/0/kindness_n_boundaries/) — The Architecture of Authentic Connection
 		- [Knowing vs. Accepting](https://krishnakanthb13.github.io/D/0/knowing_vs_accepting/) — The Epistemology and Somatics of Surrender
@@ -325,6 +326,9 @@ All about me: [krishnakanthb13](https://krishnakanthb13.github.io/)
 	- [Infidelity & Betrayal](https://krishnakanthb13.github.io/D/0/infidelity_n_betrayal/): The Epistemology of Deception — why cheating defers the guaranteed cost of leaving and how sustained deception shatters the betrayed partner's sense of reality.
 		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/infidelity_n_betrayal/): Cost & friction asymmetry chart, motivation filter, Bandura moral-disengagement explorer, shattered-assumptions toggle, PISD severity radar, somatic map & radical-transparency checklist.
 		- [The Full Report](https://krishnakanthb13.github.io/D/0/infidelity_n_betrayal/readme.md): Long-form research essay with 44 cited sources.
+	- [Intrusive Daydreams & Emotional Overload](https://krishnakanthb13.github.io/D/0/intrusive_daydreams_n_emotional_overload/): Oscillating Wealth and Poverty Daydreams Under Heavy Work Output — why rising income triggers alternating wealth and ruin fantasies that leak into work, and how offloading, affect labeling and autonomic recovery replace white-knuckling.
+		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/intrusive_daydreams_n_emotional_overload/): Four-stage cascade explorer, brain-network toggle, five action-leakage mechanisms, suppression-paradox & sleep-debt autonomic charts, dual-pole money-script matrix, cooling-off vault offloader, affect-labeling decoder & differential/red-flag triage.
+		- [The Full Report](https://krishnakanthb13.github.io/D/0/intrusive_daydreams_n_emotional_overload/readme.md): Long-form research essay with 183 cited sources.
 	- [Keeper of Perspective](https://krishnakanthb13.github.io/D/0/keeper_of_perspective/): The Architecture of Psychological Equilibrium — why unilateral self-help turns toxic at the opposite pole, and how a dual-faced perspective anchor corrects both ego inflation and ego deflation.
 		- [Interactive Infographic](https://krishnakanthb13.github.io/D/0/keeper_of_perspective/): Flip-animated pocket-watch simulator, ego-pendulum diagnostic with toxic-advice vs. corrective panels, self-worth radar, Festinger comparison matrix, era-filtered lineage explorer, four-stage neural-interruption pathway, oscillation-dampening chart & SCENT-R cultural toggle.
 		- [The Full Report](https://krishnakanthb13.github.io/D/0/keeper_of_perspective/readme.md): Long-form research essay with 78 cited sources.
