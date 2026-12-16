@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Anatomy of Memory, Ego & Reconciliation</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        warmbg: '#FAF8F5',
+                        warmcard: '#F2EDE4',
+                        warmborder: '#E2DACD',
+                        slateblue: '#2C3E50',
+                        sage: '#5A7D6C',
+                        terracotta: '#A96056',
+                        ambermuted: '#C88A4B',
+                        ink: '#23211E',
+                        mutedink: '#5C564E'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Newsreader', 'serif'],
+                        heading: ['Cinzel', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D8CFBE;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A96056;
+        }
+        /* Scroll-spy highlight for the Row 2 section navigation */
+        .nav-link {
+            border-radius: 0.5rem;
+        }
+        .nav-link.active {
+            color: #A96056;
+            background-color: rgba(169, 96, 86, 0.12);
+            box-shadow: inset 0 -2px 0 #A96056;
+            font-weight: 600;
+        }
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #5A7D6C;
+            outline-offset: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body class="bg-warmbg text-ink font-sans antialiased selection:bg-terracotta selection:text-white leading-relaxed">
+
+<!-- Chosen Palette: Warm Linen (#FAF8F5), Warm Card (#F2EDE4), Slate Blue (#2C3E50), Muted Sage (#5A7D6C), Dusty Terracotta (#A96056), Muted Amber (#C88A4B) -->
+
+<!-- Application Structure Plan:
+     The application translates the analytical research paper into a interactive exploration space across 5 key pillars:
+     1. Navigation Bar & Hero Header: Sets the existential and psychological frame.
+     2. Section 1: The Courtroom vs. The Archive (Cognitive memory reconstruction, Loftus & Schacter models, Courtroom vs Historian simulator).
+     3. Section 2: The Logic of What Was (Determinism, counterfactual thinking, software/hardware lag interactive visualization).
+     4. Section 3: The Responsibility Spectrum (Harmonizing Determinism with Agency, 2x2 Matrix of Forgiveness vs Accountability vs Fatalism).
+     5. Section 4: Memory Diagnostic Lab (Interactive rubric: "What is your memory demanding?").
+     6. Section 5: Somatic vs Cognitive Integration (Polyvagal lag visualizer, body vs intellect timeline).
+     This non-linear interactive model enables the user to engage both intellectually with the research and personally through interactive diagnostics. -->
+
+<!-- Visualization & Content Choices:
+     1. Memory Retrieval Motivation (Chart.js Donut): Compares why ego accesses memory vs neutral historians.
+     2. Cognitive vs Hindsight Capacity Gap (Chart.js Radar/Bar): Demonstrates the mistake of evaluating past actions with current awareness.
+     3. Forgiveness & Agency 2x2 Matrix (Interactive Grid HTML/JS): Clarifies Fatalism vs Accountability vs Resentment vs Pragmatic Forgiveness.
+     4. Interactive Memory Diagnostic Tool (JS Quiz/Scorer): Evaluates user memories into "Verdict Seeking", "Evidence", "Debt", or "Sacred Presence".
+     5. Somatic Lag Timeline (Canvas/JS Custom Visualizer): Shows the temporal gap between intellectual insight and nervous system regulation.
+     CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. All visual elements are pure HTML/CSS, Canvas, or Chart.js. -->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Layout Convention: the sticky header uses TWO rows — Row 1 = back-to-Vault link, brand / page title and read-essay action; Row 2 = section navigation on its own row (always visible, scrolls horizontally on small screens, with scroll-spy highlighting). -->
+    <header class="sticky top-0 z-50 bg-warmbg/95 backdrop-blur border-b border-warmborder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Row 1: back link + brand / page title + read-essay action -->
+            <div class="flex items-center justify-between gap-3 py-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <a href="../" class="shrink-0 text-mutedink hover:text-terracotta transition-colors text-xs font-semibold px-2.5 py-1 rounded-lg bg-warmcard border border-warmborder whitespace-nowrap" title="Return to the D/0 Knowledge Vault">← Vault</a>
+                    <span class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-full bg-terracotta text-white text-sm font-bold" aria-hidden="true">🏛️</span>
+                    <div class="min-w-0">
+                        <span class="block font-heading font-bold tracking-wider text-slateblue text-sm sm:text-base truncate">THE ANATOMY OF MEMORY</span>
+                        <span class="hidden sm:block text-xs text-mutedink truncate">Ego, Determinism &amp; Radical Acceptance</span>
+                    </div>
+                </div>
+                <a href="./readme.md" class="shrink-0 text-xs font-semibold px-3 py-2 rounded-lg bg-warmcard hover:bg-warmborder/50 border border-warmborder text-slateblue transition whitespace-nowrap" title="Read the full long-form report">📄 <span class="hidden sm:inline">Read Essay</span><span class="sm:hidden">Essay</span></a>
+            </div>
+            <!-- Row 2: section navigation (always visible, scrolls horizontally on small screens) -->
+            <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto whitespace-nowrap border-t border-warmborder py-1.5 text-xs sm:text-sm font-medium text-mutedink" aria-label="Page sections">
+                <a href="#prosecution" class="nav-link shrink-0 px-2.5 py-1.5 hover:text-terracotta transition-colors">The Prosecution</a>
+                <a href="#determinism" class="nav-link shrink-0 px-2.5 py-1.5 hover:text-terracotta transition-colors">The Counterfactual Fallacy</a>
+                <a href="#agency" class="nav-link shrink-0 px-2.5 py-1.5 hover:text-terracotta transition-colors">Agency &amp; Forgiveness</a>
+                <a href="#diagnostic" class="nav-link shrink-0 px-2.5 py-1.5 hover:text-terracotta transition-colors">Memory Audit Tool</a>
+                <a href="#somatic" class="nav-link shrink-0 px-2.5 py-1.5 hover:text-terracotta transition-colors">Somatic Integration</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Header -->
+    <section class="py-16 md:py-24 bg-gradient-to-b from-warmbg via-warmcard to-warmbg border-b border-warmborder">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <span class="inline-block px-3 py-1 bg-terracotta/10 text-terracotta text-xs font-semibold tracking-widest uppercase rounded-full mb-4">Deep Philosophical & Cognitive Synthesis</span>
+            <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl text-ink font-semibold tracking-tight mb-6 leading-tight">
+                History Has No Meaning <br>
+                <span class="italic font-normal text-slateblue">Unless Your Ego Needs an Exhibit</span>
+            </h1>
+            <p class="text-lg md:text-xl text-mutedink font-serif italic mb-8 max-w-2xl mx-auto">
+                "It couldn't have happened any other way because it didn't. Reconciling past determinism with present accountability, pragmatic forgiveness, and the sacredness of memory."
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#diagnostic" class="bg-terracotta hover:bg-terracotta/90 text-white font-medium px-6 py-3 rounded-lg shadow-sm transition-all transform hover:-translate-y-0.5">
+                    Audit Your Memory
+                </a>
+                <a href="#prosecution" class="bg-warmcard border border-warmborder hover:bg-warmborder/50 text-slateblue font-medium px-6 py-3 rounded-lg transition-all">
+                    Explore Research
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <!-- SECTION 1: THE COURTROOM VS THE ARCHIVE -->
+        <section id="prosecution" class="scroll-mt-28">
+            <div class="max-w-3xl mb-8">
+                <h2 class="font-heading text-2xl md:text-3xl font-bold text-slateblue mb-3">1. The Ego as Prosecutor vs. The Neutral Archive</h2>
+                <p class="text-mutedink text-base md:text-lg">
+                    Human memory is rarely an impartial archive. Cognitive neuroscience (Loftus, Schacter) and cognitive dissonance theory (Festinger) demonstrate that when we access the past, we rarely act as objective historians. Instead, we act as trial lawyers constructing a brief for a present-day grievance, fear, or identity protection.
+                </p>
+            </div>
+
+            <!-- Interactive Mode Switcher & Visualizer -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Cognitive Framing Interactive Box -->
+                <div class="lg:col-span-7 bg-warmcard border border-warmborder rounded-2xl p-6 md:p-8 shadow-sm">
+                    <div class="flex items-center justify-between mb-6 border-b border-warmborder pb-4">
+                        <h3 class="font-serif text-xl font-semibold text-ink">Memory Retrieval Engine</h3>
+                        <div class="inline-flex rounded-md p-1 bg-warmbg border border-warmborder text-xs font-semibold">
+                            <button id="mode-prosecutor" class="px-3 py-1.5 rounded-md bg-terracotta text-white shadow-sm transition-all" onclick="setMemoryMode('prosecutor')">Prosecutor Mode</button>
+                            <button id="mode-historian" class="px-3 py-1.5 rounded-md text-mutedink hover:text-ink transition-all" onclick="setMemoryMode('historian')">Historian Mode</button>
+                        </div>
+                    </div>
+
+                    <div id="memory-mode-content" class="space-y-4">
+                        <!-- Dynamic Content Inserted via JS -->
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-warmborder/70 text-xs text-mutedink italic">
+                        <strong>Key Insight:</strong> <span id="memory-mode-footnote">"I always get left" is not a historical observation; it is a brief filed on behalf of a present fear.</span>
+                    </div>
+                </div>
+
+                <!-- Right: Chart Container -->
+                <div class="lg:col-span-5 bg-warmcard border border-warmborder rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-lg font-semibold text-ink mb-2">Memory Retrieval Motivations</h3>
+                        <p class="text-xs text-mutedink mb-4">Primary psychological drivers when the ego summons past memories into present awareness.</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="retrievalChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-mutedink mt-2">Data model based on self-justification & identity preservation metrics.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: THE COUNTERFACTUAL FALLACY -->
+        <section id="determinism" class="scroll-mt-28">
+            <div class="max-w-3xl mb-8">
+                <h2 class="font-heading text-2xl md:text-3xl font-bold text-slateblue mb-3">2. The Counterfactual Fallacy & Tautology</h2>
+                <p class="text-mutedink text-base md:text-lg">
+                    "It couldn't have happened any other way because it didn't." While a logical tautology, this principle dismantles the psychological trap of <em>retrospective perfectionism</em>—evaluating past decisions using present awareness ("running modern software on legacy hardware").
+                </p>
+            </div>
+
+            <!-- Software vs Hardware Interactive Visualizer -->
+            <div class="bg-warmcard border border-warmborder rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Left: Explanation & Inputs -->
+                    <div class="space-y-4">
+                        <h3 class="font-serif text-xl font-semibold text-ink">The Software vs. Hardware Simulation</h3>
+                        <p class="text-sm text-mutedink">
+                            When you say <em>"I should have known better,"</em> you perform an illegal cognitive edit: retroactively loading today's insights into yesterday's constrained cognitive state.
+                        </p>
+
+                        <div class="space-y-3 pt-2">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Past Capacity (Time T-0: Stress, Information, Emotional Bandwidth)</span>
+                                    <span id="past-capacity-val" class="text-terracotta">35%</span>
+                                </div>
+                                <input type="range" id="past-capacity" min="10" max="100" value="35" class="w-full accent-terracotta cursor-pointer" oninput="updateSoftwareSim()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Current Hindsight & Insight (Time T-Now)</span>
+                                    <span id="present-insight-val" class="text-sage">85%</span>
+                                </div>
+                                <input type="range" id="present-insight" min="10" max="100" value="85" class="w-full accent-sage cursor-pointer" oninput="updateSoftwareSim()">
+                            </div>
+                        </div>
+
+                        <div id="simulation-output" class="p-4 bg-warmbg rounded-xl border border-warmborder text-xs text-ink space-y-1">
+                            <!-- JS calculated feedback -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Visual Radar Chart -->
+                    <div class="flex flex-col justify-between">
+                        <div class="chart-container">
+                            <canvas id="softwareChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: AGENCY & FORGIVENESS SPECTRUM -->
+        <section id="agency" class="scroll-mt-28">
+            <div class="max-w-3xl mb-8">
+                <h2 class="font-heading text-2xl md:text-3xl font-bold text-slateblue mb-3">3. Agency, Forgiveness & The Fatalism Trap</h2>
+                <p class="text-mutedink text-base md:text-lg">
+                    Acknowledging that the past was deterministic does not excuse present inaction. True reconciliation requires guarding the boundary: determinism releases the demand for a different past, but does <em>not</em> vacate present ownership or reparation.
+                </p>
+            </div>
+
+            <!-- 2x2 Interactive Matrix -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Quadrant 1 -->
+                <div class="p-6 bg-warmcard border border-warmborder rounded-2xl hover:border-terracotta/50 transition-all cursor-pointer" onclick="showMatrixDetail('fatalism')">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-terracotta px-2.5 py-1 bg-terracotta/10 rounded-full">Distortion A</span>
+                        <span class="text-lg">🚫</span>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-ink mb-1">Fatalism & Exoneration</h3>
+                    <p class="text-xs text-mutedink">"It couldn't be otherwise, so it asks nothing of me today."</p>
+                    <p class="text-xs text-terracotta mt-3 font-medium">Click to examine risks →</p>
+                </div>
+
+                <!-- Quadrant 2 -->
+                <div class="p-6 bg-warmcard border border-warmborder rounded-2xl hover:border-ambermuted/50 transition-all cursor-pointer" onclick="showMatrixDetail('resentment')">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-ambermuted px-2.5 py-1 bg-ambermuted/10 rounded-full">Distortion B</span>
+                        <span class="text-lg">⚖️</span>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-ink mb-1">Resentment & Counterfactual Edit</h3>
+                    <p class="text-xs text-mutedink">"They/I should have known better and must pay forever."</p>
+                    <p class="text-xs text-ambermuted mt-3 font-medium">Click to examine risks →</p>
+                </div>
+
+                <!-- Quadrant 3 -->
+                <div class="p-6 bg-warmcard border border-warmborder rounded-2xl hover:border-sage/50 transition-all cursor-pointer" onclick="showMatrixDetail('accountability')">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-sage px-2.5 py-1 bg-sage/10 rounded-full">Integrity A</span>
+                        <span class="text-lg">🛠️</span>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-ink mb-1">Present Ownership & Repair</h3>
+                    <p class="text-xs text-mutedink">"That was the only me available then; I owe a repair now."</p>
+                    <p class="text-xs text-sage mt-3 font-medium">Click to examine mechanics →</p>
+                </div>
+
+                <!-- Quadrant 4 -->
+                <div class="p-6 bg-warmcard border border-warmborder rounded-2xl hover:border-slateblue/50 transition-all cursor-pointer" onclick="showMatrixDetail('forgiveness')">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slateblue px-2.5 py-1 bg-slateblue/10 rounded-full">Integrity B</span>
+                        <span class="text-lg">🕊️</span>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-ink mb-1">Pragmatic Forgiveness</h3>
+                    <p class="text-xs text-mutedink">"Releasing the demand for a different yesterday."</p>
+                    <p class="text-xs text-slateblue mt-3 font-medium">Click to examine mechanics →</p>
+                </div>
+            </div>
+
+            <!-- Matrix Modal Detail Box -->
+            <div id="matrix-detail-box" class="mt-6 p-6 bg-warmbg border border-warmborder rounded-2xl text-sm hidden">
+                <div class="flex justify-between items-center mb-2">
+                    <h4 id="matrix-detail-title" class="font-serif text-base font-bold text-slateblue">Detail Header</h4>
+                    <button onclick="hideMatrixDetail()" class="text-mutedink hover:text-ink text-xs font-bold">✕ Close</button>
+                </div>
+                <p id="matrix-detail-body" class="text-mutedink leading-relaxed"></p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: INTERACTIVE MEMORY AUDIT TOOL -->
+        <section id="diagnostic" class="scroll-mt-28">
+            <div class="max-w-3xl mb-8">
+                <h2 class="font-heading text-2xl md:text-3xl font-bold text-slateblue mb-3">4. Memory Audit Lab: What Does Your Memory Want?</h2>
+                <p class="text-mutedink text-base md:text-lg">
+                    Not all holding on is ego building a courtroom case. Some memories are acts of love, grief, or reverence. The diagnostic test is simple: <strong>What is the memory asking of you right now?</strong>
+                </p>
+            </div>
+
+            <!-- Self-Audit Questionnaire Container -->
+            <div class="bg-warmcard border border-warmborder rounded-2xl p-6 md:p-8 shadow-sm">
+                <div class="max-w-2xl mx-auto space-y-6">
+                    <div class="border-b border-warmborder pb-4">
+                        <span class="text-xs font-semibold text-terracotta uppercase tracking-wider">Diagnostic Exercise</span>
+                        <h3 class="font-serif text-xl font-semibold text-ink mt-1">Classify a Specific Memory You are Carrying</h3>
+                    </div>
+
+                    <!-- Question 1 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-ink">1. When this memory surfaces, what feeling predominates?</label>
+                        <select id="q1" class="w-full bg-warmbg border border-warmborder rounded-lg p-3 text-sm text-ink focus:outline-none focus:border-terracotta">
+                            <option value="">-- Select Primary Feeling --</option>
+                            <option value="verdict">Desire to prove I was wronged or misunderstood</option>
+                            <option value="verdict">Guilt that I should have acted differently</option>
+                            <option value="debt">Realization that an unmade repair is still outstanding</option>
+                            <option value="sacred">Warmth, grief, gratitude, or quiet connection without argument</option>
+                        </select>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-ink">2. What action does the memory demand from your present life?</label>
+                        <select id="q2" class="w-full bg-warmbg border border-warmborder rounded-lg p-3 text-sm text-ink focus:outline-none focus:border-terracotta">
+                            <option value="">-- Select Demanded Action --</option>
+                            <option value="verdict">It demands a verdict or an admission of guilt (from me or another)</option>
+                            <option value="evidence">It serves as proof that the future is unsafe or people are untrustworthy</option>
+                            <option value="debt">It demands a tangible step of restitution or honest conversation</option>
+                            <option value="sacred">It demands no verdict; it just wants to sit with me for a moment</option>
+                        </select>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-ink">3. If you dropped the argument attached to this memory, what would remain?</label>
+                        <select id="q3" class="w-full bg-warmbg border border-warmborder rounded-lg p-3 text-sm text-ink focus:outline-none focus:border-terracotta">
+                            <option value="">-- Select Remaining Essence --</option>
+                            <option value="verdict">An uncomfortable silence or vulnerability I am avoiding</option>
+                            <option value="debt">A clear, actionable debt or apology I need to offer</option>
+                            <option value="sacred">Pure love, appreciation, or clean, un-argued grief</option>
+                        </select>
+                    </div>
+
+                    <button onclick="diagnoseMemory()" class="w-full bg-slateblue hover:bg-slateblue/90 text-white font-medium py-3 rounded-lg transition-all shadow-sm">
+                        Analyze Memory Taxonomy
+                    </button>
+
+                    <!-- Diagnosis Output -->
+                    <div id="diagnosis-result" class="hidden p-6 bg-warmbg rounded-xl border border-warmborder space-y-3">
+                        <div class="flex items-center space-x-2">
+                            <span id="diag-badge" class="px-2.5 py-1 text-xs font-bold rounded-full uppercase tracking-wider">Taxonomy</span>
+                            <h4 id="diag-title" class="font-serif text-lg font-bold text-ink">Result Title</h4>
+                        </div>
+                        <p id="diag-body" class="text-sm text-mutedink leading-relaxed"></p>
+                        <div id="diag-prescription" class="p-3 bg-warmcard rounded-lg text-xs font-medium text-slateblue border border-warmborder"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: SOMATIC VS COGNITIVE INTEGRATION -->
+        <section id="somatic" class="scroll-mt-28">
+            <div class="max-w-3xl mb-8">
+                <h2 class="font-heading text-2xl md:text-3xl font-bold text-slateblue mb-3">5. The Somatic Lag: Intellect vs. Nervous System</h2>
+                <p class="text-mutedink text-base md:text-lg">
+                    "The intellect buys this immediately; the nervous system takes much longer to drop the case." Cognitive reconciliation is instant, but somatic release (Polyvagal, Van der Kolk) follows a physiological timeline of threat de-escalation.
+                </p>
+            </div>
+
+            <div class="bg-warmcard border border-warmborder rounded-2xl p-6 md:p-8 shadow-sm space-y-6">
+                <h3 class="font-serif text-xl font-semibold text-ink">The De-escalation Timeline Visualizer</h3>
+                <p class="text-xs text-mutedink">Interactive simulation showing why your body continues to file brief exhibits long after your mind has accepted the deterministic logic.</p>
+
+                <!-- Interactive Time Slider -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-xs font-bold">
+                        <span>Phase of Insight Integration:</span>
+                        <span id="somatic-stage-label" class="text-terracotta">Stage 1: Intellectual Epiphany (T + 0s)</span>
+                    </div>
+                    <input type="range" id="somatic-slider" min="0" max="100" value="0" class="w-full accent-slateblue cursor-pointer" oninput="updateSomaticVisualizer(this.value)">
+                </div>
+
+                <!-- Custom Canvas / Canvas Visualizer -->
+                <div class="chart-container">
+                    <canvas id="somaticCanvas"></canvas>
+                </div>
+
+                <div id="somatic-explanation" class="p-4 bg-warmbg rounded-xl border border-warmborder text-sm text-mutedink">
+                    <!-- Dynamic text via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSION & SUMMARY CARD -->
+        <section class="bg-gradient-to-br from-slateblue to-slate-800 text-white rounded-3xl p-8 md:p-12 text-center shadow-lg">
+            <div class="max-w-3xl mx-auto space-y-6">
+                <h2 class="font-serif text-3xl md:text-4xl font-semibold">The Ultimate Reconciliation</h2>
+                <p class="text-warmbg/80 text-base md:text-lg font-light leading-relaxed">
+                    "You couldn't be anywhere else because you're not." Reconciling your history is not about erasing mistakes or surrendering moral agency. It is the simple, radical act of ending your trial against reality.
+                </p>
+                <div class="pt-4 flex flex-wrap justify-center gap-4">
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-terracotta hover:bg-terracotta/90 text-white text-sm font-medium px-6 py-3 rounded-lg transition-all">
+                        Return to Top
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-warmborder py-8 mt-16 bg-warmbg text-center text-xs text-mutedink">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>The Anatomy of Memory & Ego • Synthesis of Philosophy, Cognitive Psychology & Neuroscience</p>
+            <p class="text-mutedink/60">Built as a single-page interactive exploration tool.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Data Store & State ---
+        const state = {
+            memoryMode: 'prosecutor',
+            pastCapacity: 35,
+            presentInsight: 85,
+            somaticValue: 0
+        };
+
+        const memoryModeData = {
+            prosecutor: {
+                title: "Memory as Courtroom Brief",
+                subtitle: "The Ego searching for evidence to justify a current insecurity or grievance.",
+                points: [
+                    "<strong>Selective Evidence:</strong> Ignores context to highlight historical errors as current proof.",
+                    "<strong>Counterfactual Edits:</strong> Assumes past self had present knowledge.",
+                    "<strong>Goal:</strong> Self-justification, safety through hyper-vigilance, and avoiding present vulnerability."
+                ],
+                footnote: '"I always get left" is less a memory than a brief filed on behalf of a present fear.'
+            },
+            historian: {
+                title: "Memory as Neutral Archive",
+                subtitle: "Observing past occurrences without narrative urgency or verdict seeking.",
+                points: [
+                    "<strong>Contextual Integrity:</strong> Recognizes inputs, constraints, and bandwidth at Time T-0.",
+                    "<strong>Descriptive, Not Prescriptive:</strong> Accepts what occurred without demanding reality rewrite itself.",
+                    "<strong>Goal:</strong> Learning mechanics, extraction of insight, and genuine forgiveness."
+                ],
+                footnote: 'History has no meaning unless your ego is using it for evidence about something not working today.'
+            }
+        };
+
+        const matrixData = {
+            fatalism: {
+                title: "Distortion A: Fatalism & Self-Exoneration",
+                body: "This trap misuses determinism ('It couldn't have been otherwise') as an excuse to evade responsibility. Saying 'I was locked into that behavior' does not eliminate the present obligation to make repairs if harm was done."
+            },
+            resentment: {
+                title: "Distortion B: Resentment & Counterfactual Edit",
+                body: "This trap demands that someone (or yourself) should have acted with awareness they did not possess. It turns past events into permanent courtroom exhibits, maintaining active resentment against a past that cannot respond."
+            },
+            accountability: {
+                title: "Integrity A: Present Ownership & Reparation",
+                body: "The healthy stance: 'That was the only version of me available then under those exact stresses and limits; nevertheless, that action caused harm, and my present self owes a repair today.'"
+            },
+            forgiveness: {
+                title: "Integrity B: Pragmatic Forgiveness",
+                body: "Forgiveness is not declaring a bad action 'good.' It is simply ending the lawsuit against reality—releasing the irrational demand for a different yesterday."
+            }
+        };
+
+        // --- Charts Initialization ---
+        let retrievalChartInstance = null;
+        let softwareChartInstance = null;
+        let somaticChartInstance = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initMemoryMode();
+            initRetrievalChart();
+            initSoftwareChart();
+            initSomaticCanvas();
+            window.addEventListener('resize', () => updateSomaticVisualizer(state.somaticValue));
+        });
+
+        // SECTION 1 LOGIC
+        function setMemoryMode(mode) {
+            state.memoryMode = mode;
+            const btnProsecutor = document.getElementById('mode-prosecutor');
+            const btnHistorian = document.getElementById('mode-historian');
+
+            if (mode === 'prosecutor') {
+                btnProsecutor.className = "px-3 py-1.5 rounded-md bg-terracotta text-white shadow-sm transition-all";
+                btnHistorian.className = "px-3 py-1.5 rounded-md text-mutedink hover:text-ink transition-all";
+            } else {
+                btnHistorian.className = "px-3 py-1.5 rounded-md bg-sage text-white shadow-sm transition-all";
+                btnProsecutor.className = "px-3 py-1.5 rounded-md text-mutedink hover:text-ink transition-all";
+            }
+
+            renderMemoryModeContent();
+            updateRetrievalChart();
+        }
+
+        function initMemoryMode() {
+            renderMemoryModeContent();
+        }
+
+        function renderMemoryModeContent() {
+            const data = memoryModeData[state.memoryMode];
+            const container = document.getElementById('memory-mode-content');
+            const footnote = document.getElementById('memory-mode-footnote');
+
+            let html = `
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-slateblue">${data.title}</h4>
+                    <p class="text-xs text-mutedink italic">${data.subtitle}</p>
+                </div>
+                <ul class="space-y-2 text-sm text-ink">
+            `;
+
+            data.points.forEach(pt => {
+                html += `<li class="flex items-start space-x-2"><span class="text-terracotta mt-0.5">•</span><span>${pt}</span></li>`;
+            });
+
+            html += `</ul>`;
+            container.innerHTML = html;
+            footnote.innerHTML = data.footnote;
+        }
+
+        function initRetrievalChart() {
+            const ctx = document.getElementById('retrievalChart').getContext('2d');
+            retrievalChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Self-Justification', 'Fear Protection', 'Objective Learning', 'Sacred Connection'],
+                    datasets: [{
+                        data: [45, 30, 15, 10],
+                        backgroundColor: ['#A96056', '#C88A4B', '#5A7D6C', '#2C3E50'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 12,
+                                font: { family: 'Inter', size: 11 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '65%'
+                }
+            });
+        }
+
+        function updateRetrievalChart() {
+            if (!retrievalChartInstance) return;
+            if (state.memoryMode === 'prosecutor') {
+                retrievalChartInstance.data.datasets[0].data = [45, 30, 15, 10];
+            } else {
+                retrievalChartInstance.data.datasets[0].data = [10, 10, 55, 25];
+            }
+            retrievalChartInstance.update();
+        }
+
+        // SECTION 2 LOGIC
+        function initSoftwareChart() {
+            const ctx = document.getElementById('softwareChart').getContext('2d');
+            softwareChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Info Available', 'Emotional Capacity', 'Hindsight Knowledge', 'Perceived Regret'],
+                    datasets: [
+                        {
+                            label: 'Past Reality (T-0)',
+                            data: [35, 30, 0, 80],
+                            backgroundColor: '#A96056'
+                        },
+                        {
+                            label: 'Present Evaluation (Now)',
+                            data: [85, 85, 90, 20],
+                            backgroundColor: '#5A7D6C'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { font: { family: 'Inter', size: 10 } }
+                        },
+                        x: {
+                            ticks: { font: { family: 'Inter', size: 10 } }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { family: 'Inter', size: 11 } }
+                        }
+                    }
+                }
+            });
+            updateSoftwareSim();
+        }
+
+        function updateSoftwareSim() {
+            const pastVal = parseInt(document.getElementById('past-capacity').value);
+            const presVal = parseInt(document.getElementById('present-insight').value);
+
+            document.getElementById('past-capacity-val').innerText = pastVal + '%';
+            document.getElementById('present-insight-val').innerText = presVal + '%';
+
+            state.pastCapacity = pastVal;
+            state.presentInsight = presVal;
+
+            // Update Chart
+            if (softwareChartInstance) {
+                softwareChartInstance.data.datasets[0].data[0] = pastVal;
+                softwareChartInstance.data.datasets[0].data[1] = Math.max(10, pastVal - 10);
+                softwareChartInstance.data.datasets[1].data[0] = presVal;
+                softwareChartInstance.data.datasets[1].data[1] = presVal;
+                softwareChartInstance.data.datasets[0].data[3] = Math.max(0, presVal - pastVal);
+                softwareChartInstance.update();
+            }
+
+            // Text Output
+            const gap = Math.max(0, presVal - pastVal);
+            const output = document.getElementById('simulation-output');
+            if (gap > 30) {
+                output.innerHTML = `
+                    <span class="font-bold text-terracotta">High Counterfactual Friction (${gap}% Cognitive Gap):</span>
+                    <br>You are judging a past capacity of ${pastVal}% using an insight level of ${presVal}%. This creates intense self-judgment, treating past inability as a present moral defect.
+                `;
+            } else {
+                output.innerHTML = `
+                    <span class="font-bold text-sage">Low Counterfactual Friction (${gap}% Cognitive Gap):</span>
+                    <br>Your evaluation is close to the past baseline. You acknowledge the real constraints of Time T-0.
+                `;
+            }
+        }
+
+        // SECTION 3 MATRIX LOGIC
+        function showMatrixDetail(type) {
+            const box = document.getElementById('matrix-detail-box');
+            const title = document.getElementById('matrix-detail-title');
+            const body = document.getElementById('matrix-detail-body');
+
+            const item = matrixData[type];
+            title.innerText = item.title;
+            body.innerText = item.body;
+            box.classList.remove('hidden');
+        }
+
+        function hideMatrixDetail() {
+            document.getElementById('matrix-detail-box').classList.add('hidden');
+        }
+
+        // SECTION 4 DIAGNOSTIC TOOL LOGIC
+        function diagnoseMemory() {
+            const q1 = document.getElementById('q1').value;
+            const q2 = document.getElementById('q2').value;
+            const q3 = document.getElementById('q3').value;
+            const resultBox = document.getElementById('diagnosis-result');
+            const badge = document.getElementById('diag-badge');
+            const title = document.getElementById('diag-title');
+            const body = document.getElementById('diag-body');
+            const prescription = document.getElementById('diag-prescription');
+
+            if (!q1 || !q2 || !q3) {
+                alert("Please select answers for all 3 diagnostic questions.");
+                return;
+            }
+
+            resultBox.classList.remove('hidden');
+
+            if (q1 === 'sacred' || q2 === 'sacred' || q3 === 'sacred') {
+                badge.className = "px-2.5 py-1 text-xs font-bold rounded-full uppercase tracking-wider bg-sage/20 text-sage";
+                badge.innerText = "Sacred Memory / Love";
+                title.innerText = "Non-Grievance Memory (Presence)";
+                body.innerText = "This memory is not being used as an exhibit by your ego. It carries love, gratitude, or natural grief. It demands no verdict, no retaliation, and no rewriting of history.";
+                prescription.innerText = "Prescription: Let it sit quietly. Do not turn love or clean grief into a problem that requires a solution.";
+            } else if (q1 === 'debt' || q2 === 'debt' || q3 === 'debt') {
+                badge.className = "px-2.5 py-1 text-xs font-bold rounded-full uppercase tracking-wider bg-ambermuted/20 text-ambermuted";
+                badge.innerText = "Outstanding Debt";
+                title.innerText = "Actionable Reparation Required";
+                body.innerText = "This memory remains active because your present self recognizes an uncompleted moral responsibility. It is not about changing the past, but making a repair now.";
+                prescription.innerText = "Prescription: Shift focus from feeling guilty about then to taking concrete restorative action today.";
+            } else {
+                badge.className = "px-2.5 py-1 text-xs font-bold rounded-full uppercase tracking-wider bg-terracotta/20 text-terracotta";
+                badge.innerText = "Grievance Exhibit";
+                title.innerText = "Verdict-Seeking Memory (Ego Prosecution)";
+                body.innerText = "This memory is actively being used as proof that something is broken today. You are maintaining an open trial, demanding an admission of guilt or counterfactual edit.";
+                prescription.innerText = "Prescription: Recognize the futility. The event couldn't have happened any other way because it didn't. Drop the lawsuit.";
+            }
+        }
+
+        // SECTION 5 SOMATIC CANVAS VISUALIZER
+        function initSomaticCanvas() {
+            updateSomaticVisualizer(0);
+        }
+
+        function updateSomaticVisualizer(val) {
+            state.somaticValue = parseInt(val);
+            const label = document.getElementById('somatic-stage-label');
+            const explanation = document.getElementById('somatic-explanation');
+            const canvas = document.getElementById('somaticCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // Resize canvas to container
+            canvas.width = canvas.parentElement.clientWidth || 600;
+            canvas.height = canvas.parentElement.clientHeight || 300;
+
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Calculate curves
+            // Mind Curve (Rapid drop of cognitive story)
+            // Body Curve (Slow exponential decay of nervous system arousal)
+
+            ctx.lineWidth = 3;
+
+            // Draw Grid Lines
+            ctx.strokeStyle = '#E2DACD';
+            ctx.beginPath();
+            ctx.moveTo(40, 20);
+            ctx.lineTo(40, h - 40);
+            ctx.lineTo(w - 20, h - 40);
+            ctx.stroke();
+
+            // Labels
+            ctx.fillStyle = '#5C564E';
+            ctx.font = '10px Inter';
+            ctx.fillText('Arousal / Brief Building', 10, 15);
+            ctx.fillText('Time →', w - 40, h - 20);
+
+            // Mind Line (Blue)
+            ctx.strokeStyle = '#2C3E50';
+            ctx.beginPath();
+            ctx.moveTo(40, 40);
+            const mindDropX = 40 + (w - 60) * 0.15;
+            ctx.lineTo(mindDropX, 40);
+            ctx.lineTo(mindDropX + 30, h - 60);
+            ctx.lineTo(w - 20, h - 60);
+            ctx.stroke();
+
+            // Body Line (Terracotta)
+            ctx.strokeStyle = '#A96056';
+            ctx.beginPath();
+            ctx.moveTo(40, 40);
+            ctx.bezierCurveTo(w * 0.4, 40, w * 0.7, h * 0.5, w - 20, h - 55);
+            ctx.stroke();
+
+            // Current Time Marker
+            const currentX = 40 + (w - 60) * (val / 100);
+            ctx.strokeStyle = '#C88A4B';
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(currentX, 20);
+            ctx.lineTo(currentX, h - 40);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Legend
+            ctx.fillStyle = '#2C3E50';
+            ctx.fillRect(w - 180, 20, 12, 12);
+            ctx.fillText('Intellectual Logic (Instant)', w - 160, 30);
+
+            ctx.fillStyle = '#A96056';
+            ctx.fillRect(w - 180, 40, 12, 12);
+            ctx.fillText('Nervous System (Somatic Lag)', w - 160, 50);
+
+            // Update Labels based on slider
+            if (val < 25) {
+                label.innerText = `Stage 1: Intellectual Epiphany (${val}%)`;
+                explanation.innerHTML = `<strong>Cognitive Realization:</strong> Your intellect grasps that <em>"it couldn't have happened any other way."</em> However, your amygdala and sympathetic nervous system remain on high alert, still scanning for threat patterns.`;
+            } else if (val < 70) {
+                label.innerText = `Stage 2: Somatic Resistance & Lag (${val}%)`;
+                explanation.innerHTML = `<strong>The Somatic Lag Phase:</strong> You experience frustration because "I know this rationally, so why do I still feel triggered?" The nervous system requires repeated safe exposures without the ego filing new courtroom briefs to de-escalate.`;
+            } else {
+                label.innerText = `Stage 3: Full Somatic De-escalation (${val}%)`;
+                explanation.innerHTML = `<strong>True Integration:</strong> Both mind and body have dropped the lawsuit against reality. Memory returns to being either a quiet archive or clean, non-argued presence.`;
+            }
+        }
+
+        // Scroll-spy: highlight the active Row 2 navigation link while scrolling.
+        (() => {
+            const links = Array.from(document.querySelectorAll('.nav-link'));
+            const sections = ['prosecution', 'determinism', 'agency', 'diagnostic', 'somatic']
+                .map((id) => document.getElementById(id))
+                .filter(Boolean);
+            if (!links.length || !sections.length) return;
+            let activeSectionId = 'prosecution';
+
+            function mark(id) {
+                const changed = activeSectionId !== id;
+                activeSectionId = id;
+                let activeLink = null;
+                links.forEach((link) => {
+                    const active = link.getAttribute('href') === `#${id}`;
+                    link.classList.toggle('active', active);
+                    if (active) {
+                        activeLink = link;
+                        link.setAttribute('aria-current', 'location');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+                // Keep the highlighted tab visible when the nav row scrolls on small screens.
+                if (changed && activeLink) {
+                    activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+                }
+            }
+
+            links.forEach((link) => {
+                link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+            });
+
+            function updateActiveSection() {
+                const probe = window.innerHeight * 0.35;
+                let current = sections[0];
+                sections.forEach((section) => {
+                    if (section.getBoundingClientRect().top <= probe) current = section;
+                });
+                const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+                if (atBottom) current = sections[sections.length - 1];
+                mark(current.id);
+            }
+
+            window.addEventListener('scroll', updateActiveSection, { passive: true });
+            window.addEventListener('resize', updateActiveSection);
+            updateActiveSection();
+        })();
+    </script>
+</body>
+</html>

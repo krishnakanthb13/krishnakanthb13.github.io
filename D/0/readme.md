@@ -409,6 +409,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Memory, Radical Acceptance & Repair](./memory_radical_acceptance_n_repair/)
+**The Courtroom of Memory: Cognitive Science, Moral Philosophy, and the Ethics of Revisiting the Past** — why autobiographical recall is rarely archival but acts as an advocate assembling exhibits for a pre-decided fear, how accepting an uneditable past ("it couldn't have happened any other way because it didn't") closes counterfactual and hindsight loops without excusing present-tense harm, and how functional memory distinguishes egoic litigation from memories that simply ask to be loved for a moment. Weighs Conway's self-memory system, LeDoux's parallel memory systems, mood-congruent recall, narrative contamination, DBT radical acceptance, spiritual bypassing, moral disengagement, pseudo vs. genuine self-forgiveness, Tangney's shame-guilt divide, Pereboom's forward-looking accountability, Strawson's reactive attitudes, continuing bonds, nostalgia, and ACT defusion.
+
+- 📝 [The Full Report](./memory_radical_acceptance_n_repair/readme.md) — the long-form essay across five sections and two synthesis tables, with inline research citations. (`readme.md`)
+- 🏛️ [Interactive Infographic](./memory_radical_acceptance_n_repair/index.html) — the warm linen & terracotta interactive page: Prosecutor-vs-Historian memory-retrieval switcher with Chart.js motivation donut, software-vs-hardware counterfactual simulator with past-capacity/current-insight sliders and comparison chart, clickable 2×2 agency-and-forgiveness matrix with detail drawer, three-question memory audit diagnostic, and a somatic-lag canvas timeline with phase slider. (`index.html`)
+
+---
+
 ### 📁 [Modern Vices & Marketing Illusions](./modern_vices_n_marketing_illusions/)
 **Counterfeit Comforts: An Evidence-Based Audit of Nine Modern Coping Aphorisms** — why the viral maxim equating pornography with loneliness, alcohol with escape, drugs with numbness, scrolling with distraction, fast food with poison, luxury with emptiness, smoking with addiction, notifications with control, and social media with validation identifies a real "false-promise gap," yet still introduces three analytical distortions: one-way moral binaries over bidirectional loops, structural and economic constraints reduced to pleasure-seeking, and moral stigma that deters care. Audits all nine claims against neuroscience, behavioral psychology and public health research, then pairs individual friction with structural countermeasures.
 
