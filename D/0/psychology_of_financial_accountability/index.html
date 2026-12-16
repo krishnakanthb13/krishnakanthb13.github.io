@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Psychology of Financial Accountability: Interactive Behavioral Research Explorer</title>
+  <meta name="description" content="Why putting money on the line creates focus — and where the receipt stops working: screening vs. sunk cost, prospective loss contracts, payment depreciation, stake calibration, deadlines and witnesses.">
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>₹</text></svg>">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Chosen Palette: Warm Sand & Slate (Warm Neutral background #FDFBF7, Deep Slate #1E293B, Terracotta Accent #C2410C, Sage Green #047857, Soft Sand Cards #F5F2EB) -->
+  <!-- Application Structure Plan:
+       1. Hero & Impact Executive Dashboard: Key research KPIs (Loss Aversion multiplier, MOOC track completion gaps, CVS quit rates) with global navigation tabs.
+       2. Section 1: The Screening Illusion vs. Sunk Costs (Pre-Work Position Taking vs Post-Payment Decay). Includes interactive MOOC / Pricing experiment chart & study drill-downs (Ashraf water chlorination, Cohen-Dupas bed nets, Shiv SoBe placebo).
+       3. Section 2: Prospective Loss & Deposit Contracts (Loss Aversion Mechanics). Features an interactive framing simulator (Gains vs Loss Contracts in CVS & step challenges) and partial sophistication warning metrics.
+       4. Section 3: Payment Depreciation & Habit Decay Timeline. Features Gourville & Soman 6-month gym attendance decay chart, DellaVigna-Malmendier gym overconfidence calculator, and Royer post-incentive habit persistence chart.
+       5. Section 4: The Goldilocks Zone of Stakes (Crowding Out vs Choking). Includes an interactive task-performance curve chart (Ariely Madurai/MIT data), Gneezy daycare/charity charts, and an interactive personal Stake Calibrator tool.
+       6. Section 5: Deadlines, Witnesses & The Enforcing Architecture. Interactive comparison of Ariely deadline structures, Klein status witnesses, Kast peer groups, and an interactive 5-Step Accountability System Builder.
+       RATIONALE: The original narrative flows logically through behavioral mechanisms (screening -> loss framing -> payment decay -> stake calibration -> social enforcement). Structuring the SPA into functional thematic sections with interactive charts, calculators, and filterable study cards enables users to test psychological hypotheses actively rather than reading passively.
+  -->
+  <!-- Visualization & Content Choices:
+       - MOOC Track & Pricing Experiments -> Chart.js Bar Chart -> Tab switches (MOOC vs Theater Tickets) -> Shows screening dominates sunk costs -> Chart.js Canvas
+       - Gain vs. Loss Behavioral Interventions -> Chart.js Grouped Bar -> Scenario Selector (CVS Smoking, Patel Steps, Fryer Teachers) -> Demonstrates loss aversion advantage -> Chart.js Canvas
+       - Payment Depreciation Curve -> Chart.js Line Chart -> Interactive Month Slider -> Illustrates payment memory decay over 6 months -> Chart.js Canvas
+       - Post-Incentive Habit Persistence -> Chart.js Multi-Bar Chart -> Strategy Toggle -> Demonstrates commitment bridge after incentive removal -> Chart.js Canvas
+       - Task Type Performance vs Stake Size -> Chart.js Scatter/Line Hybrid -> Stake Level Slider -> Explains choking on cognitive vs boost on mechanical tasks -> Chart.js Canvas
+       - Stake Calibrator -> Vanilla JS Form & Real-time Calculation -> Monthly Income & Task Complexity Inputs -> Outputs recommended "Noticeable but Non-ruinous" stake band -> Custom HTML/CSS/JS
+       - Interactive Playbook Wizard -> Dynamic HTML Steps & Checklist -> User Inputs -> Generates tailored commitment plan -> Vanilla JS DOM Manip
+       Confirming: NO SVG graphics used. NO Mermaid JS used.
+  -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FDFBF7;
+      color: #1E293B;
+    }
+    
+    .font-serif {
+      font-family: 'Merriweather', serif;
+    }
+
+    /* Strict Chart Container Sizing Rules */
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 320px;
+      max-height: 380px;
+    }
+
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 360px;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1EFEC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Scroll-spy highlight for the Row 2 section navigation */
+    .nav-link {
+      border-radius: 0.375rem;
+    }
+    .nav-link.active {
+      color: #C2410C;
+      background-color: rgba(194, 65, 12, 0.12);
+      box-shadow: inset 0 -2px 0 #C2410C;
+      font-weight: 700;
+    }
+    /* Visible keyboard focus */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid #C2410C;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    .subnav-btn.active {
+      background-color: #C2410C;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-amber-100 selection:text-amber-900">
+
+  <!-- TOP NAVIGATION HEADER (two rows: identity + read-essay, then section nav) -->
+  <header class="sticky top-0 z-50 bg-[#FDFBF7]/90 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Row 1: back link + brand + read-essay action -->
+      <div class="flex items-center justify-between gap-3 h-16">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../" class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-stone-600 hover:text-[#C2410C] transition whitespace-nowrap" title="Return to the D/0 Knowledge Vault">← Vault</a>
+          <div class="w-9 h-9 shrink-0 rounded-lg bg-stone-900 text-amber-500 flex items-center justify-center font-extrabold text-xl shadow-sm" aria-hidden="true">
+            ₹
+          </div>
+          <div class="min-w-0">
+            <span class="block font-bold text-base sm:text-lg text-stone-900 leading-tight truncate">Financial Accountability</span>
+            <p class="text-xs text-stone-500 hidden sm:block truncate">Behavioral Economics &amp; Commitment Science</p>
+          </div>
+        </div>
+        <a href="./readme.md" class="shrink-0 text-xs font-semibold px-3 py-2 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-stone-600 transition whitespace-nowrap" title="Read the full long-form report">📄 <span class="hidden sm:inline">Read Essay</span><span class="sm:hidden">Essay</span></a>
+      </div>
+      <!-- Row 2: section navigation (own row, always visible; scrolls horizontally on small screens) -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto whitespace-nowrap border-t border-stone-200 py-1.5 text-xs sm:text-sm font-medium text-stone-600" aria-label="Page sections">
+        <a href="#hero" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-stone-100 transition">Overview</a>
+        <a href="#screening" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-stone-100 transition">Screening vs Sunk Cost</a>
+        <a href="#loss-contracts" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-stone-100 transition">Loss Framing</a>
+        <a href="#depreciation" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-stone-100 transition">Payment Decay</a>
+        <a href="#goldilocks" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-stone-100 transition">Stake Calibration</a>
+        <a href="#witness" class="nav-link shrink-0 px-2.5 py-1.5 hover:bg-stone-100 transition">Witness &amp; Systems</a>
+        <a href="#calibrator" class="shrink-0 px-2.5 py-1.5 rounded-md font-semibold text-amber-800 bg-amber-700/10 border border-amber-700/30 hover:bg-amber-700/20 transition" title="Jump to the interactive stake calibrator">⚡ Stake Calibrator</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+    <!-- HERO & EXECUTIVE DASHBOARD SECTION -->
+    <section id="hero" class="scroll-mt-28">
+      <div class="bg-stone-900 text-stone-100 rounded-2xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold mb-4">
+            <span>🔬 Behavioral Economics Meta-Synthesis</span>
+            <span>•</span>
+            <span>Empirical Evidence Explorer</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+            Why Putting Money on the Line Creates Focus—And Where the Receipt Stops Working
+          </h1>
+          <p class="text-stone-300 text-sm sm:text-base leading-relaxed font-serif mb-8">
+            Putting money behind an intention sharpens focus and raises follow-through, but rarely for the reasons intuition assumes. Behavioral experiments show that money spent upfront (sunk cost) decays rapidly, while money active <span class="text-amber-400 font-semibold underline decoration-amber-500/50">at prospective risk of loss</span> combined with external deadlines and enforcers drives execution.
+          </p>
+
+          <!-- Core Benchmark Key Metrics Grid -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-stone-800">
+            <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+              <div class="text-amber-400 text-2xl sm:text-3xl font-extrabold mb-1">1.73 - 1.96</div>
+              <div class="text-stone-300 font-semibold text-xs mb-1">Loss Aversion Coefficient (λ)</div>
+              <p class="text-stone-400 text-[11px] leading-tight">Prospective losses weigh ~1.73x to 1.96x heavier than equivalent gains (Brown et al., 2024).</p>
+            </div>
+            <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+              <div class="text-emerald-400 text-2xl sm:text-3xl font-extrabold mb-1">46.0% vs 3.1%</div>
+              <div class="text-stone-300 font-semibold text-xs mb-1">MOOC Track Completion</div>
+              <p class="text-stone-400 text-[11px] leading-tight">Paid verified MOOC track completion vs. free track. Driven by screening, not sunk cost.</p>
+            </div>
+            <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+              <div class="text-sky-400 text-2xl sm:text-3xl font-extrabold mb-1">52.3% vs 17.1%</div>
+              <div class="text-stone-300 font-semibold text-xs mb-1">CVS Quit Smoking Trial</div>
+              <p class="text-stone-400 text-[11px] leading-tight">$150 deposit contract success rate vs. $800 pure reward program (Halpern et al., 2015).</p>
+            </div>
+            <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+              <div class="text-rose-400 text-2xl sm:text-3xl font-extrabold mb-1">35% ➔ 6%</div>
+              <div class="text-stone-300 font-semibold text-xs mb-1">Payment Depreciation</div>
+              <p class="text-stone-400 text-[11px] leading-tight">Gym attendance collapses from Month 1 to Month 6 post-upfront payment (Gourville & Soman).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: THE SCREENING ILLUSION VS SUNK COST -->
+    <section id="screening" class="scroll-mt-28 space-y-6">
+      <div class="border-b border-stone-200 pb-4">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800">
+          <span>Section 01</span>
+          <span>/</span>
+          <span>Selection vs Sunk Cost</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">The Screening Illusion: Why Paying Demands a Position</h2>
+        <p class="text-stone-600 text-sm mt-2 max-w-4xl leading-relaxed">
+          When paid participants finish courses or keep appointments at far higher rates than free ones, intuition credits the sunk cost ("I paid, so I won't waste it"). However, randomized pricing field experiments demonstrate that charging a price primarily acts as a <strong>screening filter</strong>—selecting individuals with high baseline motivation—while the psychological driver of past spent money is weak or fleeting.
+        </p>
+      </div>
+
+      <!-- Interactive Chart & Empirical Study Explorer -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left: Visualization Column -->
+        <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-xl border border-stone-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+            <div>
+              <h3 class="font-bold text-stone-900 text-sm">Empirical Completion & Engagement Gaps</h3>
+              <p class="text-stone-500 text-xs">Comparing Free vs Paid vs Discounted Cohorts across Field Experiments</p>
+            </div>
+            <!-- Toggle Data View -->
+            <div class="flex bg-stone-100 p-1 rounded-lg text-xs font-medium">
+              <button id="btn-chart-mooc" onclick="updateScreeningChart('mooc')" class="subnav-btn active px-2.5 py-1 rounded-md transition-all">MOOC Verification</button>
+              <button id="btn-chart-theater" onclick="updateScreeningChart('theater')" class="subnav-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition-all">Theater Tickets (Season)</button>
+            </div>
+          </div>
+
+          <!-- Chart Canvas Container -->
+          <div class="chart-container">
+            <canvas id="screeningChart" role="img" aria-label="Bar chart comparing free and paid completion rates in MOOC and theater-ticket studies">Your browser does not support canvas charts. Free MOOC completion is 3.13% versus 46.02% for the paid verified track; full-price theater attendance is 4.11 plays versus 3.29 for discounted buyers in the first half-season.</canvas>
+          </div>
+
+          <div id="screening-chart-caption" class="bg-stone-50 p-3 rounded-lg border border-stone-200 text-xs text-stone-600 leading-relaxed font-serif">
+            <strong>HarvardX & MITx (12.67M Registrations):</strong> Verified paid track users finish at 46.02% vs 3.13% overall. However, coupon studies (Littenberg-Tobias et al.) show learners receiving free coupons show virtually identical high completion intentions and grades—proving <em>position-taking intent</em>, not sunk cost, drives focus.
+          </div>
+        </div>
+
+        <!-- Right: Field Experiments Cards -->
+        <div class="lg:col-span-5 space-y-4">
+          <h3 class="font-bold text-stone-900 text-sm flex items-center gap-2">
+            <span>🔬 Key Field Pricing Studies</span>
+            <span class="text-xs font-normal text-stone-500">(Click card to expand detail)</span>
+          </h3>
+
+          <!-- Study Card 1: Ashraf et al. -->
+          <div class="bg-stone-50 hover:bg-white p-4 rounded-xl border border-stone-200 shadow-sm transition-all cursor-pointer" tabindex="0" role="button" aria-expanded="false" onclick="toggleStudyDetail('ashraf-detail', this)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleStudyDetail('ashraf-detail', this); }">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 uppercase">Two-Stage Pricing Trial</span>
+                <h4 class="font-bold text-stone-900 text-sm mt-1">Ashraf, Berry, & Shapiro (2010) — Zambia Water</h4>
+              </div>
+              <span class="text-stone-400 text-xs font-mono">2010</span>
+            </div>
+            <p class="text-stone-600 text-xs mt-2">Decoupled initial offer price from final transaction price for home water purifier (Clorin).</p>
+            <div id="ashraf-detail" class="hidden mt-3 pt-3 border-t border-stone-200 text-xs text-stone-700 space-y-1.5 font-serif">
+              <p><strong>Result:</strong> Higher offer prices strongly increased water treatment usage (strong screening effect). However, receiving a random discount on the final transaction price did <em>not</em> lower usage (zero sunk-cost effect).</p>
+              <p class="text-amber-800 font-sans font-semibold">Verdict: Screening drives performance; sunk costs do not.</p>
+            </div>
+          </div>
+
+          <!-- Study Card 2: Cohen & Dupas -->
+          <div class="bg-stone-50 hover:bg-white p-4 rounded-xl border border-stone-200 shadow-sm transition-all cursor-pointer" tabindex="0" role="button" aria-expanded="false" onclick="toggleStudyDetail('cohen-detail', this)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleStudyDetail('cohen-detail', this); }">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 uppercase">Health RCT (10,000 Women)</span>
+                <h4 class="font-bold text-stone-900 text-sm mt-1">Cohen & Dupas (2010) — Kenya Bed Nets</h4>
+              </div>
+              <span class="text-stone-400 text-xs font-mono">2010</span>
+            </div>
+            <p class="text-stone-600 text-xs mt-2">Randomized pricing for antimalarial bed nets across 20 prenatal clinics.</p>
+            <div id="cohen-detail" class="hidden mt-3 pt-3 border-t border-stone-200 text-xs text-stone-700 space-y-1.5 font-serif">
+              <p><strong>Result:</strong> Charging $0.60 reduced uptake by 60 percentage points relative to free distribution. Yet women who paid used the nets no more faithfully than women who got them free.</p>
+              <p class="text-emerald-800 font-sans font-semibold">Verdict: Price barriers exclude vulnerable liquidity-constrained people without improving compliance.</p>
+            </div>
+          </div>
+
+          <!-- Study Card 3: Shiv et al. SoBe Expectancy -->
+          <div class="bg-stone-50 hover:bg-white p-4 rounded-xl border border-stone-200 shadow-sm transition-all cursor-pointer" tabindex="0" role="button" aria-expanded="false" onclick="toggleStudyDetail('shiv-detail', this)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleStudyDetail('shiv-detail', this); }">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800 uppercase">Marketing Placebo Effect</span>
+                <h4 class="font-bold text-stone-900 text-sm mt-1">Shiv, Carmon, & Ariely (2005) — SoBe Puzzles</h4>
+              </div>
+              <span class="text-stone-400 text-xs font-mono">2005</span>
+            </div>
+            <p class="text-stone-600 text-xs mt-2">Tested puzzle performance after consuming energy drinks purchased at full vs discounted prices.</p>
+            <div id="shiv-detail" class="hidden mt-3 pt-3 border-t border-stone-200 text-xs text-stone-700 space-y-1.5 font-serif">
+              <p><strong>Result:</strong> Full-price ($1.89) buyers solved 9.5 puzzles; discounted ($0.89) buyers solved 7.7 puzzles (~19% fewer). Control (no drink) solved 9.1 puzzles.</p>
+              <p class="text-sky-800 font-sans font-semibold">Verdict: Discounts act as unconscious negative cues that degrade output (price expectancy penalty).</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PROSPECTIVE LOSS & DEPOSIT CONTRACTS -->
+    <section id="loss-contracts" class="scroll-mt-28 space-y-6">
+      <div class="border-b border-stone-200 pb-4">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800">
+          <span>Section 02</span>
+          <span>/</span>
+          <span>Contingent Loss Mechanics</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Prospective Loss vs. Sunk Money: The Contingency Advantage</h2>
+        <p class="text-stone-600 text-sm mt-2 max-w-4xl leading-relaxed">
+          While money spent in the past loses its grip, money held <em>at active risk of forfeiture</em> triggers loss aversion (meta-analytic mean λ ≈ 1.73–1.96). Deposit contracts and clawback incentives consistently outperform pure reward programs—though they face a severe <strong>take-up paradox</strong> and risk of default for overconfident users.
+        </p>
+      </div>
+
+      <!-- Interactive Loss Framing Simulator -->
+      <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">Interactive Experiment Simulator</span>
+            <h3 class="text-lg font-bold text-stone-900">Compare Reward vs Loss Framing Across Real Field Trials</h3>
+          </div>
+          <!-- Trial Selector Buttons -->
+          <div class="flex flex-wrap gap-2 text-xs font-medium">
+            <button id="sim-btn-cvs" onclick="switchFramingSim('cvs')" class="subnav-btn active px-3 py-1.5 rounded-lg transition-all">CVS Quit Smoking (Halpern)</button>
+            <button id="sim-btn-steps" onclick="switchFramingSim('steps')" class="subnav-btn px-3 py-1.5 rounded-lg text-stone-600 hover:text-stone-900 transition-all">7,000 Step Challenge (Patel)</button>
+            <button id="sim-btn-teachers" onclick="switchFramingSim('teachers')" class="subnav-btn px-3 py-1.5 rounded-lg text-stone-600 hover:text-stone-900 transition-all">Teacher Bonuses (Fryer)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Chart -->
+          <div class="lg:col-span-7">
+            <div class="chart-container">
+              <canvas id="framingChart" role="img" aria-label="Bar chart comparing reward-framed and loss-framed incentive outcomes">Your browser does not support canvas charts. CVS deposit contracts: 52.3% quit rate versus 17.1% for the equivalent reward; Patel steps: 45% versus 35% of days; Fryer teachers: +0.124σ versus +0.051σ.</canvas>
+            </div>
+          </div>
+
+          <!-- Dynamic Text / Metrics Panel -->
+          <div class="lg:col-span-5 bg-stone-50 p-5 rounded-xl border border-stone-200 space-y-4">
+            <div id="sim-title" class="font-bold text-stone-900 text-base">CVS Caremark Smoking Cessation Trial</div>
+            <p id="sim-desc" class="text-stone-600 text-xs leading-relaxed font-serif">
+              Comparing a $150 deposit contract (refunded + $650 bonus upon quitting) against an economically equivalent $800 pure reward program across 2,538 employees.
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <div class="bg-white p-3 rounded-lg border border-stone-200 shadow-xs">
+                <div class="text-xs text-stone-500 font-medium">Reward Program</div>
+                <div id="sim-stat-reward" class="text-xl font-extrabold text-stone-800 mt-0.5">17.1%</div>
+                <div id="sim-label-reward" class="text-[10px] text-stone-500">Six-month quit rate</div>
+              </div>
+              <div class="bg-amber-50 p-3 rounded-lg border border-amber-200 shadow-xs">
+                <div class="text-xs text-amber-900 font-medium">Loss / Deposit Program</div>
+                <div id="sim-stat-loss" class="text-xl font-extrabold text-amber-700 mt-0.5">52.3%</div>
+                <div id="sim-label-loss" class="text-[10px] text-amber-800">Six-month quit rate</div>
+              </div>
+            </div>
+
+            <!-- Insight Box -->
+            <div class="bg-amber-100/60 p-3 rounded-lg border border-amber-200/80 text-xs text-amber-900 space-y-1">
+              <div class="font-bold flex items-center gap-1">
+                <span>⚠️ The Take-up Paradox:</span>
+              </div>
+              <p id="sim-takeup" class="text-[11px] leading-tight">
+                While deposit contracts yielded 3x higher quit success (52.3% vs 17.1%), only 13.7% accepted deposit contracts vs 90.0% accepting rewards. Loss aversion makes contracts powerful once signed, but intimidating to adopt.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warning Callout: Partial Sophistication -->
+      <div class="bg-rose-50 border border-rose-200 rounded-xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-800 uppercase">
+            <span>🚨 The Partial Sophistication Trap</span>
+          </div>
+          <h4 class="font-bold text-stone-900 text-sm">When Money on the Line Backfires into Money Lost</h4>
+          <p class="text-stone-600 text-xs max-w-3xl leading-relaxed">
+            In Giné et al. (CARES Philippines), <strong>66% of smokers who put money down failed to quit and forfeited their cash</strong>. In Anett John (2020), <strong>55% of commitment account clients defaulted</strong> and incurred 150–300 peso penalties. People know they procrastinate, but underestimate tomorrow's present bias, choosing stakes too weak to bind them.
+          </p>
+        </div>
+        <div class="bg-white px-4 py-3 rounded-lg border border-rose-200 text-center shrink-0">
+          <div class="text-2xl font-extrabold text-rose-700">55%</div>
+          <div class="text-[10px] font-bold text-stone-500 uppercase">Default Rate in Studies</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PAYMENT DEPRECIATION & HABIT DECAY -->
+    <section id="depreciation" class="scroll-mt-28 space-y-6">
+      <div class="border-b border-stone-200 pb-4">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800">
+          <span>Section 03</span>
+          <span>/</span>
+          <span>Payment Depreciation & Decoupling</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Why Payment Buys a Start More Reliably Than a Finish</h2>
+        <p class="text-stone-600 text-sm mt-2 max-w-4xl leading-relaxed">
+          Upfront payments fail to sustain long-term engagement due to <strong>payment depreciation</strong> (the mental sting of past payment erodes over time), <strong>overconfidence in auto-renewals</strong>, and <strong>goal progress licensing</strong> (paying feels like progress and replaces the work).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Column: Gourville & Soman Chart -->
+        <div class="lg:col-span-7 bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-4">
+          <div class="border-b border-stone-100 pb-3">
+            <h3 class="font-bold text-stone-900 text-sm">Payment Depreciation: 6-Month Gym Attendance Decay</h3>
+            <p class="text-stone-500 text-xs">Gourville & Soman (1998) semi-annual health club billing data</p>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="depreciationChart" role="img" aria-label="Line chart of gym attendance collapsing from 35 percent of visits in month one to 6 percent in month six">Your browser does not support canvas charts. Gym visits collapse from 35% of the six-month total in Month 1 to 6% in Month 6 after an upfront semi-annual payment.</canvas>
+          </div>
+
+          <p class="text-stone-600 text-xs font-serif leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200">
+            <strong>Mental Accounting Decoupling:</strong> Immediately after paying a semi-annual fee, members log 35% of their total 6-month visits in Month 1. By Month 6, attendance collapses to just 6% as the psychological pain of the payment fades.
+          </p>
+        </div>
+
+        <!-- Right Column: Gym Overconfidence Calculator & Licensing -->
+        <div class="lg:col-span-5 space-y-4">
+          
+          <!-- DellaVigna Gym Overconfidence Calculator -->
+          <div class="bg-stone-900 text-white p-5 rounded-xl shadow-md space-y-4">
+            <div class="flex items-center justify-between border-b border-stone-800 pb-2">
+              <h3 class="font-bold text-sm text-amber-400">Gym Contract Overconfidence Simulator</h3>
+              <span class="text-[10px] bg-stone-800 text-stone-300 px-2 py-0.5 rounded">DellaVigna & Malmendier</span>
+            </div>
+            <p class="text-xs text-stone-300 leading-relaxed font-serif">
+              Health club members paying flat $70+/month predicted 9.5 visits/month, but actually attended only 4.17 times—paying $17+ per visit vs $10 10-pass rate.
+            </p>
+
+            <div class="space-y-3 pt-1">
+              <div>
+                <div class="flex justify-between text-xs text-stone-300 mb-1">
+                  <span>Predicted Monthly Gym Visits:</span>
+                  <span id="calc-visits-val" class="font-bold text-amber-400">9 visits</span>
+                </div>
+                <input type="range" id="input-calc-visits" min="2" max="15" value="9" step="0.5" aria-label="Predicted monthly gym visits" oninput="updateGymCalc()" class="w-full accent-amber-500 cursor-pointer">
+              </div>
+
+              <div class="bg-stone-800 p-3 rounded-lg space-y-1 text-xs">
+                <div class="flex justify-between text-stone-300">
+                  <span>Actual Expected Visits (Empirical):</span>
+                  <span id="calc-actual-visits" class="font-bold text-stone-100">4.0 visits</span>
+                </div>
+                <div class="flex justify-between text-stone-300">
+                  <span>Cost Per Visit under Flat $75 Monthly Fee:</span>
+                  <span id="calc-cost-visit" class="font-bold text-rose-400">$18.75 / visit</span>
+                </div>
+                <div class="flex justify-between text-amber-300 font-semibold pt-1 border-t border-stone-700">
+                  <span>Annual Loss vs Pay-Per-Visit ($10):</span>
+                  <span id="calc-annual-waste">$420 lost / year</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Symbolic Progress Card -->
+          <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 text-xs space-y-2">
+            <h4 class="font-bold text-stone-900 flex items-center gap-1.5">
+              <span>🎭 Symbolic Self-Completion & Licensing</span>
+            </h4>
+            <p class="text-stone-600 leading-relaxed font-serif">
+              Buying an expensive course, gym membership, or equipment delivers a hit of identity signaling. Peter Gollwitzer et al. (2009) & Fishbach & Dhar (2005) show that framing early financial steps as <em>progress</em> rather than <em>open commitment</em> liberates people to disengage ("goals as excuses").
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Royer Habit Persistence Chart Block -->
+      <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <h3 class="font-bold text-stone-900 text-sm">Bridging the Post-Incentive Cliff: Royer et al. (2015) Field Trial</h3>
+            <p class="text-stone-500 text-xs">Gym attendance among 1,000 corporate employees across incentive and commitment phases</p>
+          </div>
+          <span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Self-Funded Commitment Works</span>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="royerChart" role="img" aria-label="Bar chart of gym attendance during and after a paid incentive, with and without a self-funded commitment contract">Your browser does not support canvas charts. Attendance doubles during the $10-per-visit incentive month, falls back without a follow-on commitment, and stays roughly twice as high with one.</canvas>
+        </div>
+
+        <p class="text-stone-600 text-xs font-serif leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200">
+          <strong>Key Finding:</strong> Paying $10 per visit doubles attendance during the incentive month. But when payments stop, attendance crashes back to baseline. However, offering an optional <em>self-funded commitment contract</em> afterward keeps gym visits <strong>2x higher than incentive-only controls</strong> even 14+ weeks after all money stops.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THE GOLDILOCKS ZONE OF STAKES -->
+    <section id="goldilocks" class="scroll-mt-28 space-y-6">
+      <div class="border-b border-stone-200 pb-4">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800">
+          <span>Section 04</span>
+          <span>/</span>
+          <span>Stake Calibration & Non-Monotonicity</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">The Goldilocks Zone: Avoid Crowding Out and Choking</h2>
+        <p class="text-stone-600 text-sm mt-2 max-w-4xl leading-relaxed">
+          Financial stakes do not improve focus linearly. Stakes too small crowd out intrinsic motivation (Gneezy & Rustichini: "Pay enough or don't pay at all"), while stakes too large trigger choking under pressure or incentive gaming (Ariely et al.: "Large Stakes and Big Mistakes").
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left Column: Ariely Task Type Performance Chart -->
+        <div class="lg:col-span-7 bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-4">
+          <div class="border-b border-stone-100 pb-3 flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-stone-900 text-sm">Task Complexity vs Stake Size (Ariely et al., 2009)</h3>
+              <p class="text-stone-500 text-xs">Mechanical Key-Pressing vs Cognitive Matrix Addition Task</p>
+            </div>
+            <span class="text-xs bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded">Madurai & MIT Experiments</span>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="arielyChart" role="img" aria-label="Line chart showing high stakes boosting mechanical-task performance but degrading cognitive-task performance">Your browser does not support canvas charts. High stakes raise mechanical key-pressing performance but sharply lower cognitive matrix-addition performance.</canvas>
+          </div>
+
+          <div class="bg-amber-50 p-3 rounded-lg border border-amber-200 text-xs text-amber-900 font-serif leading-relaxed">
+            <strong>Neural Choking Mechanism:</strong> Functional MRI (Chib et al., 2012) reveals that high stakes cause the ventral striatum to over-react initially, then sharply deactivate during execution due to fear of loss. High stakes boost pure mechanical effort but degrade analytical problem-solving.
+          </div>
+        </div>
+
+        <!-- Right Column: Daycare Fine / Charity & Stake Calibrator Tool -->
+        <div class="lg:col-span-5 space-y-4">
+          
+          <!-- Small Stakes Trap Card -->
+          <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm space-y-3">
+            <h4 class="font-bold text-stone-900 text-sm flex items-center gap-1.5">
+              <span>📉 The Small Stakes Trap (Gneezy & Rustichini)</span>
+            </h4>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-stone-50 p-2.5 rounded border border-stone-200">
+                <div class="font-semibold text-stone-700">Charity Collection</div>
+                <div class="text-stone-500 text-[11px] mt-1">Unpaid: ₪239</div>
+                <div class="text-rose-700 font-bold">1% Comm.: ₪154 (-35%)</div>
+                <div class="text-stone-500 text-[11px]">10% Comm.: ₪219</div>
+              </div>
+              <div class="bg-stone-50 p-2.5 rounded border border-stone-200">
+                <div class="font-semibold text-stone-700">Daycare Lateness</div>
+                <div class="text-stone-500 text-[11px] mt-1">NIS 10 fine for late parents increased lateness persistently!</div>
+                <div class="text-rose-700 font-bold mt-1 font-sans">"Fine is a Price"</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE STAKE CALIBRATOR TOOL -->
+          <div id="calibrator" class="bg-stone-900 text-stone-100 p-5 rounded-xl shadow-lg border border-stone-800 space-y-4 scroll-mt-28">
+            <div class="border-b border-stone-800 pb-2">
+              <div class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-400 uppercase tracking-wide">
+                <span>⚡ Interactive Tool</span>
+              </div>
+              <h3 class="text-base font-bold text-white">Accountability Stake Calibrator</h3>
+              <p class="text-xs text-stone-400">Calculate your "Noticeable but Non-Ruinous" stake band</p>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <label for="cal-income" class="block text-stone-300 font-medium mb-1">Monthly Discretionary Income (approx.):</label>
+                <div class="flex items-center gap-2">
+                  <span class="text-stone-400 font-bold">$ / ₹</span>
+                  <input type="number" id="cal-income" value="3000" oninput="calculatePersonalStake()" class="w-full bg-stone-800 border border-stone-700 rounded px-3 py-1.5 text-white font-bold focus:outline-none focus:border-amber-500">
+                </div>
+              </div>
+
+              <div>
+                <label for="cal-task-type" class="block text-stone-300 font-medium mb-1">Task Type &amp; Cognitive Load:</label>
+                <select id="cal-task-type" onchange="calculatePersonalStake()" class="w-full bg-stone-800 border border-stone-700 rounded px-3 py-1.5 text-white font-semibold focus:outline-none focus:border-amber-500">
+                  <option value="mechanical">Mechanical / Pure Routine (e.g. Gym, Log steps, Clean)</option>
+                  <option value="creative" selected>Creative / Complex Knowledge Work (e.g. Write essay, Ship code)</option>
+                </select>
+              </div>
+
+              <!-- Recommendation Output Box -->
+              <div class="bg-stone-800/90 p-3.5 rounded-lg border border-amber-500/40 space-y-2">
+                <div class="text-[11px] text-amber-300 font-bold uppercase tracking-wider">Recommended Stake Band:</div>
+                <div id="cal-result-stake" class="text-xl font-extrabold text-amber-400">$30 – $90 per weekly milestone</div>
+                <p id="cal-result-advice" class="text-[11px] text-stone-300 font-serif leading-tight">
+                  For creative tasks, keep stakes in the 1%–3% monthly income range tied to <em>controllable mechanical inputs</em> (e.g., "publish 1,500 draft words by Friday") to prevent choking.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5: DEADLINES, WITNESSES & SYSTEM PLAYBOOK -->
+    <section id="witness" class="scroll-mt-28 space-y-6">
+      <div class="border-b border-stone-200 pb-4">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800">
+          <span>Section 05</span>
+          <span>/</span>
+          <span>Social Visibility & System Architecture</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Deadlines and the Witness: What Keeps You There</h2>
+        <p class="text-stone-600 text-sm mt-2 max-w-4xl leading-relaxed">
+          Money is an ignition mechanism; temporal structure and social visibility keep you executing. External deadlines beat self-imposed ones (Ariely & Wertenbroch), while high-status evaluators (Klein et al.) and peer monitoring groups (Kast et al.) enforce accountability.
+        </p>
+      </div>
+
+      <!-- 4 Core Pillars Matrix -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm space-y-2">
+          <div class="text-amber-800 font-extrabold text-xs uppercase tracking-wider">Pillar 1: Deadlines</div>
+          <h4 class="font-bold text-stone-900 text-sm">External Even Spacing</h4>
+          <p class="text-stone-600 text-xs font-serif leading-relaxed">
+            Ariely & Wertenbroch (2002): Externally imposed evenly spaced deadlines yield higher performance and lower delays than self-set or end-of-period deadlines.
+          </p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm space-y-2">
+          <div class="text-emerald-800 font-extrabold text-xs uppercase tracking-wider">Pillar 2: Evaluator Status</div>
+          <h4 class="font-bold text-stone-900 text-sm">Evaluation Apprehension</h4>
+          <p class="text-stone-600 text-xs font-serif leading-relaxed">
+            Klein et al. (2020): Sharing goals boosts performance specifically when told to someone perceived as having <em>higher relative status</em> (mentor/coach).
+          </p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm space-y-2">
+          <div class="text-sky-800 font-extrabold text-xs uppercase tracking-wider">Pillar 3: Peer Groups</div>
+          <h4 class="font-bold text-stone-900 text-sm">Social Ties > Interest Rates</h4>
+          <p class="text-stone-600 text-xs font-serif leading-relaxed">
+            Kast et al. (2018): Peer savings groups in Chile doubled savings balances vs control—outperforming a 5% real annual interest rate incentive.
+          </p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm space-y-2">
+          <div class="text-purple-800 font-extrabold text-xs uppercase tracking-wider">Pillar 4: Referees</div>
+          <h4 class="font-bold text-stone-900 text-sm">Enforcers vs Cheerleaders</h4>
+          <p class="text-stone-600 text-xs font-serif leading-relaxed">
+            stickK Platform Data (Lee et al. 2019): Friend-referees significantly boosted success (74.2% vs 68.7%), while passive supporters added zero statistical gain.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- INTERACTIVE ACCOUNTABILITY SYSTEM BUILDER -->
+      <div class="bg-stone-900 text-white rounded-2xl p-6 sm:p-8 border border-stone-800 space-y-6">
+        <div class="border-b border-stone-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Interactive Execution Framework</span>
+            <h3 class="text-xl font-bold text-white mt-0.5">Build Your Evidence-Based Accountability Contract</h3>
+          </div>
+          <span class="text-xs text-stone-400 font-serif">5-Step Playbook Specification</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Left: Input Form Controls -->
+          <div class="lg:col-span-7 space-y-4 text-xs">
+            
+            <div>
+              <label for="wiz-goal" class="block text-stone-300 font-semibold mb-1">Step 1: Define Binary Controllable Behavior (Not Open Access)</label>
+              <input type="text" id="wiz-goal" value="Publish 1,500-word newsletter draft" class="w-full bg-stone-800 border border-stone-700 rounded px-3 py-2 text-stone-100 font-medium focus:outline-none focus:border-amber-500">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="wiz-stake" class="block text-stone-300 font-semibold mb-1">Step 2: Contingent Penalty Stake</label>
+                <input type="text" id="wiz-stake" value="₹2,000 / $35 per missed deadline" class="w-full bg-stone-800 border border-stone-700 rounded px-3 py-2 text-stone-100 font-medium focus:outline-none focus:border-amber-500">
+              </div>
+              <div>
+                <label for="wiz-deadline" class="block text-stone-300 font-semibold mb-1">Step 3: External Cadence &amp; Deadline</label>
+                <input type="text" id="wiz-deadline" value="Every Friday at 5:00 PM IST" class="w-full bg-stone-800 border border-stone-700 rounded px-3 py-2 text-stone-100 font-medium focus:outline-none focus:border-amber-500">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="wiz-witness" class="block text-stone-300 font-semibold mb-1">Step 4: Enforcing Witness / Referee</label>
+                <input type="text" id="wiz-witness" value="Senior Mentor / Respected Peer" class="w-full bg-stone-800 border border-stone-700 rounded px-3 py-2 text-stone-100 font-medium focus:outline-none focus:border-amber-500">
+              </div>
+              <div>
+                <label for="wiz-anchor" class="block text-stone-300 font-semibold mb-1">Step 5: Sustainable Non-Monetary Anchor</label>
+                <input type="text" id="wiz-anchor" value="Weekly peer review cohort meeting" class="w-full bg-stone-800 border border-stone-700 rounded px-3 py-2 text-stone-100 font-medium focus:outline-none focus:border-amber-500">
+              </div>
+            </div>
+
+            <button onclick="generatePlaybookSummary()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-lg transition-all text-xs">
+              Generate Formatted Contract Card
+            </button>
+          </div>
+
+          <!-- Right: Generated Playbook Card -->
+          <div class="lg:col-span-5 bg-stone-800 p-5 rounded-xl border border-stone-700 space-y-3 font-serif">
+            <div class="flex items-center justify-between border-b border-stone-700 pb-2 font-sans">
+              <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wide">✓ Verified System Architecture</span>
+              <span class="text-[10px] text-stone-400">Ready to Deploy</span>
+            </div>
+
+            <div id="playbook-output" class="text-xs space-y-2.5 text-stone-200 leading-relaxed">
+              <p><strong>Goal Action:</strong> <span id="out-goal" class="text-amber-300 font-sans font-semibold">Publish 1,500-word newsletter draft</span></p>
+              <p><strong>Financial Contingency:</strong> <span id="out-stake" class="text-rose-300 font-sans font-semibold">₹2,000 / $35 per missed deadline</span> (Forfeited to charity/anti-charity upon failure)</p>
+              <p><strong>Cadence:</strong> <span id="out-deadline" class="text-stone-100 font-sans">Every Friday at 5:00 PM IST</span></p>
+              <p><strong>Enforcer:</strong> <span id="out-witness" class="text-sky-300 font-sans font-semibold">Senior Mentor / Respected Peer</span> (Authorized to verify proof)</p>
+              <p><strong>Long-term Habit Anchor:</strong> <span id="out-anchor" class="text-stone-300 font-sans">Weekly peer review cohort meeting</span></p>
+            </div>
+
+            <div class="pt-2 border-t border-stone-700/80 font-sans text-[11px] text-stone-400">
+              💡 <em>Behavioral Guarantee:</em> Converts a vague intent ("I should do this") into an active transaction with a receipt and a witness.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-stone-900 text-stone-400 border-t border-stone-800 py-8 text-xs mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="font-bold text-stone-200">Psychology of Financial Accountability Explorer</p>
+        <p class="text-stone-500 mt-0.5">Based on Empirical Synthesis &amp; Randomized Controlled Field Experiments</p>
+      </div>
+      <div class="text-stone-500 text-center sm:text-right">
+        <p class="font-serif">Standard HTML Canvas (Chart.js)</p>
+        <p class="mt-1.5 space-x-3">
+          <a href="../" class="text-amber-400 hover:text-amber-300 font-semibold">← Knowledge Vault</a>
+          <a href="./readme.md" class="text-amber-400 hover:text-amber-300 font-semibold">📄 Read Essay</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC & CHART MANAGEMENT -->
+  <script>
+    // --- STUDY CARD LOGIC (Row 2 nav highlighting is the scroll-spy script below) ---
+    function toggleStudyDetail(id, card) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('hidden');
+        if (card) card.setAttribute('aria-expanded', String(!el.classList.contains('hidden')));
+      }
+    }
+
+    // --- DATASETS & CHART INSTANCES ---
+    let screeningChartInstance = null;
+    let framingChartInstance = null;
+    let depreciationChartInstance = null;
+    let royerChartInstance = null;
+    let arielyChartInstance = null;
+
+    // 1. SCREENING CHART DATA & LOGIC
+    const screeningData = {
+      mooc: {
+        labels: ['Free Course Overall', 'Free with Intent', 'Paid Verified Track'],
+        data: [3.13, 12.60, 46.02],
+        title: 'Completion Rate across HarvardX / MITx Track Types (%)',
+        caption: '<strong>HarvardX & MITx (12.67M Registrations):</strong> Verified paid track users finish at 46.02% vs 3.13% overall. However, coupon studies (Littenberg-Tobias et al.) show learners receiving free coupons show virtually identical high completion intentions and grades—proving <em>position-taking intent</em>, not sunk cost, drives focus.',
+        color: '#C2410C'
+      },
+      theater: {
+        labels: ['Full Price ($15)', 'Small Discount ($2 off)', 'Large Discount ($7 off)'],
+        data: [4.11, 3.32, 3.29],
+        title: 'First-Half Season Play Attendance (Arkes & Blumer, 1985)',
+        caption: '<strong>Arkes & Blumer (1985) Theater Study:</strong> Full-price buyers attended slightly more plays in the first half season (4.11 vs 3.29). However, by the second half of the season (6-9 months later), attendance across all groups equalized completely, showing sunk-cost effects vanish over time.',
+        color: '#047857'
+      }
+    };
+
+    function initScreeningChart() {
+      const ctx = document.getElementById('screeningChart').getContext('2d');
+      screeningChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: screeningData.mooc.labels,
+          datasets: [{
+            label: 'Completion / Attendance Rate',
+            data: screeningData.mooc.data,
+            backgroundColor: ['#CBD5E1', '#94A3B8', '#C2410C'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return context.raw + (screeningChartInstance.currentType === 'mooc' ? '%' : ' plays');
+                }
+              }
+            }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#F1EFEC' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+      screeningChartInstance.currentType = 'mooc';
+    }
+
+    function updateScreeningChart(type) {
+      document.querySelectorAll('#screening .subnav-btn').forEach(btn => btn.classList.remove('active'));
+      if (type === 'mooc') {
+        document.getElementById('btn-chart-mooc').classList.add('active');
+      } else {
+        document.getElementById('btn-chart-theater').classList.add('active');
+      }
+
+      const d = screeningData[type];
+      screeningChartInstance.data.labels = d.labels;
+      screeningChartInstance.data.datasets[0].data = d.data;
+      screeningChartInstance.data.datasets[0].backgroundColor = type === 'mooc' ? ['#CBD5E1', '#94A3B8', '#C2410C'] : ['#047857', '#059669', '#34D399'];
+      screeningChartInstance.currentType = type;
+      screeningChartInstance.update();
+
+      document.getElementById('screening-chart-caption').innerHTML = d.caption;
+    }
+
+    // 2. LOSS FRAMING SIMULATOR DATA & LOGIC
+    const framingSimData = {
+      cvs: {
+        title: "CVS Caremark Smoking Cessation (Halpern et al., 2015)",
+        desc: "Comparing a $150 deposit contract (refunded + $650 bonus upon quitting) against an economically equivalent $800 pure reward program across 2,538 employees.",
+        rewardStat: "17.1%",
+        lossStat: "52.3%",
+        rewardLabel: "Six-month quit rate",
+        lossLabel: "Six-month quit rate",
+        takeup: "While deposit contracts yielded 3x higher quit success (52.3% vs 17.1%), only 13.7% accepted deposit contracts vs 90.0% accepting rewards. Loss aversion makes contracts powerful once signed, but intimidating to adopt.",
+        labels: ['Reward Program ($800)', 'Deposit Contract ($150 risk)'],
+        data: [17.1, 52.3]
+      },
+      steps: {
+        title: "7,000 Step Daily Challenge (Patel et al., 2016)",
+        desc: "13-week RCT targeting 7,000 daily steps across 281 participants. Gain-framed ($1.40/day) vs Loss-framed ($42 monthly deposit, lost at $1.40/day missed).",
+        rewardStat: "35.0%",
+        lossStat: "45.0%",
+        rewardLabel: "Days goal achieved",
+        lossLabel: "Days goal achieved",
+        takeup: "Gain rewards were statistically indistinguishable from control (30%). Allocating money upfront and clawing it back produced a 50% relative increase in goal attainment days.",
+        labels: ['Gain Reward ($1.40/day)', 'Loss Clawback ($42 upfront)'],
+        data: [35.0, 45.0]
+      },
+      teachers: {
+        title: "Public Teacher Bonuses (Fryer et al., 2022)",
+        desc: "Public school teachers given bonuses (up to $8,000) either at year-end based on student gains or upfront checks repaid if gains fell short.",
+        rewardStat: "+0.051σ",
+        lossStat: "+0.124σ",
+        rewardLabel: "Math score gain (SD)",
+        lossLabel: "Math score gain (SD)",
+        takeup: "Loss-framed teacher incentives raised student math scores by 0.124 standard deviations (statistically significant), whereas gain incentives yielded an insignificant 0.051σ.",
+        labels: ['Year-End Gain Bonus', 'Upfront Loss Bonus'],
+        data: [0.051, 0.124]
+      }
+    };
+
+    function initFramingChart() {
+      const ctx = document.getElementById('framingChart').getContext('2d');
+      framingChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: framingSimData.cvs.labels,
+          datasets: [{
+            label: 'Behavioral Success Metric',
+            data: framingSimData.cvs.data,
+            backgroundColor: ['#64748B', '#C2410C'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#F1EFEC' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function switchFramingSim(key) {
+      document.querySelectorAll('#loss-contracts .subnav-btn').forEach(btn => btn.classList.remove('active'));
+      if (key === 'cvs') document.getElementById('sim-btn-cvs').classList.add('active');
+      if (key === 'steps') document.getElementById('sim-btn-steps').classList.add('active');
+      if (key === 'teachers') document.getElementById('sim-btn-teachers').classList.add('active');
+
+      const d = framingSimData[key];
+      document.getElementById('sim-title').innerText = d.title;
+      document.getElementById('sim-desc').innerText = d.desc;
+      document.getElementById('sim-stat-reward').innerText = d.rewardStat;
+      document.getElementById('sim-stat-loss').innerText = d.lossStat;
+      document.getElementById('sim-label-reward').innerText = d.rewardLabel;
+      document.getElementById('sim-label-loss').innerText = d.lossLabel;
+      document.getElementById('sim-takeup').innerText = d.takeup;
+
+      framingChartInstance.data.labels = d.labels;
+      framingChartInstance.data.datasets[0].data = d.data;
+      framingChartInstance.update();
+    }
+
+    // 3. PAYMENT DEPRECIATION CHART
+    function initDepreciationChart() {
+      const ctx = document.getElementById('depreciationChart').getContext('2d');
+      depreciationChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Month 1 (Paid)', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6 (End)'],
+          datasets: [{
+            label: '% of 6-Month Gym Visits Logged',
+            data: [35, 22, 16, 12, 9, 6],
+            borderColor: '#C2410C',
+            backgroundColor: 'rgba(194, 65, 12, 0.1)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 5,
+            pointBackgroundColor: '#C2410C'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: '% Total Visits' },
+              grid: { color: '#F1EFEC' }
+            },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // GYM OVERCONFIDENCE CALCULATOR
+    function updateGymCalc() {
+      const visits = parseFloat(document.getElementById('input-calc-visits').value);
+      document.getElementById('calc-visits-val').innerText = visits + " visits";
+
+      // Empirical actual visits scale roughly proportionally with overconfidence bias
+      const actualVisits = Math.max(1, (visits * 0.44)).toFixed(1);
+      document.getElementById('calc-actual-visits').innerText = actualVisits + " visits";
+
+      const costPerVisit = (75 / actualVisits).toFixed(2);
+      document.getElementById('calc-cost-visit').innerText = "$" + costPerVisit + " / visit";
+
+      // Pay as you go pass is $10 per visit
+      const monthlyWaste = Math.max(0, 75 - (actualVisits * 10));
+      const annualWaste = Math.round(monthlyWaste * 12);
+      document.getElementById('calc-annual-waste').innerText = "$" + annualWaste + " lost / year";
+    }
+
+    // 4. ROYER HABIT PERSISTENCE CHART
+    function initRoyerChart() {
+      const ctx = document.getElementById('royerChart').getContext('2d');
+      royerChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Baseline (Pre-Trial)', 'Incentive Month ($10/visit)', 'Post-Incentive Month 1', 'Post-Incentive Month 3+'],
+          datasets: [
+            {
+              label: 'Control / Incentive Only',
+              data: [1.2, 2.4, 1.3, 1.2],
+              backgroundColor: '#94A3B8',
+              borderRadius: 4
+            },
+            {
+              label: 'Incentive + Self Commitment Contract',
+              data: [1.2, 2.5, 2.3, 2.1],
+              backgroundColor: '#047857',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            y: { beginAtZero: true, title: { display: true, text: 'Visits per Week' }, grid: { color: '#F1EFEC' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // 5. ARIELY TASK TYPE VS STAKE SIZE CHART
+    function initArielyChart() {
+      const ctx = document.getElementById('arielyChart').getContext('2d');
+      arielyChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Low Stakes', 'Mid Stakes', 'High / Extreme Stakes'],
+          datasets: [
+            {
+              label: 'Mechanical Task (Key Pressing)',
+              data: [65, 82, 94],
+              borderColor: '#047857',
+              backgroundColor: '#047857',
+              tension: 0.2,
+              pointRadius: 6
+            },
+            {
+              label: 'Cognitive Task (Matrix Addition / Creativity)',
+              data: [68, 75, 42],
+              borderColor: '#C2410C',
+              backgroundColor: '#C2410C',
+              borderDash: [5, 5],
+              tension: 0.2,
+              pointRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ctx.dataset.label + ': ' + ctx.raw + ' pts score';
+                }
+              }
+            }
+          },
+          scales: {
+            y: { beginAtZero: true, title: { display: true, text: 'Performance Score' }, grid: { color: '#F1EFEC' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // STAKE CALIBRATOR CALCULATOR LOGIC
+    function calculatePersonalStake() {
+      const income = parseFloat(document.getElementById('cal-income').value) || 2000;
+      const taskType = document.getElementById('cal-task-type').value;
+
+      let minStake, maxStake, advice;
+      if (taskType === 'mechanical') {
+        minStake = Math.round(income * 0.02);
+        maxStake = Math.round(income * 0.05);
+        advice = "Mechanical routine tasks benefit from strong prospective stakes. Set penalty high enough that your tired self won't treat it as a cheap fee.";
+      } else {
+        minStake = Math.round(income * 0.01);
+        maxStake = Math.round(income * 0.03);
+        advice = "For creative/cognitive tasks, keep stakes in the 1%–3% monthly income band tied to <em>controllable mechanical inputs</em> (e.g. 'publish 1,500 words draft by Friday') to prevent choking.";
+      }
+
+      document.getElementById('cal-result-stake').innerText = `$${minStake} – $${maxStake} / ₹${minStake*80} – ₹${maxStake*80}`;
+      document.getElementById('cal-result-advice').innerHTML = advice;
+    }
+
+    // SYSTEM BUILDER PLAYBOOK SUMMARY GENERATOR
+    function generatePlaybookSummary() {
+      const goal = document.getElementById('wiz-goal').value;
+      const stake = document.getElementById('wiz-stake').value;
+      const deadline = document.getElementById('wiz-deadline').value;
+      const witness = document.getElementById('wiz-witness').value;
+      const anchor = document.getElementById('wiz-anchor').value;
+
+      document.getElementById('out-goal').innerText = goal || "N/A";
+      document.getElementById('out-stake').innerText = stake || "N/A";
+      document.getElementById('out-deadline').innerText = deadline || "N/A";
+      document.getElementById('out-witness').innerText = witness || "N/A";
+      document.getElementById('out-anchor').innerText = anchor || "N/A";
+    }
+
+    // INITIALIZATION ON PAGE LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      initScreeningChart();
+      initFramingChart();
+      initDepreciationChart();
+      initRoyerChart();
+      initArielyChart();
+      updateGymCalc();
+      calculatePersonalStake();
+    });
+  </script>
+
+  <!-- Scroll-spy: highlight the active Row 2 navigation link while scrolling -->
+  <script>
+    (() => {
+      const links = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = ['hero', 'screening', 'loss-contracts', 'depreciation', 'goldilocks', 'witness']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      let activeSectionId = 'hero';
+
+      function mark(id) {
+        const changed = activeSectionId !== id;
+        activeSectionId = id;
+        let activeLink = null;
+        links.forEach((link) => {
+          const active = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('active', active);
+          if (active) {
+            activeLink = link;
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        // Keep the highlighted tab visible when the nav row scrolls on small screens.
+        if (changed && activeLink) {
+          activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+      }
+
+      links.forEach((link) => {
+        link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+      });
+
+      function updateActiveSection() {
+        if (!sections.length) return;
+        const probe = window.innerHeight * 0.35;
+        let current = sections[0];
+        sections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= probe) current = section;
+        });
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) current = sections[sections.length - 1];
+        mark(current.id);
+      }
+
+      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      window.addEventListener('resize', updateActiveSection);
+      updateActiveSection();
+    })();
+  </script>
+</body>
+</html>

@@ -441,6 +441,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Psychology of Financial Accountability](./psychology_of_financial_accountability/)
+**Why Putting Money on the Line Creates Focus—and Where the Receipt Stops Working** — why putting money behind an intention sharpens focus and raises follow-through, but rarely for the reason intuition assumes. Behavioral economics and randomized field experiments support the arc—free offers invite casual curiosity, paying forces a clarifying commitment, behavior-contingent losses substantially outperform vague future rewards, and lasting adherence depends on an external deadline and a credible witness—yet overturn the sunk-cost folklore at its heart: money already spent is a surprisingly weak driver of sustained effort, much of the paid-vs.-free gap is pre-purchase screening, upfront payments decay within weeks, stakes are non-monotonic (too small crowds out, too large chokes or invites gaming), and loss-framed contracts face a take-up paradox with widespread partial-sophistication defaults.
+
+- 📝 [The Full Report](./psychology_of_financial_accountability/readme.md) — the long-form essay with 138 cited sources. (`readme.md`)
+- 💰 [Interactive Infographic](./psychology_of_financial_accountability/index.html) — the warm sand & slate interactive page: screening-vs.-sunk-cost completion chart with MOOC/theater toggles and three expandable field-study cards (Ashraf et al., Cohen & Dupas, Shiv et al.), gain-vs.-loss framing simulator across the CVS, Patel and Fryer trials, payment-depreciation and Royer post-incentive habit-persistence charts, gym overconfidence calculator, Ariely stake-by-task chart, Gneezy small-stakes trap, personal stake calibrator, and a five-step accountability contract builder. (`index.html`)
+
+---
+
 ### 📁 [Psychology of Task-Load Thresholds](./psychology_of_task_load_thresholds/)
 **The Neurocognitive Mechanics of Non-Linear Task Thresholds and the Post-Break Reset** — why the brain stalls at 1–2 tasks, flows at 3–5, rushes at 5–8, and freezes at 8–10+: execution is strictly serial in the lateral prefrontal cortex while valuation, prospective monitoring, and threat appraisal run in parallel. Traces four coupled thresholds—LC-NE gain, dlPFC α2A/D1 receptor dynamics, Cowan's ~4-chunk working-memory limit, and dACC Expected Value of Control—then explains why stepping away restores single-task focus through a five-stage neurobiological reset rather than refilling a "willpower fuel tank."
 
