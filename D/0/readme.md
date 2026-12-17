@@ -433,6 +433,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Non-Judgmental Verbal Self-Navigation](./non_judgmental_verbal_self_navigation/)
+**Navigating Beyond Guilt and Shame: A Non-Judgmental Guide to Verbal Self-Navigation** — trying to force yourself *not* to feel guilty, shameful, or low for having something is the exact mechanism that keeps those feelings locked in place. Cognitive psychology and affective neuroscience consistently show that attempting to suppress an unwanted emotion activates an automatic background surveillance loop that brings the feeling back stronger under stress, while judging yourself for having it triggers your brain's threat system a second time. Separates the primary reality of having "it" from the secondary moral verdict, connecting Hawkins' Map of Consciousness with ACT, DBT, CFT, NVC and affect-labeling neuroscience before closing with a structured verbal playbook.
+
+- 📝 [The Full Report](./non_judgmental_verbal_self_navigation/readme.md) — the long-form essay across five sections and two synthesis tables, with inline research citations. (`readme.md`)
+- 🪞 [Interactive Infographic](./non_judgmental_verbal_self_navigation/index.html) — the warm alabaster & sage interactive page: clickable Map of Consciousness bar chart with non-judgmental anchors, a 4-step verbal navigation studio with feeling/tone selectors and copyable script, and a filterable/searchable 17-level reference table. (`index.html`)
+
+---
+
 ### 📁 [Paradox of Divided Focus](./paradox_of_divided_focus/)
 **The Dual-Task Paradox: Gridlock or Breakthrough** — why dividing attention often produces nothing through switch costs, attention residue, coordination overhead and emotional avoidance, yet performance follows an inverted-U curve: 2–3 projects can smooth bursty work, deliberate alternation breaks cognitive fixation, and low-load incubation can lift creative output. Weighs the lab-versus-everyday media-multitasking gap, the misquoted "23-minute" refocus myth, and the structural conditions that separate failure from leverage.
 

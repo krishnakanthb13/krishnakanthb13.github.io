@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verbal Navigation & The Map of Consciousness</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪞</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 420px;
+            max-height: 520px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 480px;
+            }
+        }
+        body {
+            background-color: #FAF9F6;
+            color: #2D312E;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Scroll-spy highlight for the Row 2 section navigation */
+        .nav-link {
+            border-radius: 0.5rem;
+        }
+        .nav-link.active {
+            color: #5F7A6A;
+            background-color: rgba(95, 122, 106, 0.12);
+            box-shadow: inset 0 -2px 0 #5F7A6A;
+            font-weight: 600;
+        }
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #5F7A6A;
+            outline-offset: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .fade-in { animation: none; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Chosen Palette: Warm Grounding Neutrals (Alabaster #FAF9F6 background, Soft Stone #F0EDE6 cards, Deep Slate Green #2D312E text, Sage #5F7A6A primary accent, Terracotta #B86B5B muted highlight for lower states, Soft Ochre #C49A5C transition highlight). -->
+    <!-- Application Structure Plan: Rather than mirroring a passive vertical list from the image, the app is structured as a calm, 3-step interactive journey: (1) Orientation (Dashboard & Interactive Chart) showing where "Guilt (30)" sits relative to the key bridge states "Courage (200)" and "Neutrality (250)", (2) The Verbal Navigation Studio (Interactive Reframer & Script Builder) directly addressing the user's goal to verbally navigate without judgment, and (3) The Complete Map Explorer (Filterable Reference) converting the table into actionable self-talk prompts. This structure prioritizes immediate emotional relief, practical verbal tools, and gentle pacing over passive reading. -->
+    <!-- Visualization & Content Choices:
+        1. Map of Consciousness Scale -> Goal: Inform & Change Perspective -> Interactive Horizontal Bar Chart (Chart.js/Canvas) -> Hover/Click any state to highlight it and update contextual guidance -> Clearly shows the relative distance and the "bridge" at 200/250 without feeling overwhelming -> Chart.js (Canvas).
+        2. Verbal Navigation Studio -> Goal: Interact & Practice -> Interactive Scenario/Tone Selector + Live Script Generator (HTML/Tailwind + Vanilla JS) -> Users pick their current heavy thought ("guilt", "shame", "feeling low") and receive a step-by-step non-judgmental verbal script moving through Noticing -> Neutrality -> Self-Compassion -> Zero SVG/Mermaid.
+        3. Complete Map Reference Table -> Goal: Organize & Explore -> Filterable HTML Grid/Table (All / Heavy States <200 / Bridge 200-350 / Expansive 400+) -> Lets users explore every level from the source image with a tailored verbal anchor -> HTML/Tailwind + Vanilla JS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Layout Convention: the sticky header uses TWO rows — Row 1 = back-to-Vault link, brand / page title and read-essay action; Row 2 = section navigation on its own row (always visible, scrolls horizontally on small screens, with scroll-spy highlighting). -->
+    <header class="sticky top-0 z-50 bg-[#FAF9F6]/95 backdrop-blur border-b border-[#E5E1D8]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <!-- Row 1: back link + page title + read-essay action -->
+            <div class="flex items-center justify-between gap-3 py-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <a href="../" class="shrink-0 text-[#646B66] hover:text-[#5F7A6A] transition-colors text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#F0EDE6] border border-[#E5E1D8] whitespace-nowrap" title="Return to the D/0 Knowledge Vault">← Vault</a>
+                    <span class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-full bg-[#5F7A6A] text-white text-sm" aria-hidden="true">🪞</span>
+                    <div class="min-w-0">
+                        <h1 class="text-base sm:text-lg font-semibold tracking-tight text-[#2D312E] truncate">Verbal Navigation</h1>
+                        <p class="hidden sm:block text-xs text-[#646B66] truncate">Moving gently from Guilt &amp; Shame toward Neutrality — no judgment required.</p>
+                    </div>
+                </div>
+                <a href="./readme.md" class="shrink-0 text-xs font-semibold px-3 py-2 rounded-lg bg-[#F0EDE6] hover:bg-[#E5E1D8] border border-[#E5E1D8] text-[#2D312E] transition whitespace-nowrap" title="Read the full long-form report">📄 <span class="hidden sm:inline">Read Essay</span><span class="sm:hidden">Essay</span></a>
+            </div>
+            <!-- Row 2: section navigation (always visible, scrolls horizontally on small screens) -->
+            <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto whitespace-nowrap border-t border-[#E5E1D8] py-1.5 text-xs sm:text-sm font-medium text-[#646B66]" aria-label="Page sections">
+                <a href="#overview" class="nav-link shrink-0 px-2.5 py-1.5 hover:text-[#5F7A6A] transition-colors">1. The Map</a>
+                <a href="#navigator" class="nav-link shrink-0 px-2.5 py-1.5 hover:text-[#5F7A6A] transition-colors">2. Verbal Studio</a>
+                <a href="#reference" class="nav-link shrink-0 px-2.5 py-1.5 hover:text-[#5F7A6A] transition-colors">3. Full Scale</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-10">
+
+        <section id="overview" class="space-y-6 fade-in scroll-mt-28">
+            <div class="bg-[#F0EDE6] rounded-2xl p-5 sm:p-6 border border-[#E5E1D8]">
+                <h2 class="text-lg font-semibold text-[#2D312E] mb-2">Understanding Where You Are Right Now</h2>
+                <p class="text-sm sm:text-base text-[#4B524D] leading-relaxed">
+                    This section translates your uploaded <strong>Map of Consciousness</strong> into an interactive landscape. Instead of treating <strong>Guilt (30)</strong> as a personal flaw or trying to leap straight to <strong>Peace (600)</strong>, notice the real bridge: <strong>Courage (200)</strong> and <strong>Neutrality (250)</strong>. Click or hover over any bar on the chart below to inspect how that state feels and what gentle phrase helps you move through it without self-attack.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-white rounded-xl p-4 border border-[#E5E1D8] shadow-sm">
+                    <div class="text-xs uppercase tracking-wider text-[#B86B5B] font-semibold">Starting Point</div>
+                    <div class="text-2xl font-bold text-[#2D312E] mt-1">30 &mdash; Guilt</div>
+                    <p class="text-xs text-[#646B66] mt-1">Marked "YOU" in your image. Heavy, loud, and focused on self-blame.</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 border border-[#E5E1D8] shadow-sm">
+                    <div class="text-xs uppercase tracking-wider text-[#C49A5C] font-semibold">The Real Pivot</div>
+                    <div class="text-2xl font-bold text-[#2D312E] mt-1">200 &mdash; Courage</div>
+                    <p class="text-xs text-[#646B66] mt-1">Simply naming what you feel without hiding is already Courage in action.</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 border border-[#E5E1D8] shadow-sm">
+                    <div class="text-xs uppercase tracking-wider text-[#5F7A6A] font-semibold">Immediate Goal</div>
+                    <div class="text-2xl font-bold text-[#2D312E] mt-1">250 &mdash; Neutrality</div>
+                    <p class="text-xs text-[#646B66] mt-1">No need to like it or force positivity. Just remove the moral verdict.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E1D8] shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base font-semibold text-[#2D312E]">Interactive Consciousness Scale</h3>
+                        <p class="text-xs text-[#646B66]">Click any state bar to view a non-judgmental verbal anchor below.</p>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-[#646B66]">
+                        <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-[#B86B5B]"></span> Heavy (20&ndash;175)</span>
+                        <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-[#C49A5C]"></span> Bridge (200&ndash;350)</span>
+                        <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-[#5F7A6A]"></span> Expansive (400+)</span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="consciousnessChart" role="img" aria-label="Horizontal bar chart of the 17 Map of Consciousness levels from Shame at 20 to Enlightenment at 700 and above, highlighting Guilt at 30, Courage at 200, and Neutrality at 250.">Interactive chart of consciousness levels from 20 to 700+.</canvas>
+                </div>
+                <div id="chart-detail-box" class="mt-5 p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E1D8] transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <span id="detail-title" class="font-semibold text-[#2D312E]">30 &mdash; Guilt (Starting Point)</span>
+                        <span id="detail-zone" class="text-xs px-2.5 py-0.5 rounded-full bg-[#F6E6E2] text-[#8F4D3F] font-medium">Heavy Zone</span>
+                    </div>
+                    <p id="detail-desc" class="text-sm text-[#4B524D] mb-2">Guilt tells you "I did something bad" or "I shouldn't have this." Trying to force it away often creates a second layer of guilt.</p>
+                    <div class="text-sm bg-white p-3 rounded-lg border border-[#E5E1D8] text-[#2D312E]">
+                        <span class="text-xs uppercase tracking-wider text-[#5F7A6A] font-semibold block mb-1">Try saying out loud:</span>
+                        <span id="detail-phrase">"I notice guilt is sitting here right now. Having it doesn't make me broken; it's just data."</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="navigator" class="space-y-6 fade-in scroll-mt-28">
+            <div class="bg-[#F0EDE6] rounded-2xl p-5 sm:p-6 border border-[#E5E1D8]">
+                <h2 class="text-lg font-semibold text-[#2D312E] mb-2">The Verbal Navigation Studio</h2>
+                <p class="text-sm sm:text-base text-[#4B524D] leading-relaxed">
+                    Use this interactive studio whenever your inner voice turns critical. Pick the feeling you want to soften, optionally type what "it" feels like in your own words (kept 100% private in your browser), and follow the 4-step script to shift from <strong>prosecutor</strong> language to <strong>neutral observer</strong> language.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-[#E5E1D8] shadow-sm space-y-5">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold text-[#646B66] mb-2">1. What feels loudest right now?</label>
+                        <div class="grid grid-cols-1 gap-2" id="feeling-selector">
+                            <button type="button" data-feeling="guilt" aria-pressed="true" class="feeling-btn text-left px-4 py-2.5 rounded-xl border border-[#5F7A6A] bg-[#EEF3F0] text-[#2D312E] text-sm font-medium transition">Guilt (30) &mdash; "I shouldn't have this."</button>
+                            <button type="button" data-feeling="shame" aria-pressed="false" class="feeling-btn text-left px-4 py-2.5 rounded-xl border border-[#E5E1D8] bg-[#FAF9F6] text-[#4B524D] text-sm font-medium hover:bg-[#F0EDE6] transition">Shame (20) &mdash; "Having this makes me bad."</button>
+                            <button type="button" data-feeling="low" aria-pressed="false" class="feeling-btn text-left px-4 py-2.5 rounded-xl border border-[#E5E1D8] bg-[#FAF9F6] text-[#4B524D] text-sm font-medium hover:bg-[#F0EDE6] transition">Feeling Low / Apathy (50) &mdash; "I feel stuck."</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="custom-it" class="block text-xs uppercase tracking-wider font-semibold text-[#646B66] mb-2">2. Optional: Name "it" neutrally</label>
+                        <input id="custom-it" type="text" placeholder="e.g., this habit, this feeling, this situation" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-[#FAF9F6] text-sm text-[#2D312E] focus:outline-none focus:border-[#5F7A6A]" />
+                        <p class="text-[11px] text-[#7A827C] mt-1.5">Nothing leaves your device. Leave blank to keep it as "this."</p>
+                    </div>
+
+                    <div>
+                        <label for="tone-select" class="block text-xs uppercase tracking-wider font-semibold text-[#646B66] mb-2">3. Choose your verbal tone</label>
+                        <select id="tone-select" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-[#FAF9F6] text-sm text-[#2D312E] focus:outline-none focus:border-[#5F7A6A]">
+                            <option value="neutral">Neutral Observer (Calm &amp; factual)</option>
+                            <option value="gentle">Gentle Companion (Warm &amp; steady)</option>
+                            <option value="direct">Grounded &amp; Direct (Short &amp; clear)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="generate-script-btn" class="w-full py-2.5 rounded-xl bg-[#5F7A6A] hover:bg-[#4F6859] text-white text-sm font-medium transition shadow-sm">Update My Spoken Script</button>
+                </div>
+
+                <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E1D8] shadow-sm flex flex-col justify-between space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-semibold text-[#2D312E]">Your 4-Step Non-Judgmental Script</h3>
+                            <span id="script-badge" class="text-xs px-2.5 py-1 rounded-full bg-[#EEF3F0] text-[#4F6859] font-medium">Bridge: 30 &rarr; 250</span>
+                        </div>
+
+                        <div id="script-steps" class="space-y-3"></div>
+                    </div>
+
+                    <div class="pt-4 border-t border-[#E5E1D8] flex flex-wrap items-center justify-between gap-3">
+                        <p class="text-xs text-[#646B66]">Tip: Read the lines out loud slowly. Pausing after each step lets your nervous system settle.</p>
+                        <button type="button" id="copy-script-btn" class="px-4 py-2 rounded-lg bg-[#EDEAE2] hover:bg-[#E2DDD3] text-[#2D312E] text-xs font-medium transition">Copy Script</button>
+                    </div>
+                    <div id="copy-feedback" class="hidden text-xs text-[#5F7A6A] font-medium text-right">Copied to clipboard.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reference" class="space-y-6 fade-in scroll-mt-28">
+            <div class="bg-[#F0EDE6] rounded-2xl p-5 sm:p-6 border border-[#E5E1D8]">
+                <h2 class="text-lg font-semibold text-[#2D312E] mb-2">Complete Map of Consciousness Reference</h2>
+                <p class="text-sm sm:text-base text-[#4B524D] leading-relaxed">
+                    Here is every single level from your uploaded image, reorganized into an explorable table with a practical verbal cue for each state. Use the filter buttons below to focus only on the lower heavy zone, the middle bridge zone, or the expansive zone.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2" id="zone-filters">
+                    <button type="button" data-filter="all" aria-pressed="true" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#2D312E] text-white transition">All Levels (17)</button>
+                    <button type="button" data-filter="heavy" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EDEAE2] text-[#2D312E] hover:bg-[#E2DDD3] transition">Heavy Zone (20&ndash;175)</button>
+                    <button type="button" data-filter="bridge" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EDEAE2] text-[#2D312E] hover:bg-[#E2DDD3] transition">Bridge Zone (200&ndash;350)</button>
+                    <button type="button" data-filter="expansive" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EDEAE2] text-[#2D312E] hover:bg-[#E2DDD3] transition">Expansive Zone (400+)</button>
+                </div>
+                <input id="table-search" type="text" placeholder="Search state or cue..." class="px-3.5 py-1.5 rounded-full border border-[#D8D3C8] bg-white text-xs text-[#2D312E] focus:outline-none focus:border-[#5F7A6A] w-full sm:w-52" />
+            </div>
+
+            <div class="bg-white rounded-2xl border border-[#E5E1D8] shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-[#FAF9F6] border-b border-[#E5E1D8] text-xs uppercase tracking-wider text-[#646B66]">
+                                <th class="px-4 py-3 font-semibold w-24">Level</th>
+                                <th class="px-4 py-3 font-semibold w-44">State</th>
+                                <th class="px-4 py-3 font-semibold w-28">Zone</th>
+                                <th class="px-4 py-3 font-semibold">Non-Judgmental Verbal Anchor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reference-tbody" class="divide-y divide-[#F0EDE6] text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full border-t border-[#E5E1D8] bg-[#FAF9F6] mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#7A827C]">
+            <span>Based on the Map of Consciousness (David R. Hawkins) from your image.</span>
+            <span>No judgment. One step at a time toward Neutrality (250).</span>
+        </div>
+    </footer>
+
+    <script>
+        const mapData = [
+            { level: 700, label: '700+', state: 'Enlightenment', zone: 'expansive', desc: 'Pure awareness with zero resistance or verdict.', phrase: 'Everything simply is what it is.' },
+            { level: 600, label: '600', state: 'Peace', zone: 'expansive', desc: 'Deep stillness and absence of inner conflict.', phrase: 'Nothing needs to be fought right now.' },
+            { level: 540, label: '540', state: 'Joy', zone: 'expansive', desc: 'Quiet inner lightness that arises without forcing.', phrase: 'I can appreciate even small moments of relief.' },
+            { level: 500, label: '500', state: 'Love', zone: 'expansive', desc: 'Unconditional kindness toward yourself and life.', phrase: 'I deserve warmth even while working through this.' },
+            { level: 400, label: '400', state: 'Reason', zone: 'expansive', desc: 'Clear understanding and pattern recognition without blame.', phrase: 'Let me look at this curiously, like a scientist.' },
+            { level: 350, label: '350', state: 'Acceptance', zone: 'bridge', desc: 'Allowing reality to be here without demanding it vanish.', phrase: 'I can stop arguing with the fact that this is here.' },
+            { level: 310, label: '310', state: 'Willingness', zone: 'bridge', desc: 'Openness to taking one small, manageable next step.', phrase: 'I am willing to try a slightly kinder response today.' },
+            { level: 250, label: '250', state: 'Neutrality', zone: 'bridge', desc: 'The true bridge out of guilt and shame—no verdict, just facts.', phrase: 'This is here right now, and it is just a fact, not a moral failure.' },
+            { level: 200, label: '200', state: 'Courage', zone: 'bridge', desc: 'Facing what is present honestly without hiding or attacking yourself.', phrase: 'Just looking at this honestly is already courageous.' },
+            { level: 175, label: '175', state: 'Pride', zone: 'heavy', desc: 'Defensiveness or trying to appear unaffected to protect yourself.', phrase: 'I do not have to pretend everything is fine.' },
+            { level: 150, label: '150', state: 'Anger', zone: 'heavy', desc: 'Frustration at yourself or the situation for being this way.', phrase: 'It makes sense that I feel frustrated; I can breathe through it.' },
+            { level: 125, label: '125', state: 'Desire', zone: 'heavy', desc: 'Urgent craving for it to immediately be gone or fixed.', phrase: 'I do not have to solve this entire thing in the next five minutes.' },
+            { level: 100, label: '100', state: 'Fear', zone: 'heavy', desc: 'Worry about what having this says about your future.', phrase: 'I am safe right now in this moment while I pause.' },
+            { level: 75, label: '75', state: 'Grief', zone: 'heavy', desc: 'Heavy sadness or loss over how things feel right now.', phrase: 'It is okay to feel tired or sad about carrying this.' },
+            { level: 50, label: '50', state: 'Apathy', zone: 'heavy', desc: 'Numbness or feeling drained from self-criticism.', phrase: 'Feeling low right now does not mean I will stay here forever.' },
+            { level: 30, label: '30', state: 'Guilt (YOU)', zone: 'heavy', desc: 'Marked "YOU" in your image. Heavy self-blame that often stacks a second layer of guilt when you try to force it away.', phrase: 'I notice guilt is sitting here right now. Having it doesn’t make me broken; it’s just data.' },
+            { level: 20, label: '20', state: 'Shame', zone: 'heavy', desc: 'Turning a situation into an identity verdict ("I am bad").', phrase: 'This is an experience I am having, not who I am as a person.' }
+        ];
+
+        const zoneColors = {
+            heavy: '#B86B5B',
+            bridge: '#C49A5C',
+            expansive: '#5F7A6A'
+        };
+
+        const zoneBadges = {
+            heavy: { text: 'Heavy Zone', classes: 'bg-[#F6E6E2] text-[#8F4D3F]' },
+            bridge: { text: 'Bridge Zone', classes: 'bg-[#F7EFE1] text-[#8A6833]' },
+            expansive: { text: 'Expansive Zone', classes: 'bg-[#EEF3F0] text-[#4F6859]' }
+        };
+
+        let selectedFeeling = 'guilt';
+        let chartInstance = null;
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function wrapLabel(text, maxChars = 16) {
+            if (text.length <= maxChars) return text;
+            const words = text.split(' ');
+            const lines = [];
+            let current = '';
+            words.forEach(word => {
+                if ((current + ' ' + word).trim().length <= maxChars) {
+                    current = (current + ' ' + word).trim();
+                } else {
+                    if (current) lines.push(current);
+                    current = word;
+                }
+            });
+            if (current) lines.push(current);
+            return lines;
+        }
+
+        function updateChartDetail(item) {
+            document.getElementById('detail-title').textContent = `${item.label} — ${item.state}`;
+            const badge = zoneBadges[item.zone];
+            const zoneEl = document.getElementById('detail-zone');
+            zoneEl.textContent = badge.text;
+            zoneEl.className = `text-xs px-2.5 py-0.5 rounded-full font-medium ${badge.classes}`;
+            document.getElementById('detail-desc').textContent = item.desc;
+            document.getElementById('detail-phrase').textContent = `"${item.phrase}"`;
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('consciousnessChart').getContext('2d');
+            const reversedData = [...mapData].reverse();
+            let lastHoveredIndex = -1;
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: reversedData.map(d => wrapLabel(`${d.label} ${d.state}`)),
+                    datasets: [{
+                        label: 'Consciousness Level',
+                        data: reversedData.map(d => d.level),
+                        backgroundColor: reversedData.map(d => {
+                            if (d.level === 30) return '#9A4636';
+                            if (d.level === 250) return '#4F6859';
+                            return zoneColors[d.zone];
+                        }),
+                        borderRadius: 6,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    onHover: (event, elements) => {
+                        event.native.target.style.cursor = elements.length > 0 ? 'pointer' : 'default';
+                        if (elements.length > 0) {
+                            const idx = elements[0].index;
+                            if (idx !== lastHoveredIndex) {
+                                lastHoveredIndex = idx;
+                                updateChartDetail(reversedData[idx]);
+                            }
+                        } else {
+                            lastHoveredIndex = -1;
+                        }
+                    },
+                    onClick: (event, elements) => {
+                        if (elements.length > 0) {
+                            const idx = elements[0].index;
+                            updateChartDetail(reversedData[idx]);
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#2D312E',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                title: (items) => {
+                                    const d = reversedData[items[0].dataIndex];
+                                    return `${d.label} — ${d.state}`;
+                                },
+                                label: (item) => {
+                                    const d = reversedData[item.dataIndex];
+                                    return `Zone: ${zoneBadges[d.zone].text}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 720,
+                            grid: { color: '#F0EDE6' },
+                            ticks: { color: '#646B66', font: { size: 11 } }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: {
+                                color: '#2D312E',
+                                font: { size: 10 }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function buildScript(feeling, rawIt, tone) {
+            const it = rawIt.trim() ? rawIt.trim() : 'this';
+            const templates = {
+                guilt: {
+                    neutral: [
+                        { step: '1. Notice (Courage · 200)', text: `I notice guilt showing up around ${it}. That is an observable feeling, not a verdict.` },
+                        { step: '2. Remove Judgment (Neutrality · 250)', text: `Having ${it} is simply a fact right now. I am not required to attack myself for it.` },
+                        { step: '3. Separate Identity', text: `Guilt says I am bad for having ${it}. The truth is I am a person navigating ${it}.` },
+                        { step: '4. Grounding Close', text: `I do not have to fix ${it} in this second. I can let it sit beside me calmly.` }
+                    ],
+                    gentle: [
+                        { step: '1. Notice (Courage · 200)', text: `I can feel how heavy guilt is around ${it}, and it makes sense that I feel tired of carrying it.` },
+                        { step: '2. Remove Judgment (Neutrality · 250)', text: `I am allowed to have ${it} without turning it into a punishment against myself.` },
+                        { step: '3. Separate Identity', text: `I am still worthy of patience and kindness even while ${it} is here.` },
+                        { step: '4. Grounding Close', text: `For right now, breathing gently around ${it} is more than enough.` }
+                    ],
+                    direct: [
+                        { step: '1. Notice (Courage · 200)', text: `Guilt is present about ${it}. Noted.` },
+                        { step: '2. Remove Judgment (Neutrality · 250)', text: `No trial. No sentence. ${it} is just here.` },
+                        { step: '3. Separate Identity', text: `Having ${it} is data, not a flaw.` },
+                        { step: '4. Grounding Close', text: `Next step: breathe, pause, move without blame.` }
+                    ]
+                },
+                shame: {
+                    neutral: [
+                        { step: '1. Notice (Courage · 200)', text: `I notice shame telling me that ${it} defines who I am.` },
+                        { step: '2. Remove Judgment (Neutrality · 250)', text: `A label is not a fact. ${it} is a state or situation, not an identity.` },
+                        { step: '3. Separate Identity', text: `People experience ${it} every day without being broken or less-than.` },
+                        { step: '4. Grounding Close', text: `I can step back from shame and just view ${it} neutrally.` }
+                    ],
+                    gentle: [
+                        { step: '1. Notice (Courage · 200)', text: `Shame feels really loud right now around ${it}. I do not have to believe everything it says.` },
+                        { step: '2. Remove Judgment (Neutrality · 250)', text: `I am allowed to look at ${it} with quiet honesty instead of hiding.` },
+                        { step: '3. Separate Identity', text: `Having ${it} does not take away my decency or value.` },
+                        { step: '4. Grounding Close', text: `I am offering myself a break from self-attack right now.` }
+                    ],
+                    direct: [
+                        { step: '1. Notice (Courage · 200)', text: `Shame is trying to make ${it} my identity.` },
+                        { step: '2. Remove Judgment (Neutrality · 250)', text: `Rejected. ${it} is something I have, not who I am.` },
+                        { step: '3. Separate Identity', text: `Zero shame required to acknowledge reality.` },
+                        { step: '4. Grounding Close', text: `Drop the verdict. Keep going.` }
+                    ]
+                },
+                low: {
+                    neutral: [
+                        { step: '1. Notice (Courage · 200)', text: `My energy feels low around ${it} right now, and I do not need to force a smile.` },
+                        { step: '2. Remove Judgment (Neutrality · 250)', text: `Low energy is a temporary weather pattern, not a permanent failure.` },
+                        { step: '3. Separate Identity', text: `I do not have to leap from feeling low straight to feeling joyful.` },
+                        { step: '4. Grounding Close', text: `Neutrality is close enough for today. I can just rest here.` }
+                    ],
+                    gentle: [
+                        { step: '1. Notice (Courage · 200)', text: `It is okay that ${it} makes me feel heavy and drained today.` },
+                        { step: '2. Remove Judgment (Neutrality · 250)', text: `I do not owe anyone perfection or high energy while dealing with ${it}.` },
+                        { step: '3. Separate Identity', text: `Even in a low moment, I am still doing the best I can.` },
+                        { step: '4. Grounding Close', text: `One quiet breath at a time is enough right now.` }
+                    ],
+                    direct: [
+                        { step: '1. Notice (Courage · 200)', text: `Energy is low regarding ${it}.` },
+                        { step: '2. Remove Judgment (Neutrality · 250)', text: `Stop adding guilt on top of feeling low.` },
+                        { step: '3. Separate Identity', text: `Low mood is temporary state data.` },
+                        { step: '4. Grounding Close', text: `Aim for neutral, not happy. Reset slowly.` }
+                    ]
+                }
+            };
+
+            return templates[feeling][tone];
+        }
+
+        function renderScript() {
+            const rawIt = document.getElementById('custom-it').value;
+            const tone = document.getElementById('tone-select').value;
+            const steps = buildScript(selectedFeeling, rawIt, tone);
+            const badgeMap = {
+                guilt: 'Bridge: 30 → 250',
+                shame: 'Bridge: 20 → 250',
+                low: 'Bridge: 50 → 250'
+            };
+            document.getElementById('script-badge').textContent = badgeMap[selectedFeeling];
+
+            const container = document.getElementById('script-steps');
+            container.innerHTML = steps.map(s => `
+                <div class="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#E5E1D8]">
+                    <div class="text-[11px] uppercase tracking-wider font-semibold text-[#5F7A6A] mb-1">${escapeHtml(s.step)}</div>
+                    <p class="text-sm text-[#2D312E] leading-relaxed">"${escapeHtml(s.text)}"</p>
+                </div>
+            `).join('');
+        }
+
+        function initStudio() {
+            const buttons = document.querySelectorAll('.feeling-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedFeeling = btn.getAttribute('data-feeling');
+                    buttons.forEach(b => {
+                        const isActive = b === btn;
+                        b.classList.toggle('border-[#5F7A6A]', isActive);
+                        b.classList.toggle('bg-[#EEF3F0]', isActive);
+                        b.classList.toggle('text-[#2D312E]', isActive);
+                        b.classList.toggle('border-[#E5E1D8]', !isActive);
+                        b.classList.toggle('bg-[#FAF9F6]', !isActive);
+                        b.classList.toggle('text-[#4B524D]', !isActive);
+                        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                    });
+                    renderScript();
+                });
+            });
+
+            document.getElementById('generate-script-btn').addEventListener('click', renderScript);
+            document.getElementById('tone-select').addEventListener('change', renderScript);
+            document.getElementById('custom-it').addEventListener('input', renderScript);
+
+            document.getElementById('copy-script-btn').addEventListener('click', async () => {
+                const steps = buildScript(
+                    selectedFeeling,
+                    document.getElementById('custom-it').value,
+                    document.getElementById('tone-select').value
+                );
+                const plainText = steps.map(s => `${s.step}\n"${s.text}"`).join('\n\n');
+                const fb = document.getElementById('copy-feedback');
+                let copied = false;
+
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(plainText);
+                        copied = true;
+                    }
+                } catch (err) {
+                    copied = false;
+                }
+
+                if (!copied) {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = plainText;
+                    textarea.setAttribute('readonly', '');
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    try {
+                        copied = document.execCommand('copy');
+                    } catch (err) {
+                        copied = false;
+                    }
+                    textarea.remove();
+                }
+
+                fb.textContent = copied
+                    ? 'Copied to clipboard.'
+                    : 'Copy failed — select the script text and copy manually.';
+                fb.classList.toggle('text-[#5F7A6A]', copied);
+                fb.classList.toggle('text-[#B86B5B]', !copied);
+                fb.classList.remove('hidden');
+                setTimeout(() => fb.classList.add('hidden'), 2500);
+            });
+
+            renderScript();
+        }
+
+        function renderTable(filter = 'all', query = '') {
+            const tbody = document.getElementById('reference-tbody');
+            const q = query.trim().toLowerCase();
+            const filtered = mapData.filter(d => {
+                const matchesZone = filter === 'all' || d.zone === filter;
+                const matchesQuery = !q ||
+                    d.state.toLowerCase().includes(q) ||
+                    d.label.toLowerCase().includes(q) ||
+                    d.phrase.toLowerCase().includes(q) ||
+                    d.desc.toLowerCase().includes(q);
+                return matchesZone && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-sm text-[#7A827C]">No matching levels found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(d => {
+                const badge = zoneBadges[d.zone];
+                const isYou = d.level === 30;
+                const rowHighlight = isYou ? 'bg-[#FDF4F2]' : 'hover:bg-[#FAF9F6]';
+                return `
+                    <tr class="${rowHighlight} transition">
+                        <td class="px-4 py-3 font-semibold text-[#2D312E]">${d.label}</td>
+                        <td class="px-4 py-3 font-medium text-[#2D312E]">${d.state}</td>
+                        <td class="px-4 py-3">
+                            <span class="inline-block text-[11px] px-2 py-0.5 rounded-full font-medium ${badge.classes}">${badge.text}</span>
+                        </td>
+                        <td class="px-4 py-3 text-[#4B524D]">"${d.phrase}"</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function initReference() {
+            let currentFilter = 'all';
+            const buttons = document.querySelectorAll('.filter-btn');
+            const searchInput = document.getElementById('table-search');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentFilter = btn.getAttribute('data-filter');
+                    buttons.forEach(b => {
+                        const isActive = b === btn;
+                        b.classList.toggle('bg-[#2D312E]', isActive);
+                        b.classList.toggle('text-white', isActive);
+                        b.classList.toggle('bg-[#EDEAE2]', !isActive);
+                        b.classList.toggle('text-[#2D312E]', !isActive);
+                        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                    });
+                    renderTable(currentFilter, searchInput.value);
+                });
+            });
+
+            searchInput.addEventListener('input', () => {
+                renderTable(currentFilter, searchInput.value);
+            });
+
+            renderTable();
+        }
+
+        // Scroll-spy: highlight the active Row 2 navigation link while scrolling.
+        function initScrollSpy() {
+            const links = Array.from(document.querySelectorAll('.nav-link'));
+            const sections = ['overview', 'navigator', 'reference']
+                .map((id) => document.getElementById(id))
+                .filter(Boolean);
+            if (!links.length || !sections.length) return;
+            let activeSectionId = 'overview';
+
+            function mark(id) {
+                const changed = activeSectionId !== id;
+                activeSectionId = id;
+                let activeLink = null;
+                links.forEach((link) => {
+                    const active = link.getAttribute('href') === `#${id}`;
+                    link.classList.toggle('active', active);
+                    if (active) {
+                        activeLink = link;
+                        link.setAttribute('aria-current', 'location');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+                // Keep the highlighted tab visible when the nav row scrolls on small screens.
+                if (changed && activeLink) {
+                    activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+                }
+            }
+
+            links.forEach((link) => {
+                link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+            });
+
+            function updateActiveSection() {
+                const probe = window.innerHeight * 0.35;
+                let current = sections[0];
+                sections.forEach((section) => {
+                    if (section.getBoundingClientRect().top <= probe) current = section;
+                });
+                const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+                if (atBottom) current = sections[sections.length - 1];
+                mark(current.id);
+            }
+
+            window.addEventListener('scroll', updateActiveSection, { passive: true });
+            window.addEventListener('resize', updateActiveSection);
+            updateActiveSection();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initScrollSpy();
+            initChart();
+            initStudio();
+            initReference();
+        });
+    </script>
+</body>
+</html>
