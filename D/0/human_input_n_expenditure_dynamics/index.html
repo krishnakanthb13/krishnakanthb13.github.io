@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Input → Conversion → Expression | The Life Ledger</title>
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%234A6B5D%22/><text x=%2250%22 y=%2268%22 font-size=%2262%22 font-family=%22Arial%2C%20sans-serif%22 text-anchor=%22middle%22 fill=%22%23F7F5F0%22>%E2%87%84</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            linen: '#F7F5F0',
+            parchment: '#EFECE6',
+            ink: '#1F1E1C',
+            muted: '#66625B',
+            sage: '#4A6B5D',
+            terracotta: '#B55D43',
+            ambermuted: '#C28A3C',
+            slatewarm: '#4D5D6E',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F5F0;
+      color: #1F1E1C;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 420px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 360px;
+      }
+    }
+    .chart-container-compact {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 290px;
+      max-height: 360px;
+    }
+    input[type="range"] {
+      accent-color: #4A6B5D;
+    }
+    #simOutputRange {
+      accent-color: #B55D43;
+    }
+    /* Scroll-spy highlight for the Row 2 section navigation */
+    .nav-link {
+      color: #66625B;
+      background-color: transparent;
+    }
+    .nav-link:not(.active):hover {
+      background-color: #EFECE6;
+      color: #1F1E1C;
+    }
+    .nav-link.active {
+      background-color: #1F1E1C;
+      color: #F7F5F0;
+      font-weight: 600;
+    }
+    .active-tab {
+      background-color: #1F1E1C;
+      color: #F7F5F0;
+    }
+    .scarcity-btn.is-active {
+      border-color: #1F1E1C;
+      background-color: #1F1E1C;
+      color: #F7F5F0;
+    }
+    .card-active {
+      border-color: #4A6B5D;
+      box-shadow: 0 10px 25px -5px rgba(74, 107, 93, 0.14);
+      background-color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+  <!-- Chosen Palette: Warm Editorial Minimal (Linen #F7F5F0 background, Parchment #EFECE6 surfaces, Charcoal Ink #1F1E1C typography, Sage #4A6B5D equilibrium accent, Terracotta #B55D43 scarcity/burnout accent, Warm Amber #C28A3C hoarding accent, Slate #4D5D6E analytical accent) -->
+  <!-- Application Structure Plan: The SPA is organized into five thematic, task-oriented sections rather than a flat list: (1) Overview & Core Thesis introducing the Input -> Conversion -> Expression loop, (2) The 12 Pairs Explorer with domain filtering, search, and a dynamic detail inspector comparing Hoarding vs. Burnout failure modes, (3) Scarcity & Leverage Matrix mapping replaceability against life impact to visualize the non-renewable currencies rule, (4) Balance Simulator allowing users to manipulate consumption and expenditure sliders to observe system decay vs. flow vs. depletion in real time, and (5) Personal Ledger Audit translating the concepts into an actionable self-assessment radar chart. This structure transforms a concise philosophical framework into an interactive learning and self-reflection tool. -->
+  <!-- Visualization & Content Choices: Core Thesis -> Goal: Inform -> Styled HTML/Tailwind 3-stage process diagram -> Click stages to highlight definitions -> Clear mental model with zero SVG. 12 Pairs -> Goal: Organize/Compare -> Filterable Card Grid + Detail Inspector -> Domain filter + search + click-to-inspect -> Keeps the screen calm while preserving depth. Scarcity & Leverage -> Goal: Relationships -> Chart.js Bubble Chart (Canvas) -> Hover tooltips + clickable dataset selection -> Distinguishes scarce currencies (Time/Attention) from replaceable ones (Food/Content). Balance Simulator -> Goal: Change/Compare -> Chart.js Bar Chart (Canvas) + dual range sliders -> Real-time state engine -> Makes the hoarding vs. burnout dynamic tangible. Personal Audit -> Goal: Compare/Inform -> Chart.js Radar Chart (Canvas) + domain sliders -> Instant visual gap analysis against equilibrium -> Encourages active application. Library: Chart.js via CDN. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <!-- Layout Convention: the sticky header uses TWO rows — Row 1 = back-to-Vault link, page title and read-essay action; Row 2 = section navigation on its own row (always visible, scrolls horizontally on small screens, with scroll-spy highlighting). -->
+  <header class="sticky top-0 z-50 bg-linen/95 backdrop-blur border-b border-black/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Row 1: back link + page identity + read-essay action -->
+      <div class="flex items-center justify-between gap-3 h-16">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="../" class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-black/10 text-muted hover:text-sage hover:border-sage/40 transition whitespace-nowrap" title="Return to the D/0 Knowledge Vault">← Vault</a>
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="hidden sm:inline-flex w-7 h-7 rounded-full bg-ink text-linen items-center justify-center text-xs font-semibold shrink-0" aria-hidden="true">⇄</span>
+            <div class="min-w-0">
+              <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-sage truncate">The Life Ledger</span>
+              <span class="block font-serif text-lg sm:text-xl leading-tight tracking-tight text-ink truncate">Input → Expression</span>
+            </div>
+          </div>
+        </div>
+        <a href="./readme.md" class="shrink-0 text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full bg-ink text-linen hover:bg-sage transition whitespace-nowrap" title="Read the full long-form report (18 currencies &amp; 4 structural laws)">📄 <span class="hidden sm:inline">Read Essay</span><span class="sm:hidden">Essay</span></a>
+      </div>
+      <!-- Row 2: section navigation (own row, always visible, scrolls horizontally on small screens) -->
+      <nav aria-label="Page sections" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto whitespace-nowrap border-t border-black/10 py-1.5 text-xs sm:text-sm font-medium text-muted">
+        <a href="#overview" class="nav-link active flex-shrink-0 px-3 py-1 rounded-full transition" aria-current="location">Overview</a>
+        <a href="#pairs" class="nav-link flex-shrink-0 px-3 py-1 rounded-full transition">The 12 Pairs</a>
+        <a href="#scarcity" class="nav-link flex-shrink-0 px-3 py-1 rounded-full transition">Scarcity Matrix</a>
+        <a href="#simulator" class="nav-link flex-shrink-0 px-3 py-1 rounded-full transition">Balance Lab</a>
+        <a href="#audit" class="nav-link flex-shrink-0 px-3 py-1 rounded-full transition">Personal Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+    <section id="overview" class="pt-12 sm:pt-16 pb-14 border-b border-black/10 scroll-mt-28">
+      <div class="max-w-3xl">
+        <p class="text-xs uppercase tracking-[0.18em] text-sage font-semibold mb-4">Interactive Framework Explorer</p>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-ink mb-6">
+          You become the sum of what you consume, but you are <em class="text-terracotta">judged</em> by what you spend it on.
+        </h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">
+          Every habit operates on a single metabolic loop: whatever you take in becomes the raw material for how you show up. This overview introduces the three-stage architecture of the framework—click any stage below to inspect how raw input turns into visible character, and explore the metrics that summarize the 12 core currencies.
+        </p>
+        <p class="mt-3 text-xs sm:text-sm text-muted">
+          This interactive ledger focuses on the 12 core pairs. Looking for the 6 overlooked currencies, empirical thresholds, and 4 structural laws? <a href="./readme.md" class="text-sage font-medium underline underline-offset-2 hover:text-ink transition">Read the full 18-currency report →</a>
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch" id="stageSelector">
+        <button data-stage="input" aria-pressed="true" class="stage-btn text-left p-5 rounded-2xl border border-black/10 bg-white transition hover:border-sage card-active">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sage">Stage 01</span>
+            <span class="text-xl" aria-hidden="true">↓</span>
+          </div>
+          <h2 class="font-serif text-2xl mb-1">Input (Consume)</h2>
+          <p class="text-sm text-muted">The raw materials you absorb—food, sleep, content, time, relationships, silence, and emotion.</p>
+        </button>
+
+        <button data-stage="conversion" aria-pressed="false" class="stage-btn text-left p-5 rounded-2xl border border-black/10 bg-parchment/70 transition hover:border-sage">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Stage 02</span>
+            <span class="text-xl" aria-hidden="true">⟳</span>
+          </div>
+          <h2 class="font-serif text-2xl mb-1">Conversion (Process)</h2>
+          <p class="text-sm text-muted">Digestion, reflection, rest, and practice—where intake is metabolized rather than merely hoarded.</p>
+        </button>
+
+        <button data-stage="expression" aria-pressed="false" class="stage-btn text-left p-5 rounded-2xl border border-black/10 bg-parchment/70 transition hover:border-sage">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Stage 03</span>
+            <span class="text-xl" aria-hidden="true">↗</span>
+          </div>
+          <h2 class="font-serif text-2xl mb-1">Expression (Spend On)</h2>
+          <p class="text-sm text-muted">Your observable output—healthy behavior, clear judgment, original thought, craft, and presence.</p>
+        </button>
+      </div>
+
+      <div id="stageDetail" class="mt-4 p-5 rounded-2xl bg-parchment border border-black/5 text-sm sm:text-base text-ink flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p id="stageDetailText" class="leading-relaxed">
+          <strong class="font-semibold">Stage 01 — Input:</strong> Quality determines ceiling. You cannot produce calm judgment from chronic sleep debt, nor original thought from zero solitude.
+        </p>
+        <span id="stageDetailTag" class="shrink-0 text-xs font-medium px-3 py-1 rounded-full bg-white border border-black/10 text-muted">Risk when excessive: Hoarding &amp; Decay</span>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl bg-white border border-black/10">
+          <p class="text-xs text-muted uppercase tracking-wider">Core Pairs</p>
+          <p class="font-serif text-3xl mt-1">12</p>
+          <p class="text-xs text-muted mt-1">Across Body, Mind, Craft &amp; Soul</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-black/10">
+          <p class="text-xs text-muted uppercase tracking-wider">Non-Renewable</p>
+          <p class="font-serif text-3xl mt-1 text-terracotta">2</p>
+          <p class="text-xs text-muted mt-1">Time &amp; Silence can't be re-earned</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-black/10">
+          <p class="text-xs text-muted uppercase tracking-wider">Failure Modes</p>
+          <p class="font-serif text-3xl mt-1 text-ambermuted">2</p>
+          <p class="text-xs text-muted mt-1">Hoarding (excess in) &amp; Burnout (out)</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-black/10">
+          <p class="text-xs text-muted uppercase tracking-wider">Healthy State</p>
+          <p class="font-serif text-3xl mt-1 text-sage">Flow</p>
+          <p class="text-xs text-muted mt-1">Both sides of the ledger moving</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pairs" class="py-14 border-b border-black/10 scroll-mt-28">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs uppercase tracking-[0.18em] text-sage font-semibold mb-2">Section 02 · The Complete Ledger</p>
+        <h2 class="font-serif text-3xl sm:text-4xl tracking-tight mb-3">Explore the 12 Consume → Spend Pairs</h2>
+        <p class="text-muted leading-relaxed">
+          Beyond food and content, every major dimension of daily life pairs a specific intake with a specific expenditure. Filter by domain or search for a keyword below, then select any card to open its full diagnostic breakdown—covering its healthy output, what happens when you hoard it, and what happens when you overspend it.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div class="flex flex-wrap gap-2" id="domainFilters" role="group" aria-label="Filter pairs by domain">
+          <button data-domain="All" aria-pressed="true" class="domain-btn active-tab text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-black/15 transition">All (12)</button>
+          <button data-domain="Body" aria-pressed="false" class="domain-btn text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-black/15 bg-white hover:bg-parchment transition">Body &amp; Energy (3)</button>
+          <button data-domain="Mind" aria-pressed="false" class="domain-btn text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-black/15 bg-white hover:bg-parchment transition">Mind &amp; Signal (3)</button>
+          <button data-domain="Craft" aria-pressed="false" class="domain-btn text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-black/15 bg-white hover:bg-parchment transition">Craft &amp; Wealth (3)</button>
+          <button data-domain="Soul" aria-pressed="false" class="domain-btn text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-black/15 bg-white hover:bg-parchment transition">Soul &amp; Presence (3)</button>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <input id="pairSearch" type="search" aria-label="Search currency pairs" placeholder="Search food, sleep, time..." class="w-full pl-4 pr-9 py-2 text-sm rounded-full bg-white border border-black/15 focus:outline-none focus:border-sage" />
+          <button id="clearSearchBtn" type="button" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-xs text-muted hover:text-ink hover:bg-parchment transition flex items-center justify-center">×</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="pairsGrid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+        <aside id="pairInspector" class="lg:col-span-5 lg:sticky lg:top-32 p-6 rounded-2xl bg-white border border-black/10 shadow-sm">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <span id="inspDomain" class="text-xs uppercase tracking-wider font-semibold text-sage">Body &amp; Energy</span>
+              <h3 id="inspTitle" class="font-serif text-2xl sm:text-3xl mt-1 leading-tight">Food → Healthy Behavior &amp; Lifestyle</h3>
+            </div>
+            <span id="inspScarcityBadge" class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-parchment text-ink">Renewable</span>
+          </div>
+
+          <p id="inspSummary" class="text-sm text-muted leading-relaxed mb-5">
+            Physical fuel directly shapes your baseline energy, cravings, and daily discipline. Good food makes healthy behavior the path of least resistance.
+          </p>
+
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-linen border border-black/5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-sage mb-1">Healthy Conversion</p>
+              <p id="inspConversion" class="text-ink"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-ambermuted/10 border border-ambermuted/25">
+              <p class="text-xs font-semibold uppercase tracking-wider text-ambermuted mb-1">Hoarding Failure (Excess Input)</p>
+              <p id="inspHoard" class="text-ink"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-terracotta/10 border border-terracotta/25">
+              <p class="text-xs font-semibold uppercase tracking-wider text-terracotta mb-1">Burnout Failure (Excess Output)</p>
+              <p id="inspBurnout" class="text-ink"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-parchment border border-black/5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-ink mb-1">Practical Rule</p>
+              <p id="inspRule" class="text-ink italic"></p>
+            </div>
+          </div>
+
+          <button id="sendToSimBtn" type="button" class="mt-4 w-full text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-black/15 bg-linen text-ink hover:bg-ink hover:text-linen transition">
+            Simulate in Balance Lab →
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="scarcity" class="py-14 border-b border-black/10 scroll-mt-28">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold mb-2">Section 03 · Sharpening Principle 1</p>
+        <h2 class="font-serif text-3xl sm:text-4xl tracking-tight mb-3">Some Currencies Are Scarce &amp; Non-Renewable</h2>
+        <p class="text-muted leading-relaxed">
+          Food and content are replaceable—a bad meal or article can be offset tomorrow. A lost afternoon cannot. This matrix plots all 12 pairs by how easily they can be replaced (horizontal axis) versus their leverage on your judgment and life trajectory (vertical axis). Hover over bubbles or click any currency button below to inspect why scarce currencies deserve the strictest spending rules.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 p-4 sm:p-6 rounded-2xl bg-white border border-black/10">
+          <div class="chart-container">
+            <canvas id="scarcityChart"></canvas>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-4 mt-3 text-xs text-muted">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>Non-renewable (2)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-ambermuted"></span>Semi-renewable (6)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sage"></span>Renewable (4)</span>
+          </div>
+          <p class="text-xs text-muted text-center mt-2">
+            Bubble size represents the conscious friction required to spend the currency wisely. Lower X-axis = harder to replace.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 space-y-4">
+          <div class="p-5 rounded-2xl bg-white border border-black/10">
+            <p class="text-xs uppercase tracking-wider text-muted font-semibold mb-2">Selected Focus</p>
+            <h3 id="scarcityFocusTitle" class="font-serif text-2xl mb-2">Time → Attention</h3>
+            <p id="scarcityFocusText" class="text-sm text-muted leading-relaxed">
+              Non-renewable and unforgiving. Time passes automatically; attention is how you actually spend it. Guarding this currency protects every other pair in the system.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-parchment border border-black/5">
+            <p class="text-xs uppercase tracking-wider text-ink font-semibold mb-3">Jump to Quadrant Highlights</p>
+            <div class="flex flex-wrap gap-2">
+              <button data-focus="time" class="scarcity-btn is-active text-xs px-3 py-1.5 rounded-full bg-white border border-black/10 hover:border-terracotta transition">Time (Irreplaceable)</button>
+              <button data-focus="sleep" class="scarcity-btn text-xs px-3 py-1.5 rounded-full bg-white border border-black/10 hover:border-sage transition">Sleep (Daily Reset)</button>
+              <button data-focus="silence" class="scarcity-btn text-xs px-3 py-1.5 rounded-full bg-white border border-black/10 hover:border-slatewarm transition">Silence (Rare)</button>
+              <button data-focus="information" class="scarcity-btn text-xs px-3 py-1.5 rounded-full bg-white border border-black/10 hover:border-ambermuted transition">Information (Abundant)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="py-14 border-b border-black/10 scroll-mt-28">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs uppercase tracking-[0.18em] text-ambermuted font-semibold mb-2">Section 04 · Sharpening Principle 2</p>
+        <h2 class="font-serif text-3xl sm:text-4xl tracking-tight mb-3">Balance Lab: Hoarding vs. Flow vs. Burnout</h2>
+        <p class="text-muted leading-relaxed">
+          Consumption without expenditure is hoarding; expenditure without consumption is burnout. Use the sliders below to simulate your intake and output rates for any currency in the ledger and watch how the system shifts between decay, equilibrium, and depletion.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-5 p-6 rounded-2xl bg-white border border-black/10 flex flex-col justify-between gap-6">
+          <div>
+            <label for="simPairSelect" class="block text-xs uppercase tracking-wider text-muted font-semibold mb-2">Select Currency Pair</label>
+            <select id="simPairSelect" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-linen border border-black/15 focus:outline-none focus:border-sage"></select>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-medium">Consumption Rate (Input)</span>
+                <span id="simInputVal" class="font-semibold text-sage">65%</span>
+              </div>
+              <input id="simInputRange" type="range" min="0" max="100" value="65" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-medium">Expenditure Rate (Output)</span>
+                <span id="simOutputVal" class="font-semibold text-terracotta">60%</span>
+              </div>
+              <input id="simOutputRange" type="range" min="0" max="100" value="60" class="w-full" />
+            </div>
+          </div>
+
+          <div id="simStateBox" class="p-4 rounded-xl bg-sage/10 border border-sage/30">
+            <div class="flex items-center justify-between mb-1">
+              <span id="simStateLabel" class="text-xs uppercase tracking-wider font-semibold text-sage">System Diagnosis</span>
+              <span id="simGapLabel" class="text-xs font-medium text-muted">Gap: +5</span>
+            </div>
+            <h3 id="simStateTitle" class="font-serif text-2xl text-ink">Healthy Flow</h3>
+            <p id="simStateDesc" class="text-sm text-muted mt-1 leading-relaxed">
+              Intake and expression are moving together. What you consume is actively being converted into useful behavior and output.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-6 rounded-2xl bg-white border border-black/10 flex flex-col justify-center">
+          <div class="chart-container-compact">
+            <canvas id="balanceChart"></canvas>
+          </div>
+          <p class="text-xs text-muted text-center mt-4">
+            Try pushing Input to 90% and Output to 25% to model hoarding, or reversing them to model burnout.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="audit" class="pt-14 scroll-mt-28">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs uppercase tracking-[0.18em] text-sage font-semibold mb-2">Section 05 · Self-Application</p>
+        <h2 class="font-serif text-3xl sm:text-4xl tracking-tight mb-3">Personal Ledger Audit</h2>
+        <p class="text-muted leading-relaxed">
+          Rate how intentionally you currently convert consumption into expression across each of the four domains. The radar chart compares your current balance against an ideal equilibrium (8/10 across domains) and surfaces a single next action to tighten your weakest loop.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 p-6 rounded-2xl bg-white border border-black/10 space-y-5">
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-medium">Body &amp; Energy (Food, Sleep, Nature)</span>
+              <span id="audBodyVal" class="font-semibold text-sage">7 / 10</span>
+            </div>
+            <input id="audBody" type="range" min="1" max="10" value="7" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-medium">Mind &amp; Signal (Content, Info, Silence)</span>
+              <span id="audMindVal" class="font-semibold text-sage">5 / 10</span>
+            </div>
+            <input id="audMind" type="range" min="1" max="10" value="5" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-medium">Craft &amp; Wealth (Skill, Money, Time)</span>
+              <span id="audCraftVal" class="font-semibold text-sage">6 / 10</span>
+            </div>
+            <input id="audCraft" type="range" min="1" max="10" value="6" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-medium">Soul &amp; Presence (People, Stories, Emotion)</span>
+              <span id="audSoulVal" class="font-semibold text-sage">6 / 10</span>
+            </div>
+            <input id="audSoul" type="range" min="1" max="10" value="6" class="w-full" />
+          </div>
+
+          <div class="p-4 rounded-xl bg-parchment border border-black/5">
+            <p class="text-xs uppercase tracking-wider font-semibold text-terracotta mb-1">Highest-Leverage Adjustment</p>
+            <p id="auditRecommendation" class="text-sm text-ink leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-6 rounded-2xl bg-white border border-black/10">
+          <div class="chart-container-compact">
+            <canvas id="auditChart"></canvas>
+          </div>
+          <p class="text-xs text-muted text-center mt-3">
+            Solid shape: your current Input → Expression alignment. Dashed line: target equilibrium (8/10).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-black/10 bg-parchment py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <p>The Input → Conversion → Expression Ledger — Become the sum of what you consume; be judged by what you spend it on.</p>
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="./readme.md" class="hover:text-ink underline underline-offset-2 transition">Full 18-Currency Essay</a>
+        <a href="../" class="hover:text-ink underline underline-offset-2 transition">← Back to D/0 Vault</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const stageData = {
+      input: {
+        text: '<strong class="font-semibold">Stage 01 — Input:</strong> Quality determines ceiling. You cannot produce calm judgment from chronic sleep debt, nor original thought from zero solitude.',
+        tag: 'Risk when excessive: Hoarding & Decay'
+      },
+      conversion: {
+        text: '<strong class="font-semibold">Stage 02 — Conversion:</strong> The hidden engine. Sleep consolidates memory, reflection turns emotion into choice, and practice turns skill into craft.',
+        tag: 'Key leverage: Processing before reacting'
+      },
+      expression: {
+        text: '<strong class="font-semibold">Stage 03 — Expression:</strong> What others actually experience. Output reveals your real priorities—how you spend time, money, attention, and presence.',
+        tag: 'Risk when unreplenished: Burnout & Depletion'
+      }
+    };
+
+    const pairs = [
+      {
+        id: 'food',
+        domain: 'Body',
+        domainLabel: 'Body & Energy',
+        consume: 'Food',
+        spend: 'Healthy behavior & lifestyle',
+        scarcity: 'Renewable',
+        replaceability: 9,
+        leverage: 7,
+        friction: 11,
+        summary: 'Physical fuel directly shapes your baseline energy, cravings, and daily discipline. Good food makes healthy behavior the path of least resistance.',
+        conversion: 'Whole nutrition stabilizes blood sugar and energy, supporting consistent movement and clear mood.',
+        hoard: 'Overeating or chasing novelty diets creates sluggishness and dulls natural hunger signals.',
+        burnout: 'High physical output on poor or insufficient fuel leads to irritability, fatigue, and crash cycles.',
+        rule: 'Eat to fund the day you plan to live, not to recover from the one you endured.'
+      },
+      {
+        id: 'content',
+        domain: 'Mind',
+        domainLabel: 'Mind & Signal',
+        consume: 'Content',
+        spend: 'Healthy behavior & thinking',
+        scarcity: 'Renewable',
+        replaceability: 9.5,
+        leverage: 6.5,
+        friction: 10,
+        summary: 'Your mental diet silently trains your attention span, vocabulary, and default worldview.',
+        conversion: 'Thoughtful books, essays, and conversations sharpen critical thinking and elevate daily choices.',
+        hoard: 'Doomscrolling and passive consumption breed mental clutter without changing behavior.',
+        burnout: 'Constantly producing opinions without reading deeply leaves your thinking repetitive and shallow.',
+        rule: 'Treat content like ingredients: prefer slow-cooked ideas over ultra-processed outrage.'
+      },
+      {
+        id: 'sleep',
+        domain: 'Body',
+        domainLabel: 'Body & Energy',
+        consume: 'Sleep',
+        spend: 'Energy & judgment',
+        scarcity: 'Semi-renewable',
+        replaceability: 4,
+        leverage: 9.5,
+        friction: 14,
+        summary: 'Rest is consumed quietly each night; clarity, emotional regulation, and sound judgment are what you spend through the day.',
+        conversion: 'Deep sleep restores neural capacity, consolidates learning, and resets stress hormones.',
+        hoard: 'Oversleeping as avoidance leaves you groggy and disconnected from active participation.',
+        burnout: 'Chronic sleep debt forces you to borrow tomorrow’s judgment at compounding interest.',
+        rule: 'Protect the night if you want to trust your decisions tomorrow afternoon.'
+      },
+      {
+        id: 'information',
+        domain: 'Mind',
+        domainLabel: 'Mind & Signal',
+        consume: 'Information',
+        spend: 'Decisions',
+        scarcity: 'Renewable',
+        replaceability: 9,
+        leverage: 8,
+        friction: 12,
+        summary: 'Information is raw material whose only real purpose is to improve what you choose. Hoarding it is the mental version of overeating.',
+        conversion: 'Filtering facts down to signal transforms uncertainty into decisive, proportionate action.',
+        hoard: 'Endless research and bookmarking feel productive while delaying actual choices.',
+        burnout: 'Making high-stakes decisions with zero updated data invites avoidable mistakes.',
+        rule: 'Stop gathering information the moment the next fact won’t change your decision.'
+      },
+      {
+        id: 'time',
+        domain: 'Craft',
+        domainLabel: 'Craft & Wealth',
+        consume: 'Time',
+        spend: 'Attention',
+        scarcity: 'Non-renewable',
+        replaceability: 1,
+        leverage: 10,
+        friction: 18,
+        summary: 'Time passes whether you like it or not, and attention is how you actually spend it. Once gone, a lost afternoon can never be earned back.',
+        conversion: 'Undivided attention turns fleeting hours into meaningful relationships, deep work, and vivid memory.',
+        hoard: 'Waiting indefinitely for the "perfect moment" wastes time passively instead of investing it.',
+        burnout: 'Fragmented attention across too many obligations leaves you exhausted with nothing to show.',
+        rule: 'Audit your attention weekly; it is the truest receipt of how you spent your life.'
+      },
+      {
+        id: 'relationships',
+        domain: 'Soul',
+        domainLabel: 'Soul & Presence',
+        consume: 'Relationships',
+        spend: 'Presence',
+        scarcity: 'Semi-renewable',
+        replaceability: 3,
+        leverage: 9,
+        friction: 13,
+        summary: 'The people you absorb shape the person you show up as, and the warmth you receive becomes the warmth you give.',
+        conversion: 'Reciprocal care builds emotional safety, allowing you to show up fully for others.',
+        hoard: 'Collecting acquaintances without investing genuine presence creates shallow networks.',
+        burnout: 'Pouring empathy into one-sided relationships drains your ability to be present for loved ones.',
+        rule: 'Stay close to people who expand your patience and sharpen your kindness.'
+      },
+      {
+        id: 'nature',
+        domain: 'Body',
+        domainLabel: 'Body & Energy',
+        consume: 'Sunlight, movement & nature',
+        spend: 'Mood & resilience',
+        scarcity: 'Renewable',
+        replaceability: 7.5,
+        leverage: 7.5,
+        friction: 11,
+        summary: 'These inputs are consumed passively and spent invisibly, usually on temperament and baseline resilience.',
+        conversion: 'Light, motion, and open air calibrate circadian rhythm and dampen low-grade anxiety.',
+        hoard: 'Treating nature strictly as a rare vacation ignores the small daily doses that sustain mood.',
+        burnout: 'Over-training without recovery turns movement from resilience into physical strain.',
+        rule: 'Dose sunlight and movement daily before reaching for stimulants or fixes.'
+      },
+      {
+        id: 'skill',
+        domain: 'Craft',
+        domainLabel: 'Craft & Wealth',
+        consume: 'Skill & learning',
+        spend: 'Work & craft',
+        scarcity: 'Semi-renewable',
+        replaceability: 6,
+        leverage: 8.5,
+        friction: 14,
+        summary: 'Knowledge is consumed through study and mentorship; tangible output and craftsmanship are how it is spent.',
+        conversion: 'Deliberate practice turns abstract theory into reliable, repeatable competence.',
+        hoard: 'Tutorial loops and certificate collecting delay the discomfort of shipping real work.',
+        burnout: 'Executing endlessly without upgrading skills leads to stagnation and obsolescence.',
+        rule: 'Match every hour of learning with at least one hour of building or teaching.'
+      },
+      {
+        id: 'money',
+        domain: 'Craft',
+        domainLabel: 'Craft & Wealth',
+        consume: 'Money',
+        spend: 'Priorities',
+        scarcity: 'Semi-renewable',
+        replaceability: 5.5,
+        leverage: 8,
+        friction: 15,
+        summary: 'What you earn is consumed as purchasing power; what you buy reveals what you actually value.',
+        conversion: 'Intentional spending buys back time, stability, health, and freedom.',
+        hoard: 'Accumulating money with no purpose turns a tool of freedom into a source of anxiety.',
+        burnout: 'Lifestyle creep forces endless earning to fund purchases that stop delivering joy.',
+        rule: 'Never judge your priorities by your intentions—read your bank statement.'
+      },
+      {
+        id: 'experiences',
+        domain: 'Soul',
+        domainLabel: 'Soul & Presence',
+        consume: 'Experiences & stories',
+        spend: 'Perspective',
+        scarcity: 'Semi-renewable',
+        replaceability: 4.5,
+        leverage: 8,
+        friction: 12,
+        summary: 'Travel, books, and hardship are taken in as raw stories, and spent over years as wisdom, empathy, and taste.',
+        conversion: 'Reflecting on lived experience expands your mental models and softens rigid judgment.',
+        hoard: 'Chasing novelty just to collect passport stamps yields trivia instead of perspective.',
+        burnout: 'Moving from crisis to crisis without pausing to integrate lessons leaves only scar tissue.',
+        rule: 'Unreflected experience fades; keep the story long enough to extract the lesson.'
+      },
+      {
+        id: 'silence',
+        domain: 'Mind',
+        domainLabel: 'Mind & Signal',
+        consume: 'Silence & solitude',
+        spend: 'Depth',
+        scarcity: 'Non-renewable',
+        replaceability: 2.5,
+        leverage: 8.8,
+        friction: 16,
+        summary: 'Consumed as quiet, spent as original thought. Without it, you only recombine what others have already said.',
+        conversion: 'Uninterrupted quiet lets subconscious connections surface and clarifies what you truly think.',
+        hoard: 'Excessive isolation turns healthy solitude into detachment from the world.',
+        burnout: 'Zero quiet time reduces your thinking to reaction, noise, and borrowed phrasing.',
+        rule: 'Schedule brief daily silence before checking anyone else’s thoughts.'
+      },
+      {
+        id: 'emotion',
+        domain: 'Soul',
+        domainLabel: 'Soul & Presence',
+        consume: 'Emotion',
+        spend: 'Behavior',
+        scarcity: 'Semi-renewable',
+        replaceability: 5,
+        leverage: 9.2,
+        friction: 15,
+        summary: 'Feelings you absorb unprocessed get spent as reactions; processed ones get spent as deliberate choices.',
+        conversion: 'Naming and sitting with a feeling creates a pause between trigger and response.',
+        hoard: 'Bottling up emotions causes internal pressure that eventually leaks out sideways.',
+        burnout: 'Venting every feeling unfiltered erodes trust and leaves you emotionally spent.',
+        rule: 'Feel the emotion completely; choose the behavior carefully.'
+      }
+    ];
+
+    function wrapLabel(label, maxLen = 16) {
+      if (label.length <= maxLen) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(w => {
+        if ((current + ' ' + w).trim().length <= maxLen) {
+          current = (current + ' ' + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const stageBtns = document.querySelectorAll('.stage-btn');
+    const stageDetailText = document.getElementById('stageDetailText');
+    const stageDetailTag = document.getElementById('stageDetailTag');
+
+    stageBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        stageBtns.forEach(b => {
+          b.classList.remove('card-active', 'bg-white');
+          b.classList.add('bg-parchment/70');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('card-active', 'bg-white');
+        btn.classList.remove('bg-parchment/70');
+        btn.setAttribute('aria-pressed', 'true');
+        const info = stageData[btn.dataset.stage];
+        stageDetailText.innerHTML = info.text;
+        stageDetailTag.textContent = info.tag;
+      });
+    });
+
+    let activeDomain = 'All';
+    let selectedPairId = 'food';
+    const pairsGrid = document.getElementById('pairsGrid');
+    const searchInput = document.getElementById('pairSearch');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const sendToSimBtn = document.getElementById('sendToSimBtn');
+
+    function badgeClass(scarcity) {
+      if (scarcity === 'Non-renewable') return 'bg-terracotta/15 text-terracotta';
+      if (scarcity === 'Semi-renewable') return 'bg-ambermuted/15 text-ink';
+      return 'bg-sage/15 text-sage';
+    }
+
+    function updateInspector(pair) {
+      document.getElementById('inspDomain').textContent = pair.domainLabel;
+      document.getElementById('inspTitle').textContent = `${pair.consume} → ${pair.spend}`;
+      const badge = document.getElementById('inspScarcityBadge');
+      badge.textContent = pair.scarcity;
+      badge.className = `shrink-0 text-xs font-medium px-2.5 py-1 rounded-full ${badgeClass(pair.scarcity)}`;
+      document.getElementById('inspSummary').textContent = pair.summary;
+      document.getElementById('inspConversion').textContent = pair.conversion;
+      document.getElementById('inspHoard').textContent = pair.hoard;
+      document.getElementById('inspBurnout').textContent = pair.burnout;
+      document.getElementById('inspRule').textContent = `"${pair.rule}"`;
+    }
+
+    function renderPairs() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle('hidden', q.length === 0);
+      const filtered = pairs.filter(p => {
+        const domainOk = activeDomain === 'All' || p.domain === activeDomain;
+        const text = `${p.consume} ${p.spend} ${p.domainLabel} ${p.summary}`.toLowerCase();
+        const searchOk = !q || text.includes(q);
+        return domainOk && searchOk;
+      });
+
+      pairsGrid.innerHTML = '';
+      if (filtered.length === 0) {
+        pairsGrid.innerHTML = '<div class="sm:col-span-2 p-8 text-center rounded-2xl bg-white border border-black/10 text-muted text-sm">No pairs match your search. Try clearing the filter.</div>';
+        return;
+      }
+
+      filtered.forEach(p => {
+        const card = document.createElement('button');
+        const isSelected = p.id === selectedPairId;
+        card.type = 'button';
+        card.setAttribute('aria-pressed', String(isSelected));
+        card.className = `text-left p-4 rounded-2xl border transition flex flex-col justify-between gap-3 ${isSelected ? 'card-active border-sage' : 'bg-white border-black/10 hover:border-sage/60'}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-muted">${p.domain}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full font-medium ${badgeClass(p.scarcity)}">${p.scarcity}</span>
+          </div>
+          <div>
+            <p class="text-xs text-muted">Consume</p>
+            <p class="font-semibold text-ink text-base leading-snug">${p.consume}</p>
+            <p class="text-xs text-sage mt-2 font-medium">↓ Spend on</p>
+            <p class="text-sm text-ink leading-snug">${p.spend}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          selectedPairId = p.id;
+          updateInspector(p);
+          renderPairs();
+        });
+        pairsGrid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.domain-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.domain-btn').forEach(b => {
+          b.classList.remove('active-tab');
+          b.classList.add('bg-white');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active-tab');
+        btn.classList.remove('bg-white');
+        btn.setAttribute('aria-pressed', 'true');
+        activeDomain = btn.dataset.domain;
+        renderPairs();
+      });
+    });
+
+    searchInput.addEventListener('input', renderPairs);
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      renderPairs();
+      searchInput.focus();
+    });
+    updateInspector(pairs[0]);
+    renderPairs();
+
+    let focusedScarcityId = 'time';
+    const scarcityBaseColors = p =>
+      p.scarcity === 'Non-renewable'
+        ? '#B55D43'
+        : p.scarcity === 'Semi-renewable'
+        ? '#C28A3C'
+        : '#4A6B5D';
+
+    const scarcityCtx = document.getElementById('scarcityChart').getContext('2d');
+    const scarcityChart = new Chart(scarcityCtx, {
+      type: 'bubble',
+      data: {
+        datasets: pairs.map(p => ({
+          label: p.consume,
+          data: [{ x: p.replaceability, y: p.leverage, r: p.friction }],
+          backgroundColor:
+            p.scarcity === 'Non-renewable'
+              ? 'rgba(181, 93, 67, 0.72)'
+              : p.scarcity === 'Semi-renewable'
+              ? 'rgba(194, 138, 60, 0.68)'
+              : 'rgba(74, 107, 93, 0.68)',
+          borderColor: p.id === focusedScarcityId ? '#1F1E1C' : scarcityBaseColors(p),
+          borderWidth: p.id === focusedScarcityId ? 3 : 1.5,
+          meta: p
+        }))
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: {
+          padding: { left: 8, right: 14, top: 14, bottom: 4 }
+        },
+        onHover: (evt, elements) => {
+          evt.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+        },
+        onClick: (evt, elements) => {
+          if (elements.length > 0) {
+            const dsIndex = elements[0].datasetIndex;
+            const pair = scarcityChart.data.datasets[dsIndex].meta;
+            setScarcityFocus(pair);
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: items => wrapLabel(items[0].dataset.meta.consume + ' → ' + items[0].dataset.meta.spend, 26),
+              label: item => {
+                const p = item.dataset.meta;
+                return [
+                  `Type: ${p.scarcity}`,
+                  `Replaceability: ${p.replaceability}/10`,
+                  `Life Leverage: ${p.leverage}/10`
+                ];
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 10.5,
+            title: { display: true, text: 'Replaceability (1 = Irreplaceable, 10 = Easily Replaced)', color: '#66625B' },
+            grid: { color: 'rgba(0,0,0,0.05)' }
+          },
+          y: {
+            min: 5,
+            max: 10.8,
+            title: { display: true, text: 'Leverage on Judgment & Character', color: '#66625B' },
+            grid: { color: 'rgba(0,0,0,0.05)' }
+          }
+        }
+      }
+    });
+
+    function setScarcityFocus(pair) {
+      focusedScarcityId = pair.id;
+      document.getElementById('scarcityFocusTitle').textContent = `${pair.consume} → ${pair.spend}`;
+      document.getElementById('scarcityFocusText').textContent = `${pair.scarcity}. ${pair.summary} Rule: "${pair.rule}"`;
+      document.querySelectorAll('.scarcity-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.focus === pair.id);
+      });
+      scarcityChart.data.datasets.forEach(ds => {
+        const active = ds.meta.id === pair.id;
+        ds.borderColor = active ? '#1F1E1C' : scarcityBaseColors(ds.meta);
+        ds.borderWidth = active ? 3 : 1.5;
+      });
+      scarcityChart.update();
+    }
+
+    document.querySelectorAll('.scarcity-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pair = pairs.find(p => p.id === btn.dataset.focus);
+        if (pair) setScarcityFocus(pair);
+      });
+    });
+
+    const simSelect = document.getElementById('simPairSelect');
+    pairs.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = `${p.consume} → ${p.spend}`;
+      simSelect.appendChild(opt);
+    });
+    simSelect.value = 'information';
+
+    const simIn = document.getElementById('simInputRange');
+    const simOut = document.getElementById('simOutputRange');
+    const balanceCtx = document.getElementById('balanceChart').getContext('2d');
+    const balanceChart = new Chart(balanceCtx, {
+      type: 'bar',
+      data: {
+        labels: [wrapLabel('Consumption Rate (Input)'), wrapLabel('Expenditure Rate (Output)')],
+        datasets: [{
+          label: 'Intensity (%)',
+          data: [65, 60],
+          backgroundColor: ['rgba(74, 107, 93, 0.78)', 'rgba(181, 93, 67, 0.78)'],
+          borderRadius: 10,
+          barPercentage: 0.55
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.parsed.y}%`
+            }
+          }
+        },
+        scales: {
+          y: {
+            min: 0,
+            max: 100,
+            ticks: { callback: v => `${v}%` },
+            grid: { color: 'rgba(0,0,0,0.06)' }
+          },
+          x: {
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    function updateSimulator() {
+      const pair = pairs.find(p => p.id === simSelect.value);
+      const inp = Number(simIn.value);
+      const out = Number(simOut.value);
+      const gap = inp - out;
+
+      document.getElementById('simInputVal').textContent = `${inp}%`;
+      document.getElementById('simOutputVal').textContent = `${out}%`;
+      document.getElementById('simGapLabel').textContent = `Gap: ${gap > 0 ? '+' : ''}${gap}`;
+
+      const box = document.getElementById('simStateBox');
+      const label = document.getElementById('simStateLabel');
+      const title = document.getElementById('simStateTitle');
+      const desc = document.getElementById('simStateDesc');
+
+      if (gap >= 20) {
+        box.className = 'p-4 rounded-xl bg-ambermuted/15 border border-ambermuted/40';
+        label.className = 'text-xs uppercase tracking-wider font-semibold text-ambermuted';
+        title.textContent = 'Hoarding & Decay';
+        desc.textContent = pair.hoard;
+      } else if (gap <= -20) {
+        box.className = 'p-4 rounded-xl bg-terracotta/15 border border-terracotta/40';
+        label.className = 'text-xs uppercase tracking-wider font-semibold text-terracotta';
+        title.textContent = 'Burnout & Depletion';
+        desc.textContent = pair.burnout;
+      } else {
+        box.className = 'p-4 rounded-xl bg-sage/15 border border-sage/40';
+        label.className = 'text-xs uppercase tracking-wider font-semibold text-sage';
+        title.textContent = 'Healthy Flow';
+        desc.textContent = pair.conversion;
+      }
+
+      balanceChart.data.datasets[0].data = [inp, out];
+      balanceChart.update();
+    }
+
+    sendToSimBtn.addEventListener('click', () => {
+      simSelect.value = selectedPairId;
+      updateSimulator();
+      document.getElementById('simulator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    simSelect.addEventListener('change', updateSimulator);
+    simIn.addEventListener('input', updateSimulator);
+    simOut.addEventListener('input', updateSimulator);
+    updateSimulator();
+
+    const audInputs = {
+      Body: document.getElementById('audBody'),
+      Mind: document.getElementById('audMind'),
+      Craft: document.getElementById('audCraft'),
+      Soul: document.getElementById('audSoul')
+    };
+
+    const auditRecommendations = {
+      Body: 'Anchor your lowest-friction reset first: consistent sleep and 20 minutes of daylight before adding intensity.',
+      Mind: 'Trim passive inputs by half and add 15 minutes of uninterrupted silence to turn information into clear decisions.',
+      Craft: 'Pair every unit of learning with shipped output, and review one week of your calendar to reclaim wasted attention.',
+      Soul: 'Pause to process emotion before responding, and invest undivided presence into one relationship that matters.'
+    };
+
+    const auditCtx = document.getElementById('auditChart').getContext('2d');
+    const auditChart = new Chart(auditCtx, {
+      type: 'radar',
+      data: {
+        labels: [
+          wrapLabel('Body & Energy'),
+          wrapLabel('Mind & Signal'),
+          wrapLabel('Craft & Wealth'),
+          wrapLabel('Soul & Presence')
+        ],
+        datasets: [
+          {
+            label: 'Your Balance',
+            data: [7, 5, 6, 6],
+            backgroundColor: 'rgba(74, 107, 93, 0.25)',
+            borderColor: '#4A6B5D',
+            borderWidth: 2,
+            pointBackgroundColor: '#4A6B5D',
+            pointHoverRadius: 5
+          },
+          {
+            label: 'Target Equilibrium',
+            data: [8, 8, 8, 8],
+            backgroundColor: 'rgba(0, 0, 0, 0.02)',
+            borderColor: 'rgba(31, 30, 28, 0.35)',
+            borderDash: [5, 5],
+            borderWidth: 1.5,
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            min: 0,
+            max: 10,
+            ticks: { stepSize: 2, backdropColor: 'transparent' },
+            grid: { color: 'rgba(0,0,0,0.08)' },
+            angleLines: { color: 'rgba(0,0,0,0.08)' }
+          }
+        },
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+
+    function updateAudit() {
+      const vals = {
+        Body: Number(audInputs.Body.value),
+        Mind: Number(audInputs.Mind.value),
+        Craft: Number(audInputs.Craft.value),
+        Soul: Number(audInputs.Soul.value)
+      };
+
+      document.getElementById('audBodyVal').textContent = `${vals.Body} / 10`;
+      document.getElementById('audMindVal').textContent = `${vals.Mind} / 10`;
+      document.getElementById('audCraftVal').textContent = `${vals.Craft} / 10`;
+      document.getElementById('audSoulVal').textContent = `${vals.Soul} / 10`;
+
+      auditChart.data.datasets[0].data = [vals.Body, vals.Mind, vals.Craft, vals.Soul];
+      auditChart.update();
+
+      const minVal = Math.min(...Object.values(vals));
+      const tied = Object.entries(vals).filter(([, v]) => v === minVal).map(([k]) => k);
+      const recEl = document.getElementById('auditRecommendation');
+      if (tied.length === 1) {
+        recEl.textContent = `${tied[0]} (${minVal}/10): ${auditRecommendations[tied[0]]}`;
+      } else if (tied.length === 4) {
+        recEl.textContent = `Balanced across all 4 domains (${minVal}/10). ${minVal >= 8 ? 'Maintain rhythm and protect sleep and silence as your core buffers.' : 'Pick any single domain to nudge up by one point this week.'}`;
+      } else {
+        recEl.textContent = `Tie at ${minVal}/10 (${tied.join(' & ')}): Start with ${tied[0]} — ${auditRecommendations[tied[0]]}`;
+      }
+    }
+
+    Object.values(audInputs).forEach(el => el.addEventListener('input', updateAudit));
+    updateAudit();
+
+    // ---------- Navigation scroll-spy ----------
+    (() => {
+      const links = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = ['overview', 'pairs', 'scarcity', 'simulator', 'audit']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      let activeSectionId = 'overview';
+
+      function mark(id) {
+        const changed = activeSectionId !== id;
+        activeSectionId = id;
+        let activeLink = null;
+        links.forEach((link) => {
+          const active = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('active', active);
+          if (active) {
+            activeLink = link;
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        // Keep the highlighted tab visible when the nav row scrolls on small screens.
+        if (changed && activeLink) {
+          activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+      }
+
+      links.forEach((link) => {
+        link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+      });
+
+      function updateActiveSection() {
+        if (!sections.length) return;
+        const probe = window.innerHeight * 0.35;
+        let current = sections[0];
+        sections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= probe) current = section;
+        });
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) current = sections[sections.length - 1];
+        mark(current.id);
+      }
+
+      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      window.addEventListener('resize', updateActiveSection);
+      updateActiveSection();
+    })();
+  </script>
+</body>
+</html>

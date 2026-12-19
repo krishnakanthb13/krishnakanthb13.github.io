@@ -296,6 +296,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Human Input & Expenditure Dynamics](./human_input_n_expenditure_dynamics/)
+**The Human Economy of Input, Conversion, and Expression** — beyond food and media content, and beyond the ten foundational pairs of sleep, information, time, relationships, natural exposure, learning, money, experiences, solitude, and emotion, human life operates as an interconnected open system governed by eighteen distinct "Consume → Convert → Spend" currencies. Maps six routinely overlooked levers (breath & autonomic cadence, spatial & digital environment, play & exploration, empathic exposure, inner dialogue & validation, and awe & wonder), exposes the biological/cognitive conversion engine between intake and output, retires the willpower-battery myth alongside four structural laws, and closes with a four-step conversion pipeline.
+
+- 📝 [The Full Report](./human_input_n_expenditure_dynamics/readme.md) — the long-form essay mapping 18 currencies, four structural laws, and empirical mechanisms. (`readme.md`)
+- ⇄ [Interactive Infographic](./human_input_n_expenditure_dynamics/index.html) — the warm editorial minimal interactive page exploring the 12 core pairs: 3-stage throughput diagram, domain-filterable and searchable pair ledger with inspector and Balance Lab jump, Scarcity & Leverage bubble matrix, Hoarding vs. Flow vs. Burnout simulator, and 4-domain Personal Ledger Audit radar. (`index.html`)
+
+---
+
 ### 📁 [Humility Critique](./humility_critique/)
 **Confident Humility: Why "Never Be Humble" Went Viral** — why Sandeep Das's FO595 advice struck a nerve and why behavioral science says the true target is self-abasement, Tall Poppy self-silencing and compulsive fawning, not humility in its scientific sense. Traces the seven structural youth-labor pressures behind the clip; Weidman, Cheng & Tracy's two-factor split between appreciative and self-abasing humility; Owens, Johnson & Mitchell's expressed humility (accurate self-view, appreciation of others, teachability); Guo et al.'s 2025 meta-analysis of 113 studies (*N* = 56,691) showing humility expands follower self-efficacy without directly causing exhaustion or turnover; the between-person vs. within-person confidence penalty in sports mastery; four workplace boundary conditions where modesty backfires; and the synthesis of "confident humility"—world-class ambition multiplied by coachability and clean boundaries.
 
