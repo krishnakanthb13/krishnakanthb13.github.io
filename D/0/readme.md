@@ -136,6 +136,14 @@ The goal is simple: **knowing is cheap, structure is everything.** A fact picked
 
 ---
 
+### 📁 [Comfort vs. Happiness Trade-Offs](./comfort_vs_happiness_trade_offs/)
+**The Trade-Off Between Familiarity and a Life Fully Lived** — why your friend's question hits a nerve: it exposes the quiet bargain of trading a life you genuinely want for one that merely feels familiar. Traces the hedonic, eudaimonic and psychological-richness split, the learning zone and dependency paradox, the status-quo, loss-aversion and sunk-cost biases behind inertia, Gilovich's regret asymmetry, Woolley & Fishbach's discomfort-seeking studies and Levitt's coin-toss experiment; applies the evidence to jobs, relationships and cities, then closes with a five-step diagnostic that separates restorative comfort from a stagnant comfort cage.
+
+- 📝 [The Full Report](./comfort_vs_happiness_trade_offs/readme.md) — the long-form essay distinguishing restorative comfort from stagnant comfort across careers, relationships and cities. (`readme.md`)
+- ◎ [Interactive Infographic](./comfort_vs_happiness_trade_offs/index.html) — the warm-neutral & sage interactive page: J-curve fulfillment simulator with risk-tolerance slider and 1/3/5-year horizon toggle, three-domain comparison tabs with a comfort-vs.-growth radar chart, and a live personal alignment audit, all inside a two-row sticky section-navigation layout. (`index.html`)
+
+---
+
 ### 📁 [Comfortable Complacency Paradox](./comfortable_complacency_paradox/)
 **The Chasm of Comfortable Complacency** — why passable situations trap us longer than catastrophes: a merely mediocre job, relationship, or body never crosses the distress threshold that would mobilize the psychological immune system, so the mind rationalizes instead of exiting. Blends Chris Williamson's "Travel Paradox" with Daniel Gilbert's Region-Beta studies, Taylor's Mobilization-Minimization hypothesis, affective forecasting, status-quo bias and loss aversion, cognitive dissonance, Solomon's paradox, and a strategic escape lab.
 

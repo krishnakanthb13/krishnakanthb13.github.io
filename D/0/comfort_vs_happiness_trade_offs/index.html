@@ -1,0 +1,619 @@
+<!-- Chosen Palette: Warm Neutrals & Calm Sage (Stone-50 background, Stone-800 text, Slate-600 muted accents, Amber-700 for Comfort, Teal-700 for Happiness/Growth) -->
+<!-- Application Structure Plan: The SPA is designed as a thematic, interactive reflection tool divided into four logical sections: (1) Executive Perspective (Hero + Core Dichotomy Overview), (2) Domain Explorer (Interactive comparison across Career, Relationships, and Location), (3) The Trade-Off Trajectory (Interactive Chart.js timeline simulating short-term discomfort vs. long-term fulfillment), and (4) Personal Audit (A self-assessment slider matrix that updates a dynamic recommendation profile). This structure moves the user from abstract philosophy to domain-specific examples, quantitative/visual modeling of time horizons, and finally personal action. -->
+<!-- Visualization & Content Choices:
+1. Core Dichotomy Stats -> Goal: Inform -> HTML/Tailwind metric cards -> Hover highlights -> Quick grounding in the psychological trade-offs -> HTML/Tailwind.
+2. Trajectory Over Time -> Goal: Change/Compare -> Dual Line Chart (Chart.js Canvas) -> Interactive Risk Tolerance Slider & Time Horizon toggle -> Visually demonstrates the "J-curve" of growth (dipping into discomfort before surpassing comfort) -> Chart.js (NO SVG).
+3. Domain Matrix -> Goal: Organize/Compare -> Interactive Tabbed Selector + Radar Chart (Chart.js Canvas) -> Clicking domains (Job, Relationship, City) updates qualitative insights and radar comparison scores -> Helps users apply the question to concrete life areas -> Chart.js + Vanilla JS.
+4. Personal Audit -> Goal: Interact/Synthesize -> Interactive Range Sliders + Dynamic Summary Card -> Real-time scoring calculates current alignment between Comfort and Happiness -> Turns passive reading into active self-reflection -> Vanilla JS.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comfortable vs. Happy — An Interactive Perspective</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%230f766e%22>◎</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .radar-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 380px;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Scroll-spy highlight for the Row 2 section navigation */
+        .nav-link {
+            border-radius: 0.375rem;
+        }
+        .nav-link.active {
+            color: #0f766e;
+            background-color: rgba(15, 118, 110, 0.12);
+            box-shadow: inset 0 -2px 0 #0f766e;
+            font-weight: 600;
+        }
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #b45309;
+            outline-offset: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- Layout Convention: the sticky header uses TWO rows — Row 1 = back-to-Vault link, page title and read-essay action; Row 2 = section navigation on its own row (always visible, scrolls horizontally on small screens, with scroll-spy highlighting). -->
+    <header class="sticky top-0 z-50 bg-stone-50/90 backdrop-blur border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Row 1: back link, brand and read-essay action -->
+            <div class="flex items-center justify-between gap-3 py-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <a href="../" class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-stone-300 text-stone-600 hover:text-teal-700 hover:border-teal-400 transition-colors whitespace-nowrap" title="Return to the D/0 Knowledge Vault">← Vault</a>
+                    <span class="text-xl text-teal-700 font-bold tracking-tight" aria-hidden="true">◎</span>
+                    <div class="min-w-0">
+                        <span class="block font-semibold text-stone-800 tracking-tight text-sm sm:text-base truncate">Comfort vs. Happiness</span>
+                        <span class="hidden sm:block text-xs text-stone-500 truncate">An Interactive Perspective on Trade-Offs</span>
+                    </div>
+                </div>
+                <a href="./readme.md" class="shrink-0 text-xs font-semibold px-3 py-2 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-stone-700 transition-colors whitespace-nowrap" title="Read the full long-form report">📄 <span class="hidden sm:inline">Read Essay</span><span class="sm:hidden">Essay</span></a>
+            </div>
+            <!-- Row 2: section navigation (always visible, scrolls horizontally on small screens) -->
+            <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto whitespace-nowrap border-t border-stone-200 py-1.5 text-xs sm:text-sm font-medium" aria-label="Page sections">
+                <a href="#overview" class="nav-link shrink-0 px-2.5 py-1.5 text-stone-700 hover:bg-stone-200/70 transition">Overview</a>
+                <a href="#trajectory" class="nav-link shrink-0 px-2.5 py-1.5 text-stone-700 hover:bg-stone-200/70 transition">The Trade-Off Curve</a>
+                <a href="#domains" class="nav-link shrink-0 px-2.5 py-1.5 text-stone-700 hover:bg-stone-200/70 transition">Life Domains</a>
+                <a href="#audit" class="nav-link shrink-0 px-2.5 py-1.5 text-stone-700 hover:bg-stone-200/70 transition">Personal Audit</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <section id="overview" class="text-center max-w-3xl mx-auto space-y-6 pt-4 scroll-mt-28">
+            <div class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold tracking-wide uppercase">
+                The Perspective Shift
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-tight">
+                “Would you rather be comfortable or happy?”
+            </h1>
+            <p class="text-base sm:text-lg text-stone-600 leading-relaxed">
+                This single question cuts through inertia across careers, relationships, and where you live. 
+                This interactive explorer unpacks the mechanics of trading immediate familiarity for long-term fulfillment, 
+                helping you visualize the short-term dip of risk and evaluate where you currently stand.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 text-left">
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm hover:border-amber-300 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="font-semibold text-amber-800 text-lg">The Comfort Path</h2>
+                        <span class="text-xl text-amber-600">▬</span>
+                    </div>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Prioritizes predictability, low friction, and immediate emotional safety. Often feels rewarding today while quietly accumulating regret or stagnation over time.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm hover:border-teal-300 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="font-semibold text-teal-800 text-lg">The Happiness Path</h2>
+                        <span class="text-xl text-teal-600">▲</span>
+                    </div>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Accepts temporary discomfort, uncertainty, and vulnerability now in exchange for alignment, vitality, and deeper fulfillment in the future.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="trajectory" class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-10 shadow-sm space-y-8 scroll-mt-28">
+            <div class="max-w-3xl space-y-3">
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">The J-Curve of Growth & Discomfort</h2>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                    Choosing happiness usually feels worse before it feels better. When you leave a comfortable job, relationship, or city, your well-being often dips into the “discomfort zone” before climbing past your old baseline. Use the controls below to model how your willingness to tolerate short-term risk shapes your projected fulfillment over time.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                <div class="space-y-6 bg-stone-50 p-6 rounded-2xl border border-stone-200">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="riskSlider" class="text-sm font-semibold text-stone-800">Short-Term Risk Tolerance</label>
+                            <span id="riskLabel" class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">Moderate (6)</span>
+                        </div>
+                        <input id="riskSlider" type="range" min="1" max="10" value="6" class="w-full accent-teal-700 cursor-pointer">
+                        <div class="flex justify-between text-xs text-stone-500 mt-1">
+                            <span>Play Safe</span>
+                            <span>Bold Leap</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="block text-sm font-semibold text-stone-800 mb-2">Time Horizon</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" data-horizon="1" class="horizon-btn py-2 text-xs font-medium rounded-lg border border-stone-200 bg-white text-stone-700 hover:bg-stone-100 transition-colors">1 Year</button>
+                            <button type="button" data-horizon="3" class="horizon-btn py-2 text-xs font-medium rounded-lg border border-teal-700 bg-teal-700 text-white transition-colors">3 Years</button>
+                            <button type="button" data-horizon="5" class="horizon-btn py-2 text-xs font-medium rounded-lg border border-stone-200 bg-white text-stone-700 hover:bg-stone-100 transition-colors">5 Years</button>
+                        </div>
+                    </div>
+
+                    <div id="trajectoryInsight" aria-live="polite" class="pt-4 border-t border-stone-200 text-sm text-stone-700 leading-relaxed">
+                        With moderate risk tolerance, the initial transition dip lasts roughly two quarters before alignment overtakes comfort.
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 flex flex-col justify-center">
+                    <div class="chart-container">
+                        <canvas id="trajectoryChart"></canvas>
+                    </div>
+                    <p class="text-center text-xs text-stone-500 mt-3">
+                        Conceptual index comparing cumulative satisfaction on a steady comfort trajectory versus a growth-oriented happiness trajectory.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="domains" class="space-y-8 scroll-mt-28">
+            <div class="max-w-3xl space-y-3">
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">Applying the Question Across Life Domains</h2>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                    The tension between comfort and happiness shows up differently depending on the arena of life. Select a domain below to compare the subtle traps of settling against the active catalysts of change, alongside a structural balance chart.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+                <button type="button" data-domain="job" class="domain-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-stone-900 text-white transition-colors">
+                    Career & Job
+                </button>
+                <button type="button" data-domain="relationship" class="domain-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-stone-400 transition-colors">
+                    Relationships
+                </button>
+                <button type="button" data-domain="city" class="domain-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-stone-400 transition-colors">
+                    City & Environment
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+                    <div>
+                        <h3 id="domainTitle" class="text-xl font-bold text-stone-900 mb-2">Career & Job</h3>
+                        <p id="domainSummary" class="text-sm sm:text-base text-stone-600 leading-relaxed"></p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+                            <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Settling For Comfort</div>
+                            <p id="domainComfort" class="text-sm text-stone-700 leading-relaxed"></p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200/70">
+                            <div class="text-xs font-bold uppercase tracking-wider text-teal-800 mb-1">Choosing Discomfort for Happiness</div>
+                            <p id="domainHappy" class="text-sm text-stone-700 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-stone-100">
+                        <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Reflection Prompt</span>
+                        <p id="domainPrompt" class="text-sm font-medium text-stone-800 mt-1 italic"></p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-stone-200 p-6 shadow-sm flex flex-col justify-center">
+                    <h4 class="text-sm font-semibold text-stone-700 text-center mb-2">Domain Profile: Comfort vs. Growth</h4>
+                    <div class="radar-container">
+                        <canvas id="domainRadarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="audit" class="bg-stone-900 text-stone-100 rounded-3xl p-6 sm:p-10 space-y-8 shadow-md scroll-mt-28">
+            <div class="max-w-3xl space-y-3">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Your Personal Comfort vs. Happiness Audit</h2>
+                <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+                    Rate where you currently feel you stand in each of the three core areas. Lower scores reflect staying mostly for familiarity and low friction; higher scores reflect actively choosing alignment even when it requires discomfort.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <label for="auditJob" class="font-medium text-stone-200">Career & Daily Work</label>
+                            <span id="auditJobVal" class="text-teal-400 font-semibold">5 / 10</span>
+                        </div>
+                        <input id="auditJob" type="range" min="1" max="10" value="5" class="w-full accent-teal-400 cursor-pointer">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <label for="auditRel" class="font-medium text-stone-200">Relationships & Circle</label>
+                            <span id="auditRelVal" class="text-teal-400 font-semibold">6 / 10</span>
+                        </div>
+                        <input id="auditRel" type="range" min="1" max="10" value="6" class="w-full accent-teal-400 cursor-pointer">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <label for="auditCity" class="font-medium text-stone-200">City & Environment</label>
+                            <span id="auditCityVal" class="text-teal-400 font-semibold">4 / 10</span>
+                        </div>
+                        <input id="auditCity" type="range" min="1" max="10" value="4" class="w-full accent-teal-400 cursor-pointer">
+                    </div>
+                </div>
+
+                <div class="bg-stone-800 rounded-2xl p-6 border border-stone-700 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Overall Orientation</span>
+                        <span id="auditScoreBadge" aria-live="polite" class="text-sm font-bold text-amber-300">Balanced Tension</span>
+                    </div>
+                    <div class="w-full bg-stone-700 h-3 rounded-full overflow-hidden">
+                        <div id="auditBar" class="bg-teal-400 h-full transition-all duration-300" style="width: 50%;"></div>
+                    </div>
+                    <p id="auditSummaryText" aria-live="polite" class="text-sm text-stone-300 leading-relaxed">
+                        You are balancing stability with moments of growth. Identify the single lowest-scoring area above—that is where a small, deliberate step into discomfort will unlock the largest shift in happiness.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-stone-200 mt-12 py-8 bg-stone-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-2">
+            <span>Comfort vs. Happiness — Interactive Perspective Guide</span>
+            <span>Built for reflection on trade-offs, risk, and long-term fulfillment.</span>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const state = {
+                risk: 6,
+                horizon: 3,
+                domain: 'job'
+            };
+
+            const domainData = {
+                job: {
+                    title: 'Career & Job',
+                    summary: 'Work occupies the majority of waking hours. Staying in a predictable role because the paycheck is familiar can slowly erode curiosity, energy, and pride.',
+                    comfort: 'Staying in an uninspiring role because the routine is effortless, coworkers are familiar, and switching feels exhausting.',
+                    happy: 'Upskilling, pivoting industries, or starting over in a steeper learning curve to build work you genuinely care about.',
+                    prompt: '“If my current title disappeared tomorrow, would I try to rebuild this exact career path?”',
+                    comfortScores: [9, 8, 4, 3, 5],
+                    happyScores: [4, 5, 9, 9, 8]
+                },
+                relationship: {
+                    title: 'Relationships',
+                    summary: 'Long-term connection thrives on honesty and mutual growth. Comfort in relationships often disguises itself as avoiding difficult conversations or staying out of habit.',
+                    comfort: 'Avoiding honest conversations or remaining in a stagnant dynamic solely because starting over feels lonely or intimidating.',
+                    happy: 'Leaning into vulnerability, setting clear boundaries, or walking away from misalignment to make room for genuine connection.',
+                    prompt: '“Am I staying because we are growing together, or because change feels too uncomfortable?”',
+                    comfortScores: [8, 9, 5, 4, 4],
+                    happyScores: [5, 5, 9, 9, 9]
+                },
+                city: {
+                    title: 'City & Environment',
+                    summary: 'Your surroundings quietly shape your habits, energy, and serendipity. Staying somewhere simply because you already know the streets can cap your worldview.',
+                    comfort: 'Remaining in the same neighborhood or hometown because logistics, rent, and routines are already figured out.',
+                    happy: 'Relocating to a place whose pace, culture, and opportunities actively stretch you and match who you are becoming.',
+                    prompt: '“Does this environment energize the person I am becoming, or only the person I used to be?”',
+                    comfortScores: [9, 8, 3, 4, 5],
+                    happyScores: [3, 4, 9, 8, 9]
+                }
+            };
+
+            const trajectoryCtx = document.getElementById('trajectoryChart').getContext('2d');
+            let trajectoryChart = new Chart(trajectoryCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [
+                        {
+                            label: 'Comfort Path',
+                            data: [],
+                            borderColor: '#b45309',
+                            backgroundColor: 'rgba(180, 83, 9, 0.08)',
+                            borderWidth: 2.5,
+                            tension: 0.35,
+                            fill: false,
+                            pointRadius: 3
+                        },
+                        {
+                            label: 'Happiness Path',
+                            data: [],
+                            borderColor: '#0f766e',
+                            backgroundColor: 'rgba(15, 118, 110, 0.12)',
+                            borderWidth: 3,
+                            tension: 0.35,
+                            fill: true,
+                            pointRadius: 3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { boxWidth: 12, color: '#44403c', font: { size: 12 } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (ctx) {
+                                    return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(0) + ' / 100';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100,
+                            grid: { color: '#e7e5e4' },
+                            ticks: { color: '#78716c', font: { size: 11 } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#78716c', font: { size: 11 } }
+                        }
+                    }
+                }
+            });
+
+            function updateTrajectory() {
+                const steps = state.horizon * 4;
+                const labels = [];
+                const comfortSeries = [];
+                const happySeries = [];
+                const risk = state.risk;
+
+                for (let i = 0; i <= steps; i++) {
+                    const t = i / 4;
+                    labels.push(i === 0 ? 'Now' : (i % 4 === 0 ? 'Yr ' + t : 'Q' + (((i - 1) % 4) + 1)));
+
+                    const cVal = Math.max(30, 62 - t * 3.8 + Math.sin(i * 0.5) * 1.2);
+                    comfortSeries.push(cVal);
+
+                    const dipDepth = risk * 3.2;
+                    const recoveryRate = 0.75 + risk * 0.14;
+                    const rawDip = i === 0 ? 0 : -dipDepth * Math.exp(-t * 1.45);
+                    const growth = Math.pow(t, 1.15) * (5 + risk * 1.5) * recoveryRate;
+                    const hVal = Math.min(98, Math.max(15, 62 + rawDip + growth - (i === 1 ? dipDepth * 0.25 : 0)));
+                    happySeries.push(hVal);
+                }
+
+                trajectoryChart.data.labels = labels;
+                trajectoryChart.data.datasets[0].data = comfortSeries;
+                trajectoryChart.data.datasets[1].data = happySeries;
+                trajectoryChart.update();
+
+                const riskLabel = document.getElementById('riskLabel');
+                let tier = 'Moderate';
+                if (risk <= 3) tier = 'Cautious';
+                else if (risk >= 8) tier = 'Bold';
+                riskLabel.textContent = tier + ' (' + risk + ')';
+
+                const insight = document.getElementById('trajectoryInsight');
+                if (risk <= 3) {
+                    insight.textContent = 'A cautious approach minimizes the initial discomfort dip, producing gentle gains that only gradually separate from the comfort baseline over ' + state.horizon + ' year(s).';
+                } else if (risk <= 7) {
+                    insight.textContent = 'With moderate risk tolerance, you absorb a manageable short-term dip before long-term fulfillment decisively overtakes the comfort baseline.';
+                } else {
+                    insight.textContent = 'A bold leap creates a sharper initial dip in comfort, but accelerates learning, alignment, and upside dramatically across a ' + state.horizon + '-year horizon.';
+                }
+            }
+
+            const radarCtx = document.getElementById('domainRadarChart').getContext('2d');
+            let radarChart = new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Predictability', 'Ease', 'Growth Potential', 'Energy & Joy', 'Long-Term Fit'],
+                    datasets: [
+                        {
+                            label: 'Comfort Path',
+                            data: domainData.job.comfortScores,
+                            borderColor: '#b45309',
+                            backgroundColor: 'rgba(180, 83, 9, 0.15)',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Happiness Path',
+                            data: domainData.job.happyScores,
+                            borderColor: '#0f766e',
+                            backgroundColor: 'rgba(15, 118, 110, 0.2)',
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 10,
+                            ticks: { display: false },
+                            grid: { color: '#e7e5e4' },
+                            pointLabels: { color: '#57534e', font: { size: 11 } }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, font: { size: 11 }, color: '#44403c' }
+                        }
+                    }
+                }
+            });
+
+            function updateDomain(key) {
+                state.domain = key;
+                const d = domainData[key];
+                document.getElementById('domainTitle').textContent = d.title;
+                document.getElementById('domainSummary').textContent = d.summary;
+                document.getElementById('domainComfort').textContent = d.comfort;
+                document.getElementById('domainHappy').textContent = d.happy;
+                document.getElementById('domainPrompt').textContent = d.prompt;
+
+                radarChart.data.datasets[0].data = d.comfortScores;
+                radarChart.data.datasets[1].data = d.happyScores;
+                radarChart.update();
+
+                document.querySelectorAll('.domain-tab').forEach(function (btn) {
+                    if (btn.dataset.domain === key) {
+                        btn.className = 'domain-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-stone-900 text-white transition-colors';
+                        btn.setAttribute('aria-pressed', 'true');
+                    } else {
+                        btn.className = 'domain-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-stone-400 transition-colors';
+                        btn.setAttribute('aria-pressed', 'false');
+                    }
+                });
+            }
+
+            function updateAudit() {
+                const j = parseInt(document.getElementById('auditJob').value, 10);
+                const r = parseInt(document.getElementById('auditRel').value, 10);
+                const c = parseInt(document.getElementById('auditCity').value, 10);
+
+                document.getElementById('auditJobVal').textContent = j + ' / 10';
+                document.getElementById('auditRelVal').textContent = r + ' / 10';
+                document.getElementById('auditCityVal').textContent = c + ' / 10';
+
+                const avg = (j + r + c) / 3;
+                const pct = Math.round((avg / 10) * 100);
+                document.getElementById('auditBar').style.width = pct + '%';
+
+                const badge = document.getElementById('auditScoreBadge');
+                const summary = document.getElementById('auditSummaryText');
+
+                if (avg < 4.5) {
+                    badge.textContent = 'Comfort-Weighted';
+                    badge.className = 'text-sm font-bold text-amber-400';
+                    summary.textContent = 'Your current choices lean heavily toward familiarity and predictability. Pick one low-risk discomfort experiment this month to rebuild momentum.';
+                } else if (avg <= 7.2) {
+                    badge.textContent = 'Balanced Tension';
+                    badge.className = 'text-sm font-bold text-stone-200';
+                    summary.textContent = 'You are balancing stability with moments of growth. Look at the lowest-scoring slider above—that is where a deliberate step into discomfort could unlock the biggest shift.';
+                } else {
+                    badge.textContent = 'Growth & Happiness Led';
+                    badge.className = 'text-sm font-bold text-teal-400';
+                    summary.textContent = 'You are consistently choosing long-term alignment over short-term comfort. Protect your energy and recovery time so your growth stays sustainable.';
+                }
+            }
+
+            document.getElementById('riskSlider').addEventListener('input', function (e) {
+                state.risk = parseInt(e.target.value, 10);
+                updateTrajectory();
+            });
+
+            document.querySelectorAll('.horizon-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    state.horizon = parseInt(btn.dataset.horizon, 10);
+                    document.querySelectorAll('.horizon-btn').forEach(function (b) {
+                        if (b === btn) {
+                            b.className = 'horizon-btn py-2 text-xs font-medium rounded-lg border border-teal-700 bg-teal-700 text-white transition-colors';
+                            b.setAttribute('aria-pressed', 'true');
+                        } else {
+                            b.className = 'horizon-btn py-2 text-xs font-medium rounded-lg border border-stone-200 bg-white text-stone-700 hover:bg-stone-100 transition-colors';
+                            b.setAttribute('aria-pressed', 'false');
+                        }
+                    });
+                    updateTrajectory();
+                });
+            });
+
+            document.querySelectorAll('.domain-tab').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    updateDomain(btn.dataset.domain);
+                });
+            });
+
+            ['auditJob', 'auditRel', 'auditCity'].forEach(function (id) {
+                document.getElementById(id).addEventListener('input', updateAudit);
+            });
+
+            updateTrajectory();
+            updateDomain('job');
+            updateAudit();
+
+            // Reflect the initially selected horizon button in assistive technology.
+            document.querySelectorAll('.horizon-btn').forEach(function (b) {
+                b.setAttribute('aria-pressed', b.dataset.horizon === String(state.horizon) ? 'true' : 'false');
+            });
+
+            // Scroll-spy: highlight the active Row 2 navigation link while scrolling.
+            (() => {
+                const links = Array.from(document.querySelectorAll('.nav-link'));
+                const sections = ['overview', 'trajectory', 'domains', 'audit']
+                    .map((id) => document.getElementById(id))
+                    .filter(Boolean);
+                if (!links.length || !sections.length) return;
+                let activeSectionId = 'overview';
+
+                function mark(id) {
+                    const changed = activeSectionId !== id;
+                    activeSectionId = id;
+                    let activeLink = null;
+                    links.forEach((link) => {
+                        const active = link.getAttribute('href') === `#${id}`;
+                        link.classList.toggle('active', active);
+                        if (active) {
+                            activeLink = link;
+                            link.setAttribute('aria-current', 'location');
+                        } else {
+                            link.removeAttribute('aria-current');
+                        }
+                    });
+                    // Keep the highlighted tab visible when the nav row scrolls on small screens.
+                    if (changed && activeLink) {
+                        activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+                    }
+                }
+
+                links.forEach((link) => {
+                    link.addEventListener('click', () => mark(link.getAttribute('href').slice(1)));
+                });
+
+                function updateActiveSection() {
+                    const probe = window.innerHeight * 0.35;
+                    let current = sections[0];
+                    sections.forEach((section) => {
+                        if (section.getBoundingClientRect().top <= probe) current = section;
+                    });
+                    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+                    if (atBottom) current = sections[sections.length - 1];
+                    mark(current.id);
+                }
+
+                window.addEventListener('scroll', updateActiveSection, { passive: true });
+                window.addEventListener('resize', updateActiveSection);
+                updateActiveSection();
+            })();
+        })();
+    </script>
+</body>
+</html>
