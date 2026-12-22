@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>ReportAgent — Ask in Plain English. Get Audited Decisions.</title>
+  <meta name="description" content="ReportAgent is an open-source reporting agent that turns business questions into read-only SQL, interactive charts, executive insights and a full audit trail — running locally on SQLite, with or without an LLM.">
+  <meta name="theme-color" content="#070a12">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ReportAgent — Autonomous Reporting &amp; Business Intelligence">
+  <meta property="og:description" content="A 4-stage agent pipeline: text-to-SQL, guarded SQLite execution with self-healing, interactive Chart.js visualizations and executive insights. Open source (GPL-3.0), local-first, works without an API key.">
+  <meta property="og:image" content="01-ask-result.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon (ReportAgent bar-chart mark) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Crect x='6' y='17' width='4.5' height='9' rx='1.5' fill='%233b82f6'/%3E%3Crect x='13.7' y='11' width='4.5' height='15' rx='1.5' fill='%2360a5fa'/%3E%3Crect x='21.5' y='6' width='4.5' height='20' rx='1.5' fill='%2310b981'/%3E%3Cpath d='M7 16l7-6 8-5' fill='none' stroke='%2338bdf8' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='5' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------------------------------------------------
+       Design Tokens & Themes
+    ------------------------------------------------------------- */
+    :root, [data-theme="dark"] {
+      --bg-base: #070a12;
+      --bg-surface: #0e1422;
+      --bg-surface-elevated: #141c2e;
+      --bg-card: rgba(15, 22, 35, 0.72);
+      --bg-card-hover: rgba(20, 30, 48, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-medium: rgba(255, 255, 255, 0.14);
+      --border-glow: rgba(56, 189, 248, 0.35);
+      --border-accent: rgba(16, 185, 129, 0.4);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-cyan: #38bdf8;
+      --accent-cyan-glow: rgba(56, 189, 248, 0.18);
+      --accent-emerald: #10b981;
+      --accent-emerald-bright: #34d399;
+      --accent-emerald-glow: rgba(16, 185, 129, 0.2);
+      --accent-amber: #f59e0b;
+      --accent-orange: #f97316;
+      --accent-red: #ef4444;
+
+      --grid-pattern: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      --card-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.55);
+      --glass-blur: blur(14px);
+    }
+
+    [data-theme="emerald"] {
+      --bg-base: #030f08;
+      --bg-surface: #071c11;
+      --bg-surface-elevated: #0d281a;
+      --bg-card: rgba(8, 30, 18, 0.75);
+      --bg-card-hover: rgba(12, 42, 26, 0.9);
+      --border-subtle: rgba(52, 211, 153, 0.14);
+      --border-medium: rgba(52, 211, 153, 0.22);
+      --border-glow: rgba(52, 211, 153, 0.45);
+      --border-accent: rgba(52, 211, 153, 0.5);
+
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --text-muted: #6ee7b7;
+
+      --accent-cyan: #5eead4;
+      --accent-cyan-glow: rgba(94, 234, 212, 0.16);
+      --accent-emerald: #10b981;
+      --accent-emerald-bright: #34d399;
+      --accent-emerald-glow: rgba(16, 185, 129, 0.24);
+
+      --grid-pattern: radial-gradient(rgba(52, 211, 153, 0.09) 1px, transparent 1px);
+      --card-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.6);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f6f9fc;
+      --bg-surface: #eef4f9;
+      --bg-surface-elevated: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --bg-card-hover: #ffffff;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-medium: rgba(15, 23, 42, 0.14);
+      --border-glow: rgba(2, 132, 199, 0.35);
+      --border-accent: rgba(5, 150, 105, 0.4);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #8391a3;
+
+      --accent-cyan: #0284c7;
+      --accent-cyan-glow: rgba(2, 132, 199, 0.12);
+      --accent-emerald: #059669;
+      --accent-emerald-bright: #10b981;
+      --accent-emerald-glow: rgba(5, 150, 105, 0.15);
+      --accent-amber: #d97706;
+      --accent-orange: #ea580c;
+      --accent-red: #dc2626;
+
+      --grid-pattern: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+      --card-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.08);
+      --glass-blur: blur(14px);
+    }
+
+    /* -------------------------------------------------------------
+       Base & Reset
+    ------------------------------------------------------------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      background-image: var(--grid-pattern);
+      background-size: 28px 28px;
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, .brand-title { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    section[id], header[id] { scroll-margin-top: 84px; }
+
+    a { color: var(--accent-cyan); }
+    ::selection { background: rgba(56, 189, 248, 0.3); }
+    [hidden] { display: none !important; }
+
+    /* Ambient Glow Blobs */
+    .ambient-glow {
+      position: fixed;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(130px);
+      opacity: 0.15;
+      transition: all 0.5s ease;
+    }
+    .glow-1 { top: -160px; left: 12%; background: radial-gradient(circle, var(--accent-cyan), transparent 70%); }
+    .glow-2 { top: 45%; right: 4%; background: radial-gradient(circle, var(--accent-emerald), transparent 70%); }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* -------------------------------------------------------------
+       Sticky Navigation Bar
+    ------------------------------------------------------------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 10, 18, 0.82);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    [data-theme="light"] .navbar { background: rgba(255, 255, 255, 0.88); }
+    [data-theme="emerald"] .navbar { background: rgba(3, 15, 8, 0.84); }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.025em;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 12px rgba(56, 189, 248, 0.25));
+    }
+    .brand-icon svg { width: 36px; height: 36px; display: block; }
+    .brand .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent-cyan);
+      margin-left: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--accent-cyan); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-actions .btn { white-space: nowrap; }
+
+    /* -------------------------------------------------------------
+       Buttons & Micro-Interactions
+    ------------------------------------------------------------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid transparent;
+      user-select: none;
+    }
+    .btn:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; box-shadow: none; }
+    .btn svg { flex-shrink: 0; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-emerald), #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.32);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.48);
+      background: linear-gradient(135deg, var(--accent-emerald-bright), var(--accent-emerald));
+    }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-medium);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-surface-elevated);
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+    }
+    .btn-lg { padding: 13px 26px; font-size: 1rem; }
+    .btn-sm { padding: 7px 13px; font-size: 0.8rem; }
+    .theme-toggle-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      color: var(--text-secondary);
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .theme-toggle-btn:hover { border-color: var(--accent-cyan); color: var(--text-primary); }
+
+    /* -------------------------------------------------------------
+       Hero Section
+    ------------------------------------------------------------- */
+    .hero {
+      padding: 76px 0 56px 0;
+      text-align: center;
+      position: relative;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: var(--accent-emerald-bright);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 24px;
+    }
+    [data-theme="light"] .badge-pill { color: var(--accent-emerald); }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald-bright);
+      box-shadow: 0 0 8px var(--accent-emerald-bright);
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .hero-title {
+      font-size: clamp(2.3rem, 5.2vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      max-width: 900px;
+      margin: 0 auto 20px auto;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent-emerald-bright) 70%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    [data-theme="light"] .gradient-text {
+      background: linear-gradient(135deg, #0f172a 30%, var(--accent-emerald) 70%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+      font-size: clamp(1.02rem, 2vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 760px;
+      margin: 0 auto 34px auto;
+      font-weight: 400;
+      line-height: 1.65;
+    }
+    .hero-subtitle strong { color: var(--text-primary); font-weight: 600; }
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+    .hero-showcase { max-width: 940px; margin: 0 auto 44px auto; }
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px 28px;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    .trust-item svg { width: 16px; height: 16px; color: var(--accent-emerald); flex-shrink: 0; }
+
+    /* -------------------------------------------------------------
+       Screenshot Frames (Hero + Feature Tour)
+    ------------------------------------------------------------- */
+    .shot-frame {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      transition: all 0.3s ease;
+      cursor: zoom-in;
+    }
+    .shot-frame:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-4px);
+    }
+    .shot-frame:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
+    .shot-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 8px 9px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 9px;
+    }
+    .shot-dots { display: flex; gap: 6px; flex-shrink: 0; }
+    .shot-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+    [data-theme="light"] .shot-dot { background: rgba(15, 23, 42, 0.22); }
+    .shot-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .shot-wrapper {
+      border-radius: 10px;
+      overflow: hidden;
+      background: #02070e;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .shot-wrapper.tall { max-height: 540px; }
+    .shot-wrapper.tall::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 110px;
+      background: linear-gradient(to bottom, rgba(2, 7, 14, 0), rgba(2, 7, 14, 0.96));
+      pointer-events: none;
+    }
+    .shot-img { width: 100%; height: auto; display: block; }
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.85;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .shot-frame:hover .zoom-hint { opacity: 1; }
+
+    /* -------------------------------------------------------------
+       Section Headers
+    ------------------------------------------------------------- */
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 52px auto;
+    }
+    .section-tag {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .section-desc { color: var(--text-secondary); font-size: 1.05rem; }
+
+    /* -------------------------------------------------------------
+       Interactive 4-Agent Pipeline Demo
+    ------------------------------------------------------------- */
+    .demo-section { padding: 64px 0 84px 0; }
+    .demo-card {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px 24px 20px;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      text-align: left;
+    }
+    .demo-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .demo-title { font-size: 0.9rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .demo-sub { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+    .demo-status-pill {
+      font-size: 0.73rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent-cyan);
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+    .demo-status-pill.running { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.32); color: var(--accent-amber); }
+    .demo-status-pill.done { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.32); color: var(--accent-emerald-bright); }
+    .demo-query-row { display: flex; gap: 10px; margin-bottom: 12px; }
+    .demo-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .demo-input::placeholder { color: var(--text-muted); }
+    .demo-input:focus { border-color: var(--accent-cyan); box-shadow: 0 0 0 3px var(--accent-cyan-glow); }
+    .chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--border-glow); color: var(--text-primary); transform: translateY(-1px); }
+    .chip.active { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.4); color: var(--accent-cyan); }
+    .pipeline-stages {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stage {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      transition: all 0.25s ease;
+      min-width: 0;
+    }
+    .stage-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+    [data-theme="light"] .stage-num { background: rgba(15, 23, 42, 0.05); }
+    .stage-text { min-width: 0; }
+    .stage-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stage-role {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stage.active { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.08); }
+    .stage.active .stage-num { background: var(--accent-cyan); border-color: transparent; color: #04121f; box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18); }
+    .stage.done { border-color: rgba(16, 185, 129, 0.32); }
+    .stage.done .stage-num { background: var(--accent-emerald); border-color: transparent; color: #ffffff; }
+    .stage.done .stage-num::after { content: "✓"; font-size: 0.78rem; }
+    .stage.done .stage-num { font-size: 0; }
+    .demo-progress-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      margin: 14px 0 0;
+    }
+    [data-theme="light"] .demo-progress-track { background: rgba(15, 23, 42, 0.08); }
+    .demo-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--accent-emerald), var(--accent-cyan));
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .demo-output { margin-top: 16px; border-top: 1px dashed var(--border-subtle); padding-top: 16px; }
+    .demo-placeholder {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      padding: 28px 12px;
+    }
+    .demo-result { display: flex; flex-direction: column; gap: 14px; animation: fadeUp 0.35s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .demo-insight-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(16, 185, 129, 0.05));
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .demo-insight-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-cyan);
+    }
+    .demo-headline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.08rem;
+      line-height: 1.35;
+      margin: 6px 0 8px;
+    }
+    .demo-bullets {
+      margin: 0 0 10px 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      line-height: 1.55;
+    }
+    .demo-rec {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.08);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+    }
+    .demo-rec strong { color: var(--accent-emerald-bright); }
+    [data-theme="light"] .demo-rec strong { color: var(--accent-emerald); }
+    .demo-result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .demo-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .demo-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+    .demo-panel-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent-cyan);
+    }
+    .demo-chart { display: flex; align-items: flex-end; gap: 14px; height: 148px; padding: 4px 4px 0; border-bottom: 1px solid var(--border-subtle); }
+    .demo-bar-col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
+    .demo-bar-val { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--text-secondary); white-space: nowrap; }
+    .demo-bar {
+      width: 100%;
+      max-width: 62px;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, #60a5fa, #3b82f6);
+      transform-origin: bottom;
+      animation: growBar 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    @keyframes growBar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    .demo-bar-labels { display: flex; gap: 14px; padding: 8px 4px 0; }
+    .demo-bar-label { flex: 1; min-width: 0; font-size: 0.69rem; color: var(--text-muted); text-align: center; line-height: 1.25; }
+    .demo-sql {
+      margin: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 186px;
+      overflow: auto;
+    }
+    .sql-kw { color: #7dd3fc; }
+    .sql-fn { color: #c4b5fd; }
+    .sql-str { color: #86efac; }
+    .sql-num { color: #fbbf24; }
+    [data-theme="light"] .demo-sql { color: #334155; }
+    [data-theme="light"] .sql-kw { color: #0369a1; }
+    [data-theme="light"] .sql-fn { color: #7c3aed; }
+    [data-theme="light"] .sql-str { color: #047857; }
+    [data-theme="light"] .sql-num { color: #b45309; }
+    .demo-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .demo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+    .demo-meta b { color: var(--text-secondary); font-weight: 600; }
+
+    /* -------------------------------------------------------------
+       Feature Tour
+    ------------------------------------------------------------- */
+    .features-section { padding: 72px 0 0 0; border-top: 1px solid var(--border-subtle); }
+    .features-container { display: flex; flex-direction: column; gap: 84px; padding-bottom: 84px; }
+    .feature-row {
+      display: grid;
+      grid-template-columns: 480px minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .feature-row.reversed { grid-template-columns: minmax(0, 1fr) 480px; }
+    .feature-row.reversed .shot-frame { order: 2; }
+    .feature-row.reversed .feature-content { order: 1; }
+    .feature-content { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .feature-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: var(--accent-emerald-bright);
+    }
+    [data-theme="light"] .feature-pill { color: var(--accent-emerald); }
+    .feature-heading {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .feature-lead { color: var(--text-secondary); font-size: 0.98rem; line-height: 1.65; }
+    .breakdown-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .breakdown-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .breakdown-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .breakdown-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .breakdown-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .breakdown-highlight { color: var(--text-primary); font-weight: 600; }
+    .breakdown-item code, .faq-answer code, .insight-text code, .hero-subtitle code, .step-text code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--accent-cyan);
+    }
+    [data-theme="light"] .breakdown-item code, [data-theme="light"] .faq-answer code,
+    [data-theme="light"] .insight-text code, [data-theme="light"] .step-text code {
+      background: rgba(15, 23, 42, 0.07);
+    }
+    .insight-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .insight-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: var(--accent-cyan);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .insight-badge.emerald { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.25); color: var(--accent-emerald-bright); }
+    [data-theme="light"] .insight-badge.emerald { color: var(--accent-emerald); }
+    .insight-badge.amber { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.25); color: var(--accent-amber); }
+    .insight-text { flex: 1; }
+    .insight-text strong { color: var(--text-primary); }
+
+    /* -------------------------------------------------------------
+       Quick Start Section
+    ------------------------------------------------------------- */
+    .quickstart-section { padding: 80px 0; border-top: 1px solid var(--border-subtle); }
+    .quickstart-card {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .quickstart-card:hover { border-color: var(--border-glow); box-shadow: 0 12px 36px rgba(16, 185, 129, 0.14); }
+    .qs-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 12px 12px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+    .qs-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .qs-body { padding: 12px 12px 10px; display: flex; flex-direction: column; gap: 14px; }
+    .quickstart-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-emerald), #0284c7);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-text { flex: 1; min-width: 0; }
+    .step-text strong {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+      color: var(--text-primary);
+    }
+    .step-text .step-desc {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .step-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: var(--accent-emerald-bright);
+    }
+    [data-theme="light"] .step-tag { color: var(--accent-emerald); }
+    .step-tag.blue { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.28); color: var(--accent-cyan); }
+    .step-tag.amber { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.28); color: var(--accent-amber); }
+    .code-block-wrap {
+      position: relative;
+      margin-top: 10px;
+      background: #060b14;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+    }
+    pre.code {
+      margin: 0;
+      padding: 12px 58px 12px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    pre.code .c-comment { color: #64748b; }
+    pre.code .c-cmd { color: #7dd3fc; }
+    pre.code .c-str { color: #86efac; }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .copy-btn.copied { color: #34d399; border-color: rgba(52, 211, 153, 0.5); }
+    .qs-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 10px 4px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+    .qs-footer a { color: var(--accent-emerald-bright); text-decoration: none; font-weight: 600; }
+    [data-theme="light"] .qs-footer a { color: var(--accent-emerald); }
+    .qs-footer a:hover { text-decoration: underline; color: var(--accent-cyan); }
+
+    /* -------------------------------------------------------------
+       Comparison Table
+    ------------------------------------------------------------- */
+    .comparison-section { padding: 80px 0; border-top: 1px solid var(--border-subtle); }
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+    }
+    .table-wrapper { overflow-x: auto; }
+    table.compare { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; min-width: 720px; }
+    table.compare th, table.compare td { padding: 15px 20px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+    table.compare th {
+      background: var(--bg-surface);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    table.compare th:first-child { width: 24%; }
+    table.compare th.highlight-col, table.compare td.highlight-col {
+      background: rgba(16, 185, 129, 0.06);
+      border-left: 1px solid rgba(16, 185, 129, 0.2);
+      border-right: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    table.compare th.highlight-col { color: var(--accent-emerald-bright); }
+    [data-theme="light"] table.compare th.highlight-col { color: var(--accent-emerald); }
+    table.compare td.highlight-col { color: var(--text-primary); font-weight: 600; }
+    table.compare td:first-child { color: var(--text-secondary); font-weight: 500; }
+    table.compare td:not(.highlight-col) { color: var(--text-secondary); }
+    table.compare tr:last-child td { border-bottom: none; }
+    .check-icon { color: var(--accent-emerald); font-weight: 800; }
+    .cross-icon { color: var(--text-muted); }
+    .partial-icon { color: var(--accent-amber); }
+
+    /* -------------------------------------------------------------
+       Security & Guardrails
+    ------------------------------------------------------------- */
+    .security-section { padding: 80px 0; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); }
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 1080px;
+      margin: 0 auto 28px auto;
+    }
+    .sec-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .sec-card:hover { border-color: var(--border-glow); transform: translateY(-2px); }
+    .sec-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: var(--accent-emerald-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    [data-theme="light"] .sec-icon { color: var(--accent-emerald); }
+    .sec-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.01em; }
+    .sec-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+    .engine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1080px; margin: 0 auto; }
+    .engine-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px 22px;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+    }
+    .engine-card h3 { font-size: 0.98rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .engine-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+    .engine-list { margin: 8px 0 0 18px; display: flex; flex-direction: column; gap: 5px; }
+    .engine-list li { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; }
+    .engine-list code, .engine-card code, .faq-answer code, .sec-card code, .facts code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--accent-cyan);
+    }
+    [data-theme="light"] .engine-list code, [data-theme="light"] .engine-card code,
+    [data-theme="light"] .faq-answer code, [data-theme="light"] .sec-card code, [data-theme="light"] .facts code {
+      background: rgba(15, 23, 42, 0.07);
+    }
+
+    /* -------------------------------------------------------------
+       FAQ Accordion
+    ------------------------------------------------------------- */
+    .faq-section { padding: 80px 0; border-top: 1px solid var(--border-subtle); }
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+    .faq-item:hover { border-color: var(--border-medium); }
+    .faq-question {
+      width: 100%;
+      padding: 18px 22px;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .faq-question:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: -2px; border-radius: 12px; }
+    .faq-icon { width: 20px; height: 20px; transition: transform 0.25s ease; color: var(--accent-cyan); flex-shrink: 0; }
+    .faq-item.active .faq-icon { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+      padding: 0 22px;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 520px;
+      padding-bottom: 18px;
+      transition: max-height 0.35s ease-in-out;
+    }
+    .faq-answer ul { margin: 6px 0 0 18px; display: flex; flex-direction: column; gap: 4px; }
+
+    /* -------------------------------------------------------------
+       Bottom CTA Section
+    ------------------------------------------------------------- */
+    .install-section { padding: 80px 0; }
+    .cta-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 20px;
+      padding: 52px 32px;
+      text-align: center;
+      max-width: 880px;
+      margin: 0 auto;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+    }
+    .cta-title { font-size: clamp(1.8rem, 4vw, 2.3rem); font-weight: 800; margin-bottom: 14px; letter-spacing: -0.025em; line-height: 1.2; }
+    .cta-desc { color: var(--text-secondary); font-size: 1.05rem; max-width: 640px; margin: 0 auto 30px auto; }
+    .cta-features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+    .cta-feat-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .cta-feat-icon { color: var(--accent-emerald-bright); flex-shrink: 0; }
+    [data-theme="light"] .cta-feat-icon { color: var(--accent-emerald); }
+    .cta-feat-text { font-size: 0.86rem; font-weight: 600; color: var(--text-primary); line-height: 1.35; }
+    .cta-actions { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .cta-note { margin-top: 18px; font-size: 0.82rem; color: var(--text-muted); }
+    .cta-note a { color: var(--accent-cyan); text-decoration: none; }
+    .cta-note a:hover { text-decoration: underline; }
+
+    /* -------------------------------------------------------------
+       Floating Micro-Bar & Back to Top
+    ------------------------------------------------------------- */
+    .floating-bar {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      z-index: 90;
+      background: rgba(14, 20, 34, 0.9);
+      border: 1px solid var(--border-medium);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.6);
+      border-radius: 9999px;
+      padding: 8px 10px 8px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+      max-width: calc(100vw - 24px);
+    }
+    [data-theme="light"] .floating-bar { background: rgba(255, 255, 255, 0.94); box-shadow: 0 16px 36px -4px rgba(15, 23, 42, 0.15); }
+    .floating-bar.visible { transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .floating-info { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+    .floating-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-emerald-bright);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    [data-theme="light"] .floating-price { color: var(--accent-emerald); }
+    .back-to-top-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      box-shadow: 0 8px 24px -2px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .back-to-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-to-top-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald-bright);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px -2px rgba(16, 185, 129, 0.25);
+    }
+    .back-to-top-btn:active { transform: translateY(0); }
+    [data-theme="light"] .back-to-top-btn { background: rgba(255, 255, 255, 0.95); box-shadow: 0 8px 24px -2px rgba(15, 23, 42, 0.15); }
+    [data-theme="light"] .back-to-top-btn:hover { background: #ffffff; border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+    /* -------------------------------------------------------------
+       Footer
+    ------------------------------------------------------------- */
+    .footer { border-top: 1px solid var(--border-subtle); padding: 56px 0 36px 0; background: var(--bg-surface); margin-top: 40px; }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-bottom: 30px;
+    }
+    .footer-left { display: flex; flex-direction: column; gap: 8px; max-width: 420px; }
+    .footer-desc { color: var(--text-muted); font-size: 0.875rem; line-height: 1.6; }
+    .footer-links { display: flex; gap: 12px 22px; list-style: none; flex-wrap: wrap; max-width: 560px; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; transition: color 0.15s ease; }
+    .footer-links a:hover { color: var(--accent-cyan); }
+    .footer-bottom { border-top: 1px solid var(--border-subtle); padding-top: 22px; text-align: center; color: var(--text-muted); font-size: 0.8125rem; }
+
+    /* -------------------------------------------------------------
+       Lightbox Modal
+    ------------------------------------------------------------- */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .lightbox-modal.active { opacity: 1; pointer-events: auto; }
+    .lightbox-frame {
+      max-width: min(94vw, 1180px);
+      width: auto;
+      max-height: 92vh;
+      background: #02070e;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.9);
+      padding: 12px;
+      transform: scale(0.95);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: auto;
+    }
+    .lightbox-modal.active .lightbox-frame { transform: scale(1); }
+    .lightbox-img { max-width: 100%; max-height: 86vh; width: auto; height: auto; display: block; border-radius: 8px; }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+      line-height: 1;
+    }
+    .lightbox-close:hover { background: rgba(255, 255, 255, 0.3); }
+    .lightbox-caption {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 12px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* -------------------------------------------------------------
+       Responsive Adjustments
+    ------------------------------------------------------------- */
+    @media (max-width: 1060px) {
+      .nav-links { gap: 18px; }
+      .brand .brand-sub { display: none; }
+      .feature-row { grid-template-columns: 420px minmax(0, 1fr); gap: 36px; }
+      .feature-row.reversed { grid-template-columns: minmax(0, 1fr) 420px; }
+    }
+    @media (max-width: 960px) {
+      .feature-row, .feature-row.reversed { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+      .feature-row.reversed .shot-frame { order: 1; }
+      .feature-row.reversed .feature-content { order: 2; }
+      .nav-links { display: none; }
+      .cta-card { padding: 36px 20px; }
+      .cta-features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .security-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .engine-grid { grid-template-columns: 1fr; }
+      .shot-frame { max-width: 640px; margin: 0 auto; }
+      .feature-row.reversed .feature-content { order: 2; }
+    }
+    @media (max-width: 760px) {
+      .pipeline-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .demo-result-grid { grid-template-columns: 1fr; }
+      .security-grid { grid-template-columns: 1fr; }
+      .floating-bar { display: none; }
+      .hero { padding-top: 52px; }
+      .demo-card { padding: 18px 16px 16px; }
+      .features-container { gap: 64px; }
+      .feature-heading { font-size: 1.45rem; }
+      .quickstart-step { padding: 14px 12px; gap: 10px; }
+      .step-num { width: 26px; height: 26px; font-size: 0.78rem; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 0 16px; }
+      .nav-inner { height: 60px; }
+      .brand { font-size: 1.02rem; gap: 8px; }
+      .brand-icon, .brand-icon svg { width: 30px; height: 30px; }
+      .nav-actions { gap: 8px; }
+      .nav-actions .btn { padding: 7px 11px; font-size: 0.78rem; }
+      .nav-actions .btn .btn-long { display: none; }
+      .theme-toggle-btn { width: 34px; height: 34px; }
+      .hero-cta .btn { padding: 11px 18px; font-size: 0.9rem; }
+      .demo-query-row { flex-direction: column; }
+      .demo-card-header { align-items: flex-start; }
+      .demo-meta-row { align-items: flex-start; }
+      .cta-actions .btn { width: 100%; }
+      .faq-question { padding: 15px 16px; font-size: 0.93rem; }
+      .faq-answer { padding-left: 16px; padding-right: 16px; }
+      .back-to-top-btn { bottom: 16px; right: 16px; width: 40px; height: 40px; }
+      .lightbox-close { top: 12px; right: 12px; }
+      .lightbox-caption { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Glow Elements -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Sticky Glass Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="ReportAgent home">
+        <span class="brand-icon">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="bi-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e1b4b"/>
+              </linearGradient>
+              <linearGradient id="bi-bar" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#60a5fa"/>
+              </linearGradient>
+              <linearGradient id="bi-spark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#34d399"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="7" fill="url(#bi-bg)" stroke="#334155" stroke-width="1.2"/>
+            <rect x="6" y="17" width="4.5" height="9" rx="1.5" fill="url(#bi-bar)"/>
+            <rect x="13.7" y="11" width="4.5" height="15" rx="1.5" fill="url(#bi-bar)"/>
+            <rect x="21.5" y="6" width="4.5" height="20" rx="1.5" fill="url(#bi-spark)"/>
+            <path d="M7 16 L14 10 L22 5" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="22" cy="5" r="2.2" fill="#38bdf8"/>
+          </svg>
+        </span>
+        <span>ReportAgent</span>
+        <span class="brand-sub">Open Source</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#demo">Live Demo</a></li>
+        <li><a href="#quickstart">Quick Start</a></li>
+        <li><a href="#comparison">Comparison</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="theme-toggle-btn" type="button" title="Toggle Theme (Dark / Emerald / Light)" aria-label="Toggle color theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <a href="https://github.com/krishnakanthb13/reporting-agents" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span><span class="btn-long">View on </span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <div class="badge-pill">
+        <span class="status-dot"></span>
+        Open Source • GPL-3.0 • 4-Stage Agent Pipeline • Local-First
+      </div>
+
+      <h1 class="hero-title">
+        Ask in Plain English.<br>
+        <span class="gradient-text">Get Audited Decisions.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        ReportAgent turns business questions into <strong>guarded SQL, interactive charts, executive insights</strong> and a full audit trail — running on your machine with SQLite. Powered by Gemini when you want it, and a deterministic offline engine when you don't.
+      </p>
+
+      <div class="hero-cta">
+        <a href="https://github.com/krishnakanthb13/reporting-agents" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+        <a href="#demo" class="btn btn-secondary btn-lg">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Try the Pipeline Demo
+        </a>
+        <a href="#quickstart" class="btn btn-secondary btn-lg">
+          Quick Start
+        </a>
+      </div>
+
+      <!-- Real app screenshot -->
+      <div class="hero-showcase">
+        <div class="shot-frame" role="button" tabindex="0" data-full="01-ask-result.png" data-caption="ReportAgent — real Gemini run: executive insights, interactive chart, audited SQL and data extract" aria-label="Open full-size screenshot of ReportAgent answering a question">
+          <div class="shot-topbar">
+            <div class="shot-dots"><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div></div>
+            <div class="shot-label">ReportAgent • Ask Question → Insights + Chart + Audited SQL</div>
+          </div>
+          <div class="shot-wrapper">
+            <img class="shot-img" src="01-ask-result.png" width="2880" height="2652" alt="ReportAgent answering 'Show total sales by product category' with executive insights, a bar chart, the audited SQL query and a data table" fetchpriority="high">
+            <div class="zoom-hint">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+              Inspect
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-badges">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Read-Only SQL Guardrails
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Works Offline — No API Key Needed
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Self-Hosted SQLite • Zero Cloud
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          70+ Automated Test Cases
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Pipeline Demo -->
+  <section id="demo" class="demo-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Interactive Pipeline Preview</div>
+        <h2 class="section-title">Watch Four Agents Turn a Question into a Decision</h2>
+        <p class="section-desc">A faithful simulation of the closed loop using results computed from the seeded SaaS dataset. Pick a prompt or type your own — no API key needed.</p>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-card-header">
+          <div class="demo-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-emerald-bright)" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            Live Agent Pipeline
+            <span class="demo-sub">(simulated · 4 stages · ~2s)</span>
+          </div>
+          <div class="demo-status-pill" id="demoStatus" aria-live="polite">Ready</div>
+        </div>
+
+        <div class="demo-query-row">
+          <input type="text" id="demoInput" class="demo-input" placeholder="Ask a business question — e.g. 'Which segment has the highest churn?'" aria-label="Demo business question" autocomplete="off" spellcheck="false" maxlength="140">
+          <button type="button" class="btn btn-primary" id="demoRun">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Ask Agents
+          </button>
+        </div>
+
+        <div class="chips-row" role="group" aria-label="Sample questions">
+          <button type="button" class="chip" data-scenario="sales">Sales by Category</button>
+          <button type="button" class="chip" data-scenario="churn">Segment Churn Rates</button>
+          <button type="button" class="chip" data-scenario="tickets">Tickets &amp; CSAT by Priority</button>
+        </div>
+
+        <div class="pipeline-stages" id="pipelineStages">
+          <div class="stage" data-stage="1">
+            <div class="stage-num">1</div>
+            <div class="stage-text">
+              <div class="stage-name">Text-to-SQL Synthesis</div>
+              <div class="stage-role">Agent 1 · SQL Architect</div>
+            </div>
+          </div>
+          <div class="stage" data-stage="2">
+            <div class="stage-num">2</div>
+            <div class="stage-text">
+              <div class="stage-name">SQL Runner &amp; Healing</div>
+              <div class="stage-role">Agent 2 · Guardrails + retry</div>
+            </div>
+          </div>
+          <div class="stage" data-stage="3">
+            <div class="stage-num">3</div>
+            <div class="stage-text">
+              <div class="stage-name">Viz Generator</div>
+              <div class="stage-role">Agent 3 · Chart.js blueprint</div>
+            </div>
+          </div>
+          <div class="stage" data-stage="4">
+            <div class="stage-num">4</div>
+            <div class="stage-text">
+              <div class="stage-name">Executive Synthesizer</div>
+              <div class="stage-role">Agent 4 · Headline + actions</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-progress-track"><div class="demo-progress-fill" id="demoBarFill"></div></div>
+
+        <div class="demo-output">
+          <div class="demo-placeholder" id="demoPlaceholder">
+            Pick a prompt above or type a question, then press <strong>Ask Agents</strong>. The four stages will light up one by one and render the answer below.
+          </div>
+          <div id="demoResult" hidden aria-live="polite"></div>
+        </div>
+
+        <div class="demo-caption" style="font-size:0.74rem;color:var(--text-muted);margin-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <span id="demoCaption">Prompt-to-decision in four stages — same flow as the real local app.</span>
+          <span>Read-only SQL • 500-row cap • 5-second timeout</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Tour -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Deep Feature Tour</div>
+        <h2 class="section-title">Six Viewers. One Closed-Loop Agent.</h2>
+        <p class="section-desc">Every screen below is a real capture from the running app. Explore the query bar, insights, pipeline trace, data explorer, schema, dashboard, history and diagnostics.</p>
+      </div>
+
+      <div class="features-container">
+
+        <!-- FEATURE 1: Ask Question -->
+        <div class="feature-row">
+          <div class="shot-frame" role="button" tabindex="0" data-full="02-ask-interface.png" data-caption="Ask Question — natural language query bar, prompt chips and 4-stage pipeline tracker" aria-label="Open full-size screenshot of the Ask Question view">
+            <div class="shot-topbar">
+              <div class="shot-dots"><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div></div>
+              <div class="shot-label">Ask Question • Query Bar</div>
+            </div>
+            <div class="shot-wrapper">
+              <img class="shot-img" src="02-ask-interface.png" width="2880" height="1800" loading="lazy" alt="ReportAgent Ask Question tab with the natural language query bar, six prompt chips and the 4-stage pipeline tracker">
+              <div class="zoom-hint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>Inspect</div>
+            </div>
+          </div>
+          <div class="feature-content">
+            <div class="feature-pill">Natural Language Query Interface</div>
+            <h3 class="feature-heading">One Question Bar. Six Business Prompts. Zero Friction.</h3>
+            <p class="feature-lead">Type any business question or launch from a curated prompt chip. Every request moves through the 4-stage agent pipeline and reports its status inline.</p>
+            <div class="breakdown-box">
+              <div class="breakdown-title">How the Query Bar Works:</div>
+              <ul class="breakdown-list">
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Ask Agents:</span> Sends the question to Agent 1 with live schema context; <code>Enter</code> submits and <code>Esc</code> clears.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Six Prompt Chips:</span> One-click starters for sales by category, segment churn, tickets &amp; CSAT, VIP customers, regional revenue and monthly trends.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">In-Field Clear &amp; Clear Workspace:</span> A small <code>×</code> wipes the question; <em>Clear Workspace</em> resets the input, results, SQL and chart together.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">4-Stage Tracker:</span> Text-to-SQL Synthesis → SQL Runner &amp; Healing → Viz Generator → Executive Synthesizer, lit up live.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">API Status Pill:</span> Shows <em>Gemini LLM Active</em> or <em>Offline Heuristics</em> at a glance — click it to jump straight to diagnostics.</div></li>
+              </ul>
+            </div>
+            <div class="insight-pill">
+              <span class="insight-badge">Workflow Advantage</span>
+              <div class="insight-text">Ask once, get a complete answer. Request abort support and keyboard shortcuts keep iteration fast — and nothing blocks you while an agent thinks.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURE 2: Insights + Audited SQL -->
+        <div class="feature-row reversed">
+          <div class="shot-frame" role="button" tabindex="0" data-full="01-ask-result.png" data-caption="Executive insights, interactive Chart.js visualization, audited SQL and data extract from a real Gemini run" aria-label="Open full-size screenshot of a ReportAgent query result">
+            <div class="shot-topbar">
+              <div class="shot-dots"><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div></div>
+              <div class="shot-label">Answer • Insights + Chart + SQL</div>
+            </div>
+            <div class="shot-wrapper">
+              <img class="shot-img" src="01-ask-result.png" width="2880" height="2652" loading="lazy" alt="ReportAgent result showing executive decision insights, a bar chart of sales by product category, the audited SQL query and the data extract table">
+              <div class="zoom-hint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>Inspect</div>
+            </div>
+          </div>
+          <div class="feature-content">
+            <div class="feature-pill">Answer + Evidence</div>
+            <h3 class="feature-heading">From Question to Boardroom-Ready Answer</h3>
+            <p class="feature-lead">Agent 4 writes a quantified headline, bullets and recommendation, while Agent 2's executed SQL, runtime and data extract sit right beside it.</p>
+            <div class="breakdown-box">
+              <div class="breakdown-title">What You Get Back:</div>
+              <ul class="breakdown-list">
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Executive Decision Insights:</span> A headline, quantified takeaways and a concrete action recommendation grounded in the returned rows.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Interactive Chart:</span> Agent 3 picks Bar, Line, Doughnut or horizontal bar from the data shape; switch types on the fly without re-running SQL.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Audited SQL Query:</span> The exact copyable SELECT statement with explicit axis labels and execution time in milliseconds.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Data Extract:</span> Live row preview with a one-click CSV export, plus a retry badge that confirms self-healing status.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Start New Question:</span> Reset from the insights card and keep exploring without touching the database.</div></li>
+              </ul>
+            </div>
+            <div class="insight-pill">
+              <span class="insight-badge emerald">Real Run</span>
+              <div class="insight-text">Captured live from the seeded dataset: <strong>Storage leads with $111,800 of $279,707 completed sales</strong>, executed in 2.05 ms.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURE 3: Pipeline Trace -->
+        <div class="feature-row">
+          <div class="shot-frame" role="button" tabindex="0" data-full="03-pipeline-trace.png" data-caption="Pipeline Trace inspector — per-stage prompts, raw LLM output, handoffs, timings and copy/download actions" aria-label="Open full-size screenshot of the Pipeline Trace inspector">
+            <div class="shot-topbar">
+              <div class="shot-dots"><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div></div>
+              <div class="shot-label">Pipeline Trace • Observability</div>
+            </div>
+            <div class="shot-wrapper">
+              <img class="shot-img" src="03-pipeline-trace.png" width="2880" height="1800" loading="lazy" alt="Pipeline Trace modal showing Stage 1 prompt sent to Gemini, raw AI output, per-stage durations and copy or download controls">
+              <div class="zoom-hint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>Inspect</div>
+            </div>
+          </div>
+          <div class="feature-content">
+            <div class="feature-pill">Multi-Agent Observability</div>
+            <h3 class="feature-heading">Every Prompt, Handoff &amp; Millisecond — Inspectable</h3>
+            <p class="feature-lead">Open the Pipeline Trace from any result or history row to see exactly what each agent received, returned and handed to the next stage.</p>
+            <div class="breakdown-box">
+              <div class="breakdown-title">Inside the Trace Inspector:</div>
+              <ul class="breakdown-list">
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Stage Tabs &amp; All Stages:</span> Inspect Stage 1–4 individually or view the waterfall timeline across the whole run.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Prompt Sent to AI / Engine:</span> The exact role framing, instructions and schema context each agent used.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Raw LLM Output:</span> The verbatim response alongside the parsed SQL and visualization blueprint.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Durations &amp; Engine Metadata:</span> Per-stage timing, total latency, target model and whether Gemini API or offline heuristics answered.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">One-Click Copy &amp; Download:</span> Copy prompts, responses, formatted SQL or export the complete trace JSON.</div></li>
+              </ul>
+            </div>
+            <div class="insight-pill">
+              <span class="insight-badge amber">Audit-Ready</span>
+              <div class="insight-text">Every run persists its trace in local history, so yesterday's answer stays reproducible step by step.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURE 4: Data Sets -->
+        <div class="feature-row reversed">
+          <div class="shot-frame" role="button" tabindex="0" data-full="04-datasets.png" data-caption="Data Sets Explorer — table pills with row counts, type-aware column headers, search and CSV export" aria-label="Open full-size screenshot of the Data Sets Explorer">
+            <div class="shot-topbar">
+              <div class="shot-dots"><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div></div>
+              <div class="shot-label">Data Sets Explorer</div>
+            </div>
+            <div class="shot-wrapper">
+              <img class="shot-img" src="04-datasets.png" width="2880" height="1800" loading="lazy" alt="Data Sets Explorer showing customers, products, orders and support_tickets pills with row counts, schema-aware headers and filterable rows">
+              <div class="zoom-hint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>Inspect</div>
+            </div>
+          </div>
+          <div class="feature-content">
+            <div class="feature-pill">Data Sets Explorer</div>
+            <h3 class="feature-heading">Browse Every Table Without Writing SQL</h3>
+            <p class="feature-lead">The seeded database ships with four tables — <code>customers</code> (100), <code>products</code> (8), <code>orders</code> (350) and <code>support_tickets</code> (120) — all browsable as filterable grids.</p>
+            <div class="breakdown-box">
+              <div class="breakdown-title">What's Inside:</div>
+              <ul class="breakdown-list">
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Table Pills with Row Counts:</span> Switch tables in one click; the active table and its primary key are highlighted in the metadata banner.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Rich Column Headers:</span> Data type, PK/FK tags and required markers sit right above the data.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Live Search:</span> Type to filter rows client-side instantly without a round trip.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">CSV Export:</span> Download the records currently in view for use in a spreadsheet.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Safe Rendering:</span> Every cell is rendered through XSS-safe DOM APIs — no inline handlers anywhere.</div></li>
+              </ul>
+            </div>
+            <div class="insight-pill">
+              <span class="insight-badge">No SQL Needed</span>
+              <div class="insight-text">Validate exactly what the agents are reasoning over — without opening a SQL editor.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURE 5: Metadata / Schema -->
+        <div class="feature-row">
+          <div class="shot-frame" role="button" tabindex="0" data-full="05-schema.png" data-caption="Metadata and Relational Schema — column types, keys, nullability, defaults and parent/child lineage chips" aria-label="Open full-size screenshot of the Metadata and Schema view">
+            <div class="shot-topbar">
+              <div class="shot-dots"><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div></div>
+              <div class="shot-label">Metadata &amp; Relational Schema</div>
+            </div>
+            <div class="shot-wrapper tall">
+              <img class="shot-img" src="05-schema.png" width="2880" height="5402" loading="lazy" alt="Metadata view listing customers, products, orders and support_tickets with column definitions, PK/FK constraints and lineage chips">
+              <div class="zoom-hint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>Inspect Full</div>
+            </div>
+          </div>
+          <div class="feature-content">
+            <div class="feature-pill">Metadata &amp; Lineage</div>
+            <h3 class="feature-heading">The Schema Context Behind Every Generated Query</h3>
+            <p class="feature-lead">All four tables rendered as structured cards: column types, keys, nullability, defaults and parent/child relationships, introspected live from SQLite.</p>
+            <div class="breakdown-box">
+              <div class="breakdown-title">How to Read the Schema:</div>
+              <ul class="breakdown-list">
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Column Definitions:</span> Name, data type, key / constraint, nullability, default value and relational lineage for every column.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Primary &amp; Foreign Keys:</span> PK and FK badges with explicit references such as <code>orders.customer_id → customers.customer_id</code>.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Lineage Chips:</span> Parent Lineage (child → parent) and Child Dependents (tables pointing at this primary key) at a glance.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Refresh Lineage:</span> Re-introspects the live database so the context sent to Agent 1 always matches the real schema.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Internal Tables Excluded:</span> SQLite internals and audit tables are hidden from visibility and blocked from queries.</div></li>
+              </ul>
+            </div>
+            <div class="insight-pill">
+              <span class="insight-badge emerald">Grounded SQL</span>
+              <div class="insight-text">The same metadata doubles as retrieval context — accurate joins and filters start with an accurate schema.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURE 6: Dashboard -->
+        <div class="feature-row reversed">
+          <div class="shot-frame" role="button" tabindex="0" data-full="06-dashboard.png" data-caption="Executive Dashboard — KPI cards plus revenue-by-category and customer-segment charts" aria-label="Open full-size screenshot of the Dashboard view">
+            <div class="shot-topbar">
+              <div class="shot-dots"><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div></div>
+              <div class="shot-label">Executive Dashboard</div>
+            </div>
+            <div class="shot-wrapper">
+              <img class="shot-img" src="06-dashboard.png" width="2880" height="1800" loading="lazy" alt="Executive Dashboard with Total Revenue $279,707.05, Total Customers 100, Active Rate 66%, Average CSAT 3.76, a revenue bar chart and a customer segment donut chart">
+              <div class="zoom-hint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>Inspect</div>
+            </div>
+          </div>
+          <div class="feature-content">
+            <div class="feature-pill">Executive Dashboard</div>
+            <h3 class="feature-heading">The Always-On Pulse of the Business</h3>
+            <p class="feature-lead">Four KPI cards and two category charts render immediately from SQLite — before anyone asks a single question.</p>
+            <div class="breakdown-box">
+              <div class="breakdown-title">At a Glance:</div>
+              <ul class="breakdown-list">
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">KPI Cards:</span> Total Revenue <code>$279,707.05</code>, Total Customers <code>100</code>, Active Rate <code>66%</code>, Average CSAT <code>3.76 / 5.0</code>.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Revenue by Product Category:</span> Aggregate completed order volume across Storage, Automation, Analytics and Reporting.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Customer Distribution by Segment:</span> Enterprise vs. Mid-Market vs. SMB breakdown as a doughnut chart.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Theme-Aware Charts:</span> Chart.js is self-hosted and pinned at <code>4.4.7</code>, recoloring automatically with the four built-in themes.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Server-Side Aggregates:</span> SQLite computes each metric live, so the dashboard reflects the database in milliseconds.</div></li>
+              </ul>
+            </div>
+            <div class="insight-pill">
+              <span class="insight-badge">Starting Point</span>
+              <div class="insight-text">The dashboard is a launchpad, not a dead end — move to <em>Ask Question</em> to drill into any KPI.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURE 7: History -->
+        <div class="feature-row">
+          <div class="shot-frame" role="button" tabindex="0" data-full="07-history.png" data-caption="Audit trail and history — searchable run log with JSON/CSV export, cross-instance import, rerun and trace actions" aria-label="Open full-size screenshot of the History view">
+            <div class="shot-topbar">
+              <div class="shot-dots"><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div></div>
+              <div class="shot-label">Audit Trail &amp; Query History</div>
+            </div>
+            <div class="shot-wrapper">
+              <img class="shot-img" src="07-history.png" width="2880" height="1800" loading="lazy" alt="History view listing six executed queries with status, latency, row counts, executive summaries and Run, Trace and JSON actions">
+              <div class="zoom-hint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>Inspect</div>
+            </div>
+          </div>
+          <div class="feature-content">
+            <div class="feature-pill">Audit Trail &amp; History</div>
+            <h3 class="feature-heading">Every Run Logged, Exportable and Replayable</h3>
+            <p class="feature-lead">History captures the question, status, latency, row count, executive summary, timestamp and trace for every executed query.</p>
+            <div class="breakdown-box">
+              <div class="breakdown-title">Built for Compliance &amp; Portability:</div>
+              <ul class="breakdown-list">
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Full Run Log:</span> Each row exposes <em>Run</em> (re-execute), <em>Trace</em> (inspect the agents) and <em>JSON</em> (download that single run).</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Download JSON &amp; CSV:</span> Timestamped full backups; CSV export neutralizes formula-leading cells for safe spreadsheet opening.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Import JSON Across Instances:</span> Validated upload (bounded fields, status enum, UTC timestamp, ≤500 records, ≤5 MB, JSON content type) with duplicate skipping and counts.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Clear &amp; Refresh:</span> Wipe the local audit table on demand or pull the latest runs without reloading the page.</div></li>
+              </ul>
+            </div>
+            <div class="insight-pill">
+              <span class="insight-badge">Portable Audit</span>
+              <div class="insight-text">Move your query history between machines as plain JSON — it lives in the same SQLite file as the data.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURE 8: Diagnostics -->
+        <div class="feature-row reversed">
+          <div class="shot-frame" role="button" tabindex="0" data-full="08-diagnostics.png" data-caption="System & API Status — Gemini probe, SQLite integrity, server environment, live verification console and dual-engine explainer" aria-label="Open full-size screenshot of the System and API Status view">
+            <div class="shot-topbar">
+              <div class="shot-dots"><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div></div>
+              <div class="shot-label">System &amp; API Status</div>
+            </div>
+            <div class="shot-wrapper">
+              <img class="shot-img" src="08-diagnostics.png" width="2880" height="2704" loading="lazy" alt="System and API Status view with LLM, SQLite database and server environment cards, live verification console and dual-engine configuration explainer">
+              <div class="zoom-hint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>Inspect</div>
+            </div>
+          </div>
+          <div class="feature-content">
+            <div class="feature-pill">System &amp; API Diagnostics</div>
+            <h3 class="feature-heading">Know Exactly Which Engine Is Answering</h3>
+            <p class="feature-lead">A live health panel probes the Gemini API, validates SQLite integrity, audits the 4-stage pipeline, and streams every step to a console.</p>
+            <div class="breakdown-box">
+              <div class="breakdown-title">What You Can Verify:</div>
+              <ul class="breakdown-list">
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">LLM / Gemini API Card:</span> Engine mode, target model, masked key status, connectivity probe and handshake latency.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">SQLite Database Card:</span> File path, size, integrity check, row counts and a one-click database verification.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Server &amp; Environment:</span> Host and port, Python runtime, operating system and listening state.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Live Verification Console:</span> Timestamped info, warn and error stream with copy and clear controls.</div></li>
+                <li class="breakdown-item"><div class="breakdown-dot"></div><div><span class="breakdown-highlight">Ping &amp; Verify API + Test 4-Stage Pipeline:</span> Prove the whole install works end-to-end in two clicks.</div></li>
+              </ul>
+            </div>
+            <div class="insight-pill">
+              <span class="insight-badge emerald">Dual-Engine</span>
+              <div class="insight-text">The same panel explains how the offline heuristic engine takes over automatically when no Gemini key is configured.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Start -->
+  <section id="quickstart" class="quickstart-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Quick Start</div>
+        <h2 class="section-title">Launch Locally in Seconds</h2>
+        <p class="section-desc">From clone to your first executive answer in under two minutes — no external database, no cloud account required.</p>
+      </div>
+
+      <div class="quickstart-card">
+        <div class="qs-topbar">
+          <div class="shot-dots"><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div></div>
+          <div class="qs-label">Terminal • Windows / macOS / Linux</div>
+        </div>
+
+        <div class="qs-body">
+          <div class="quickstart-step">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <strong>Clone the repository</strong>
+              <span class="step-desc">Grab the source from GitHub — everything runs from this folder.</span>
+              <div class="code-block-wrap">
+                <pre class="code"><code>git clone https://github.com/krishnakanthb13/reporting-agents.git
+cd reporting-agents</code></pre>
+                <button type="button" class="copy-btn" data-copy>Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quickstart-step">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <strong>Launch it <span class="step-tag">Windows • one click</span></strong>
+              <span class="step-desc"><code>run.bat</code> checks Python 3.10+, installs dependencies if needed, seeds the database, starts the server and opens your browser automatically.</span>
+              <div class="code-block-wrap">
+                <pre class="code"><code>.\run.bat</code></pre>
+                <button type="button" class="copy-btn" data-copy>Copy</button>
+              </div>
+              <span class="step-desc" style="margin-top:10px;">Or run the same steps manually on any OS:</span>
+              <div class="code-block-wrap">
+                <pre class="code"><code>pip install -r requirements.txt
+python seed_data.py
+python server.py   <span class="c-comment"># → http://127.0.0.1:8096</span></code></pre>
+                <button type="button" class="copy-btn" data-copy>Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quickstart-step">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <strong>Optional: plug in Gemini <span class="step-tag blue">Optional</span></strong>
+              <span class="step-desc">Add a Google Gemini key for dynamic text-to-SQL and AI-written insights. Skip it and ReportAgent still works end-to-end using the built-in deterministic offline engine.</span>
+              <div class="code-block-wrap">
+                <pre class="code"><code>pip install -r requirements-llm.txt
+copy .env.example .env   <span class="c-comment"># Windows (cp on macOS / Linux)</span>
+<span class="c-comment"># then set GEMINI_API_KEY=... in .env</span></code></pre>
+                <button type="button" class="copy-btn" data-copy>Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quickstart-step">
+            <div class="step-num">4</div>
+            <div class="step-text">
+              <strong>Open the app and verify <span class="step-tag">Developers</span></strong>
+              <span class="step-desc">Visit <code>http://127.0.0.1:8096</code>, then run the test suite and linter to confirm everything is healthy.</span>
+              <div class="code-block-wrap">
+                <pre class="code"><code>pytest
+ruff check .</code></pre>
+                <button type="button" class="copy-btn" data-copy>Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="qs-footer">
+          <span>Python 3.10+ • FastAPI • SQLite • Self-hosted Chart.js 4.4.7</span>
+          <span><a href="https://github.com/krishnakanthb13/reporting-agents#readme" target="_blank" rel="noopener noreferrer">Read the full README →</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section id="comparison" class="comparison-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Why ReportAgent</div>
+        <h2 class="section-title">Open-Source BI Without the Black Box</h2>
+        <p class="section-desc">How a local, guardrailed reporting agent compares with manual analysis and closed SaaS BI suites.</p>
+      </div>
+
+      <div class="table-card">
+        <div class="table-wrapper">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col" class="highlight-col">ReportAgent</th>
+                <th scope="col">Manual analyst workflow</th>
+                <th scope="col">Typical SaaS BI tool</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Time to first answer</td>
+                <td class="highlight-col"><span class="check-icon">✓</span> Seconds — 4-stage pipeline</td>
+                <td>Minutes to hours</td>
+                <td>Setup and modeling first</td>
+              </tr>
+              <tr>
+                <td>Natural language → SQL</td>
+                <td class="highlight-col"><span class="check-icon">✓</span> Every question, audited</td>
+                <td>Ask an analyst</td>
+                <td>Paid add-on or limited</td>
+              </tr>
+              <tr>
+                <td>Visible, copyable SQL</td>
+                <td class="highlight-col"><span class="check-icon">✓</span> Every run</td>
+                <td><span class="check-icon">✓</span> Ad hoc</td>
+                <td><span class="cross-icon">✗</span> Hidden behind the vendor</td>
+              </tr>
+              <tr>
+                <td>Read-only execution guardrails</td>
+                <td class="highlight-col"><span class="check-icon">✓</span> Validator + authorizer + <code>query_only</code> + timeout</td>
+                <td>Depends on the analyst</td>
+                <td>Varies by vendor</td>
+              </tr>
+              <tr>
+                <td>Self-healing SQL retries</td>
+                <td class="highlight-col"><span class="check-icon">✓</span> Automatic feedback loop</td>
+                <td><span class="cross-icon">✗</span> Manual</td>
+                <td>Rarely exposed</td>
+              </tr>
+              <tr>
+                <td>Pipeline observability</td>
+                <td class="highlight-col"><span class="check-icon">✓</span> Prompt → SQL → chart → insight trace</td>
+                <td><span class="cross-icon">✗</span> None</td>
+                <td>Vendor logs only</td>
+              </tr>
+              <tr>
+                <td>Works without an API key</td>
+                <td class="highlight-col"><span class="check-icon">✓</span> Offline heuristic engine</td>
+                <td><span class="check-icon">✓</span> (a human)</td>
+                <td><span class="cross-icon">✗</span> Cloud subscription</td>
+              </tr>
+              <tr>
+                <td>Data location</td>
+                <td class="highlight-col"><span class="check-icon">✓</span> Your machine (SQLite file)</td>
+                <td>Spreadsheets and inboxes</td>
+                <td>Vendor cloud</td>
+              </tr>
+              <tr>
+                <td>History export / import</td>
+                <td class="highlight-col"><span class="check-icon">✓</span> JSON + CSV, validated</td>
+                <td>Manual notes</td>
+                <td>Usually locked in</td>
+              </tr>
+              <tr>
+                <td>Cost</td>
+                <td class="highlight-col"><span class="check-icon">✓</span> Free — GPL-3.0</td>
+                <td>Salary + tooling</td>
+                <td>Per-seat monthly pricing</td>
+              </tr>
+              <tr>
+                <td>Setup</td>
+                <td class="highlight-col"><span class="check-icon">✓</span> <code>git clone</code> + <code>.\run.bat</code></td>
+                <td>N/A</td>
+                <td>Onboarding project</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security & Guardrails -->
+  <section id="security" class="security-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag" style="color: var(--accent-emerald);">Peace of Mind</div>
+        <h2 class="section-title">Safe by Construction, Auditable by Default</h2>
+        <p class="section-desc">Letting an LLM write SQL is only useful if it cannot touch your data. ReportAgent layers validation, engine-level restrictions and a strict HTTP surface around every query.</p>
+      </div>
+
+      <div class="security-grid">
+        <div class="sec-card">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          </div>
+          <h3>Read-Only SQL, Enforced in Depth</h3>
+          <p>String-aware <code>SELECT</code>/<code>WITH</code> validation, a SQLite authorizer that denies writes, PRAGMA and internal tables, plus engine-level <code>PRAGMA query_only = ON</code>.</p>
+        </div>
+        <div class="sec-card">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <h3>Bounded Queries</h3>
+          <p>Every statement is capped at <strong>500 rows</strong> and a <strong>5-second timeout</strong> — no accidental full-table scans or runaway queries.</p>
+        </div>
+        <div class="sec-card">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+          <h3>Hardened API Surface</h3>
+          <p>Same-origin checks on mutations, JSON content-type enforcement, and per-route rate limits on <code>/api/ask</code>, history import, history and diagnostics.</p>
+        </div>
+        <div class="sec-card">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <h3>Strict CSP, Zero Inline Scripts</h3>
+          <p>No inline event handlers, XSS-safe DOM APIs, and a self-hosted, pinned <strong>Chart.js 4.4.7</strong> — the app loads zero third-party scripts.</p>
+        </div>
+        <div class="sec-card">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+          </div>
+          <h3>Credentials Never Leak</h3>
+          <p>API keys are masked in the UI and API payloads, never logged in plain text, and kept out of source control via <code>.env</code>.</p>
+        </div>
+        <div class="sec-card">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          </div>
+          <h3>Verified Continuously</h3>
+          <p><strong>70+ pytest cases</strong> cover guardrails, seeding integrity, pipeline stages, API contracts and history import/export. CI runs <code>ruff</code> and <code>pytest</code>.</p>
+        </div>
+      </div>
+
+      <div class="engine-grid">
+        <div class="engine-card">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-cyan)" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            Gemini LLM Mode
+            <span class="step-tag blue">Optional</span>
+          </h3>
+          <p>Add <code>GEMINI_API_KEY</code> to <code>.env</code> and install the optional SDK with <code>pip install -r requirements-llm.txt</code>.</p>
+          <ul class="engine-list">
+            <li>Default model: <code>gemini-3.1-flash-lite</code></li>
+            <li>Dynamic text-to-SQL synthesis with schema-aware prompting</li>
+            <li>AI-written headlines, takeaways and recommendations</li>
+            <li>Live handshake and pipeline probes from the Diagnostics tab</li>
+          </ul>
+        </div>
+        <div class="engine-card">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-emerald-bright)" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Offline Heuristic Mode
+            <span class="step-tag">Default — no key needed</span>
+          </h3>
+          <p>No key configured, or running fully air-gapped? ReportAgent stays completely functional.</p>
+          <ul class="engine-list">
+            <li>Deterministic semantic matching maps questions to exact SQL</li>
+            <li>Chart specs and executive insights grounded in the local database</li>
+            <li>Zero external network calls</li>
+            <li>Seamless switch back to Gemini the moment a valid key is present</li>
+          </ul>
+        </div>
+      </div>
+      <p style="text-align:center;color:var(--text-muted);font-size:0.82rem;margin-top:18px;">Example masked key display: <code style="font-family:'JetBrains Mono',monospace;">AQ.A…Pecg</code> — full credentials never reach the browser.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Frequently Asked Questions</div>
+        <h2 class="section-title">Everything You Need to Know</h2>
+        <p class="section-desc">Clear answers about setup, Gemini, safety, data and licensing.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>What exactly is ReportAgent?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            ReportAgent is an open-source proof-of-concept for autonomous reporting and business intelligence. You ask a business question in plain English; four cooperating agents synthesize SQL, execute it safely against SQLite, choose and render an interactive Chart.js visualization, and write a quantified executive summary with recommendations. Six integrated viewers — Ask Question, Data Sets, Metadata/Schema, Dashboard, History and System/API Diagnostics — wrap the pipeline in one local web app.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Do I need a Google Gemini API key?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            No. ReportAgent uses a dual-engine architecture. With <code>GEMINI_API_KEY</code> set and <code>requirements-llm.txt</code> installed, Agent 1 and Agent 4 call Gemini (default model <code>gemini-3.1-flash-lite</code>). Without a key or SDK, the app switches seamlessly to its built-in offline heuristic engine: deterministic semantic matching produces exact SQL, chart specifications and insights with zero external network calls.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>How is this different from just asking a chatbot to write SQL?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            Every generated statement is validated and executed inside a read-only, sandboxed SQLite connection — never copied blindly into your database. The SQL is shown, copyable and stored with its timings; Agent 2 retries failures with a self-correction feedback loop; Agent 3 and Agent 4 only work from the returned rows; and the full prompt → SQL → chart → insight trace is saved so any answer can be audited and re-run later.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Is my data sent anywhere?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            Not by default. ReportAgent runs on <code>127.0.0.1</code> against a local SQLite file (<code>data/reporting_agent.db</code>), and the offline engine makes zero external calls. The only outbound request is to the Google Gemini API when you explicitly configure a key, in which case your question and schema context are sent to Gemini to generate SQL and insights. Keys stay on the server and are masked as <code>AQ.A…Pecg</code> in the UI and API.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>What stops the AI from modifying or dropping data?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            Several independent layers:
+            <ul>
+              <li>String-aware read-only validation allows only <code>SELECT</code> / <code>WITH</code> statements.</li>
+              <li>A SQLite authorizer denies writes, PRAGMA statements and access to internal tables.</li>
+              <li>The engine connection enforces <code>PRAGMA query_only = ON</code>.</li>
+              <li>Queries are capped at 500 rows and 5 seconds.</li>
+              <li>The HTTP layer enforces same-origin mutations, JSON content type and rate limits.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>What data does it ship with?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            A deterministic, synthetic SaaS dataset seeded by <code>seed_data.py</code>: 100 customers across Enterprise, Mid-Market and SMB segments, 8 products in 4 categories, 350 orders and 120 support tickets with CSAT scores. The database is created automatically on first startup if missing, and you can re-seed it at any time with <code>python seed_data.py</code>.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>What are the requirements?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            Python 3.10+ and pip. The core stack is FastAPI, Uvicorn, Jinja2, python-dotenv and SQLite (bundled with Python); Chart.js is self-hosted, so no CDN is required. Installing <code>requirements-llm.txt</code> is optional and adds Google Gemini support. <code>requirements-dev.txt</code> adds pytest and ruff for the test suite and linter.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Can I use my own database or contribute?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            Yes. ReportAgent is GPL-3.0 licensed and the schema is introspected dynamically through SQLite PRAGMAs, so adapting the seed script and schema definitions to your own tables is the natural extension point. Issues and pull requests are welcome on <a href="https://github.com/krishnakanthb13/reporting-agents" target="_blank" rel="noopener noreferrer">GitHub</a>; the project also includes <code>CONTRIBUTING.md</code>, <code>DESIGN_PHILOSOPHY.md</code> and <code>CODE_DOCUMENTATION.md</code> to get oriented.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section id="install" class="install-section">
+    <div class="container">
+      <div class="cta-card">
+        <h2 class="cta-title">Clone It. Run It. Ask Your First Question.</h2>
+        <p class="cta-desc">Free and open source under GPL-3.0. One command on Windows, three on any OS — and a deterministic offline engine so your first answer never waits on an API key.</p>
+
+        <div class="cta-features-grid">
+          <div class="cta-feat-item">
+            <span class="cta-feat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+            <span class="cta-feat-text">GPL-3.0 Open Source</span>
+          </div>
+          <div class="cta-feat-item">
+            <span class="cta-feat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg></span>
+            <span class="cta-feat-text">One-Click <code>run.bat</code></span>
+          </div>
+          <div class="cta-feat-item">
+            <span class="cta-feat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg></span>
+            <span class="cta-feat-text">Works Offline — No API Key</span>
+          </div>
+          <div class="cta-feat-item">
+            <span class="cta-feat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+            <span class="cta-feat-text">70+ Tests &amp; CI Guardrails</span>
+          </div>
+        </div>
+
+        <div class="cta-actions">
+          <a href="https://github.com/krishnakanthb13/reporting-agents" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            View on GitHub
+          </a>
+          <a href="#quickstart" class="btn btn-secondary btn-lg">Quick Start Guide</a>
+          <a href="https://krishnakanthb13.github.io/S/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            Support Developer
+          </a>
+        </div>
+
+        <p class="cta-note">If ReportAgent is useful, star the repo • Read the <a href="https://github.com/krishnakanthb13/reporting-agents#readme" target="_blank" rel="noopener noreferrer">README</a> and <a href="https://github.com/krishnakanthb13/reporting-agents/blob/main/DESIGN_PHILOSOPHY.md" target="_blank" rel="noopener noreferrer">Design Philosophy</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating CTA Bar -->
+  <div class="floating-bar" id="floatingBar">
+    <div class="floating-info">
+      <span>ReportAgent</span>
+      <span class="floating-price">GPL-3.0</span>
+    </div>
+    <a href="https://github.com/krishnakanthb13/reporting-agents" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      View on GitHub
+    </a>
+  </div>
+
+  <!-- Back to Top -->
+  <button id="backToTopBtn" class="back-to-top-btn" type="button" aria-label="Back to top" title="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close screenshot preview">&times;</button>
+    <div class="lightbox-frame">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="Full-size ReportAgent screenshot">
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-left">
+          <a href="#" class="brand" aria-label="ReportAgent home">
+            <span class="brand-icon">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <rect width="32" height="32" rx="7" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+                <rect x="6" y="17" width="4.5" height="9" rx="1.5" fill="#3b82f6"/>
+                <rect x="13.7" y="11" width="4.5" height="15" rx="1.5" fill="#60a5fa"/>
+                <rect x="21.5" y="6" width="4.5" height="20" rx="1.5" fill="#10b981"/>
+                <path d="M7 16 L14 10 L22 5" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="22" cy="5" r="2.2" fill="#38bdf8"/>
+              </svg>
+            </span>
+            <span>ReportAgent</span>
+          </a>
+          <p class="footer-desc">Autonomous Reporting &amp; Business Intelligence — built with FastAPI, SQLite and a 4-stage agent pipeline. Developed by Krishna Kanth B, along with Gemini AI.</p>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="https://github.com/krishnakanthb13/reporting-agents" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+          <li><a href="https://github.com/krishnakanthb13/reporting-agents#readme" target="_blank" rel="noopener noreferrer">README</a></li>
+          <li><a href="https://github.com/krishnakanthb13/reporting-agents/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+          <li><a href="https://github.com/krishnakanthb13/reporting-agents/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 License</a></li>
+          <li><a href="https://github.com/krishnakanthb13/reporting-agents/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security Policy</a></li>
+          <li><a href="https://krishnakanthb13.github.io/S/" target="_blank" rel="noopener noreferrer">Support Developer</a></li>
+          <li><a href="https://krishnakanthb13.github.io/" target="_blank" rel="noopener noreferrer">More Projects</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        Copyright &copy; 2026 Krishna Kanth B. • ReportAgent is open source under GPL-3.0. • Gemini is a trademark of Google LLC.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. Theme Switcher (Dark -> Emerald -> Light)
+      --------------------------------------------------------- */
+      var themes = ['dark', 'emerald', 'light'];
+      var currentThemeIndex = 0;
+      var themeToggleBtn = document.getElementById('themeToggleBtn');
+
+      try {
+        var savedTheme = localStorage.getItem('reportagent_landing_theme');
+        if (savedTheme && themes.indexOf(savedTheme) !== -1) {
+          currentThemeIndex = themes.indexOf(savedTheme);
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (e) { /* storage unavailable */ }
+
+      themeToggleBtn.addEventListener('click', function () {
+        currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+        var theme = themes[currentThemeIndex];
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('reportagent_landing_theme', theme); } catch (e) { /* ignore */ }
+      });
+
+      /* ---------------------------------------------------------
+         2. FAQ Accordion
+      --------------------------------------------------------- */
+      var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+      faqItems.forEach(function (item) {
+        var btn = item.querySelector('.faq-question');
+        btn.addEventListener('click', function () {
+          var wasOpen = item.classList.contains('active');
+          faqItems.forEach(function (i) {
+            i.classList.remove('active');
+            i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          });
+          if (!wasOpen) {
+            item.classList.add('active');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      /* ---------------------------------------------------------
+         3. Floating CTA Bar & Back to Top
+      --------------------------------------------------------- */
+      var floatingBar = document.getElementById('floatingBar');
+      var backToTopBtn = document.getElementById('backToTopBtn');
+      var footerEl = document.querySelector('.footer');
+
+      function onScroll() {
+        var scrolled = window.scrollY > 520;
+        var footerInView = footerEl ? footerEl.getBoundingClientRect().top < window.innerHeight - 20 : false;
+        floatingBar.classList.toggle('visible', scrolled && !footerInView);
+        backToTopBtn.classList.toggle('visible', scrolled);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      backToTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* ---------------------------------------------------------
+         4. Lightbox for Screenshots
+      --------------------------------------------------------- */
+      var lightbox = document.getElementById('lightboxModal');
+      var lightboxImg = document.getElementById('lightboxImg');
+      var lightboxCaption = document.getElementById('lightboxCaption');
+      var lightboxClose = document.getElementById('lightboxClose');
+      var lastFocused = null;
+
+      function openLightbox(src, caption) {
+        if (!src) return;
+        lastFocused = document.activeElement;
+        lightboxImg.src = src;
+        lightboxImg.alt = caption || 'ReportAgent screenshot';
+        lightboxCaption.textContent = caption || '';
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        lightboxImg.src = '';
+        lightboxCaption.textContent = '';
+        document.body.style.overflow = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('.shot-frame'), function (frame) {
+        frame.addEventListener('click', function () {
+          openLightbox(frame.getAttribute('data-full'), frame.getAttribute('data-caption'));
+        });
+        frame.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(frame.getAttribute('data-full'), frame.getAttribute('data-caption'));
+          }
+        });
+      });
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+      });
+
+      /* ---------------------------------------------------------
+         5. Copy Buttons for Quick Start Commands
+      --------------------------------------------------------- */
+      Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+        btn.addEventListener('click', function () {
+          var wrap = btn.closest('.code-block-wrap');
+          var codeEl = wrap ? wrap.querySelector('code') : null;
+          var text = codeEl ? codeEl.innerText : '';
+          var done = function () {
+            var original = btn.textContent;
+            btn.textContent = 'Copied!';
+            btn.classList.add('copied');
+            setTimeout(function () {
+              btn.textContent = original;
+              btn.classList.remove('copied');
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+          } else {
+            fallbackCopy(text, done);
+          }
+        });
+      });
+
+      function fallbackCopy(text, done) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        } catch (e) { /* ignore */ }
+      }
+
+      /* ---------------------------------------------------------
+         6. Interactive 4-Agent Pipeline Demo (simulated)
+      --------------------------------------------------------- */
+      var DEMO_SCENARIOS = {
+        sales: {
+          question: 'Show total sales by product category',
+          headline: 'Storage Leads Portfolio Performance with $279.7K Total Revenue',
+          bullets: [
+            'Storage is the primary revenue driver, contributing $111,800, or 40% of total sales.',
+            'Portfolio performance is heavily concentrated, with an average category yield of $69,926.76.',
+            'Reporting trails significantly at $28,919.20, a 74% gap from the top category.'
+          ],
+          rec: 'Initiate a resource reallocation audit to pivot investment from the underperforming Reporting segment toward scaling high-velocity Storage and Automation categories.',
+          sql: "SELECT p.category AS product_category,\n       SUM(o.total_amount) AS total_sales\nFROM orders o\nJOIN products p ON o.product_id = p.product_id\nWHERE o.payment_status = 'completed'\nGROUP BY p.category\nORDER BY total_sales DESC",
+          chartTitle: 'Total Completed Sales by Product Category',
+          bars: [
+            { label: 'Storage', display: '$111.8K', value: 111800.1 },
+            { label: 'Automation', display: '$73.8K', value: 73788.15 },
+            { label: 'Analytics', display: '$65.2K', value: 65199.6 },
+            { label: 'Reporting', display: '$28.9K', value: 28919.2 }
+          ],
+          meta: { time: '2.05 ms', rows: 4, retries: 0 }
+        },
+        churn: {
+          question: 'Which customer segment has the highest churn rate?',
+          headline: 'Enterprise Segment Identified as Primary Churn Risk at 17.6%',
+          bullets: [
+            'Enterprise leads churn at 17.6% (3 of 17 customers), just ahead of SMB at 16.7% (8 of 48).',
+            'Mid-Market is the most stable segment at 8.6% (3 of 35 customers).',
+            'The 9.0-point spread points to retention friction concentrated in the two largest-plan tiers.'
+          ],
+          rec: 'Run a save-play audit on Enterprise accounts during their first 90 days and pair it with an onboarding review for SMB accounts before renewal.',
+          sql: "SELECT segment,\n       ROUND(100.0 * SUM(CASE WHEN status = 'churned' THEN 1 ELSE 0 END) / COUNT(*), 1) AS churn_rate_pct\nFROM customers\nGROUP BY segment\nORDER BY churn_rate_pct DESC",
+          chartTitle: 'Churn Rate by Customer Segment',
+          bars: [
+            { label: 'Enterprise', display: '17.6%', value: 17.6 },
+            { label: 'SMB', display: '16.7%', value: 16.7 },
+            { label: 'Mid-Market', display: '8.6%', value: 8.6 }
+          ],
+          meta: { time: '3.38 ms', rows: 3, retries: 0 }
+        },
+        tickets: {
+          question: 'Show support tickets count and average CSAT by priority',
+          headline: 'Medium Priority Leads Support Volume with 52 of 120 Tickets',
+          bullets: [
+            'Medium priority accounts for 43% of all tickets (52) and posts the highest average CSAT at 3.93 / 5.',
+            'Urgent tickets are rare (7) with a 3.71 CSAT, while High priority records the lowest satisfaction at 3.57.',
+            'Low priority adds 44 tickets at 3.63 CSAT — together Medium and Low make up 80% of the queue.'
+          ],
+          rec: 'Introduce triage automation to deflect routine Medium/Low requests and route High priority tickets to senior agents to lift the lowest CSAT score.',
+          sql: "SELECT priority,\n       COUNT(ticket_id) AS ticket_count,\n       ROUND(AVG(csat_score), 2) AS avg_csat\nFROM support_tickets\nGROUP BY priority\nORDER BY ticket_count DESC",
+          chartTitle: 'Support Ticket Volume by Priority',
+          bars: [
+            { label: 'Medium', display: '52', value: 52 },
+            { label: 'Low', display: '44', value: 44 },
+            { label: 'High', display: '17', value: 17 },
+            { label: 'Urgent', display: '7', value: 7 }
+          ],
+          meta: { time: '1.75 ms', rows: 4, retries: 0 }
+        }
+      };
+
+      var demoInput = document.getElementById('demoInput');
+      var demoRun = document.getElementById('demoRun');
+      var demoStatus = document.getElementById('demoStatus');
+      var demoPlaceholder = document.getElementById('demoPlaceholder');
+      var demoResult = document.getElementById('demoResult');
+      var demoBarFill = document.getElementById('demoBarFill');
+      var demoCaption = document.getElementById('demoCaption');
+      var stageEls = Array.prototype.slice.call(document.querySelectorAll('#pipelineStages .stage'));
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-scenario]'));
+
+      var demoBusy = false;
+      var demoToken = 0;
+      var demoHasRun = false;
+
+      var STAGE_LABELS = [
+        'SQL Architect synthesizing query',
+        'SQL Runner executing under guardrails',
+        'Viz Generator choosing chart blueprint',
+        'Executive Synthesizer writing insights'
+      ];
+      var STAGE_MS = [430, 470, 420, 520];
+
+      function sleep(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function highlightSql(sql) {
+        return escapeHtml(sql)
+          .replace(/('[^']*')/g, '<span class="sql-str">$1</span>')
+          .replace(/\b(SELECT|FROM|WHERE|JOIN|LEFT JOIN|INNER JOIN|GROUP BY|ORDER BY|BY|AS|DESC|ASC|AND|OR|CASE|WHEN|THEN|ELSE|END|LIMIT|ON)\b/g, '<span class="sql-kw">$1</span>')
+          .replace(/\b(COUNT|SUM|AVG|ROUND|CAST|REAL)\b/g, '<span class="sql-fn">$1</span>')
+          .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="sql-num">$1</span>');
+      }
+
+      function pickScenario(text) {
+        var t = String(text || '').toLowerCase();
+        if (/churn|retention|segment/.test(t)) return 'churn';
+        if (/ticket|csat|support|priority/.test(t)) return 'tickets';
+        return 'sales';
+      }
+
+      function renderDemoResult(sc) {
+        var maxVal = Math.max.apply(null, sc.bars.map(function (b) { return b.value; }));
+        var barsHtml = sc.bars.map(function (b, i) {
+          var h = Math.max(8, Math.round((b.value / maxVal) * 104));
+          return '<div class="demo-bar-col">' +
+            '<span class="demo-bar-val">' + escapeHtml(b.display) + '</span>' +
+            '<span class="demo-bar" style="height:' + h + 'px; animation-delay:' + (i * 70) + 'ms"></span>' +
+            '</div>';
+        }).join('');
+        var labelsHtml = sc.bars.map(function (b) {
+          return '<div class="demo-bar-label">' + escapeHtml(b.label) + '</div>';
+        }).join('');
+        var bulletsHtml = sc.bullets.map(function (b) {
+          return '<li>' + escapeHtml(b) + '</li>';
+        }).join('');
+
+        demoResult.innerHTML =
+          '<div class="demo-result">' +
+            '<div class="demo-insight-card">' +
+              '<div class="demo-insight-label">' +
+                '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>' +
+                'Executive Decision Insights' +
+              '</div>' +
+              '<div class="demo-headline">' + escapeHtml(sc.headline) + '</div>' +
+              '<ul class="demo-bullets">' + bulletsHtml + '</ul>' +
+              '<div class="demo-rec"><strong>Action Recommendation:</strong> ' + escapeHtml(sc.rec) + '</div>' +
+            '</div>' +
+            '<div class="demo-result-grid">' +
+              '<div class="demo-panel">' +
+                '<div class="demo-panel-head"><span>' + escapeHtml(sc.chartTitle) + '</span><span class="demo-panel-tag">BAR</span></div>' +
+                '<div class="demo-chart">' + barsHtml + '</div>' +
+                '<div class="demo-bar-labels">' + labelsHtml + '</div>' +
+              '</div>' +
+              '<div class="demo-panel">' +
+                '<div class="demo-panel-head"><span>Audited SQL Query</span><span class="demo-panel-tag">SELECT</span></div>' +
+                '<pre class="demo-sql"><code>' + highlightSql(sc.sql) + '</code></pre>' +
+              '</div>' +
+            '</div>' +
+            '<div class="demo-meta-row">' +
+              '<div class="demo-meta">' +
+                '<span>Executed in <b>' + escapeHtml(sc.meta.time) + '</b></span>' +
+                '<span>Rows <b>' + escapeHtml(sc.meta.rows) + '</b></span>' +
+                '<span>Retries <b>' + escapeHtml(sc.meta.retries) + '</b></span>' +
+                '<span>Stages <b>4 / 4</b></span>' +
+              '</div>' +
+              '<span>Sample run on the seeded SaaS dataset</span>' +
+            '</div>' +
+          '</div>';
+
+        demoPlaceholder.hidden = true;
+        demoResult.hidden = false;
+      }
+
+      async function runDemo(text, forcedKey) {
+        if (demoBusy) return;
+        demoBusy = true;
+        demoHasRun = true;
+        var token = ++demoToken;
+        var key = forcedKey || pickScenario(text);
+        var sc = DEMO_SCENARIOS[key];
+
+        demoInput.value = sc.question;
+        chips.forEach(function (c) {
+          var isActive = c.getAttribute('data-scenario') === key;
+          c.classList.toggle('active', isActive);
+          c.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+
+        demoRun.disabled = true;
+        demoResult.hidden = true;
+        demoPlaceholder.hidden = false;
+        demoPlaceholder.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px;"><span class="status-dot"></span>Agents are working on your question…</span>';
+        demoBarFill.style.width = '0%';
+        stageEls.forEach(function (el) { el.classList.remove('active', 'done'); });
+        demoStatus.className = 'demo-status-pill running';
+        demoStatus.textContent = 'Starting pipeline…';
+        demoCaption.textContent = 'Prompt → SQL synthesis → guarded execution → visualization → executive insights.';
+
+        for (var i = 0; i < stageEls.length; i++) {
+          if (token !== demoToken) return;
+          stageEls[i].classList.add('active');
+          demoStatus.textContent = 'Stage ' + (i + 1) + ' of 4 · ' + STAGE_LABELS[i];
+          demoBarFill.style.width = ((i / stageEls.length) * 100) + '%';
+          await sleep(STAGE_MS[i]);
+          if (token !== demoToken) return;
+          stageEls[i].classList.remove('active');
+          stageEls[i].classList.add('done');
+        }
+
+        demoBarFill.style.width = '100%';
+        await sleep(160);
+        if (token !== demoToken) return;
+
+        renderDemoResult(sc);
+        demoStatus.className = 'demo-status-pill done';
+        demoStatus.textContent = 'Completed · 4 of 4 stages';
+        demoCaption.textContent = 'Simplified simulation — the real app streams live traces from Gemini or the offline engine.';
+        demoRun.disabled = false;
+        demoBusy = false;
+      }
+
+      demoRun.addEventListener('click', function () {
+        var q = demoInput.value.trim();
+        if (!q) q = DEMO_SCENARIOS.sales.question;
+        runDemo(q);
+      });
+
+      demoInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          var q = demoInput.value.trim();
+          if (!q) q = DEMO_SCENARIOS.sales.question;
+          runDemo(q);
+        }
+      });
+
+      chips.forEach(function (chip) {
+        chip.setAttribute('aria-pressed', 'false');
+        chip.addEventListener('click', function () {
+          var key = chip.getAttribute('data-scenario');
+          runDemo(DEMO_SCENARIOS[key].question, key);
+        });
+      });
+
+      // Auto-run the first scenario the first time the demo scrolls into view
+      if ('IntersectionObserver' in window) {
+        var demoCard = document.querySelector('.demo-card');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              io.disconnect();
+              if (!demoHasRun) runDemo(DEMO_SCENARIOS.sales.question, 'sales');
+            }
+          });
+        }, { threshold: 0.25 });
+        io.observe(demoCard);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -84,6 +84,7 @@ All about me: [krishnakanthb13](https://krishnakanthb13.github.io/)
 		- [Genius vs. 1 Idiot](https://krishnakanthb13.github.io/D/0/win_genius_vs_1_idiot/) — The Architecture of Irrationality
 	- **1**: [TechXConf 2026 — AI, Cloud & Data Conference](https://krishnakanthb13.github.io/D/1/techxconf26/) — single-file event page: agenda, themes, speakers & venue (tickets closed)
 		- [CDC50 — Confluence](https://krishnakanthb13.github.io/D/1/cdc50-confluence/) — Chennai Data Circle's 50th event: 14 Nov 2026 at Ford GTBC, Chennai. Countdown, agenda, partners, venue & registration..
+	- **2**: [ReportAgent — Autonomous Reporting & Business Intelligence](https://krishnakanthb13.github.io/D/2/reporting-agents/) — open-source 4-stage agent pipeline: plain-English questions → read-only SQL, interactive charts & executive insights (GPL-3.0, local-first)
 - **F**: [Anki Flashcards Repo](https://krishnakanthb13.github.io/F/)
 - **H**: [Personal Horoscope Data](https://krishnakanthb13.github.io/H/)
 - **L**: [Charm School & Flirt Engine](https://krishnakanthb13.github.io/L/) — AI-powered conversation coaching tools ([details](https://github.com/krishnakanthb13/krishnakanthb13.github.io/blob/master/L/README.md))
@@ -236,6 +237,7 @@ All about me: [krishnakanthb13](https://krishnakanthb13.github.io/)
 	- [OpenCode Go Dashboard](https://krishnakanthb13.github.io/D/opencode-go/): Live models & usage dashboard.
 	- [SQL Query Anatomy](https://krishnakanthb13.github.io/D/structured-query-language/): Interactive visual guide breaking down SQL clauses & execution order.
 	- [Clock](https://krishnakanthb13.github.io/D/clock.html): A themed analog + digital clock.
+	- [ReportAgent](https://krishnakanthb13.github.io/D/2/reporting-agents/): Open-source autonomous reporting agent — ask in plain English, get audited read-only SQL, Chart.js visuals, executive insights & a full pipeline trace (GPL-3.0, works offline).
 
 ---
 
